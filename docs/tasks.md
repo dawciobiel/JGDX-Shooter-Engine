@@ -19,7 +19,7 @@
 - [ ] **Dostrajanie fizyki i kolizji** (Przyjrzeć się kolizjom wrogów z obiektami przesuwalnymi jak beczki/skrzynie pod kątem stabilności)
 - [x] **Obiekty typu amunicja lub apteczka powinny mieć właściwość `isWalkable` = `true`** (AI ignoruje je podczas separacji, co pozwala na płynne przechodzenie przez nie)
 - [ ] **Zweryfikować system trigger-ów** (Weryfikacja czy trigger system wciąż działa po refactoring-u)
-- [ ] **Automatyczne usuwanie pocisków po uderzeniu w ścianę** (Pocisk po trafieniu w ścianę lub inny "martwy" obiekt powinien być z mapy usuwany, aby uniknąć niepożądanych interakcji, zachowując ewentualnie efekty wizualne trafienia)
+- [x] **Automatyczne usuwanie pocisków po uderzeniu w ścianę** (Pocisk po trafieniu w ścianę lub inny "martwy" obiekt otrzymuje FATAL_DAMAGE i jest usuwany, co zapobiega niepożądanym interakcjom)
 - [x] **Refaktoryzacja dokumentacji z katalogu `docs/`** (Posegregować, ujednolicić dokumenty)
 - [x] **Refaktoryzacja kodu (Clean Code)** (Optymalizacja systemów Movement, UI, AI oraz fabryki encji)
 - [x] **Ujednolicenie JSON/Serialization** (Zastąpienie wielokrotnych instancji `ObjectMapper` jednym współdzielonym singletonem)

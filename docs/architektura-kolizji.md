@@ -43,26 +43,35 @@ Kolizja w silniku jest **symetryczna**. System sprawdza obie strony jako potencj
 1. `Pocisk 9MM` uderza w `Rakietę`.
 2. `CollisionSystem` widzi, że `Rakieta` ma `HealthComponent`.
 3. Dodaje `DamageRequest` do `Rakiety`.
-4. `Rakieta` wybucha w `DamageSystem`.
+4. System automatycznie dodaje również `DamageRequest` dla `Pocisku 9MM` (z wartością `FATAL_DAMAGE`), aby go zniszczyć po trafieniu.
+5. `Rakieta` wybucha w `DamageSystem`.
 
-### B. Postać vs Ściana (Smooth Sliding)
+### B. Pocisk vs Ściana (Wall Impact)
+Ściany i obiekty statyczne oddziałują na pociski symetrycznie:
+1. Gdy pocisk uderza w ścianę (mapy lub encji), ściana "zadaje" mu `FATAL_DAMAGE`.
+2. Pocisk natychmiast wywołuje `onEntityDeath` i znika ze świata.
+3. Jeśli ściana jest encją z `HealthComponent`, pocisk zadaje jej obrażenia, ale flaga `isIndestructible` zapobiega utracie HP, wyzwalając jedynie efekty wizualne (iskry).
+
+### C. Postać vs Ściana (Smooth Sliding)
 Zamiast fizycznego odpychania, używamy **Local Avoidance**:
 1. Przed wykonaniem ruchu sprawdzamy `map.isWalkable()`.
 2. Jeśli przeszkoda jest tylko z jednej strony (np. oś X), zerujemy `velocity.x`, ale pozwalamy na ruch w `velocity.y`.
 3. Efekt: Postać płynnie "ślizga się" wzdłuż ściany, nawet jeśli gracz prze naprzód.
 
-### C. Postać vs Postać (Ghost Movement)
+### D. Postać vs Postać (Ghost Movement)
 Jednostki dynamiczne (Gracz, AI) **nie kolidują fizycznie** ze sobą (przenikają przez siebie). 
 - **Zaleta**: Brak blokowania się w przejściach.
 - **Zaleta**: Całkowita eliminacja drgań (jittering) przy dużej liczbie jednostek.
 
 ---
 
-## 4. Kluczowe Komponenty
+## 4. Kluczowe Komponenty i Stałe
 
 - **`ProjectileComponent`**: Posiada flagę `hasImpacted`. Gdy `true`, pocisk nie generuje nowych kolizji.
 - **`DamageRequest`**: Komponent tymczasowy. Zawiera `damage` i `attackerId`. Usuwany przez `DamageSystem`.
-- **`HealthComponent`**: Przechowuje `hp`, `maxHp` oraz flagę `isDead`.
+- **`HealthComponent`**: Przechowuje `hp`, `maxHp` oraz flagi `isDead` i `isIndestructible`.
+- **`DamageSystem.FATAL_DAMAGE` (-1)**: Specjalna wartość obrażeń wymuszająca natychmiastową śmierć (używana przy uderzeniach pocisków w przeszkody).
+- **`DamageSystem.INDESTRUCTIBLE_HEALTH` (1M)**: Standardowa wartość punktów życia dla obiektów niezniszczalnych.
 
 ## 5. Checklist przy dodawaniu nowych interakcji
 1. Czy encja ma `ColliderComponent` z poprawnym promieniem?
