@@ -4,7 +4,7 @@
     "tilesetPath": "environment/tileset.png",
     "tileSize": 32,
     "displaySize": 32,
-    "collidableTiles": [95],
+    "collidableTiles": [ 95],
     "data": [
       [95, 95, 95, 95, 95, 95, 95, 95, 95, 95],
       [95, 295, 295, 295, 295, 295, 295, 295, 295, 95],
