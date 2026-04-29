@@ -7,6 +7,7 @@
 - [ ] **Uzupełnienie brakujących zasobów (Asset Completion)** (Ikony, avatary, tekstury, dźwięki i konfiguracje dla wszystkich typów broni)
 - [x] **Centralna konfiguracja sterowania (Input Mapping)** (Stworzenie ustandaryzowanego pliku konfiguracyjnego dla klawiatury, myszy i GamePada z obsługą wielu klawiszy na akcję)
 - [ ] **Wsparcie dla kontrolerów i Keymappingu** (Implementacja obsługi gamepadów oraz UI do zmiany klawiszy)
+- [ ] **Trafiona postać powinna dostawać feedback po trafieniu pociskiem** (W przypadku trafienia wroga pociskiem, wróg powinien zostać odrzucony w kierunku zgodnym z torem lotu pocisku)
 
 ## Etap 11: Optymalizacja i Stabilizacja (W TRAKCIE)
 - [ ] **Architektura tekstur** (Zaprojektowanie ostatecznego formatu przechowywania tekstur dla obiektów. Jakie pliki (png, jpg?), jaki format (pliki graficzne, asset), format pojedynczych plików czy raczej jako paczka np. zip )
@@ -18,6 +19,7 @@
 - [ ] **Dostrajanie fizyki i kolizji** (Przyjrzeć się kolizjom wrogów z obiektami przesuwalnymi jak beczki/skrzynie pod kątem stabilności)
 - [ ] **Obiekty typu amunicja lub apteczka powinny mieć właściwość `isWalkable` = `true`** (Obecnie jest tak, że takie obiekty stanowią przeszkodą którą jednostki AI muszą omijać zamiast przechodzić bez kolizji)
 - [ ] **Zweryfikować system trigger-ów** (Weryfikacja czy trigger system wciąż działa po refactoring-u)
+- [ ] **Automatyczne usuwanie pocisków po uderzeniu w ścianę** (Pocisk po trafieniu w ścianę lub inny "martwy" obiekt powinien być z mapy usuwany, aby uniknąć niepożądanych interakcji, zachowując ewentualnie efekty wizualne trafienia)
 - [x] **Refaktoryzacja dokumentacji z katalogu `docs/`** (Posegregować, ujednolicić dokumenty)
 - [x] **Refaktoryzacja kodu (Clean Code)** (Optymalizacja systemów Movement, UI, AI oraz fabryki encji)
 - [x] **Ujednolicenie JSON/Serialization** (Zastąpienie wielokrotnych instancji `ObjectMapper` jednym współdzielonym singletonem)
