@@ -20,10 +20,10 @@
         "machine_gun_ammo": 200, 
         "shells_regular": 50,
         "sniper_ammo": 30,
-        "rocket_ammo": 10,
+        "rocket_ammo": 90,
         "plasma_ammo": 100,
         "lightning_ammo": 500,
-        "grenade_ammo": 10
+        "grenade_ammo": 50
       }
     }
   }

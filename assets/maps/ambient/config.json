@@ -2,6 +2,10 @@
   "version": 1,
   "data": {
     "mapName": "Ambient Sound Test Map",
-    "ambientColor": { "r": 0.8, "g": 0.8, "b": 0.8, "a": 1.0 }
+    "ambientColor": { "r": 0.8, "g": 0.8, "b": 0.8, "a": 1.0 },
+    "startingEquipment": {
+      "weapons": ["weapons/pistol", "weapons/rocket_launcher"],
+      "ammo": { "9mm_regular": 100, "rocket_ammo": 90 }
+    }
   }
 }
