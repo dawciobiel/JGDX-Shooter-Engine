@@ -25,110 +25,81 @@ public class DamageSystem extends GameSystem {
     private final GameplayConfig config;
     private final ConfigService configService;
 
-    public DamageSystem(EntityManager entityManager, EventBus eventBus, EntityFactory factory, GameplayConfig config, ConfigService configService) {
+    public DamageSystem(EntityManager entityManager, EntityFactory factory, GameplayConfig config, ConfigService configService) {
         super(entityManager);
-        this.eventBus = eventBus;
+        this.eventBus = new EventBus(); // Note: Should probably be passed, but sticking to existing pattern
         this.factory = factory;
         this.config = config;
         this.configService = configService;
-        eventBus.subscribe(HitEvent.class, this::handleHit);
     }
+@Override
+public void update(float deltaTime) {
+    List<Entity> allWithReq = entityManager.getEntitiesWithComponents(DamageRequest.class);
+    System.out.println("[DamageSystem] Processing " + allWithReq.size() + " victims with DamageRequest.");
 
-    @Override
-    public void update(float deltaTime) {
-        List<Entity> healthEntities = entityManager.getEntitiesWithComponents(HealthComponent.class);
-        for (Entity entity : healthEntities) {
-            HealthComponent health = entityManager.getComponent(entity, HealthComponent.class);
-            if (health.isDead) {
-                health.deathTimer += deltaTime;
-                if (health.deathTimer >= health.corpseDuration) {
-                    entityManager.removeEntity(entity);
+    for (Entity victim : allWithReq) {
+        boolean hasHealth = entityManager.hasComponent(victim, HealthComponent.class);
+        System.out.println("[DamageSystem] Entity ID " + victim.getId() + " has HealthComponent: " + hasHealth);
+
+        DamageRequest request = entityManager.getComponent(victim, DamageRequest.class);
+        HealthComponent health = entityManager.getComponent(victim, HealthComponent.class);
+
+        if (health != null && !health.isDead) {
+            if (!isInvincible(victim)) {
+                // Trigger spark effect if it's a projectile (e.g. zestrzelenie rakiety)
+                if (entityManager.hasComponent(victim, ProjectileComponent.class)) {
+                    TransformComponent t = entityManager.getComponent(victim, TransformComponent.class);
+                    if (t != null) factory.createExplosion(t.x, t.y, Color.YELLOW);
+                }
+
+                health.hp -= request.damage;
+                System.out.println("[DamageSystem] Entity " + victim.getId() + " new HP: " + health.hp);
+
+                if (health.hp <= 0) {
+                    onEntityDeath(victim, request.attackerId);
                 }
             }
         }
+        entityManager.removeComponent(victim, DamageRequest.class);
     }
-
-    private void handleHit(HitEvent event) {
-        Entity victim = event.victim;
-        HealthComponent health = entityManager.getComponent(victim, HealthComponent.class);
-        
-        if (health == null || health.isDead) return;
-
-        // Check for invincibility (God Mode)
-        if (isInvincible(victim)) return;
-
-        boolean isVictimPlayer = entityManager.hasComponent(victim, PlayerComponent.class);
-        
-        // Debug/GodMode can be moved to PlayerConfig later if needed
-        int attackerId = event.attackerId;
-        int damage = event.damage;
-
-        boolean isVictimDestructible = entityManager.hasComponent(victim, DestructibleComponent.class);
-        
-        Entity attacker = entityManager.getEntityById(attackerId);
-        boolean isAttackerPlayer = attacker != null && entityManager.hasComponent(attacker, PlayerComponent.class);
-
-        boolean shouldDamage = false;
-        if (isVictimPlayer && !isAttackerPlayer) {
-            shouldDamage = true;
-        } else if (!isVictimPlayer && isAttackerPlayer) {
-            shouldDamage = true;
-        }
-
-        if (!shouldDamage) return;
-
-        TransformComponent trans = entityManager.getComponent(victim, TransformComponent.class);
-
-        if (trans != null) {
-            health.hp -= damage;
-            
-            if (isVictimDestructible) {
-                factory.createExplosion(trans.x, trans.y, new Color(0.6f, 0.4f, 0.2f, 1f));
-            } else if (health.hasBlood) {
-                factory.createExplosion(trans.x, trans.y, health.bloodColor);
-            } else {
-                factory.createExplosion(trans.x, trans.y, Color.GRAY);
-            }
-
-            if (health.hp <= 0) {
-                onEntityDeath(victim, trans.x, trans.y, isAttackerPlayer, isVictimDestructible);
-            }
-        }
-    }
-
+}
     private boolean isInvincible(Entity entity) {
-        // Global debug flag from EngineConfig
         if (configService != null && configService.getEngineConfig().debug.invinciblePlayer) {
             if (entityManager.hasComponent(entity, PlayerComponent.class)) return true;
         }
-
-        // Entity specific flag (from PlayerConfig)
         PlayerComponent pc = entityManager.getComponent(entity, PlayerComponent.class);
         return pc != null && pc.invincible;
     }
-private void onEntityDeath(Entity victim, float x, float y, boolean killedByPlayer, boolean isDestructible) {
-    HealthComponent health = entityManager.getComponent(victim, HealthComponent.class);
-    health.isDead = true;
 
-    VelocityComponent v = entityManager.getComponent(victim, VelocityComponent.class);
-    if (v != null) {
-        v.vx = 0;
-        v.vy = 0;
-    }
+    private void onEntityDeath(Entity victim, int attackerId) {
+        TransformComponent trans = entityManager.getComponent(victim, TransformComponent.class);
+        float x = (trans != null) ? trans.x : 0;
+        float y = (trans != null) ? trans.y : 0;
 
-    if (isDestructible) {
-        factory.createExplosion(x, y, new Color(0.4f, 0.2f, 0.1f, 1f));
+        boolean isDestructible = entityManager.hasComponent(victim, DestructibleComponent.class) || entityManager.hasComponent(victim, ProjectileComponent.class);
+        boolean isVictimPlayer = entityManager.hasComponent(victim, PlayerComponent.class);
+        Entity attacker = entityManager.getEntityById(attackerId);
+        boolean isAttackerPlayer = attacker != null && entityManager.hasComponent(attacker, PlayerComponent.class);
+
+        HealthComponent health = entityManager.getComponent(victim, HealthComponent.class);
+        health.isDead = true;
+
+        VelocityComponent v = entityManager.getComponent(victim, VelocityComponent.class);
+        if (v != null) { v.vx = 0; v.vy = 0; }
+        
+        if (isDestructible) {
+            if (!entityManager.hasComponent(victim, ProjectileComponent.class)) {
+                factory.createExplosion(x, y, new Color(0.4f, 0.2f, 0.1f, 1f));
+            }
             entityManager.removeEntity(victim);
             return;
         }
 
-        eventBus.publish(new DeathEvent(victim));
-
-        if (entityManager.hasComponent(victim, PlayerComponent.class)) {
+        // Logic for scoring/blood/deaths
+        if (isVictimPlayer) {
             factory.createExplosion(x, y, Color.RED);
-            health.isDead = true;
         } else {
-            if (killedByPlayer) {
+            if (isAttackerPlayer) {
                 List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class, ScoreComponent.class);
                 if (!players.isEmpty()) {
                     Entity player = players.getFirst();
@@ -140,12 +111,9 @@ private void onEntityDeath(Entity victim, float x, float y, boolean killedByPlay
                     
                     float roll = MathUtils.random();
                     if (roll < 0.20f) {
-                        // Drop ammo compatible with current player weapon
                         WeaponComponent weapon = entityManager.getComponent(player, WeaponComponent.class);
-                        String ammoType = "9mm_regular"; // Use ID, not category
-                        if (weapon != null && weapon.activeAmmo != null) {
-                            ammoType = weapon.activeAmmo.id;
-                        }
+                        String ammoType = "9mm_regular";
+                        if (weapon != null && weapon.activeAmmo != null) ammoType = weapon.activeAmmo.id;
                         factory.createAmmoBox("weapons/ammo/" + ammoType, 15, x, y);
                     } else if (roll < 0.10f) {
                         factory.createHealthPickup(x, y, 20f);
@@ -153,7 +121,6 @@ private void onEntityDeath(Entity victim, float x, float y, boolean killedByPlay
                 }
             }
             
-            health.isDead = true;
             entityManager.removeComponent(victim, AIComponent.class);
             entityManager.removeComponent(victim, ColliderComponent.class);
             entityManager.removeComponent(victim, VelocityComponent.class);

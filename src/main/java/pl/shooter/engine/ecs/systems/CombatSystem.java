@@ -98,6 +98,7 @@ public class CombatSystem extends GameSystem {
 
         // Spawn Projectiles based on current AmmoPrefab
         if (weapon.activeAmmo != null) {
+            System.out.println("[CombatSystem] Attempting to spawn projectile: " + weapon.activeAmmo.projectilePrefabPath);
             AmmoPrefab ammo = weapon.activeAmmo;
             for (int i = 0; i < ammo.projectilesPerUnit; i++) {
                 float finalAngle = baseAngle;
@@ -105,7 +106,10 @@ public class CombatSystem extends GameSystem {
                 if (currentSpread > 0) {
                     finalAngle += MathUtils.random(-currentSpread, currentSpread);
                 }
-                entityFactory.createProjectile(ammo.projectilePrefabPath, shooter, shooterTransform.x, shooterTransform.y, finalAngle);
+                Entity proj = entityFactory.createProjectile(ammo.projectilePrefabPath, shooter, shooterTransform.x, shooterTransform.y, finalAngle);
+                if (proj == null) {
+                    System.out.println("[CombatSystem] FAILED to spawn projectile with path: " + ammo.projectilePrefabPath);
+                }
             }
         } else {
             Gdx.app.error("CombatSystem", "Weapon fired without activeAmmo: " + weapon.name);

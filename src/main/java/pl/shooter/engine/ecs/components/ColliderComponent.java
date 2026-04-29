@@ -21,6 +21,6 @@ public class ColliderComponent implements Component {
     }
 
     public ColliderComponent(ProjectilePrefab prefab) {
-        this.radius = prefab.radius;
+        this.radius = prefab.data.radius;
     }
 }

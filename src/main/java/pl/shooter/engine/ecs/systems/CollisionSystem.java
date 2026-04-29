@@ -60,6 +60,11 @@ public class CollisionSystem extends GameSystem {
         float minDist = c1.radius + c2.radius;
 
         if (dist < minDist) {
+            // Log interaction attempts
+            if (entityManager.hasComponent(e1, ProjectileComponent.class) && entityManager.hasComponent(e2, ProjectileComponent.class)) {
+                System.out.println("[CollisionSystem] Projectile-Projectile collision detected between: " + e1.getId() + " and " + e2.getId());
+            }
+
             if (entityManager.hasComponent(e1, ProjectileComponent.class)) {
                 handleProjectileHit(e1, e2);
                 return;
@@ -81,15 +86,27 @@ public class CollisionSystem extends GameSystem {
             resolvePush(e1, e2, t1, c1, t2, c2);
         }
     }
+private void handleProjectileHit(Entity projectile, Entity victim) {
+    ProjectileComponent pc = entityManager.getComponent(projectile, ProjectileComponent.class);
+    if (pc == null || victim.getId() == pc.ownerId || pc.hasImpacted) return;
 
-    private void handleProjectileHit(Entity projectile, Entity victim) {
-        ProjectileComponent pc = entityManager.getComponent(projectile, ProjectileComponent.class);
-        if (pc == null || victim.getId() == pc.ownerId) return;
+    System.out.println("[CollisionSystem] Projectile " + projectile.getId() + " hit victim " + victim.getId());
 
-        eventBus.publish(new HitEvent(victim, pc.ownerId, pc.damage));
-        entityManager.removeEntity(projectile);
+    // Add DamageRequest to victim
+    entityManager.addComponent(victim, new DamageRequest(pc.ownerId, pc.damage));
+    System.out.println("[CollisionSystem] DamageRequest added to " + victim.getId() + " with " + pc.damage + " damage");
+
+    pc.hasImpacted = true;
+    pc.damage = 0;
+
+    if (pc.behavior != ProjectileComponent.Behavior.PIERCING) {
+        VelocityComponent v = entityManager.getComponent(projectile, VelocityComponent.class);
+        if (v != null) {
+            v.vx = 0;
+            v.vy = 0;
+        }
     }
-
+}
     private void handleAmmoPickup(Entity pickup, Entity player) {
         AmmoPickupComponent ammo = entityManager.getComponent(pickup, AmmoPickupComponent.class);
         InventoryComponent inv = entityManager.getComponent(player, InventoryComponent.class);

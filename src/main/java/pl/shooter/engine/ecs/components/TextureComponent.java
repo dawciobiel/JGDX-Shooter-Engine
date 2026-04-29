@@ -26,9 +26,15 @@ public class TextureComponent implements Component {
     }
 
     public TextureComponent(ProjectilePrefab prefab) {
-        this.assetPath = prefab.texturePath;
+        if (prefab == null || prefab.data == null) {
+            System.err.println("[TextureComponent] ERROR: Projectile prefab or data is null!");
+            return;
+        }
+        this.assetPath = prefab.data.texturePath;
+        System.out.println("[TextureComponent] Loading texture: " + this.assetPath);
+        
         // Use custom visual size if defined, otherwise fallback to radius
-        this.width = prefab.visualWidth > 0 ? prefab.visualWidth : prefab.radius * 2;
-        this.height = prefab.visualHeight > 0 ? prefab.visualHeight : prefab.radius * 2;
+        this.width = prefab.data.visualWidth > 0 ? prefab.data.visualWidth : prefab.data.radius * 2;
+        this.height = prefab.data.visualHeight > 0 ? prefab.data.visualHeight : prefab.data.radius * 2;
     }
 }

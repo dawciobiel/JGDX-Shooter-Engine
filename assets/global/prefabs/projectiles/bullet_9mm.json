@@ -7,6 +7,8 @@
     "radius": 3,
     "visualWidth": 12,
     "visualHeight": 24,
-    "texturePath": "projectiles/bullet_yellow.png"
+    "texturePath": "projectiles/bullet_yellow.png",
+    "canBeDestroyed": false,
+    "health": 1
   }
 }

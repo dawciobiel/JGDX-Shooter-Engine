@@ -5,6 +5,7 @@ import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.ColliderComponent;
+import pl.shooter.engine.ecs.components.ProjectileComponent;
 import pl.shooter.engine.ecs.components.TransformComponent;
 import pl.shooter.engine.ecs.components.VelocityComponent;
 import pl.shooter.engine.world.GameMap;
@@ -28,6 +29,9 @@ public class LocalAvoidanceSystem extends GameSystem {
                 TransformComponent.class, VelocityComponent.class, ColliderComponent.class);
 
         for (Entity e : entities) {
+            // Projectiles handle their own physics/collision
+            if (entityManager.hasComponent(e, ProjectileComponent.class)) continue;
+
             VelocityComponent v = entityManager.getComponent(e, VelocityComponent.class);
             if (v.vx == 0 && v.vy == 0) continue;
 

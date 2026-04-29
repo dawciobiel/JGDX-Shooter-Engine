@@ -7,7 +7,6 @@
     "data": {
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
         "name": { "type": "string" },
         "baseDamage": { "type": "number" },
         "speed": { "type": "number" },

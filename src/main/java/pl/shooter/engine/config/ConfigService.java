@@ -93,6 +93,7 @@ public class ConfigService {
     }
 
     public <T> T loadAssetConfig(String internalPath, Class<T> dataClass) {
+        System.out.println("[ConfigService] Attempting to load asset config: " + internalPath);
         if (Gdx.files == null) return null;
         FileHandle handle = Gdx.files.internal(internalPath);
         if (handle.exists()) {
@@ -105,21 +106,24 @@ public class ConfigService {
 
     private <T> T unwrap(FileHandle file, Class<T> dataClass, ObjectMapper currentMapper) {
         try {
-            JavaType type = currentMapper.getTypeFactory().constructParametricType(DataWrapper.class, dataClass);
-            DataWrapper<T> wrapper = currentMapper.readValue(file.read(), type);
-            if (wrapper == null || wrapper.data == null) {
-                System.err.println("[ConfigService] FAILED UNWRAP (data is null): " + file.path());
+            String content = file.readString();
+            System.out.println("[ConfigService] File content of " + file.path() + ": " + content);
+            T object = currentMapper.readValue(content, dataClass);
+            if (object == null) {
+                com.badlogic.gdx.Gdx.app.error("ConfigService", "FAILED UNWRAP (result is null): " + file.path());
                 return null;
             }
-            return wrapper.data;
+            return object;
         } catch (Exception e) {
-            System.err.println("[ConfigService] ERROR unwrapping " + file.path() + ": " + e.getMessage());
+            com.badlogic.gdx.Gdx.app.error("ConfigService", "ERROR unwrapping " + file.path(), e);
             return null;
         }
     }
 
     public <T> T loadPrefab(String prefabPath, Class<T> prefabClass) {
-        String fullPath = "assets/global/prefabs/" + prefabPath + ".json"; //fixme Ścieżka `assets/global/prefabs/` jest wpisana na sztywno w kodzie.
+        String fullPath = "assets/global/prefabs/" + prefabPath + ".json";
+        java.io.File file = new java.io.File(fullPath);
+        System.out.println("[ConfigService] Checking file: " + file.getAbsolutePath() + " exists: " + file.exists());
         return loadAssetConfig(fullPath, prefabClass);
     }
 }

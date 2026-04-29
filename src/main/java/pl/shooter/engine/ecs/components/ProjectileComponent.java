@@ -15,6 +15,7 @@ public class ProjectileComponent implements Component {
     public int damage;     // damage dealt on hit
     public Behavior behavior = Behavior.NORMAL;
     public float explosionRadius = 0f;
+    public boolean hasImpacted = false; // Flag for future ricochet/impact logic
 
     // For piercing projectiles to hit each target only once
     public Set<Integer> hitEntities = new HashSet<>();

@@ -16,6 +16,7 @@
 - [ ] **Zweryfikować elementy mapy, które da się zniszczyć** (Czy obecnie silnik gry to obsługuje? Jeżeli nie, to umożliwić taką funkcjonalność. Stworzyć mapę do testów. Zeryfikować i refaktoryzować kod))
 - [ ] **Zweryfikować obiekty statyczne, które da się umieścić na mapie** (Silnik obsługuje obiekty statyczne, które można i które nie można niszczyć. Stworzyć mapę do testów. Zeryfikować i refaktoryzować kod)
 - [ ] **Dostrajanie fizyki i kolizji** (Przyjrzeć się kolizjom wrogów z obiektami przesuwalnymi jak beczki/skrzynie pod kątem stabilności)
+- [ ] **Obiekty typu amunicja lub apteczka powinny mieć właściwość `isWalkable` = `true`** (Obecnie jest tak, że takie obiekty stanowią przeszkodą którą jednostki AI muszą omijać zamiast przechodzić bez kolizji)
 - [ ] **Zweryfikować system trigger-ów** (Weryfikacja czy trigger system wciąż działa po refactoring-u)
 - [x] **Refaktoryzacja dokumentacji z katalogu `docs/`** (Posegregować, ujednolicić dokumenty)
 - [x] **Refaktoryzacja kodu (Clean Code)** (Optymalizacja systemów Movement, UI, AI oraz fabryki encji)

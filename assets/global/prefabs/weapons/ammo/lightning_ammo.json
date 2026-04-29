@@ -7,6 +7,6 @@
     "projectilePrefabPath": "projectiles/bullet_9mm",
     "projectilesPerUnit": 1,
     "spreadMultiplier": 1.0,
-    "iconPath": "ui/icons/ammo_energy.png"
+    "iconPath": "ui/icons/ammo_energy_green.png"
   }
 }

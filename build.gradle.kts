@@ -36,6 +36,10 @@ application {
     mainClass.set("pl.shooter.game.DesktopLauncher")
 }
 
+tasks.named<JavaExec>("run") {
+    environment("ALSOFT_DRIVERS", "pulse,alsa")
+}
+
 tasks.test {
     useJUnitPlatform()
 }
