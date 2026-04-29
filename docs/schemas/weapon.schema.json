@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Weapon Prefab",
+  "type": "object",
+  "properties": {
+    "version": { "type": "integer" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "allowedAmmoCategories": { "type": "array", "items": { "type": "string" } },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "fireRate": { "type": "number" },
+            "spread": { "type": "number" },
+            "magazineSize": { "type": "integer" },
+            "isAutomatic": { "type": "boolean" },
+            "recoil": { "type": "number" }
+          },
+          "required": ["fireRate", "magazineSize"]
+        }
+      },
+      "required": ["id", "name", "stats"]
+    }
+  },
+  "required": ["version", "data"]
+}

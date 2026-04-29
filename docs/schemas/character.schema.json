@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Character Prefab",
+  "type": "object",
+  "properties": {
+    "version": { "type": "integer" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "health": { "type": "number" },
+            "speed": { "type": "number" },
+            "radius": { "type": "number" }
+          },
+          "required": ["health", "speed", "radius"]
+        },
+        "melee": {
+          "type": "object",
+          "properties": {
+            "range": { "type": "number" },
+            "damage": { "type": "integer" },
+            "attackRate": { "type": "number" }
+          }
+        }
+      },
+      "required": ["name", "stats"]
+    }
+  },
+  "required": ["version", "data"]
+}

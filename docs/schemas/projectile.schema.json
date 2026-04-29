@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Projectile Prefab",
+  "type": "object",
+  "properties": {
+    "version": { "type": "integer" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "baseDamage": { "type": "number" },
+        "speed": { "type": "number" },
+        "radius": { "type": "number" },
+        "visualWidth": { "type": "number" },
+        "visualHeight": { "type": "number" },
+        "texturePath": { "type": "string" },
+        "canBeDestroyed": { "type": "boolean" },
+        "health": { "type": "integer" }
+      },
+      "required": ["name", "baseDamage", "speed", "radius", "texturePath"]
+    }
+  },
+  "required": ["version", "data"]
+}
