@@ -24,6 +24,23 @@
             "damage": { "type": "integer" },
             "attackRate": { "type": "number" }
           }
+        },
+        "visuals": {
+          "type": "object",
+          "properties": {
+            "style": { "type": "string" },
+            "texturePath": { "type": "string" },
+            "frameWidth": { "type": "integer" },
+            "frameHeight": { "type": "integer" },
+            "animations": { "type": "object" },
+            "procedural": { "type": "object" }
+          }
+        },
+        "visualsAudio": {
+          "type": "object",
+          "properties": {
+            "sounds": { "type": "object" }
+          }
         }
       },
       "required": ["name", "stats"]

@@ -20,6 +20,21 @@
             "recoil": { "type": "number" }
           },
           "required": ["fireRate", "magazineSize"]
+        },
+        "visuals": {
+          "type": "object",
+          "properties": {
+            "iconPath": { "type": ["string", "null"] },
+            "muzzleFlashParticle": { "type": ["string", "null"] }
+          }
+        },
+        "audio": {
+          "type": "object",
+          "properties": {
+            "shootSound": { "type": ["string", "null"] },
+            "reloadSound": { "type": ["string", "null"] },
+            "emptySound": { "type": ["string", "null"] }
+          }
         }
       },
       "required": ["id", "name", "stats"]
