@@ -14,7 +14,15 @@ System opiera się na spójnej strukturze plików w `assets/global/`.
 
 ## 2. Pliki Konfiguracyjne (JSON)
 
-Każdy plik konfiguracyjny (prefab) musi posiadać strukturę `version` oraz `data`.
+Każdy plik konfiguracyjny (prefab) musi posiadać strukturę `version` oraz `data`. Aby ułatwić edycję i uniknąć błędów, w katalogu `docs/schemas/` znajdują się pliki **JSON Schema**, które definiują poprawną strukturę dla każdego typu danych.
+
+### Walidacja i Autouzupełnianie
+Możesz podpiąć te schematy w swoim IDE (IntelliJ IDEA, VS Code), aby uzyskać podpowiedzi oraz natychmiastowe sprawdzanie poprawności pól podczas edycji plików JSON.
+
+Dostępne schematy:
+- `docs/schemas/projectile.schema.json` - dla pocisków.
+- `docs/schemas/weapon.schema.json` - dla broni.
+- `docs/schemas/character.schema.json` - dla postaci (gracz, wrogowie).
 
 ### A. Broń (`WeaponPrefab`)
 Definiuje statystyki, dźwięki i powiązania z amunicją.
