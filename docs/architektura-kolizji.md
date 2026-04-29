@@ -1,0 +1,70 @@
+# Architektura Kolizji i Obrażeń
+
+Dokument opisuje architekturę systemów fizycznych, detekcję kolizji oraz synchroniczny proces procesowania obrażeń w silniku gry.
+
+## 1. Role Systemów w procesie kolizji
+
+Logika jest rozproszona na wyspecjalizowane systemy w celu zapewnienia czytelności i uniknięcia błędów typu "drganie" (jittering):
+
+| System | Odpowiedzialność | Interakcja z Pociskami |
+| :--- | :--- | :--- |
+| **LocalAvoidanceSystem** | Ślizganie się postaci po ścianach, korekta wektora prędkości. | **Ignoruje** (aby pociski nie ślizgały się po ścianach). |
+| **CollisionSystem** | Sędzia fizyczny. Wykrywa `overlap` między koliderami. | **Tworzy `DamageRequest`** i zeruje prędkość pocisku. |
+| **DamageSystem** | Egzekutor. Przetwarza `DamageRequest`, odejmuje HP. | **Zarządza wybuchem/usunięciem** pocisku. |
+
+---
+
+## 2. Diagram Przepływu Obrażeń (Pocisk -> Cel)
+
+Silnik wykorzystuje komponenty typu **Request (Żądanie)** zamiast asynchronicznych zdarzeń, aby zapewnić natychmiastową reakcję w tej samej klatce obrazu.
+
+```mermaid
+graph TD
+    A[CollisionSystem] -- Wykrycie kolizji --> B{Czy cel niszczalny?}
+    B -- Tak --> C[Dodaj DamageRequest do OFIARY]
+    B -- Tak --> D[Ustaw hasImpacted=true w POCISKU]
+    C --> E[DamageSystem]
+    D --> E
+    E -- Przetworzenie klatki --> F[Odejmij HP ofierze]
+    F -- HP <= 0 --> G[onEntityDeath: Usuń encję + VFX]
+    G --> H[Usuń DamageRequest: Koniec procesu]
+```
+
+### Dlaczego to rozwiązanie?
+- **Brak opóźnień**: Obrażenia są zadawane w tej samej klatce, w której nastąpił kontakt.
+- **Brak "wiszących min"**: Skonsumowanie `DamageRequest` w tej samej klatce zapobiega wielokrotnemu zadawaniu obrażeń przez ten sam kontakt.
+
+---
+
+## 3. Specyficzne Scenariusze Kolizji
+
+### A. Pocisk vs Pocisk (Zestrzeliwanie rakiet)
+Kolizja w silniku jest **symetryczna**. System sprawdza obie strony jako potencjalnych atakujących.
+1. `Pocisk 9MM` uderza w `Rakietę`.
+2. `CollisionSystem` widzi, że `Rakieta` ma `HealthComponent`.
+3. Dodaje `DamageRequest` do `Rakiety`.
+4. `Rakieta` wybucha w `DamageSystem`.
+
+### B. Postać vs Ściana (Smooth Sliding)
+Zamiast fizycznego odpychania, używamy **Local Avoidance**:
+1. Przed wykonaniem ruchu sprawdzamy `map.isWalkable()`.
+2. Jeśli przeszkoda jest tylko z jednej strony (np. oś X), zerujemy `velocity.x`, ale pozwalamy na ruch w `velocity.y`.
+3. Efekt: Postać płynnie "ślizga się" wzdłuż ściany, nawet jeśli gracz prze naprzód.
+
+### C. Postać vs Postać (Ghost Movement)
+Jednostki dynamiczne (Gracz, AI) **nie kolidują fizycznie** ze sobą (przenikają przez siebie). 
+- **Zaleta**: Brak blokowania się w przejściach.
+- **Zaleta**: Całkowita eliminacja drgań (jittering) przy dużej liczbie jednostek.
+
+---
+
+## 4. Kluczowe Komponenty
+
+- **`ProjectileComponent`**: Posiada flagę `hasImpacted`. Gdy `true`, pocisk nie generuje nowych kolizji.
+- **`DamageRequest`**: Komponent tymczasowy. Zawiera `damage` i `attackerId`. Usuwany przez `DamageSystem`.
+- **`HealthComponent`**: Przechowuje `hp`, `maxHp` oraz flagę `isDead`.
+
+## 5. Checklist przy dodawaniu nowych interakcji
+1. Czy encja ma `ColliderComponent` z poprawnym promieniem?
+2. Czy encja posiada `HealthComponent` (jeśli ma być niszczalna)?
+3. Czy systemy w `PlayState` są zarejestrowane w kolejności: `CollisionSystem` -> `DamageSystem`?
