@@ -8,9 +8,9 @@
 - [x] **Centralna konfiguracja sterowania (Input Mapping)** (Stworzenie ustandaryzowanego pliku konfiguracyjnego dla klawiatury, myszy i GamePada z obsługą wielu klawiszy na akcję)
 - [ ] **Wsparcie dla kontrolerów i Keymappingu** (Implementacja obsługi gamepadów oraz UI do zmiany klawiszy)
 - [ ] **Trafiona postać powinna dostawać feedback po trafieniu pociskiem** (W przypadku trafienia wroga pociskiem, wróg powinien zostać odrzucony w kierunku zgodnym z torem lotu pocisku)
+- [ ] **Architektura tekstur** (Zaprojektowanie ostatecznego formatu przechowywania tekstur dla obiektów. Jakie pliki (png, jpg?), jaki format (pliki graficzne, asset), format pojedynczych plików czy raczej jako paczka np. zip )
 
 ## Etap 11: Optymalizacja i Stabilizacja (W TRAKCIE)
-- [ ] **Architektura tekstur** (Zaprojektowanie ostatecznego formatu przechowywania tekstur dla obiektów. Jakie pliki (png, jpg?), jaki format (pliki graficzne, asset), format pojedynczych plików czy raczej jako paczka np. zip )
 - [ ] **Task Management za pomocą GitHub Issue** (Przejście z plików markdown na GitHub Issue)
 - [x] **System wielu różnych broni** (Czy po refactoring-u wciąż działa system wielu broni? System powinien działać na zasadzie dodawania i modyfikowania konfiguracji plików .json)
 - [ ] **Wyłączyć pliki tekstur dla postaci i obiektów** (Na chwile obecna tekstury nie są jednolite, więc trzeba je wyłączyć, posegregować, ustrukturyzować jako całość)
