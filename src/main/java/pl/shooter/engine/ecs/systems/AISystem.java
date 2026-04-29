@@ -54,6 +54,12 @@ public class AISystem extends GameSystem {
                 Vector2 separationForce = new Vector2();
                 for (Entity other : allEntities) {
                     if (other.equals(entity)) continue;
+                    
+                    // Ignore pickups and projectiles for AI separation (AI can walk over them)
+                    if (entityManager.hasComponent(other, AmmoPickupComponent.class) || 
+                        entityManager.hasComponent(other, HealthPickupComponent.class) ||
+                        entityManager.hasComponent(other, ProjectileComponent.class)) continue;
+
                     TransformComponent ot = entityManager.getComponent(other, TransformComponent.class);
                     float d = Vector2.dst(t.x, t.y, ot.x, ot.y);
                     if (d < 30f && d > 0.001f) {
