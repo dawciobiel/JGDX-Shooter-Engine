@@ -105,15 +105,19 @@ public class ConfigService {
     }
 
     private <T> T unwrap(FileHandle file, Class<T> dataClass, ObjectMapper currentMapper) {
+        String content = file.readString();
         try {
-            String content = file.readString();
-            System.out.println("[ConfigService] File content of " + file.path() + ": " + content);
-            T object = currentMapper.readValue(content, dataClass);
-            if (object == null) {
-                com.badlogic.gdx.Gdx.app.error("ConfigService", "FAILED UNWRAP (result is null): " + file.path());
-                return null;
-            }
-            return object;
+            // Próba 1: Parsowanie z DataWrapper
+            JavaType type = currentMapper.getTypeFactory().constructParametricType(DataWrapper.class, dataClass);
+            DataWrapper<T> wrapper = currentMapper.readValue(content, type);
+            if (wrapper != null && wrapper.data != null) return wrapper.data;
+        } catch (Exception ignored) {
+            // Kontynuuj do próby 2
+        }
+
+        try {
+            // Próba 2: Parsowanie bezpośrednie
+            return currentMapper.readValue(content, dataClass);
         } catch (Exception e) {
             com.badlogic.gdx.Gdx.app.error("ConfigService", "ERROR unwrapping " + file.path(), e);
             return null;

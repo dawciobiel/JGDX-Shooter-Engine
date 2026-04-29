@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.models.CharacterPrefab;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.ecs.EntityFactory;
 
@@ -127,6 +128,7 @@ public class MapService {
         }
     }
 
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class EntityListWrapper {
         public List<MapConfig.EntityEntry> entities;
     }

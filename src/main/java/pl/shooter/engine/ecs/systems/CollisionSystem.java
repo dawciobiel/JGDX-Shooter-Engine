@@ -60,53 +60,50 @@ public class CollisionSystem extends GameSystem {
         float minDist = c1.radius + c2.radius;
 
         if (dist < minDist) {
-            // Log interaction attempts
-            if (entityManager.hasComponent(e1, ProjectileComponent.class) && entityManager.hasComponent(e2, ProjectileComponent.class)) {
-                System.out.println("[CollisionSystem] Projectile-Projectile collision detected between: " + e1.getId() + " and " + e2.getId());
-            }
-
+            // Bidirectional Projectile interactions
             if (entityManager.hasComponent(e1, ProjectileComponent.class)) {
                 handleProjectileHit(e1, e2);
-                return;
             }
-            if (entityManager.hasComponent(e2, ProjectileComponent.class)) {
+            
+            if (entityManager.isValid(e1) && entityManager.hasComponent(e2, ProjectileComponent.class)) {
                 handleProjectileHit(e2, e1);
-                return;
             }
 
-            if (entityManager.hasComponent(e1, AmmoPickupComponent.class) && entityManager.hasComponent(e2, PlayerComponent.class)) {
-                handleAmmoPickup(e1, e2);
-                return;
-            }
-            if (entityManager.hasComponent(e2, AmmoPickupComponent.class) && entityManager.hasComponent(e1, PlayerComponent.class)) {
-                handleAmmoPickup(e2, e1);
-                return;
+            // Case B: Pickup (Check both directions)
+            if (entityManager.isValid(e1) && entityManager.isValid(e2)) {
+                if (entityManager.hasComponent(e1, AmmoPickupComponent.class) && entityManager.hasComponent(e2, PlayerComponent.class)) {
+                    handleAmmoPickup(e1, e2);
+                } else if (entityManager.hasComponent(e2, AmmoPickupComponent.class) && entityManager.hasComponent(e1, PlayerComponent.class)) {
+                    handleAmmoPickup(e2, e1);
+                }
             }
 
-            resolvePush(e1, e2, t1, c1, t2, c2);
+            // Case C: Physical Push/Wall Separation
+            if (entityManager.isValid(e1) && entityManager.isValid(e2)) {
+                resolvePush(e1, e2, t1, c1, t2, c2);
+            }
         }
     }
-private void handleProjectileHit(Entity projectile, Entity victim) {
-    ProjectileComponent pc = entityManager.getComponent(projectile, ProjectileComponent.class);
-    if (pc == null || victim.getId() == pc.ownerId || pc.hasImpacted) return;
 
-    System.out.println("[CollisionSystem] Projectile " + projectile.getId() + " hit victim " + victim.getId());
+    private void handleProjectileHit(Entity projectile, Entity victim) {
+        ProjectileComponent pc = entityManager.getComponent(projectile, ProjectileComponent.class);
+        if (pc == null || victim.getId() == pc.ownerId || pc.hasImpacted) return;
 
-    // Add DamageRequest to victim
-    entityManager.addComponent(victim, new DamageRequest(pc.ownerId, pc.damage));
-    System.out.println("[CollisionSystem] DamageRequest added to " + victim.getId() + " with " + pc.damage + " damage");
-
-    pc.hasImpacted = true;
-    pc.damage = 0;
-
-    if (pc.behavior != ProjectileComponent.Behavior.PIERCING) {
-        VelocityComponent v = entityManager.getComponent(projectile, VelocityComponent.class);
-        if (v != null) {
-            v.vx = 0;
-            v.vy = 0;
+        // Add DamageRequest to victim
+        entityManager.addComponent(victim, new DamageRequest(pc.ownerId, (int)pc.damage));
+        
+        pc.hasImpacted = true;
+        pc.damage = 0;
+        
+        if (pc.behavior != ProjectileComponent.Behavior.PIERCING) {
+            VelocityComponent v = entityManager.getComponent(projectile, VelocityComponent.class);
+            if (v != null) {
+                v.vx = 0;
+                v.vy = 0;
+            }
         }
     }
-}
+
     private void handleAmmoPickup(Entity pickup, Entity player) {
         AmmoPickupComponent ammo = entityManager.getComponent(pickup, AmmoPickupComponent.class);
         InventoryComponent inv = entityManager.getComponent(player, InventoryComponent.class);
@@ -143,8 +140,6 @@ private void handleProjectileHit(Entity projectile, Entity victim) {
             t1.x -= diff.x;
             t1.y -= diff.y;
         } else {
-            // This part is technically unreachable due to the early return above, 
-            // but kept for safety.
             t1.x -= diff.x * 0.5f;
             t1.y -= diff.y * 0.5f;
             t2.x += diff.x * 0.5f;
