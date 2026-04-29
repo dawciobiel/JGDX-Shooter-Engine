@@ -92,10 +92,12 @@ public class CollisionSystem extends GameSystem {
         // Add DamageRequest to victim
         entityManager.addComponent(victim, new DamageRequest(pc.ownerId, (int)pc.damage));
         
-        pc.hasImpacted = true;
-        pc.damage = 0;
-        
+        // Projectile takes self-damage to die (unless piercing)
         if (pc.behavior != ProjectileComponent.Behavior.PIERCING) {
+            pc.hasImpacted = true;
+            pc.damage = 0;
+            entityManager.addComponent(projectile, new DamageRequest(victim.getId(), DamageSystem.FATAL_DAMAGE));
+
             VelocityComponent v = entityManager.getComponent(projectile, VelocityComponent.class);
             if (v != null) {
                 v.vx = 0;

@@ -10,6 +10,7 @@ import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.models.*;
 import pl.shooter.engine.ecs.components.*;
+import pl.shooter.engine.ecs.systems.DamageSystem;
 import pl.shooter.engine.graphics.CharacterRendererFactory;
 import pl.shooter.engine.world.MapConfig;
 
@@ -167,7 +168,15 @@ public class EntityFactory {
             entityManager.addComponent(entity, new TextureComponent(visualData));
             entityManager.addComponent(entity, new ColliderComponent(visualData.stats));
             entityManager.addComponent(entity, new CharacterRendererComponent(CharacterRendererFactory.create(visualData)));
-            if (destructible) entityManager.addComponent(entity, new HealthComponent(visualData.stats));
+            
+            HealthComponent health = new HealthComponent(visualData.stats);
+            if (!destructible) {
+                health.isIndestructible = true;
+                health.hp = DamageSystem.INDESTRUCTIBLE_HEALTH;
+                health.maxHp = DamageSystem.INDESTRUCTIBLE_HEALTH;
+            }
+            entityManager.addComponent(entity, health);
+            entityManager.addComponent(entity, new ObstacleComponent());
         }
         if (pushable) entityManager.addComponent(entity, new PushableComponent());
         return entity;

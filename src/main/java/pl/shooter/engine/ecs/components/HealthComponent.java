@@ -13,6 +13,7 @@ public class HealthComponent implements Component {
     public float maxHp;
     
     public boolean isDead = false;
+    public boolean isIndestructible = false;
     public float deathTimer = 0f;
     public float corpseDuration = 3.0f;
     public boolean corpseStayPermanent = false;

@@ -32,9 +32,27 @@ public class MovementSystem extends GameSystem {
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             VelocityComponent v = entityManager.getComponent(entity, VelocityComponent.class);
 
+            float dx = v.vx * v.terrainMultiplier * deltaTime;
+            float dy = v.vy * v.terrainMultiplier * deltaTime;
+
+            // Special case for Projectiles: they hit walls and die
+            if (entityManager.hasComponent(entity, ProjectileComponent.class)) {
+                if (!map.isWalkable(t.x + dx, t.y + dy)) {
+                    ProjectileComponent pc = entityManager.getComponent(entity, ProjectileComponent.class);
+                    if (pc != null && !pc.hasImpacted) {
+                        pc.hasImpacted = true;
+                        // Add self-damage request to trigger destruction in DamageSystem
+                        entityManager.addComponent(entity, new DamageRequest(-1, DamageSystem.FATAL_DAMAGE));
+                        v.vx = 0;
+                        v.vy = 0;
+                    }
+                    continue; // Skip position update
+                }
+            }
+
             // Apply movement based on velocity already filtered by LocalAvoidanceSystem
-            t.x += v.vx * v.terrainMultiplier * deltaTime;
-            t.y += v.vy * v.terrainMultiplier * deltaTime;
+            t.x += dx;
+            t.y += dy;
         }
     }
 }

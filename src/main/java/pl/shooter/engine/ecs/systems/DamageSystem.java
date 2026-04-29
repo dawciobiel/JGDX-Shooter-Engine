@@ -20,6 +20,9 @@ import java.util.List;
  * Handles health reduction, death, scoring, item drops, and corpse/blood system.
  */
 public class DamageSystem extends GameSystem {
+    public static final int FATAL_DAMAGE = -1;
+    public static final float INDESTRUCTIBLE_HEALTH = 1000000f;
+
     private final EntityFactory factory;
     private final EventBus eventBus;
     private final GameplayConfig config;
@@ -38,21 +41,26 @@ public class DamageSystem extends GameSystem {
         List<Entity> victims = entityManager.getEntitiesWithComponents(DamageRequest.class);
         
         for (Entity victim : victims) {
-            DamageRequest request = entityManager.getComponent(victim, DamageRequest.class);
             HealthComponent health = entityManager.getComponent(victim, HealthComponent.class);
+            DamageRequest request = entityManager.getComponent(victim, DamageRequest.class);
             
             if (health != null && !health.isDead) {
                 if (!isInvincible(victim)) {
-                    // Trigger spark effect if it's a projectile (e.g. zestrzelenie rakiety)
+                    // Trigger spark effect for projectiles
                     if (entityManager.hasComponent(victim, ProjectileComponent.class)) {
                         TransformComponent t = entityManager.getComponent(victim, TransformComponent.class);
                         if (t != null) factory.createExplosion(t.x, t.y, Color.YELLOW);
                     }
 
-                    health.hp -= request.damage;
-                    
-                    if (health.hp <= 0) {
+                    // Handle instant kill (damage < 0) or regular damage
+                    if (request.damage < 0) {
+                        health.hp = 0;
                         onEntityDeath(victim, request.attackerId);
+                    } else if (!health.isIndestructible) {
+                        health.hp -= request.damage;
+                        if (health.hp <= 0) {
+                            onEntityDeath(victim, request.attackerId);
+                        }
                     }
                 }
             }
@@ -101,7 +109,7 @@ public class DamageSystem extends GameSystem {
             if (isAttackerPlayer) {
                 List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class, ScoreComponent.class);
                 if (!players.isEmpty()) {
-                    Entity player = players.getFirst();
+                    Entity player = players.get(0);
                     ScoreComponent score = entityManager.getComponent(player, ScoreComponent.class);
                     score.score += 100;
                     score.kills += 1;
