@@ -12,6 +12,7 @@
 
 ## Etap 11: Optymalizacja i Stabilizacja (W TRAKCIE)
 - [ ] **Task Management za pomocą GitHub Issue** (Przejście z plików markdown na GitHub Issue)
+- [ ] **Podniesienie wersji LibGDX do najnowszej stabilnej (1.14.0)** (Wymaga aktualizacji Gradle i sprawdzenia kompatybilności API)
 - [x] **System wielu różnych broni** (Czy po refactoring-u wciąż działa system wielu broni? System powinien działać na zasadzie dodawania i modyfikowania konfiguracji plików .json)
 - [ ] **Wyłączyć pliki tekstur dla postaci i obiektów** (Na chwile obecna tekstury nie są jednolite, więc trzeba je wyłączyć, posegregować, ustrukturyzować jako całość)
 - [ ] **Zweryfikować elementy mapy, które da się zniszczyć** (Czy obecnie silnik gry to obsługuje? Jeżeli nie, to umożliwić taką funkcjonalność. Stworzyć mapę do testów. Zeryfikować i refaktoryzować kod))
@@ -19,6 +20,7 @@
 - [ ] **Dostrajanie fizyki i kolizji** (Przyjrzeć się kolizjom wrogów z obiektami przesuwalnymi jak beczki/skrzynie pod kątem stabilności)
 - [x] **Obiekty typu amunicja lub apteczka powinny mieć właściwość `isWalkable` = `true`** (AI ignoruje je podczas separacji, co pozwala na płynne przechodzenie przez nie)
 - [ ] **Zweryfikować system trigger-ów** (Weryfikacja czy trigger system wciąż działa po refactoring-u)
+- [ ] **Zaprojektować strukturę katalogu wraz z podkatalogami i plikami dla pojedynczej mapy** (Wstępna propozycja dla architektury v2 znajduje się w `docs/tasks/architektura-map/architektura-map.md`)
 - [x] **Automatyczne usuwanie pocisków po uderzeniu w ścianę** (Pocisk po trafieniu w ścianę lub inny "martwy" obiekt otrzymuje FATAL_DAMAGE i jest usuwany, co zapobiega niepożądanym interakcjom)
 - [x] **Refaktoryzacja dokumentacji z katalogu `docs/`** (Posegregować, ujednolicić dokumenty)
 - [x] **Refaktoryzacja kodu (Clean Code)** (Optymalizacja systemów Movement, UI, AI oraz fabryki encji)

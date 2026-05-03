@@ -1,8 +1,0 @@
-{
-  "version": 1,
-  "data": {
-    "entities": [
-      { "role": "PLAYER", "x": 255, "y": 224 }
-    ]
-  }
-}

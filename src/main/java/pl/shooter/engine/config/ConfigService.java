@@ -125,7 +125,7 @@ public class ConfigService {
     }
 
     public <T> T loadPrefab(String prefabPath, Class<T> prefabClass) {
-        String fullPath = "assets/global/prefabs/" + prefabPath + ".json";
+        String fullPath = "assets/global/prefabs/" + prefabPath;
         java.io.File file = new java.io.File(fullPath);
         System.out.println("[ConfigService] Checking file: " + file.getAbsolutePath() + " exists: " + file.exists());
         return loadAssetConfig(fullPath, prefabClass);

@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "mapId": "template",
+  "displayName": "Template Map",
+  "description": "A blueprint for creating new maps in the v2 architecture.",
+  "render": {
+    "ambientColor": {
+      "r": 1.0,
+      "g": 1.0,
+      "b": 1.0,
+      "a": 1.0,
+      "brightness": 1.0
+    },
+    "lightingEnabled": true,
+    "shadowsEnabled": false
+  },
+  "audio": {
+    "backgroundMusic": "global/audio/music/default.mp3",
+    "ambientSounds": []
+  },
+  "gameplay": {
+    "maxPlayers": 1,
+    "startingEquipment": {
+      "weapons": [
+        "weapons/pistol"
+      ],
+      "ammo": {
+        "9mm_regular": 50
+      }
+    }
+  },
+  "scripts": {
+    "init": null,
+    "onUpdate": null
+  }
+}

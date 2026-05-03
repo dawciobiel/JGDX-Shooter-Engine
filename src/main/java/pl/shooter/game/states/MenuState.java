@@ -1,7 +1,6 @@
 package pl.shooter.game.states;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Cursor;
 import com.badlogic.gdx.graphics.Pixmap;
@@ -9,11 +8,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
@@ -22,25 +17,25 @@ import pl.shooter.engine.config.models.EngineConfig;
 import pl.shooter.engine.config.models.RenderingConfig;
 import pl.shooter.engine.state.GameState;
 import pl.shooter.engine.state.GameStateManager;
+import pl.shooter.engine.world.MapService;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Main Menu Screen.
- * Updated to use new ConfigService and Directory Structure.
+ * Updated to use MapService for map discovery.
  */
 public class MenuState extends GameState {
     private final Stage stage;
     private final Skin skin;
     private final ConfigService configService;
-    private final EngineConfig engineConfig;
+    private final MapService mapService;
     private final RenderingConfig renderingConfig;
 
     public MenuState(GameStateManager gsm) {
         super(gsm);
         this.configService = new ConfigService();
-        this.engineConfig = configService.getEngineConfig();
+        this.mapService = new MapService(null, null, configService); // Note: Nulls are okay for discovery only
         this.renderingConfig = configService.getRenderingConfig();
 
         Gdx.graphics.setSystemCursor(Cursor.SystemCursor.Arrow);
@@ -93,16 +88,15 @@ public class MenuState extends GameState {
         root.add(selectMapLabel).padBottom(10).row();
 
         Table mapTable = new Table();
-        List<String> maps = discoverMaps();
+        List<String> maps = mapService.getAvailableMaps();
         
-        for (String mapPath : maps) {
-            String mapName = mapPath.substring(mapPath.lastIndexOf("/") + 1);
-            TextButton mapBtn = new TextButton(mapName.toUpperCase().replace("_", " "), skin);
+        for (String mapId : maps) {
+            String displayName = mapId.toUpperCase().replace("_", " ");
+            TextButton mapBtn = new TextButton(displayName, skin);
             mapBtn.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
-                    // mapPath is already full internal path: assets/maps/name
-                    gsm.setAbsoluteState(new LoadingState(gsm, mapPath));
+                    gsm.setAbsoluteState(new LoadingState(gsm, "assets/maps/" + mapId));
                 }
             });
             mapTable.add(mapBtn).width(300).height(40).padBottom(5).row();
@@ -120,20 +114,6 @@ public class MenuState extends GameState {
             }
         });
         root.add(exitButton).width(200).height(50);
-    }
-
-    private List<String> discoverMaps() {
-        List<String> mapFolders = new ArrayList<>();
-        FileHandle mapsDir = Gdx.files.internal(engineConfig.paths.mapsRoot);
-        if (mapsDir.exists() && mapsDir.isDirectory()) {
-            for (FileHandle folder : mapsDir.list()) {
-                // Check if it's a map folder by looking for map.json
-                if (folder.isDirectory() && folder.child("map.json").exists()) {
-                    mapFolders.add(folder.path());
-                }
-            }
-        }
-        return mapFolders;
     }
 
     @Override

@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "mapId": "v2_rocket_test",
+  "displayName": "Rocket Test Range v2",
+  "description": "Migration of rocket_test to v2 architecture using Tiled.",
+  "render": {
+    "ambientColor": {
+      "r": 1.0,
+      "g": 1.0,
+      "b": 1.0,
+      "a": 1.0,
+      "brightness": 1.0
+    },
+    "lightingEnabled": true,
+    "shadowsEnabled": false
+  },
+  "audio": {
+    "backgroundMusic": "global/audio/music/fato_shadow_-_military.mp3",
+    "ambientSounds": []
+  },
+  "gameplay": {
+    "maxPlayers": 1,
+    "startingEquipment": {
+      "weapons": [
+        "weapons/pistol",
+        "weapons/rocket_launcher"
+      ],
+      "ammo": {
+        "9mm_regular": 100,
+        "rocket_ammo": 90
+      }
+    }
+  },
+  "scripts": {
+    "init": null,
+    "onUpdate": null
+  }
+}

@@ -20,9 +20,11 @@ import pl.shooter.engine.events.MessageEvent;
 import pl.shooter.engine.input.InputMapper;
 import pl.shooter.engine.state.GameState;
 import pl.shooter.engine.state.GameStateManager;
-import pl.shooter.engine.world.GameMap;
-import pl.shooter.engine.world.MapConfig;
+import pl.shooter.engine.world.EntityPlacement;
+import pl.shooter.engine.world.MapConfig.LevelSettings.StartingEquipment;
+import pl.shooter.engine.world.MapData;
 import pl.shooter.engine.world.MapService;
+import pl.shooter.engine.world.TiledGameMap;
 
 import java.util.List;
 
@@ -36,7 +38,7 @@ public class PlayState extends GameState {
     private final ConfigService configService;
     private final EntityFactory entityFactory;
     private final MapService mapService;
-    private final MapConfig mapConfig;
+    private final MapData mapData;
     private final EngineConfig engineConfig;
     private final RenderingConfig renderingConfig;
     private final GameplayConfig gameplayConfig;
@@ -49,7 +51,7 @@ public class PlayState extends GameState {
 
     public PlayState(GameStateManager gsm, String mapPath, Engine engine, AssetService assetService, 
                      AudioService audioService, ConfigService configService, EntityFactory entityFactory,
-                     MapService mapService, MapConfig mapConfig,
+                     MapService mapService, MapData mapData,
                      EngineConfig engineConfig, RenderingConfig renderingConfig, GameplayConfig gameplayConfig,
                      InputConfig defaultInput, InputConfig userOverrides) {
         super(gsm);
@@ -60,7 +62,7 @@ public class PlayState extends GameState {
         this.configService = configService;
         this.entityFactory = entityFactory;
         this.mapService = mapService;
-        this.mapConfig = mapConfig;
+        this.mapData = mapData;
         this.engineConfig = engineConfig;
         this.renderingConfig = renderingConfig;
         this.gameplayConfig = gameplayConfig;
@@ -72,7 +74,10 @@ public class PlayState extends GameState {
     }
 
     private void initializeSystems() {
-        GameMap map = mapService.createGameMap(mapConfig);
+        System.out.println("[PlayState] Initializing systems. Map: " + (mapData.tiledMap != null));
+        System.out.println("[PlayState] Entities to spawn: " + (mapData.entities != null ? mapData.entities.size() : "null"));
+
+        TiledGameMap map = new TiledGameMap(mapData.tiledMap);
         RenderSystem renderSystem = new RenderSystem(engine.getEntityManager(), assetService, spriteBatch, shapeRenderer);
         renderSystem.init(engineConfig, gameplayConfig);
         renderSystem.setMap(map);
@@ -119,7 +124,22 @@ public class PlayState extends GameState {
         engine.addSystem(renderSystem);
         engine.addSystem(uiSystem);
 
-        mapService.spawnEntities(mapConfig);
+        for (EntityPlacement p : mapData.entities) {
+            System.out.println("[PlayState] Spawning entity: " + p.role + " at " + p.x + "," + p.y);
+            switch (p.role.toUpperCase()) {
+                case "PLAYER" -> {
+                    StartingEquipment equipment = new StartingEquipment();
+                    equipment.weapons = mapData.metadata.gameplay.startingEquipment.weapons;
+                    equipment.ammo = mapData.metadata.gameplay.startingEquipment.ammo != null ? 
+                                     mapData.metadata.gameplay.startingEquipment.ammo : new java.util.HashMap<>();
+                    entityFactory.createPlayer(p.x, p.y, configService.loadAssetConfig("assets/global/config/player.json", PlayerConfig.class), equipment);
+                }
+                case "ENEMY" -> entityFactory.createEnemy(p.prefabPath, p.x, p.y);
+                case "AMMO" -> entityFactory.createObject(p.prefabPath, p.x, p.y, false, false);
+                case "HEALTH" -> entityFactory.createObject(p.prefabPath, p.x, p.y, false, false);
+            }
+        }
+        
         checkGameOver();
     }
 
@@ -140,7 +160,6 @@ public class PlayState extends GameState {
             return;
         }
 
-        // Update engine systems so UI can process incoming events (like MessageEvent)
         engine.update(deltaTime);
 
         if (isGameOver) {

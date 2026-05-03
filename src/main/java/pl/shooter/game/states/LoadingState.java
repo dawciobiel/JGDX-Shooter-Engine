@@ -1,26 +1,25 @@
 package pl.shooter.game.states;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.ProgressBar;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import pl.shooter.engine.Engine;
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.assets.AudioService;
 import pl.shooter.engine.config.ConfigService;
-import pl.shooter.engine.config.models.*;
+import pl.shooter.engine.config.models.EngineConfig;
+import pl.shooter.engine.config.models.GameplayConfig;
+import pl.shooter.engine.config.models.InputConfig;
+import pl.shooter.engine.config.models.RenderingConfig;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.state.GameState;
 import pl.shooter.engine.state.GameStateManager;
-import pl.shooter.engine.world.MapConfig;
+import pl.shooter.engine.world.MapData;
 import pl.shooter.engine.world.MapService;
 
 import java.util.List;
@@ -46,7 +45,7 @@ public class LoadingState extends GameState {
     private AssetService assetService;
     private AudioService audioService;
     private MapService mapService;
-    private MapConfig mapConfig;
+    private MapData mapData;
     private Engine engine;
     private EntityFactory entityFactory;
     
@@ -124,7 +123,7 @@ public class LoadingState extends GameState {
         this.mapService = new MapService(entityFactory, assetService, configService);
         
         assetService.setCurrentMapFolder(mapPath);
-        this.mapConfig = mapService.loadMap(mapPath);
+        this.mapData = mapService.loadMap(mapPath);
         
         // Use RenderingConfig for UI cursor - simplified call
         if (renderingConfig.ui.useCustomCursor && renderingConfig.ui.cursorImagePath != null) {
@@ -154,7 +153,7 @@ public class LoadingState extends GameState {
 
         // If no errors and loading finished, proceed
         if (assetsLoaded && minLoadTimer >= MIN_LOAD_TIME && errors.isEmpty()) {
-            gsm.setAbsoluteState(new PlayState(gsm, mapPath, engine, assetService, audioService, configService, entityFactory, mapService, mapConfig,
+            gsm.setAbsoluteState(new PlayState(gsm, mapPath, engine, assetService, audioService, configService, entityFactory, mapService, mapData,
                     engineConfig, renderingConfig, gameplayConfig, defaultInputConfig, userInputConfig));
         }
         

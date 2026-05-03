@@ -51,7 +51,7 @@
     "sounds": "audio/sfx",
     "music": "audio/music",
     "textures": "graphics/textures",
-    "shaders": "graphics/shaders",
+    "shaders": "shared/shaders",
     "mapFileName": "map.json"
   }
 }
