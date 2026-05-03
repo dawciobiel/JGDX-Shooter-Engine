@@ -27,6 +27,10 @@ Thumbs.db
 logs/
 *.log
 
+# tmp, temp
+tmp/
+temp/
+
 # backups
 backups/
 assets-backup/

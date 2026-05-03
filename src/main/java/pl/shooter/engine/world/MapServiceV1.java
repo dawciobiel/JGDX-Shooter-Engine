@@ -1,10 +1,10 @@
 package pl.shooter.engine.world;
 
 import com.badlogic.gdx.Gdx;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.config.ConfigService;
-import pl.shooter.engine.config.models.CharacterPrefab;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import pl.shooter.engine.config.PrefabService;
 import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.ecs.EntityFactory;
 
@@ -18,11 +18,13 @@ public class MapServiceV1 {
     private final EntityFactory entityFactory;
     private final AssetService assetService;
     private final ConfigService configService;
+    private final PrefabService prefabService;
 
-    public MapServiceV1(EntityFactory entityFactory, AssetService assetService, ConfigService configService) {
+    public MapServiceV1(EntityFactory entityFactory, AssetService assetService, ConfigService configService, PrefabService prefabService) {
         this.entityFactory = entityFactory;
         this.assetService = assetService;
         this.configService = configService;
+        this.prefabService = prefabService;
     }
 
     public MapConfig loadMap(String mapFolderPath) {
@@ -49,7 +51,7 @@ public class MapServiceV1 {
             preloadPlayerAssets();
 
             // Textures
-            if (aggregate.tileLayer.tilesetPath != null) {
+            if (aggregate.tileLayer != null && aggregate.tileLayer.tilesetPath != null) {
                 assetService.loadTexture(aggregate.tileLayer.tilesetPath);
             }
 
@@ -61,58 +63,18 @@ public class MapServiceV1 {
     }
 
     private void preloadPlayerAssets() {
-        PlayerConfig pc = configService.loadAssetConfig("assets/global/config/player.json", PlayerConfig.class);  // fixme Ścieżka `assets/global/config/` wraz z nazwą pliku `player.json` jest wpisana na sztywno. A powinna być raczej w konfig.
-        if (pc != null) {
-            CharacterPrefab cp = configService.loadPrefab(pc.characterPrefab, CharacterPrefab.class);
-            if (cp != null && cp.visuals != null) {
-                assetService.loadTexture(cp.visuals.texturePath);
-                // Preload animations if any
-                if (cp.visuals.animations != null) {
-                    for (CharacterPrefab.AnimationData data : cp.visuals.animations.values()) {
-                        if ("FILES".equals(data.type)) {
-                            for (int i = 0; i < data.count; i++) {
-                                assetService.loadTexture(data.path + "_" + i + ".png");
-                            }
-                        } else if ("ATLAS_REGION".equals(data.type)) {
-                            assetService.loadAtlas(data.path);
-                        } else {
-                            assetService.loadTexture(data.path);
-                        }
-                    }
-                }
-            }
+        PlayerConfig pc = configService.loadAssetConfig("assets/global/config/player.json", PlayerConfig.class);
+        if (pc != null && pc.characterPrefab != null) {
+            prefabService.getPrefab(pc.characterPrefab);
         }
     }
 
     private void preloadEntityAssets(List<MapConfig.EntityEntry> entities) {
         for (MapConfig.EntityEntry entry : entities) {
             if (entry.prefabPath != null) {
-                if ("ENEMY".equalsIgnoreCase(entry.role) || "NEUTRAL".equalsIgnoreCase(entry.role)) {
-                    CharacterPrefab prefab = configService.loadPrefab(entry.prefabPath, CharacterPrefab.class);
-                    if (prefab != null && prefab.visuals != null) {
-                        assetService.loadTexture(prefab.visuals.texturePath);
-                        // Also preload animations for enemies
-                        if (prefab.visuals.animations != null) {
-                            for (CharacterPrefab.AnimationData data : prefab.visuals.animations.values()) {
-                            if ("FILES".equals(data.type)) {
-                                for (int i = 0; i < data.count; i++) {
-                                    assetService.loadTexture(data.path + "_" + i + ".png");
-                                }
-                            } else if ("ATLAS_REGION".equals(data.type)) {
-                                assetService.loadAtlas(data.path);
-                            } else {
-                                assetService.loadTexture(data.path);
-                            }
-                            }
-                        }
-                    }
-                }
+                prefabService.getPrefab(entry.prefabPath);
             }
         }
-    }
-
-    public GameMap createGameMap(MapConfig config) {
-        return new JsonMap(config);
     }
 
     public void spawnEntities(MapConfig config) {
@@ -122,9 +84,7 @@ public class MapServiceV1 {
         for (MapConfig.EntityEntry entry : config.entities) {
             switch (entry.role.toUpperCase()) {
                 case "PLAYER" -> entityFactory.createPlayer(entry.x, entry.y, playerConfig, config.settings.startingEquipment);
-                case "ENEMY" -> entityFactory.createEnemy(entry.prefabPath, entry.x, entry.y);
-                case "NEUTRAL" -> entityFactory.createNeutral(entry.prefabPath, entry.x, entry.y);
-                case "OBJECT" -> entityFactory.createObject(entry.prefabPath, entry.x, entry.y, entry.pushable, entry.destructible);
+                case "ENEMY", "NEUTRAL", "OBJECT" -> entityFactory.instantiate(entry.prefabPath, entry.x, entry.y);
             }
         }
     }

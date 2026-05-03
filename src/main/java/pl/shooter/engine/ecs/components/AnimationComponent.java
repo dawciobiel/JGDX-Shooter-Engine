@@ -2,6 +2,7 @@ package pl.shooter.engine.ecs.components;
 
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import pl.shooter.engine.ecs.Component;
 
 import java.util.HashMap;
@@ -20,6 +21,19 @@ public class AnimationComponent implements Component {
         DIE
     }
 
+    public static class AnimationData {
+        public String type; // "SHEET" or "FILES"
+        public String path; // Path to sheet or prefix for files
+        public int count;   // Number of frames
+        public int rows;    // For SHEET type
+        public int cols;    // For SHEET type
+        public float frameDuration = 0.1f;
+        public String region; // For ATLAS_REGION type if supported
+    }
+
+    public Map<State, AnimationData> config = new HashMap<>();
+
+    @JsonIgnore
     public Map<State, Animation<TextureRegion>> animations = new HashMap<>();
     public State currentState = State.IDLE;
     public float stateTime = 0f;

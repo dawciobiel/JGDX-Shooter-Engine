@@ -20,8 +20,7 @@ import pl.shooter.engine.events.MessageEvent;
 import pl.shooter.engine.input.InputMapper;
 import pl.shooter.engine.state.GameState;
 import pl.shooter.engine.state.GameStateManager;
-import pl.shooter.engine.world.EntityPlacement;
-import pl.shooter.engine.world.MapConfig.LevelSettings.StartingEquipment;
+import pl.shooter.engine.config.PrefabService;
 import pl.shooter.engine.world.MapData;
 import pl.shooter.engine.world.MapService;
 import pl.shooter.engine.world.TiledGameMap;
@@ -36,6 +35,7 @@ public class PlayState extends GameState {
     private final AssetService assetService;
     private final AudioService audioService;
     private final ConfigService configService;
+    private final PrefabService prefabService;
     private final EntityFactory entityFactory;
     private final MapService mapService;
     private final MapData mapData;
@@ -50,8 +50,8 @@ public class PlayState extends GameState {
     private boolean isGameOver = false;
 
     public PlayState(GameStateManager gsm, String mapPath, Engine engine, AssetService assetService, 
-                     AudioService audioService, ConfigService configService, EntityFactory entityFactory,
-                     MapService mapService, MapData mapData,
+                     AudioService audioService, ConfigService configService, PrefabService prefabService,
+                     EntityFactory entityFactory, MapService mapService, MapData mapData,
                      EngineConfig engineConfig, RenderingConfig renderingConfig, GameplayConfig gameplayConfig,
                      InputConfig defaultInput, InputConfig userOverrides) {
         super(gsm);
@@ -60,6 +60,7 @@ public class PlayState extends GameState {
         this.assetService = assetService;
         this.audioService = audioService;
         this.configService = configService;
+        this.prefabService = prefabService;
         this.entityFactory = entityFactory;
         this.mapService = mapService;
         this.mapData = mapData;
@@ -124,21 +125,7 @@ public class PlayState extends GameState {
         engine.addSystem(renderSystem);
         engine.addSystem(uiSystem);
 
-        for (EntityPlacement p : mapData.entities) {
-            System.out.println("[PlayState] Spawning entity: " + p.role + " at " + p.x + "," + p.y);
-            switch (p.role.toUpperCase()) {
-                case "PLAYER" -> {
-                    StartingEquipment equipment = new StartingEquipment();
-                    equipment.weapons = mapData.metadata.gameplay.startingEquipment.weapons;
-                    equipment.ammo = mapData.metadata.gameplay.startingEquipment.ammo != null ? 
-                                     mapData.metadata.gameplay.startingEquipment.ammo : new java.util.HashMap<>();
-                    entityFactory.createPlayer(p.x, p.y, configService.loadAssetConfig("assets/global/config/player.json", PlayerConfig.class), equipment);
-                }
-                case "ENEMY" -> entityFactory.createEnemy(p.prefabPath, p.x, p.y);
-                case "AMMO" -> entityFactory.createObject(p.prefabPath, p.x, p.y, false, false);
-                case "HEALTH" -> entityFactory.createObject(p.prefabPath, p.x, p.y, false, false);
-            }
-        }
+        mapService.spawnEntities(mapData);
         
         checkGameOver();
     }

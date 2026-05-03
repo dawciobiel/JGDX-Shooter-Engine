@@ -1,25 +1,20 @@
 {
-  "version": 1,
-  "data": {
-    "name": "Fat Zombie",
-    "stats": {
-      "health": 150,
-      "speed": 50,
-      "radius": 24
-    },
-    "visuals": {
-      "texturePath": "characters/zombie/skeleton-idle_0.png",
-      "frameWidth": 64,
-      "frameHeight": 64,
-      "animations": {
+  "parent": "base_enemy.json",
+  "components": {
+    "Health": { "hp": 150, "maxHp": 150 },
+    "Velocity": { "baseSpeed": 50 },
+    "Collider": { "radius": 24 },
+    "Texture": { "assetPath": "characters/zombie/skeleton-idle_0.png", "width": 64, "height": 64 },
+    "Animation": {
+      "config": {
         "IDLE": { "path": "characters/zombie/skeleton-idle", "type": "FILES", "count": 16, "frameDuration": 0.08 },
         "WALK": { "path": "characters/zombie/skeleton-move", "type": "FILES", "count": 16, "frameDuration": 0.08 }
       }
     },
-    "visualsAudio": {
-      "sounds": {
+    "Sound": {
+      "soundPaths": {
         "HIT": "characters/zombie/hit.wav",
-        "DEATH": "characters/zombie/death.wav"
+        "DIE": "characters/zombie/death.wav"
       }
     }
   }

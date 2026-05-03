@@ -1,5 +1,6 @@
 package pl.shooter.engine.ecs.components;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import pl.shooter.engine.ecs.Component;
 
 /**
@@ -18,6 +19,7 @@ public class InteractableComponent implements Component {
     public String targetId; // ID of the entity this interaction affects OR the message text
     public float interactionRadius = 40f;
     public boolean onceOnly = false;
+    @JsonIgnore
     public boolean activated = false;
 
     public InteractableComponent() {}

@@ -1,5 +1,6 @@
 package pl.shooter.engine.ecs.components;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.badlogic.gdx.ai.steer.Steerable;
 import com.badlogic.gdx.ai.steer.SteeringAcceleration;
 import com.badlogic.gdx.ai.steer.SteeringBehavior;
@@ -13,20 +14,30 @@ import com.badlogic.gdx.math.Vector2;
 import pl.shooter.engine.ecs.Component;
 
 public class SteeringComponent implements Component, Steerable<Vector2> {
+    @JsonIgnore
     public TransformComponent transform;
+    @JsonIgnore
     public VelocityComponent velocity;
     
     // Internal state buffers
+    @JsonIgnore
     private final Vector2 position = new Vector2();
+    @JsonIgnore
     private final Vector2 linearVelocity = new Vector2();
     
     // Persistent behaviors
+    @JsonIgnore
     public PrioritySteering<Vector2> prioritySteering;
+    @JsonIgnore
     public Arrive<Vector2> arriveBehavior;
+    @JsonIgnore
     public Separation<Vector2> separationBehavior;
+    @JsonIgnore
     public Seek<Vector2> seekBehavior;
 
+    @JsonIgnore
     public SteeringBehavior<Vector2> behavior;
+    @JsonIgnore
     private final SteeringAcceleration<Vector2> steeringOutput = new SteeringAcceleration<>(new Vector2());
 
     public float maxLinearSpeed = 70f;
@@ -36,6 +47,8 @@ public class SteeringComponent implements Component, Steerable<Vector2> {
     
     private boolean tagged = false;
     private float zeroThreshold = 0.001f;
+
+    public SteeringComponent() {}
 
     public SteeringComponent(TransformComponent transform, VelocityComponent velocity) {
         this.transform = transform;

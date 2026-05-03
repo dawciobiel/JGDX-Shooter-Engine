@@ -1,5 +1,6 @@
 package pl.shooter.engine.ecs.components;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.badlogic.gdx.ai.pfa.DefaultGraphPath;
 import com.badlogic.gdx.ai.pfa.GraphPath;
 import pl.shooter.engine.ai.pathfinding.Node;
@@ -16,12 +17,17 @@ public class AIComponent implements Component {
     public boolean stopToShoot = false; // should agent stop when firing?
 
     // Pathfinding data
+    @JsonIgnore
     public GraphPath<Node> currentPath = new DefaultGraphPath<>();
+    @JsonIgnore
     public float pathfindingTimer = 0; 
+    @JsonIgnore
     public static final float PATHFINDING_RECALC_INTERVAL = 0.1f; 
+    @JsonIgnore
     public int currentPathIndex = 0;
     
     // Attack state
+    @JsonIgnore
     public float lastAttackTime = 0;
     public float attackRange = 40f;
     public int attackDamage = 10;

@@ -4,8 +4,8 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.MathUtils;
-import pl.shooter.engine.config.models.CharacterPrefab;
 import pl.shooter.engine.ecs.components.AnimationComponent;
+import pl.shooter.engine.ecs.components.CharacterRendererComponent;
 
 /**
  * Renders characters using geometric shapes.
@@ -15,7 +15,7 @@ public class ProceduralCharacterRenderer implements CharacterRenderer {
     private final Color accentColor;
     private final float baseRadius;
 
-    public ProceduralCharacterRenderer(CharacterPrefab.ProceduralConfig config) {
+    public ProceduralCharacterRenderer(CharacterRendererComponent config) {
         if (config != null) {
             this.primaryColor = Color.valueOf(config.primaryColor);
             this.accentColor = Color.valueOf(config.accentColor);

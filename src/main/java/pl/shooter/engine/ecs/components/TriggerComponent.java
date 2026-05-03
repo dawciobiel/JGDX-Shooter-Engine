@@ -1,5 +1,6 @@
 package pl.shooter.engine.ecs.components;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import pl.shooter.engine.ecs.Component;
 
 /**
@@ -19,7 +20,9 @@ public class TriggerComponent implements Component {
     public TriggerType type;
     public String value;       // e.g., "tunnel_dark_ambient.ogg" or "trap_01"
     public boolean oneShot = false;
+    @JsonIgnore
     public boolean activated = false;
+    @JsonIgnore
     public boolean isPlayerInside = false;
     
     // Optional parameters for sound triggers

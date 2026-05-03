@@ -1,7 +1,7 @@
 package pl.shooter.engine.ecs.components;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import pl.shooter.engine.ecs.Component;
-import pl.shooter.engine.config.models.AmmoPrefab;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -12,15 +12,22 @@ import java.util.Map;
  * Stores all weapons and ammunition types available to an entity.
  */
 public class InventoryComponent implements Component {
-    // Weapons
+    // Config
+    public List<String> startingWeapons = new ArrayList<>();
+    public Map<String, Integer> startingAmmo = new HashMap<>();
+
+    // Runtime state
+    @JsonIgnore
     public List<WeaponComponent> weapons = new ArrayList<>();
+    @JsonIgnore
     public int currentWeaponIndex = 0;
 
-    // Ammunition (AmmoPrefab.id -> quantity)
+    // Ammunition (AmmoCategoryId -> quantity)
+    @JsonIgnore
     public Map<String, Integer> ammoCounts = new HashMap<>();
     
-    // Tracks which AmmoPrefab is currently selected for which category
-    // Category -> AmmoPrefab.id
+    // Tracks which AmmoPrefab.id is currently selected for which category
+    @JsonIgnore
     public Map<String, String> activeAmmoPerCategory = new HashMap<>();
 
     public InventoryComponent() {}

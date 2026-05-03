@@ -1,54 +1,48 @@
 package pl.shooter.engine.ecs.components;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import pl.shooter.engine.ecs.Component;
-import pl.shooter.engine.config.models.WeaponPrefab;
-import pl.shooter.engine.config.models.AmmoPrefab;
 
 import java.util.List;
 
 /**
  * Stores operational weapon data. 
- * Linked to a WeaponPrefab and manages its own magazine/reloading state.
+ * Fully data-driven, replacing the old WeaponPrefab.
  */
 public class WeaponComponent implements Component {
-    public String prefabId;
+    public String id;
     public String name;
     
-    // Operational stats
-    public float fireRate;      
-    public float lastShotTime;
-    public float spread;        
-    public int magazineAmmo;     
-    public int magazineSize;     
-    public float reloadTime = 1.5f;  
-    public float reloadTimer = 0;    
-    public boolean isReloading = false;
+    // Stats
+    public float fireRate = 0.5f;      
+    public float spread = 2.0f;        
+    public int magazineSize = 10;     
     public boolean isAutomatic = false;
-    
+    public float reloadTime = 1.5f;  
+    public float recoil = 1.0f;
+
     // Decoupled Ammo Info
     public List<String> allowedAmmoCategories;
-    public AmmoPrefab activeAmmo; // The ammo type currently being used
-
-    // Visuals & Audio from prefab
+    
+    @JsonIgnore
+    public AmmoComponent activeAmmo; 
+    @JsonIgnore
+    public float lastShotTime;
+    @JsonIgnore
+    public int magazineAmmo;     
+    @JsonIgnore
+    public float reloadTimer = 0;    
+    @JsonIgnore
+    public boolean isReloading = false;
+    
+    // Visuals & Audio
     public String iconPath;
+    public String muzzleFlashParticle;
     public String shootSound;
+    public String reloadSound;
+    public String emptySound;
+
+    public String projectilePrefabPath; // Path to projectile prefab to spawn
 
     public WeaponComponent() {}
-
-    /**
-     * Initializes component from a WeaponPrefab.
-     */
-    public WeaponComponent(WeaponPrefab prefab) {
-        this.prefabId = prefab.id;
-        this.name = prefab.name;
-        this.fireRate = prefab.stats.fireRate;
-        this.spread = prefab.stats.spread;
-        this.magazineSize = prefab.stats.magazineSize;
-        this.magazineAmmo = prefab.stats.magazineSize;
-        this.isAutomatic = prefab.stats.isAutomatic;
-        this.allowedAmmoCategories = prefab.allowedAmmoCategories;
-        
-        this.iconPath = prefab.visuals.iconPath;
-        this.shootSound = prefab.audio.shootSound;
-    }
 }

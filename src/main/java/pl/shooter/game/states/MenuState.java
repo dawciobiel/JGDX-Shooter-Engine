@@ -17,6 +17,7 @@ import pl.shooter.engine.config.models.EngineConfig;
 import pl.shooter.engine.config.models.RenderingConfig;
 import pl.shooter.engine.state.GameState;
 import pl.shooter.engine.state.GameStateManager;
+import pl.shooter.engine.config.PrefabService;
 import pl.shooter.engine.world.MapService;
 
 import java.util.List;
@@ -35,7 +36,7 @@ public class MenuState extends GameState {
     public MenuState(GameStateManager gsm) {
         super(gsm);
         this.configService = new ConfigService();
-        this.mapService = new MapService(null, null, configService); // Note: Nulls are okay for discovery only
+        this.mapService = new MapService(null, null, configService, new PrefabService(configService));
         this.renderingConfig = configService.getRenderingConfig();
 
         Gdx.graphics.setSystemCursor(Cursor.SystemCursor.Arrow);

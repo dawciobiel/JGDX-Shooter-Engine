@@ -1,18 +1,18 @@
 package pl.shooter.engine.graphics;
 
-import pl.shooter.engine.config.models.CharacterPrefab;
+import pl.shooter.engine.ecs.components.CharacterRendererComponent;
 
 /**
- * Factory for creating character renderers based on prefab configuration.
+ * Factory for creating character renderers based on component configuration.
  */
 public class CharacterRendererFactory {
-    public static CharacterRenderer create(CharacterPrefab prefab) {
-        if (prefab == null || prefab.visuals == null) {
+    public static CharacterRenderer create(CharacterRendererComponent component) {
+        if (component == null) {
             return new SpriteCharacterRenderer();
         }
 
-        if ("procedural".equalsIgnoreCase(prefab.visuals.style)) {
-            return new ProceduralCharacterRenderer(prefab.visuals.procedural);
+        if (component.type == CharacterRendererComponent.Type.PROCEDURAL) {
+            return new ProceduralCharacterRenderer(component);
         }
 
         // Default to sprite renderer

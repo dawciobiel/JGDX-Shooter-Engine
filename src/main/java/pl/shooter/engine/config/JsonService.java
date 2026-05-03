@@ -15,8 +15,10 @@ public class JsonService {
     static {
         // Configure JSON
         jsonMapper.configure(SerializationFeature.INDENT_OUTPUT, true);
+        jsonMapper.registerModule(new GdxModule());
         
         // Configure TOML (if specific options needed)
+        tomlMapper.registerModule(new GdxModule());
     }
 
     public static ObjectMapper getMapper() {

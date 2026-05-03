@@ -1,6 +1,7 @@
 package pl.shooter.engine.world;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import pl.shooter.engine.world.tmj.TmjMap;
 import java.util.List;
 import java.util.Map;
 
@@ -14,6 +15,7 @@ public class MapConfig {
     public TileLayer tileLayer = new TileLayer();
     public List<EntityEntry> entities;
     public SpawnPoint playerSpawn;
+    public TmjMap tmjMap;
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class LevelSettings {
@@ -45,11 +47,9 @@ public class MapConfig {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class EntityEntry {
-        public String role;       // PLAYER, ENEMY, NEUTRAL, OBJECT
-        public String prefabPath; // e.g. "characters/zombie" or "objects/barrel"
+        public String role;       // e.g. PLAYER, ENEMY
+        public String prefabPath; // e.g. "characters/zombie"
         public float x, y;
-        public boolean pushable = false;
-        public boolean destructible = false;
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)

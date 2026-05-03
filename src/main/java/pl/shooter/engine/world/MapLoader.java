@@ -5,4 +5,5 @@ package pl.shooter.engine.world;
  */
 public interface MapLoader {
     MapData load(String mapFolderPath);
+    void spawnEntities(MapConfig config);
 }

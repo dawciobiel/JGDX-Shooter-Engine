@@ -19,8 +19,9 @@ import pl.shooter.engine.config.models.RenderingConfig;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.state.GameState;
 import pl.shooter.engine.state.GameStateManager;
-import pl.shooter.engine.world.MapData;
+import pl.shooter.engine.config.PrefabService;
 import pl.shooter.engine.world.MapService;
+import pl.shooter.engine.world.MapData;
 
 import java.util.List;
 
@@ -47,6 +48,7 @@ public class LoadingState extends GameState {
     private MapService mapService;
     private MapData mapData;
     private Engine engine;
+    private PrefabService prefabService;
     private EntityFactory entityFactory;
     
     private boolean loadStarted = false;
@@ -119,8 +121,9 @@ public class LoadingState extends GameState {
         this.engine = new Engine();
         this.assetService = new AssetService(engineConfig);
         this.audioService = new AudioService();
-        this.entityFactory = new EntityFactory(engine.getEntityManager(), assetService, configService);
-        this.mapService = new MapService(entityFactory, assetService, configService);
+        this.prefabService = new PrefabService(configService);
+        this.entityFactory = new EntityFactory(engine.getEntityManager(), assetService, configService, prefabService);
+        this.mapService = new MapService(entityFactory, assetService, configService, prefabService);
         
         assetService.setCurrentMapFolder(mapPath);
         this.mapData = mapService.loadMap(mapPath);
@@ -153,7 +156,7 @@ public class LoadingState extends GameState {
 
         // If no errors and loading finished, proceed
         if (assetsLoaded && minLoadTimer >= MIN_LOAD_TIME && errors.isEmpty()) {
-            gsm.setAbsoluteState(new PlayState(gsm, mapPath, engine, assetService, audioService, configService, entityFactory, mapService, mapData,
+            gsm.setState(new PlayState(gsm, mapPath, engine, assetService, audioService, configService, prefabService, entityFactory, mapService, mapData, 
                     engineConfig, renderingConfig, gameplayConfig, defaultInputConfig, userInputConfig));
         }
         

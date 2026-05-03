@@ -3,6 +3,7 @@ package pl.shooter.engine.world;
 import com.badlogic.gdx.Gdx;
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.config.ConfigService;
+import pl.shooter.engine.config.PrefabService;
 import pl.shooter.engine.ecs.EntityFactory;
 import java.util.List;
 
@@ -14,9 +15,24 @@ public class MapService {
     private final MapLoader v1Loader;
     private final MapLoader v2Loader;
     
-    public MapService(EntityFactory entityFactory, AssetService assetService, ConfigService configService) {
-        this.v1Loader = new LegacyMapLoader(entityFactory, assetService, configService);
-        this.v2Loader = new TiledMapLoader(configService);
+    public MapService(EntityFactory entityFactory, AssetService assetService, ConfigService configService, PrefabService prefabService) {
+        this.v1Loader = new LegacyMapLoader(entityFactory, assetService, configService, prefabService);
+        this.v2Loader = new TiledMapLoader(configService, entityFactory);
+    }
+    
+    public void spawnEntities(MapData data) {
+        if (data.legacyConfig != null) {
+            v1Loader.spawnEntities(data.legacyConfig);
+        } else if (data.tiledMap != null) {
+            // For Tiled map, we create a temporary MapConfig to hold entities
+            MapConfig config = new MapConfig();
+            config.entities = data.entities;
+            config.settings = new MapConfig.LevelSettings(); // Use defaults or map from metadata
+            if (data.metadata != null) {
+                // Map metadata to config.settings if needed
+            }
+            v2Loader.spawnEntities(config);
+        }
     }
     
     public List<String> getAvailableMaps() {
