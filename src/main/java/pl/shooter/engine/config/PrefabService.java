@@ -32,7 +32,7 @@ public class PrefabService {
         registerComponent("Transform", TransformComponent.class);
         registerComponent("Velocity", VelocityComponent.class);
         registerComponent("Health", HealthComponent.class);
-        registerComponent("Render", RenderComponent.class);
+        registerComponent("ObjectRenderer", ObjectRendererComponent.class);
         registerComponent("Texture", TextureComponent.class);
         registerComponent("Animation", AnimationComponent.class);
         registerComponent("AI", AIComponent.class);
@@ -90,11 +90,11 @@ public class PrefabService {
     }
 
     private EntityPrefab loadPrefabRaw(String prefabId) {
-        // Construct path: assets/prefabs/<prefabId>/config/config.json
+        // Construct path: assets/shared/entities/<prefabId>/config.json
         var paths = configService.getEngineConfig().paths;
         String assetsRoot = paths.assetsRoot;
         String prefabsDir = paths.prefabs;
-        String fullPath = assetsRoot + "/" + prefabsDir + "/" + prefabId + "/config/config.json";
+        String fullPath = assetsRoot + "/" + prefabsDir + "/" + prefabId + "/config.json";
 
         return configService.loadAssetConfig(fullPath, EntityPrefab.class);
     }

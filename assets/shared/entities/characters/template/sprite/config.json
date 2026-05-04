@@ -1,0 +1,44 @@
+{
+  "components": {
+    "Name": {
+      "name": "Temmplate Sprite"
+    },
+    "Health": {
+      "hp": 150,
+      "maxHp": 150
+    },
+    "Velocity": {
+      "baseSpeed": 120
+    },
+    "Collider": {
+      "radius": 18
+    },
+    "Texture": {
+      "assetPath": "characters/soldier/survivor/textures/",
+      "width": 64,
+      "height": 64
+    },
+    "Animation": {
+      "config": {
+        "idle": {
+          "path": "idle.png",
+          "type": "SHEET",
+          "rows": 1,
+          "cols": 1
+        },
+        "walk": {
+          "path": "walk.png",
+          "type": "SHEET",
+          "rows": 1,
+          "cols": 4
+        }
+      }
+    },
+    "Sound": {
+      "soundPaths": {
+        "HIT": "sfx/characters/enemy/hit.wav",
+        "DEATH": "sfx/characters/enemy/death.wav"
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "parent": "base_enemy.json",
+  "components": {
+    "Name": {
+      "name": "Chrono Robot"
+    },
+    "Health": {
+      "hp": 250,
+      "maxHp": 250
+    },
+    "Velocity": {
+      "baseSpeed": 110
+    },
+    "Collider": {
+      "radius": 22
+    },
+    "Texture": {
+      "assetPath": "characters/combat_robot/combat-robot-walk.png",
+      "width": 64,
+      "height": 64
+    },
+    "Animation": {
+      "config": {
+        "IDLE": {
+          "path": "characters/combat_robot/combat-robot-walk.png",
+          "type": "SHEET",
+          "rows": 1,
+          "cols": 12,
+          "frameDuration": 0.1
+        },
+        "WALK": {
+          "path": "characters/combat_robot/combat-robot-walk.png",
+          "type": "SHEET",
+          "rows": 1,
+          "cols": 12,
+          "frameDuration": 0.08
+        },
+        "ATTACK": {
+          "path": "characters/combat_robot/combat-robot-shoot.png",
+          "type": "SHEET",
+          "rows": 1,
+          "cols": 8,
+          "frameDuration": 0.05
+        },
+        "HIT": {
+          "path": "characters/combat_robot/combat-robot-hit.png",
+          "type": "SHEET",
+          "rows": 1,
+          "cols": 4,
+          "frameDuration": 0.1
+        },
+        "DIE": {
+          "path": "characters/combat_robot/combat-robot-explode.png",
+          "type": "SHEET",
+          "rows": 1,
+          "cols": 7,
+          "frameDuration": 0.1
+        }
+      }
+    },
+    "Sound": {
+      "soundPaths": {
+        "HIT": "sfx/characters/combat_robot/robot1.wav",
+        "DEATH": "sfx/characters/combat_robot/robotstomp.wav",
+        "IDLE": "sfx/characters/combat_robot/robotstand.wav"
+      }
+    }
+  }
+}

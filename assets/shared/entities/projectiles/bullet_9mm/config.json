@@ -1,0 +1,26 @@
+{
+  "components": {
+    "Name": {
+      "name": "9mm Bullet"
+    },
+    "Projectile": {
+      "damage": 150
+    },
+    "Velocity": {
+      "baseSpeed": 600
+    },
+    "Collider": {
+      "radius": 3
+    },
+    "Texture": {
+      "assetPath": "projectiles/bullet_yellow.png",
+      "width": 12,
+      "height": 24
+    },
+    "Health": {
+      "hp": 1,
+      "maxHp": 1,
+      "canBeDestroyed": false
+    }
+  }
+}

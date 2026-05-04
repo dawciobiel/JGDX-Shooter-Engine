@@ -1,0 +1,26 @@
+{
+  "components": {
+    "Name": {
+      "name": "Rocket"
+    },
+    "Projectile": {
+      "damage": 100
+    },
+    "Velocity": {
+      "baseSpeed": 300
+    },
+    "Collider": {
+      "radius": 8
+    },
+    "Texture": {
+      "assetPath": "projectiles/rocket.png",
+      "width": 16,
+      "height": 32
+    },
+    "Health": {
+      "hp": 5,
+      "maxHp": 5,
+      "canBeDestroyed": true
+    }
+  }
+}

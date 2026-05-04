@@ -1,0 +1,21 @@
+{
+  "components": {
+    "Weapon": {
+      "id": "shotgun",
+      "name": "Shotgun",
+      "allowedAmmoCategories": [
+        "SHELLS"
+      ],
+      "fireRate": 0.8,
+      "spread": 12.0,
+      "magazineSize": 8,
+      "isAutomatic": false,
+      "recoil": 2.0,
+      "iconPath": "ui/icons/weapon_shotgun.png",
+      "muzzleFlashParticle": "particles/muzzle_flash_large",
+      "shootSound": "weapons/shotgun/shoot.wav",
+      "reloadSound": "weapons/shotgun/reload.wav",
+      "emptySound": "weapons/shotgun/empty.wav"
+    }
+  }
+}

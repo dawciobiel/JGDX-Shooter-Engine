@@ -1,0 +1,21 @@
+{
+  "components": {
+    "Weapon": {
+      "id": "machine_gun",
+      "name": "Machine Gun",
+      "allowedAmmoCategories": [
+        "MG_AMMO"
+      ],
+      "fireRate": 0.1,
+      "spread": 5.0,
+      "magazineSize": 30,
+      "isAutomatic": true,
+      "recoil": 0.2,
+      "iconPath": "ui/icons/weapon_machinegun.png",
+      "muzzleFlashParticle": "particles/muzzle_flash_large",
+      "shootSound": "weapons/machine_gun/shoot.wav",
+      "reloadSound": "weapons/machine_gun/reload.wav",
+      "emptySound": "weapons/machine_gun/empty.wav"
+    }
+  }
+}

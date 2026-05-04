@@ -1,0 +1,13 @@
+{
+  "components": {
+    "Ammo": {
+      "id": "rocket_ammo",
+      "name": "Rockets",
+      "category": "ROCKETS",
+      "projectilePrefabPath": "projectiles/rocket",
+      "projectilesPerUnit": 1,
+      "spreadMultiplier": 1.0,
+      "iconPath": "ui/icons/ammo_rocket.png"
+    }
+  }
+}

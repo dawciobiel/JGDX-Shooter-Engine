@@ -1,0 +1,29 @@
+{
+  "components": {
+    "Name": {
+      "name": "Template Procedural"
+    },
+    "Health": {
+      "hp": 150,
+      "maxHp": 150
+    },
+    "Velocity": {
+      "baseSpeed": 120
+    },
+    "Collider": {
+      "radius": 18
+    },
+    "CharacterRenderer": {
+      "primaryColor": "#8A2BE2",
+      "accentColor": "#FFD700",
+      "radius": 18,
+      "useWeaponGraphic": true
+    },
+    "Sound": {
+      "soundPaths": {
+        "HIT": "sfx/characters/enemy/hit.wav",
+        "DEATH": "sfx/characters/enemy/death.wav"
+      }
+    }
+  }
+}

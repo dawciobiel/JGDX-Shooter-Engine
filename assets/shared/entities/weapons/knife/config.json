@@ -1,0 +1,19 @@
+{
+  "components": {
+    "Weapon": {
+      "id": "knife",
+      "name": "Combat Knife",
+      "allowedAmmoCategories": [],
+      "fireRate": 0.3,
+      "spread": 0.0,
+      "magazineSize": 0,
+      "isAutomatic": false,
+      "recoil": 0.0,
+      "iconPath": "ui/icons/weapon_knife.png",
+      "muzzleFlashParticle": null,
+      "shootSound": "weapons/knife/shoot.wav",
+      "reloadSound": null,
+      "emptySound": null
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "Weapon": {
+      "id": "rocket_launcher",
+      "name": "Rocket Launcher",
+      "allowedAmmoCategories": [
+        "ROCKETS"
+      ],
+      "fireRate": 1.2,
+      "spread": 1.0,
+      "magazineSize": 1,
+      "isAutomatic": false,
+      "recoil": 5.0,
+      "iconPath": "ui/icons/weapon_rocket.png",
+      "muzzleFlashParticle": "particles/muzzle_flash_large",
+      "shootSound": "weapons/rocket_launcher/shoot.wav",
+      "reloadSound": "weapons/rocket_launcher/reload.wav",
+      "emptySound": "weapons/rocket_launcher/empty.wav"
+    }
+  }
+}

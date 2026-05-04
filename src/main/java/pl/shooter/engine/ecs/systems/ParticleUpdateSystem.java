@@ -4,7 +4,7 @@ import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.ParticleComponent;
-import pl.shooter.engine.ecs.components.RenderComponent;
+import pl.shooter.engine.ecs.components.ObjectRendererComponent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,12 +20,12 @@ public class ParticleUpdateSystem extends GameSystem {
 
     @Override
     public void update(float deltaTime) {
-        List<Entity> particles = entityManager.getEntitiesWithComponents(ParticleComponent.class, RenderComponent.class);
+        List<Entity> particles = entityManager.getEntitiesWithComponents(ParticleComponent.class, ObjectRendererComponent.class);
         List<Entity> toRemove = new ArrayList<>();
 
         for (Entity entity : particles) {
             ParticleComponent p = entityManager.getComponent(entity, ParticleComponent.class);
-            RenderComponent r = entityManager.getComponent(entity, RenderComponent.class);
+            ObjectRendererComponent r = entityManager.getComponent(entity, ObjectRendererComponent.class);
 
             p.alpha -= p.fadeSpeed * deltaTime;
             r.radius -= p.scaleSpeed * deltaTime;

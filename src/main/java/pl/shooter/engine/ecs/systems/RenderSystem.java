@@ -90,7 +90,7 @@ public class RenderSystem extends GameSystem {
 
         List<Entity> texturedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, TextureComponent.class);
         List<Entity> animatedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, AnimationComponent.class);
-        List<Entity> primitiveEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, RenderComponent.class);
+        List<Entity> primitiveEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, ObjectRendererComponent.class);
         List<Entity> hybridEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, CharacterRendererComponent.class);
         List<Entity> healthEntities = entityManager.getEntitiesWithComponents(HealthComponent.class, TransformComponent.class);
         List<Entity> namedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, NameComponent.class);
@@ -236,7 +236,7 @@ public class RenderSystem extends GameSystem {
                 entityManager.hasComponent(entity, AnimationComponent.class) ||
                 entityManager.hasComponent(entity, CharacterRendererComponent.class)) continue;
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
-            RenderComponent r = entityManager.getComponent(entity, RenderComponent.class);
+            ObjectRendererComponent r = entityManager.getComponent(entity, ObjectRendererComponent.class);
             HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
             float alpha = (h != null && h.isDead) ? (1.0f - (h.deathTimer / h.corpseDuration)) : 1.0f;
             shapeRenderer.setColor(r.color.r, r.color.g, r.color.b, r.color.a * alpha);
@@ -291,7 +291,7 @@ public class RenderSystem extends GameSystem {
     private Color getEntityTint(Entity entity) {
         HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
         float alpha = (h != null && h.isDead) ? Math.max(0, 1.0f - (h.deathTimer / h.corpseDuration)) : 1.0f;
-        RenderComponent r = entityManager.getComponent(entity, RenderComponent.class);
+        ObjectRendererComponent r = entityManager.getComponent(entity, ObjectRendererComponent.class);
         if (r != null) return new Color(r.color.r, r.color.g, r.color.b, r.color.a * alpha);
         return new Color(1, 1, 1, alpha);
     }

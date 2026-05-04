@@ -263,7 +263,7 @@ public class EntityFactory {
             entityManager.addComponent(p, new TransformComponent(x, y));
             float vx = (random.nextFloat() - 0.5f) * 200f, vy = (random.nextFloat() - 0.5f) * 200f;
             entityManager.addComponent(p, new VelocityComponent(vx, vy));
-            entityManager.addComponent(p, new RenderComponent(color != null ? color : new Color(1, 0.5f, 0, 1.0f), 2f + random.nextFloat() * 4f, true));
+            entityManager.addComponent(p, new ObjectRendererComponent(color != null ? color : new Color(1, 0.5f, 0, 1.0f), 2f + random.nextFloat() * 4f, true));
             entityManager.addComponent(p, new ParticleComponent(1.5f, 2.0f));
         }
     }
@@ -274,14 +274,14 @@ public class EntityFactory {
         float ejectAngle = angle - 90 + (random.nextFloat() - 0.5f) * 30f;
         float speed = 100f + random.nextFloat() * 50f;
         entityManager.addComponent(shell, new VelocityComponent((float)Math.cos(Math.toRadians(ejectAngle)) * speed, (float)Math.sin(Math.toRadians(ejectAngle)) * speed));
-        entityManager.addComponent(shell, new RenderComponent(Color.GOLD, 1.5f, false));
+        entityManager.addComponent(shell, new ObjectRendererComponent(Color.GOLD, 1.5f, false));
         entityManager.addComponent(shell, new ParticleComponent(0.5f, 0.8f));
     }
 
     public void createHealthPickup(float x, float y, float amount) {
         Entity pickup = entityManager.createEntity();
         entityManager.addComponent(pickup, new TransformComponent(x, y));
-        entityManager.addComponent(pickup, new RenderComponent(Color.BLUE, 8f, true));
+        entityManager.addComponent(pickup, new ObjectRendererComponent(Color.BLUE, 8f, true));
         entityManager.addComponent(pickup, new ColliderComponent(8f));
         entityManager.addComponent(pickup, new HealthPickupComponent(amount));
     }
