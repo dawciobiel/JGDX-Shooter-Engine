@@ -2,7 +2,7 @@
   "version": 1,
   "data": {
     "nickname": "gracz",
-    "characterPrefab": "characters/combat_robot_procedural",
+    "characterPrefab": "characters/template/procedural",
     "startingWeapons": [
       "weapons/pistol"
     ],

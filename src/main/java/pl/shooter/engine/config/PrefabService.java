@@ -89,18 +89,12 @@ public class PrefabService {
         return prefab;
     }
 
-    private EntityPrefab loadPrefabRaw(String path) {
-        // Try direct path first, then relative to entities
-        String fullPath = path;
-        if (!Gdx.files.internal(fullPath).exists()) {
-            fullPath = "assets/shared/entities/" + path;
-            if (!Gdx.files.internal(fullPath).exists()) {
-                // Try with /config.json suffix if it's a directory-style path
-                if (!fullPath.endsWith(".json")) {
-                    fullPath += "/config/config.json";
-                }
-            }
-        }
+    private EntityPrefab loadPrefabRaw(String prefabId) {
+        // Construct path: assets/prefabs/<prefabId>/config/config.json
+        var paths = configService.getEngineConfig().paths;
+        String assetsRoot = paths.assetsRoot;
+        String prefabsDir = paths.prefabs;
+        String fullPath = assetsRoot + "/" + prefabsDir + "/" + prefabId + "/config/config.json";
 
         return configService.loadAssetConfig(fullPath, EntityPrefab.class);
     }

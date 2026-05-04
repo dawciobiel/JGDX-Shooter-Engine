@@ -28,39 +28,104 @@ import java.util.List;
  * Handles HUD and Cursor rendering.
  */
 public class UISystem extends GameSystem {
-    // ...
+    private final SpriteBatch batch;
+    private final ShapeRenderer shapeRenderer;
+    private final BitmapFont font;
+    private final Viewport viewport;
+    private final AssetService assetService;
+    private final Vector3 mouseBuffer = new Vector3();
+    private final GlyphLayout layout = new GlyphLayout();
+    
+    private RenderingConfig renderingConfig;
+    private EngineConfig engineConfig;
     private String lastWeaponPrefabId = null;
     private Texture cachedWeaponIcon = null;
     private Texture cachedCrosshair = null;
     private String lastProfile = null;
-    // ...
 
-    // ...
+    private String activeMessage = null;
+    private float messageTimer = 0;
+
+    public UISystem(EntityManager entityManager, AssetService assetService, SpriteBatch batch, ShapeRenderer shapeRenderer) {
+        super(entityManager);
+        this.batch = batch;
+        this.shapeRenderer = shapeRenderer;
+        this.font = new BitmapFont();
+        this.font.getData().setScale(1.1f);
+        this.assetService = assetService;
+        this.viewport = new FitViewport(800, 600);
+    }
+
+    public void init(Engine engine, EngineConfig engineConfig) {
+        this.engineConfig = engineConfig;
+        EventBus eventBus = engine.getEventBus();
+        if (eventBus != null) {
+            eventBus.subscribe(MessageEvent.class, event -> {
+                this.activeMessage = event.text;
+                this.messageTimer = event.duration;
+            });
+        }
+    }
+
+    public void setRenderingConfig(RenderingConfig config) {
+        this.renderingConfig = config;
+        this.viewport.setWorldSize(config.width, config.height);
+        if (config.ui.useCustomCursor) {
+            assetService.loadTexture(config.ui.cursorImagePath);
+        }
+        if (config.ui.defaultWeaponIconPath != null) {
+            assetService.loadTexture(config.ui.defaultWeaponIconPath);
+        }
+    }
 
     @Override
     public void update(float deltaTime) {
-        // ... (update message timer)
+        viewport.apply();
+
+        if (messageTimer > 0) {
+            messageTimer -= deltaTime;
+            if (messageTimer <= 0) activeMessage = null;
+        }
 
         List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class);
         if (players.isEmpty()) return;
 
         Entity player = players.getFirst();
+        HealthComponent health = entityManager.getComponent(player, HealthComponent.class);
+        ScoreComponent score = entityManager.getComponent(player, ScoreComponent.class);
+        InventoryComponent inv = entityManager.getComponent(player, InventoryComponent.class);
         WeaponComponent weapon = entityManager.getComponent(player, WeaponComponent.class);
         AimProfileComponent aim = entityManager.getComponent(player, AimProfileComponent.class);
         
-        // ... (weapon icon cache)
-
-        // Update Crosshair Cache
-        String profile = (aim != null) ? aim.profile : "default";
-        if (lastProfile == null || !lastProfile.equals(profile)) {
-            lastProfile = profile;
-            String path = renderingConfig.ui.crosshairMap.getOrDefault(profile, renderingConfig.ui.defaultCrosshair);
-            assetService.loadTexture(path);
-            cachedCrosshair = assetService.getTexture(path);
+        // Update Weapon Icon Cache
+        if (weapon != null && (lastWeaponPrefabId == null || !lastWeaponPrefabId.equals(weapon.name))) {
+            lastWeaponPrefabId = weapon.name;
+            if (weapon.iconPath != null) {
+                assetService.loadTexture(weapon.iconPath);
+                cachedWeaponIcon = assetService.getTexture(weapon.iconPath);
+            }
+            if (cachedWeaponIcon == null && renderingConfig != null) {
+                cachedWeaponIcon = assetService.getTexture(renderingConfig.ui.defaultWeaponIconPath);
+            }
         }
 
-        // ...
+        // Update Crosshair Cache
+        if (renderingConfig != null) {
+            String profile = (aim != null) ? aim.profile : "default";
+            if (lastProfile == null || !lastProfile.equals(profile)) {
+                lastProfile = profile;
+                String path = renderingConfig.ui.crosshairMap.getOrDefault(profile, renderingConfig.ui.defaultCrosshair);
+                assetService.loadTexture(path);
+                cachedCrosshair = assetService.getTexture(path);
+            }
+        }
 
+        shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        renderHUDBackgrounds(health);
+        shapeRenderer.end();
+
+        batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
         renderHUDText(health, score, weapon, inv);
         
@@ -69,9 +134,23 @@ public class UISystem extends GameSystem {
             renderCrosshair();
         }
 
-        // RENDER DEBUG INFO
-        // ...
+        // RENDER CUSTOM CURSOR
+        if (renderingConfig != null && renderingConfig.ui.useCustomCursor) {
+            renderCursor();
+        }
+
+        // RENDER DEBUG INFO (FPS)
+        if (engineConfig != null && engineConfig.debug.showFps) {
+            renderDebugInfo();
+        }
+        
         batch.end();
+    }
+
+    private void renderDebugInfo() {
+        font.setColor(Color.YELLOW);
+        font.draw(batch, "FPS: " + Gdx.graphics.getFramesPerSecond(), 10, viewport.getWorldHeight() - 10);
+        font.setColor(Color.WHITE);
     }
 
     private void renderCrosshair() {
@@ -83,6 +162,19 @@ public class UISystem extends GameSystem {
         
         float size = 32f;
         batch.draw(cachedCrosshair, mouseBuffer.x - size/2, mouseBuffer.y - size/2, size, size);
+    }
+
+    private void renderCursor() {
+        Texture cursorTex = assetService.getTexture(renderingConfig.ui.cursorImagePath);
+        if (cursorTex != null) {
+            float mx = Gdx.input.getX();
+            float my = Gdx.input.getY();
+            mouseBuffer.set(mx, my, 0);
+            viewport.unproject(mouseBuffer);
+            
+            float size = 32f;
+            batch.draw(cursorTex, mouseBuffer.x - size/2, mouseBuffer.y - size/2, size, size);
+        }
     }
 
     private void renderHUDBackgrounds(HealthComponent health) {

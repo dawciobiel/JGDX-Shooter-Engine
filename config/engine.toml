@@ -12,7 +12,7 @@ shaders = "shaders"
 ui = "ui"
 materials = "materials"
 particles = "particles"
-prefabs = "prefabs"
+prefabs = "shared/entities"
 globalConfig = "config"
 
 [data.debug]
