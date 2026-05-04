@@ -53,23 +53,23 @@
   <object id="5" name="PlayerSpawn" type="spawn" x="436.287" y="482.271" width="72.9015" height="39.2546">
    <properties>
     <property name="entityType" value="PLAYER"/>
-    <property name="prefab" value="characters/enemy_procedural.json"/>
-   </properties>
-  </object>
-  <object id="6" name="characters/enemy_procedural.json" type="spawn" x="646.019" y="149.168" width="29.1606" height="34.7684">
-   <properties>
-    <property name="entityType" value="ENEMY"/>
-   </properties>
-  </object>
-  <object id="7" name="weapons/ammo/9mm_regular.json" type="spawn" x="281.512" y="483.393" width="44.8624" height="41.4978">
-   <properties>
-    <property name="entityType" value="AMMO"/>
-   </properties>
-  </object>
-  <object id="8" name="weapons/ammo/9mm_regular.json" type="spawn" x="284.876" y="408.248" width="38.1331" height="32.5253">
-   <properties>
-    <property name="entityType" value="HEALTH"/>
-   </properties>
-  </object>
+    <property name="prefab" value="characters/template/procedural"/>
+    </properties>
+    </object>
+    <object id="6" name="characters/template/procedural" type="spawn" x="646.019" y="149.168" width="29.1606" height="34.7684">
+    <properties>
+    <property name="role" value="ENEMY"/>
+    </properties>
+    </object>
+    <object id="7" name="ammunitions/9mm_regular" type="spawn" x="281.512" y="483.393" width="44.8624" height="41.4978">
+    <properties>
+    <property name="role" value="OBJECT"/>
+    </properties>
+    </object>
+    <object id="8" name="ammunitions/9mm_regular" type="spawn" x="284.876" y="408.248" width="38.1331" height="32.5253">
+    <properties>
+    <property name="role" value="OBJECT"/>
+    </properties>
+    </object>
  </objectgroup>
 </map>

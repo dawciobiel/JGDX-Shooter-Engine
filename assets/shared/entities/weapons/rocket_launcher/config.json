@@ -13,9 +13,9 @@
       "recoil": 5.0,
       "iconPath": "ui/icons/weapon_rocket.png",
       "muzzleFlashParticle": "particles/muzzle_flash_large",
-      "shootSound": "weapons/rocket_launcher/shoot.wav",
-      "reloadSound": "weapons/rocket_launcher/reload.wav",
-      "emptySound": "weapons/rocket_launcher/empty.wav"
+      "shootSound": "/shoot.wav",
+      "reloadSound": "/reload.wav",
+      "emptySound": "/empty.wav"
     }
   }
 }

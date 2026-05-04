@@ -14,10 +14,6 @@ public class PlayerConfig {
     public String nickname = "Unknown Player";
     public String characterPrefab = null;
     
-    // Starting equipment
-    public List<String> startingWeapons = new ArrayList<>(); 
-    public Map<String, Integer> startingAmmo = new HashMap<>(); 
-
     public float initialScore = 0;
     public boolean invincible = false;
     public boolean infiniteAmmo = false;

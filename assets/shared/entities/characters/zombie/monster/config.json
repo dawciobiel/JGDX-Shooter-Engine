@@ -14,7 +14,7 @@
     "Sound": {
       "soundPaths": {
         "HIT": "characters/zombie/hit.wav",
-        "DIE": "characters/zombie/death.wav"
+        "DEATH": "characters/zombie/death.wav"
       }
     }
   }

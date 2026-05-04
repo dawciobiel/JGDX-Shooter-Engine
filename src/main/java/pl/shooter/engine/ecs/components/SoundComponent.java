@@ -12,7 +12,7 @@ public class SoundComponent implements Component {
     public enum Action {
         SHOOT,
         HIT,
-        DIE,
+        DEATH,
         WALK,
         EMPTY_CLICK,
         PICKUP // New action for collecting items

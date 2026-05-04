@@ -13,9 +13,9 @@
       "recoil": 1.0,
       "iconPath": "ui/icons/weapon_grenade.png",
       "muzzleFlashParticle": "particles/explosion",
-      "shootSound": "weapons/grenade/shoot.wav",
-      "reloadSound": "weapons/grenade/reload.wav",
-      "emptySound": "weapons/grenade/empty.wav"
+      "shootSound": "/shoot.wav",
+      "reloadSound": "/reload.wav",
+      "emptySound": "/empty.wav"
     }
   }
 }

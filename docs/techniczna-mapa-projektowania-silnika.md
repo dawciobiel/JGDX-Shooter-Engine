@@ -28,7 +28,8 @@ Systemy komunikują się asynchronicznie za pomocą zdarzeń (np. `ShootEvent`, 
 * `InventoryComponent`: Zarządzanie listą broni i amunicją.
 
 ### Wizualizacja i Efekty
-* `RenderComponent`: Proste kształty (koło, prostokąt, kolor, alpha).
+* `ObjectRendererComponent`: Proste kształty (koło, prostokąt, kolor, alpha) dla obiektów.
+* `CharacterRendererComponent`: Proceduralne lub rastrowe renderowanie postaci.
 * `TextureComponent`: Statyczne sprite'y z automatycznym rozwiązywaniem ścieżek.
 * `AnimationComponent`: Animacje klatkowe (obsługa arkuszy SHEET lub pojedynczych plików).
 * `LightComponent`: {radius, color, intensity} — Dynamiczne oświetlenie 2D.

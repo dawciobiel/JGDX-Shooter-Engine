@@ -13,9 +13,9 @@
       "recoil": 3.0,
       "iconPath": "ui/icons/weapon_sniper.png",
       "muzzleFlashParticle": "particles/muzzle_flash_small",
-      "shootSound": "weapons/sniper_rifle/shoot.wav",
-      "reloadSound": "weapons/sniper_rifle/reload.wav",
-      "emptySound": "weapons/sniper_rifle/empty.wav"
+      "shootSound": "/shoot.wav",
+      "reloadSound": "/reload.wav",
+      "emptySound": "/empty.wav"
     }
   }
 }

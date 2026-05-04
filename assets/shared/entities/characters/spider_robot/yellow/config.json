@@ -49,7 +49,7 @@
           "cols": 4,
           "frameDuration": 0.1
         },
-        "DIE": {
+        "DEATH": {
           "path": "characters/combat_robot/combat-robot-explode.png",
           "type": "SHEET",
           "rows": 1,

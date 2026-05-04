@@ -13,9 +13,9 @@
       "recoil": 0.5,
       "iconPath": "ui/icons/weapon_plasma.png",
       "muzzleFlashParticle": "particles/muzzle_flash_plasma",
-      "shootSound": "weapons/plasma_gun/shoot.wav",
-      "reloadSound": "weapons/plasma_gun/reload.wav",
-      "emptySound": "weapons/plasma_gun/empty.wav"
+      "shootSound": "/shoot.wav",
+      "reloadSound": "/reload.wav",
+      "emptySound": "/empty.wav"
     }
   }
 }

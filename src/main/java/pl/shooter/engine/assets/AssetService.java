@@ -59,37 +59,35 @@ public class AssetService implements AssetErrorListener {
     }
 
     /**
-     * Strict path resolution. Checks only MapLocal and Global folders.
+     * Strict path resolution. Checks only MapLocal and Global folders for entities.
+     * Fallback to 'assets/' allowed only for global UI/fonts/etc.
      */
     public String resolvePath(String originalPath, String assetTypeSubfolder) {
         if (originalPath == null || originalPath.isEmpty() || originalPath.equals("null")) return null;
 
-        // Clean path (we expect relative paths in JSON, e.g., "characters/soldier/torso.png")
+        // Path is like "ui/icons/weapon_pistol.png"
         String cleanPath = originalPath.replace("assets/", "").replace("global/", "").replace("local/", "");
 
-        // Define search order
-        String mapPath = currentMapFolder != null ? currentMapFolder + "/local/" + assetTypeSubfolder + "/" + cleanPath : null;
-        String globalPath = config.paths.globalRoot + "/" + assetTypeSubfolder + "/" + cleanPath;
-        String absolutePath = "assets/" + originalPath;
+        // 1. Try Map Local (if we are loading an entity asset)
+        if (currentMapFolder != null && assetTypeSubfolder != null) {
+             String mapPath = currentMapFolder + "/local/entities/" + originalPath;
+             if (Gdx.files.internal(mapPath).exists()) return mapPath;
+        }
 
-        // 1. Try Map Local
-        if (mapPath != null && Gdx.files.internal(mapPath).exists()) return mapPath;
+        // 2. Try Shared Entities (Global)
+        String sharedEntityPath = "assets/shared/entities/" + originalPath;
+        if (Gdx.files.internal(sharedEntityPath).exists()) return sharedEntityPath;
 
-        // 2. Try Global
-        if (Gdx.files.internal(globalPath).exists()) return globalPath;
-
-        // 3. Try fallback (raw path)
-        if (Gdx.files.internal(absolutePath).exists()) return absolutePath;
+        // 3. Try Shared Textures/Assets (Global)
+        String sharedAssetsPath = "assets/shared/" + assetTypeSubfolder + "/" + cleanPath;
+        if (Gdx.files.internal(sharedAssetsPath).exists()) return sharedAssetsPath;
+        
+        // 4. Fallback for global UI, fonts, etc.
         if (Gdx.files.internal(originalPath).exists()) return originalPath;
 
-        // FAILED: Provide detailed report
-        System.err.println("----------------------------------------------------------------");
+        // FAILED
         System.err.println("[AssetService] ERROR: Could not find " + assetTypeSubfolder + ": " + originalPath);
-        System.err.println("[AssetService]   Checked MapLocal: " + (mapPath != null ? mapPath : "N/A"));
-        System.err.println("[AssetService]   Checked Global:   " + globalPath);
-        System.err.println("[AssetService]   Checked Fallback: " + absolutePath);
-        System.err.println("----------------------------------------------------------------");
-
+        
         String err = "MISSING: " + originalPath;
         if (!loadingErrors.contains(err)) loadingErrors.add(err);
         

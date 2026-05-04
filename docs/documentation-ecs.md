@@ -27,7 +27,8 @@ Klasy POJO przechowujące czyste dane:
 - `TransformComponent`: Pozycja (x, y) i rotacja.
 - `VelocityComponent`: Prędkość wektorowa.
 - `HealthComponent`: Statystyki żywotności, system zwłok i kolor krwi.
-- `RenderComponent`: Dane o wyglądzie prymitywnym (kolor, rozmiar, alpha).
+- `ObjectRendererComponent`: Dane o wyglądzie prymitywnym (kolor, rozmiar, alpha) dla obiektów statycznych.
+- `CharacterRendererComponent`: Strategia renderowania postaci (proceduralna lub sprite).
 - `TextureComponent`: Ścieżka do grafiki PNG (rozwiązywana przez AssetService).
 - `AnimationComponent`: Zarządzanie klatkami animacji (Sheet/Files).
 - `AIComponent`: Maszyna stanów bota i parametry taktyczne.
@@ -82,4 +83,4 @@ Systemy komunikują się asynchronicznie:
 
 ### Aliasy Komponentów w JSON:
 Silnik używa uproszczonych nazw w plikach encji:
-`Transform`, `Velocity`, `Render`, `Health`, `AI`, `Weapon`, `Player`, `Texture`, `Score`, `Particle`, `Projectile`, `Collider`, `AmmoPickup`, `HealthPickup`, `Name`, `Trigger`, `Pushable`, `Door`, `Inventory`.
+`Transform`, `Velocity`, `ObjectRenderer`, `CharacterRenderer`, `Health`, `AI`, `Weapon`, `Player`, `Texture`, `Score`, `Particle`, `Projectile`, `Collider`, `AmmoPickup`, `HealthPickup`, `Name`, `Trigger`, `Pushable`, `Door`, `Inventory`.

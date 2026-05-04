@@ -13,9 +13,9 @@
       "recoil": 0.5,
       "iconPath": "ui/icons/weapon_pistol.png",
       "muzzleFlashParticle": "particles/muzzle_flash_small",
-      "shootSound": "weapons/pistol/shoot.wav",
-      "reloadSound": "weapons/pistol/reload.wav",
-      "emptySound": "weapons/pistol/empty.wav"
+      "shootSound": "/shoot.wav",
+      "reloadSound": "/reload.wav",
+      "emptySound": "/empty.wav"
     }
   }
 }

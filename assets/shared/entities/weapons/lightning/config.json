@@ -13,9 +13,9 @@
       "recoil": 0.1,
       "iconPath": "ui/icons/weapon_lightning.png",
       "muzzleFlashParticle": "particles/muzzle_flash_lightning",
-      "shootSound": "weapons/lightning_gun/shoot.wav",
-      "reloadSound": "weapons/lightning_gun/reload.wav",
-      "emptySound": "weapons/lightning_gun/empty.wav"
+      "shootSound": "/shoot.wav",
+      "reloadSound": "/reload.wav",
+      "emptySound": "/empty.wav"
     }
   }
 }

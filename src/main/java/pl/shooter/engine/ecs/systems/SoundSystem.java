@@ -99,8 +99,8 @@ public class SoundSystem extends GameSystem {
 
     private void handleDeathSound(DeathEvent event) {
         SoundComponent sc = entityManager.getComponent(event.victim, SoundComponent.class);
-        if (sc != null && sc.soundPaths.containsKey(SoundComponent.Action.DIE)) {
-            String soundName = sc.soundPaths.get(SoundComponent.Action.DIE);
+        if (sc != null && sc.soundPaths.containsKey(SoundComponent.Action.DEATH)) {
+            String soundName = sc.soundPaths.get(SoundComponent.Action.DEATH);
             String resolved = assetService.resolvePath(soundName, "audio/sfx");
             if (resolved != null) audioService.playSound(resolved, 0.8f);
         }

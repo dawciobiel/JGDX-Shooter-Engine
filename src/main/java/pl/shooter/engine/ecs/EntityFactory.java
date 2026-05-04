@@ -169,33 +169,26 @@ public class EntityFactory {
             entityManager.addComponent(entity, inv);
         }
         
-        if (playerConfig.startingWeapons != null) {
-            inv.startingWeapons.addAll(playerConfig.startingWeapons);
-        }
-        if (playerConfig.startingAmmo != null) {
-            inv.startingAmmo.putAll(playerConfig.startingAmmo);
-        }
-        
         if (equipment != null) {
-            if (equipment.weapons != null) inv.startingWeapons.addAll(equipment.weapons);
-            if (equipment.ammo != null) inv.startingAmmo.putAll(equipment.ammo);
-        }
-
-        for (String weaponPrefabPath : inv.startingWeapons) {
-            EntityPrefab weaponPrefab = prefabService.getPrefab(weaponPrefabPath);
-            if (weaponPrefab != null && weaponPrefab.components.containsKey("Weapon")) {
-                try {
-                    WeaponComponent wc = mapper.treeToValue(weaponPrefab.components.get("Weapon"), WeaponComponent.class);
-                    wc.magazineAmmo = wc.magazineSize;
-                    inv.addWeapon(wc);
-                } catch (Exception e) {
-                    System.err.println("[EntityFactory] Error adding weapon: " + e.getMessage());
+            if (equipment.weapons != null) {
+                for (String weaponPrefabPath : equipment.weapons) {
+                    EntityPrefab weaponPrefab = prefabService.getPrefab(weaponPrefabPath);
+                    if (weaponPrefab != null && weaponPrefab.components.containsKey("Weapon")) {
+                        try {
+                            WeaponComponent wc = mapper.treeToValue(weaponPrefab.components.get("Weapon"), WeaponComponent.class);
+                            wc.magazineAmmo = wc.magazineSize;
+                            inv.addWeapon(wc);
+                        } catch (Exception e) {
+                            System.err.println("[EntityFactory] Error adding weapon: " + e.getMessage());
+                        }
+                    }
                 }
             }
-        }
-        
-        for (Map.Entry<String, Integer> entry : inv.startingAmmo.entrySet()) {
-            inv.addAmmo(entry.getKey(), entry.getValue());
+            if (equipment.ammo != null) {
+                for (Map.Entry<String, Integer> entry : equipment.ammo.entrySet()) {
+                    inv.addAmmo(entry.getKey(), entry.getValue());
+                }
+            }
         }
 
         if (inv.getActiveWeapon() != null) {
