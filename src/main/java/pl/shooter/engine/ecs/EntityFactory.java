@@ -49,9 +49,9 @@ public class EntityFactory {
      * @param y Initial Y position.
      * @return The created entity.
      */
-    public Entity instantiate(String prefabId, float x, float y) {
-        System.out.println("[EntityFactory] Instantiating: " + prefabId + " at " + x + "," + y);
-        EntityPrefab prefab = prefabService.getPrefab(prefabId);
+    public Entity instantiate(String prefabId, String role, float x, float y) {
+        System.out.println("[EntityFactory] Instantiating: " + prefabId + " (role: " + role + ") at " + x + "," + y);
+        EntityPrefab prefab = prefabService.getPrefab(prefabId, role);
         if (prefab == null) {
             System.err.println("[EntityFactory] Prefab NOT FOUND: " + prefabId);
             return null;

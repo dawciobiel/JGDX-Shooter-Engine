@@ -70,36 +70,44 @@ public class PrefabService {
      * @param prefabPath Path relative to assets/shared/entities/ or absolute asset path.
      * @return Fully merged EntityPrefab.
      */
-    public EntityPrefab getPrefab(String prefabPath) {
-        if (prefabCache.containsKey(prefabPath)) {
-            return prefabCache.get(prefabPath);
+    public EntityPrefab getPrefab(String prefabId, String role) {
+        if (prefabCache.containsKey(prefabId)) {
+            return prefabCache.get(prefabId);
         }
 
-        EntityPrefab prefab = loadPrefabRaw(prefabPath);
+        EntityPrefab prefab = loadPrefabRaw(prefabId, role);
         if (prefab == null) return null;
 
         if (prefab.parent != null && !prefab.parent.isEmpty()) {
-            EntityPrefab parentPrefab = getPrefab(prefab.parent);
+            // Inherit role from parent if not specified
+            EntityPrefab parentPrefab = getPrefab(prefab.parent, role);
             if (parentPrefab != null) {
                 prefab = mergePrefabs(parentPrefab, prefab);
             }
         }
 
-        prefabCache.put(prefabPath, prefab);
+        prefabCache.put(prefabId, prefab);
         return prefab;
     }
 
-    private EntityPrefab loadPrefabRaw(String prefabId) {
-        // Special case: direct file path
+    private EntityPrefab loadPrefabRaw(String prefabId, String role) {
         if (prefabId.endsWith(".json")) {
             return configService.loadAssetConfig("assets/" + prefabId, EntityPrefab.class);
         }
 
-        // Standard path: assets/entities/<prefabId>/data/config.json
-        var paths = configService.getEngineConfig().paths;
-        String assetsRoot = paths.assetsRoot;
-        String entitiesDir = paths.entities;
-        String fullPath = assetsRoot + "/" + entitiesDir + "/" + prefabId + "/data/config.json";
+        var config = configService.getEngineConfig();
+        String assetsRoot = config.paths.assetsRoot;
+        String entitiesDir = config.paths.entities;
+        
+        // Use role mapping if available
+        String roleDir = config.entityRoles.getOrDefault(role != null ? role.toUpperCase() : "OBJECT", "");
+        
+        String fullPath;
+        if (!roleDir.isEmpty()) {
+            fullPath = assetsRoot + "/" + entitiesDir + "/" + roleDir + "/" + prefabId + "/data/config.json";
+        } else {
+            fullPath = assetsRoot + "/" + entitiesDir + "/" + prefabId + "/data/config.json";
+        }
 
         return configService.loadAssetConfig(fullPath, EntityPrefab.class);
     }
