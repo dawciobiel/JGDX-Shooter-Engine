@@ -119,7 +119,6 @@ public class RenderSystem extends GameSystem {
             if (tiledMapRenderer != null) {
                 tiledMapRenderer.setView(camera);
                 tiledMapRenderer.render();
-                System.out.println("[RenderSystem] Rendering Tiled Map layers: " + tiledMapRenderer.getMap().getLayers().getCount());
             } else if (currentMap instanceof JsonMap jm && jm.getTilesetPath() != null) {
                 spriteBatch.setProjectionMatrix(camera.combined);
                 spriteBatch.begin();

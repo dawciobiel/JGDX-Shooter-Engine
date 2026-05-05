@@ -47,17 +47,26 @@ public class InventoryComponent implements Component {
         return null;
     }
 
-    public void addWeapon(WeaponComponent weapon) {
+    public void addWeapon(WeaponComponent weapon, PrefabService prefabService, ObjectMapper mapper) {
         weapons.add(weapon);
-        // Auto-select ammo if not set
-        if (!weapon.allowedAmmoCategories.isEmpty()) {
-            String category = weapon.allowedAmmoCategories.get(0);
-            if (!activeAmmoPerCategory.containsKey(category)) {
-                for (String ammoId : ammoCounts.keySet()) {
-                    // This is a naive heuristic: just find any ammo that matches category
-                    // Could be improved later
-                    activeAmmoPerCategory.put(category, ammoId);
-                    break;
+        
+        if (weapon.allowedAmmoCategories != null) {
+            for (String category : weapon.allowedAmmoCategories) {
+                if (!activeAmmoPerCategory.containsKey(category)) {
+                    for (String ammoId : ammoCounts.keySet()) {
+                        EntityPrefab ammoPrefab = prefabService.getPrefab("ammunitions/" + ammoId);
+                        if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
+                            try {
+                                AmmoComponent ac = mapper.treeToValue(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
+                                if (ac.category != null && ac.category.equalsIgnoreCase(category)) {
+                                    activeAmmoPerCategory.put(category, ammoId);
+                                    break;
+                                }
+                            } catch (Exception e) {
+                                System.err.println("[InventoryComponent] Error checking ammo category: " + e.getMessage());
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -79,7 +88,9 @@ public class InventoryComponent implements Component {
     }
 
     public void addAmmo(String ammoId, int amount) {
+        System.out.println("[DEBUG] [Inventory] Dodaję " + amount + " amunicji typu: " + ammoId);
         ammoCounts.put(ammoId, ammoCounts.getOrDefault(ammoId, 0) + amount);
+        System.out.println("[DEBUG] [Inventory] Nowy stan " + ammoId + ": " + ammoCounts.get(ammoId));
     }
 
     public int getAmmoCount(String ammoId) {

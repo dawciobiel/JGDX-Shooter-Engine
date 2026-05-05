@@ -1,5 +1,5 @@
 {
-  "parent": "base_enemy.json",
+  "parent": "enemies/base_enemy",
   "components": {
     "Name": {
       "name": "Elite Soldier"

@@ -198,11 +198,21 @@ public class EntityFactory {
     public void setCurrentMapFolder(String folder) {}
 
     // --- CHARACTER CREATION ---
+public Entity createPlayer(float x, float y, PlayerConfig playerConfig, MapConfig.LevelSettings.StartingEquipment equipment) {
+    System.out.println("[EntityFactory] createPlayer called.");
+    if (equipment != null) {
+        System.out.println("[EntityFactory] Starting equipment is NOT null.");
+        if (equipment.weapons != null) System.out.println("[EntityFactory] Weapons: " + equipment.weapons.size());
+        else System.out.println("[EntityFactory] Weapons is null.");
 
-    public Entity createPlayer(float x, float y, PlayerConfig playerConfig, MapConfig.LevelSettings.StartingEquipment equipment) {
-        Entity entity = instantiate(playerConfig.characterPrefab, x, y);
-        if (entity == null) return null;
-        
+        if (equipment.ammo != null) System.out.println("[EntityFactory] Ammo keys: " + equipment.ammo.keySet());
+        else System.out.println("[EntityFactory] Ammo is null.");
+    } else {
+        System.out.println("[EntityFactory] Starting equipment IS NULL.");
+    }
+
+    Entity entity = instantiate(playerConfig.characterPrefab, x, y);
+    // ... rest of method
         PlayerComponent pc = entityManager.getComponent(entity, PlayerComponent.class);
         if (pc == null) {
             pc = new PlayerComponent();
@@ -233,21 +243,26 @@ public class EntityFactory {
 
                             // AUTO-AMMO SELECTION
                             if (wc.allowedAmmoCategories != null) {
+                                System.out.println("[DEBUG] [EntityFactory] Broń " + wc.id + " dopuszczalne kat: " + wc.allowedAmmoCategories);
                                 for (String ammoId : inv.ammoCounts.keySet()) {
+                                    System.out.println("[DEBUG] [EntityFactory] Sprawdzam amunicję w ekwipunku o ID: " + ammoId);
                                     EntityPrefab ammoPrefab = prefabService.getPrefab("ammunitions/" + ammoId);
                                     if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
                                         AmmoComponent ac = mapper.treeToValue(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
-                                        System.out.println("[DEBUG] Sprawdzam amunicję: " + ammoId + " (kat: " + ac.category + ") dla broni " + wc.id + " (dozwolone: " + wc.allowedAmmoCategories + ")");
+                                        System.out.println("[DEBUG] [EntityFactory] Porównuję kat broni z amunicją: '" + wc.allowedAmmoCategories + "' vs '" + ac.category + "'");
+
                                         if (wc.allowedAmmoCategories.contains(ac.category)) {
-                                            System.out.println("[DEBUG] DOPASOWANO amunicję " + ammoId);
+                                            System.out.println("[DEBUG] [EntityFactory] DOPASOWANO amunicję " + ammoId);
                                             wc.activeAmmo = ac;
+                                            inv.activeAmmoPerCategory.put(ac.category, ammoId);
                                             break;
                                         }
+                                    } else {
+                                        System.out.println("[DEBUG] [EntityFactory] Nie znaleziono prefabu amunicji lub brak komponentu 'Ammo' dla: " + ammoId);
                                     }
                                 }
                             }
-
-                            inv.addWeapon(wc);
+                            inv.addWeapon(wc, prefabService, mapper);
                         } catch (Exception e) {
                             System.err.println("[EntityFactory] Error adding weapon: " + e.getMessage());
                         }

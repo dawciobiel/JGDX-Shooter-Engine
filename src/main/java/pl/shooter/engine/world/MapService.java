@@ -33,6 +33,7 @@ public class MapService {
                     (data.metadata.gameplay.startingEquipment.weapons != null ? data.metadata.gameplay.startingEquipment.weapons.size() : "null"));
                 config.settings.startingEquipment.weapons = data.metadata.gameplay.startingEquipment.weapons;
                 config.settings.startingEquipment.ammo = data.metadata.gameplay.startingEquipment.ammo;
+                System.out.println("[MapService] DEBUG: Ekwipunek: " + config.settings.startingEquipment.weapons);
             } else {
                 System.out.println("[MapService] Gameplay metadata is NULL or gameplay is NULL");
             }

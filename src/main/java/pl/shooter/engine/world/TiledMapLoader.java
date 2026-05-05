@@ -6,6 +6,7 @@ import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.config.models.PlayerConfig;
 import java.util.ArrayList;
+import java.util.Map;
 
 /**
  * Modern loader for Tiled-based maps (expects .tmx / XML).
@@ -42,19 +43,19 @@ public class TiledMapLoader implements MapLoader {
         com.badlogic.gdx.maps.MapLayer entityLayer = data.tiledMap.getLayers().get("entities");
         if (entityLayer != null) {
             for (com.badlogic.gdx.maps.MapObject object : entityLayer.getObjects()) {
-                System.out.println("[TiledMapLoader] Found object: " + object.getName());
-                // MapObject doesn't have getType() on all platforms or versions, skipping that log
+                com.badlogic.gdx.maps.MapProperties props = object.getProperties();
                 
                 MapConfig.EntityEntry entry = new MapConfig.EntityEntry();
-                entry.x = object.getProperties().get("x", Float.class);
-                entry.y = object.getProperties().get("y", Float.class);
-                entry.role = object.getProperties().get("entityType", String.class);
+                entry.x = props.get("x", Float.class);
+                entry.y = props.get("y", Float.class);
                 
-                String prefab = object.getProperties().get("prefab", String.class);
-                entry.prefabPath = (prefab != null) ? prefab : object.getName();
+                Object roleObj = props.get("role");
+                entry.role = roleObj != null ? roleObj.toString() : null;
+                
+                Object prefabObj = props.get("prefab");
+                entry.prefabPath = prefabObj != null ? prefabObj.toString() : null;
                 
                 data.entities.add(entry);
-                System.out.println("[TiledMapLoader] Final entry: role=" + entry.role + ", prefab=" + entry.prefabPath);
             }
         }
         
@@ -65,15 +66,16 @@ public class TiledMapLoader implements MapLoader {
     public void spawnEntities(MapConfig config) {
         if (config.entities == null) return;
         PlayerConfig playerConfig = configService.loadAssetConfig("assets/data/configs/player.json", PlayerConfig.class);
+        Map<String, String> roles = configService.getEngineConfig().entityRoles;
 
         for (MapConfig.EntityEntry entry : config.entities) {
-            System.out.println("[TiledMapLoader] Spawning entity role: '" + entry.role + "' with prefab: '" + entry.prefabPath + "'");
+            String roleFolder = roles.getOrDefault(entry.role.toUpperCase(), "entities");
+            String fullPrefabPath = roleFolder + "/" + entry.prefabPath;
+
             if ("PLAYER".equalsIgnoreCase(entry.role)) {
                 entityFactory.createPlayer(entry.x, entry.y, playerConfig, config.settings.startingEquipment);
             } else if (entry.prefabPath != null) {
-                entityFactory.instantiate(entry.prefabPath, entry.x, entry.y);
-            } else {
-                System.out.println("[TiledMapLoader] Skipping entity: role and prefabPath are null/empty");
+                entityFactory.instantiate(fullPrefabPath, entry.x, entry.y);
             }
         }
     }

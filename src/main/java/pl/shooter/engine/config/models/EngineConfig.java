@@ -1,6 +1,8 @@
 package pl.shooter.engine.config.models;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Core engine settings. Loaded from config/engine.toml.
@@ -8,6 +10,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class EngineConfig {
     public PathsConfig paths = new PathsConfig();
+    public Map<String, String> entityRoles = new HashMap<>();
     public DebugConfig debug = new DebugConfig();
     public PerformanceConfig performance = new PerformanceConfig();
 

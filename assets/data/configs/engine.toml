@@ -11,6 +11,14 @@ shaders = "shaders"
 fonts = "fonts"
 configs = "data/configs"
 
+[data.entityRoles]
+PLAYER = "characters"
+ENEMY = "enemies"
+NEUTRAL = "neutrals"
+OBJECT = "props"
+AMMUNITION = "ammunitions"
+PROJECTILE = "projectiles"
+
 [data.debug]
 showHitboxes = true
 showFps = true

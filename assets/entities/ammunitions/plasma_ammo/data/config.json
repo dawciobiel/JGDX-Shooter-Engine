@@ -1,4 +1,4 @@
-{"components": {"Ammo": {"components": {"Ammo": {
+{
   "components": {
     "Ammo": {
       "id": "plasma_ammo",
@@ -10,4 +10,4 @@
       "iconPath": "ui/icons/ammo_plasma.png"
     }
   }
-}}}}}
+}
