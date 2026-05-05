@@ -31,12 +31,20 @@ public class TiledMapLoader implements MapLoader {
         
         // 2. Load Meta (config.json)
         data.metadata = configService.loadAssetConfig(dataPath + "/config.json", MapMetadata.class);
+        if (data.metadata == null) {
+            System.err.println("[TiledMapLoader] WARNING: Could not load metadata from " + dataPath + "/config.json");
+        } else {
+            System.out.println("[TiledMapLoader] Loaded metadata successfully");
+        }
         
         // 3. Extract entities from Tiled Object Layer
         data.entities = new ArrayList<>();
         com.badlogic.gdx.maps.MapLayer entityLayer = data.tiledMap.getLayers().get("entities");
         if (entityLayer != null) {
             for (com.badlogic.gdx.maps.MapObject object : entityLayer.getObjects()) {
+                System.out.println("[TiledMapLoader] Found object: " + object.getName());
+                // MapObject doesn't have getType() on all platforms or versions, skipping that log
+                
                 MapConfig.EntityEntry entry = new MapConfig.EntityEntry();
                 entry.x = object.getProperties().get("x", Float.class);
                 entry.y = object.getProperties().get("y", Float.class);
@@ -46,6 +54,7 @@ public class TiledMapLoader implements MapLoader {
                 entry.prefabPath = (prefab != null) ? prefab : object.getName();
                 
                 data.entities.add(entry);
+                System.out.println("[TiledMapLoader] Final entry: role=" + entry.role + ", prefab=" + entry.prefabPath);
             }
         }
         
@@ -58,10 +67,13 @@ public class TiledMapLoader implements MapLoader {
         PlayerConfig playerConfig = configService.loadAssetConfig("assets/data/configs/player.json", PlayerConfig.class);
 
         for (MapConfig.EntityEntry entry : config.entities) {
+            System.out.println("[TiledMapLoader] Spawning entity role: '" + entry.role + "' with prefab: '" + entry.prefabPath + "'");
             if ("PLAYER".equalsIgnoreCase(entry.role)) {
                 entityFactory.createPlayer(entry.x, entry.y, playerConfig, config.settings.startingEquipment);
             } else if (entry.prefabPath != null) {
                 entityFactory.instantiate(entry.prefabPath, entry.x, entry.y);
+            } else {
+                System.out.println("[TiledMapLoader] Skipping entity: role and prefabPath are null/empty");
             }
         }
     }

@@ -220,13 +220,33 @@ public class EntityFactory {
         }
         
         if (equipment != null) {
+            System.out.println("[EntityFactory] Starting equipment found for player.");
             if (equipment.weapons != null) {
                 for (String weaponPrefabPath : equipment.weapons) {
+                    System.out.println("[EntityFactory] Adding starting weapon: " + weaponPrefabPath);
+                    inv.startingWeapons.add(weaponPrefabPath);
                     EntityPrefab weaponPrefab = prefabService.getPrefab(weaponPrefabPath);
                     if (weaponPrefab != null && weaponPrefab.components.containsKey("Weapon")) {
                         try {
                             WeaponComponent wc = mapper.treeToValue(weaponPrefab.components.get("Weapon"), WeaponComponent.class);
                             wc.magazineAmmo = wc.magazineSize;
+
+                            // AUTO-AMMO SELECTION
+                            if (wc.allowedAmmoCategories != null) {
+                                for (String ammoId : inv.ammoCounts.keySet()) {
+                                    EntityPrefab ammoPrefab = prefabService.getPrefab("ammunitions/" + ammoId);
+                                    if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
+                                        AmmoComponent ac = mapper.treeToValue(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
+                                        System.out.println("[DEBUG] Sprawdzam amunicję: " + ammoId + " (kat: " + ac.category + ") dla broni " + wc.id + " (dozwolone: " + wc.allowedAmmoCategories + ")");
+                                        if (wc.allowedAmmoCategories.contains(ac.category)) {
+                                            System.out.println("[DEBUG] DOPASOWANO amunicję " + ammoId);
+                                            wc.activeAmmo = ac;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+
                             inv.addWeapon(wc);
                         } catch (Exception e) {
                             System.err.println("[EntityFactory] Error adding weapon: " + e.getMessage());
@@ -235,7 +255,10 @@ public class EntityFactory {
                 }
             }
             if (equipment.ammo != null) {
+                System.out.println("[EntityFactory] Starting ammo count: " + equipment.ammo.size());
                 for (Map.Entry<String, Integer> entry : equipment.ammo.entrySet()) {
+                    System.out.println("[EntityFactory] Adding ammo: " + entry.getKey() + " amount: " + entry.getValue());
+                    inv.startingAmmo.put(entry.getKey(), entry.getValue());
                     inv.addAmmo(entry.getKey(), entry.getValue());
                 }
             }

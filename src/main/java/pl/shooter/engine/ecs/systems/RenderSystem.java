@@ -21,8 +21,10 @@ import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.graphics.CharacterRenderer;
+import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import pl.shooter.engine.world.GameMap;
 import pl.shooter.engine.world.JsonMap;
+import pl.shooter.engine.world.TiledGameMap;
 
 import java.util.List;
 
@@ -38,8 +40,10 @@ public class RenderSystem extends GameSystem {
     private final AssetService assetService;
     private EngineConfig config;
     private GameplayConfig gameplayConfig;
-    private GameMap currentMap;
     private final BitmapFont nameFont;
+
+    private GameMap currentMap;
+    private OrthogonalTiledMapRenderer tiledMapRenderer;
     private final Vector3 mouseBuffer = new Vector3();
 
     private FrameBuffer sceneFbo;
@@ -79,7 +83,18 @@ public class RenderSystem extends GameSystem {
         }
     }
 
-    public void setMap(GameMap map) { this.currentMap = map; this.cachedTiles = null; }
+    public void setMap(GameMap map) {
+        this.currentMap = map;
+        this.cachedTiles = null;
+        if (tiledMapRenderer != null) {
+            tiledMapRenderer.dispose();
+            tiledMapRenderer = null;
+        }
+        if (map instanceof TiledGameMap tgm && tgm.getTiledMap() != null) {
+            tiledMapRenderer = new OrthogonalTiledMapRenderer(tgm.getTiledMap(), spriteBatch);
+        }
+    }
+
     public void setLightSystem(LightSystem lightSystem) { this.lightSystem = lightSystem; }
     public void setShowDebugPaths(boolean show) { this.showDebugPaths = show; }
     public void setShowDebugHitboxes(boolean show) { this.showDebugHitboxes = show; }
@@ -101,7 +116,11 @@ public class RenderSystem extends GameSystem {
             Gdx.gl.glEnable(GL20.GL_BLEND);
             Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
 
-            if (currentMap instanceof JsonMap jm && jm.getTilesetPath() != null) {
+            if (tiledMapRenderer != null) {
+                tiledMapRenderer.setView(camera);
+                tiledMapRenderer.render();
+                System.out.println("[RenderSystem] Rendering Tiled Map layers: " + tiledMapRenderer.getMap().getLayers().getCount());
+            } else if (currentMap instanceof JsonMap jm && jm.getTilesetPath() != null) {
                 spriteBatch.setProjectionMatrix(camera.combined);
                 spriteBatch.begin();
                 spriteBatch.setColor(Color.WHITE);

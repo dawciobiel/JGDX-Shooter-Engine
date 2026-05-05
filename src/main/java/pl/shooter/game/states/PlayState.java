@@ -106,7 +106,7 @@ public class PlayState extends GameState {
         engine.addSystem(new PathfindingSystem(engine.getEntityManager(), map, engine.getEventBus())); 
         engine.addSystem(aiSystem);
         engine.addSystem(new SteeringSystem(engine.getEntityManager())); 
-        engine.addSystem(new CombatSystem(engine.getEntityManager(), engine.getEventBus(), entityFactory, configService, map, renderingConfig));
+        engine.addSystem(new CombatSystem(engine.getEntityManager(), engine.getEventBus(), entityFactory, configService, prefabService, map, renderingConfig));
         engine.addSystem(new ProjectileSystem(engine.getEntityManager()));
         engine.addSystem(new ParticleUpdateSystem(engine.getEntityManager()));
         engine.addSystem(new PushingSystem(engine.getEntityManager(), map));

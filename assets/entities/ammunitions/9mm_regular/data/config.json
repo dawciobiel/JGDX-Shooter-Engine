@@ -1,4 +1,4 @@
-{
+{"components": {"Ammo": {"components": {"Ammo": {
   "components": {
     "Ammo": {
       "id": "9mm_regular",
@@ -10,4 +10,4 @@
       "iconPath": "ui/icons/ammo_9mm.png"
     }
   }
-}
+}}}}}

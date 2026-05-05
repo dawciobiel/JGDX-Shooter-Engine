@@ -3,7 +3,10 @@ package pl.shooter.engine.ecs.systems;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import pl.shooter.engine.config.ConfigService;
+import pl.shooter.engine.config.JsonService;
+import pl.shooter.engine.config.PrefabService;
 import pl.shooter.engine.config.models.RenderingConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityFactory;
@@ -27,15 +30,19 @@ public class CombatSystem extends GameSystem {
     private final EventBus eventBus;
     private final EntityFactory entityFactory;
     private final ConfigService configService;
+    private final PrefabService prefabService;
+    private final ObjectMapper mapper;
     private final GameMap map;
     private final RenderingConfig renderingConfig;
     private float totalTime = 0;
 
-    public CombatSystem(EntityManager entityManager, EventBus eventBus, EntityFactory entityFactory, ConfigService configService, GameMap map, RenderingConfig renderingConfig) {
+    public CombatSystem(EntityManager entityManager, EventBus eventBus, EntityFactory entityFactory, ConfigService configService, PrefabService prefabService, GameMap map, RenderingConfig renderingConfig) {
         super(entityManager);
         this.eventBus = eventBus;
         this.entityFactory = entityFactory;
         this.configService = configService;
+        this.prefabService = prefabService;
+        this.mapper = JsonService.getMapper();
         this.map = map;
         this.renderingConfig = renderingConfig;
         eventBus.subscribe(ShootEvent.class, this::handleShoot);
@@ -67,9 +74,20 @@ public class CombatSystem extends GameSystem {
     private void handleShoot(ShootEvent event) {
         Entity shooter = event.shooter;
         WeaponComponent weapon = entityManager.getComponent(shooter, WeaponComponent.class);
+        InventoryComponent inv = entityManager.getComponent(shooter, InventoryComponent.class);
+        
+        AmmoComponent ammo = null;
+        if (inv != null && weapon.allowedAmmoCategories != null && !weapon.allowedAmmoCategories.isEmpty()) {
+            ammo = inv.getActiveAmmo(weapon.allowedAmmoCategories.get(0), prefabService, mapper);
+        }
+
+        System.out.println("[DEBUG] [CombatSystem] Broń: " + (weapon != null ? weapon.id : "NULL") + 
+                           ", activeAmmo: " + (ammo != null ? ammo.id : "NULL"));
+
         TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
 
         if (weapon == null || shooterTransform == null || weapon.isReloading) return;
+        if (totalTime - weapon.lastShotTime < weapon.fireRate) return;
         if (totalTime - weapon.lastShotTime < weapon.fireRate) return;
 
         boolean infinite = isInfiniteAmmo(shooter);
@@ -96,9 +114,8 @@ public class CombatSystem extends GameSystem {
         }
 
         // Spawn Projectiles based on current AmmoComponent
-        if (weapon.activeAmmo != null) {
-            System.out.println("[CombatSystem] Attempting to spawn projectile: " + weapon.activeAmmo.projectilePrefabPath);
-            AmmoComponent ammo = weapon.activeAmmo;
+        if (ammo != null) {
+            System.out.println("[CombatSystem] Attempting to spawn projectile: " + ammo.projectilePrefabPath);
             for (int i = 0; i < ammo.projectilesPerUnit; i++) {
                 float finalAngle = baseAngle;
                 float currentSpread = weapon.spread * ammo.spreadMultiplier;

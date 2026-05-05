@@ -1,4 +1,4 @@
-{
+{"components": {"Ammo": {"components": {"Ammo": {
   "components": {
     "Ammo": {
       "id": "lightning_ammo",
@@ -10,4 +10,4 @@
       "iconPath": "ui/icons/ammo_energy_green.png"
     }
   }
-}
+}}}}}

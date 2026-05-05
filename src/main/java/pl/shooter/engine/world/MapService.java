@@ -24,16 +24,19 @@ public class MapService {
         if (data.legacyConfig != null) {
             v1Loader.spawnEntities(data.legacyConfig);
         } else if (data.tiledMap != null) {
-            // For Tiled map, we create a temporary MapConfig to hold entities
             MapConfig config = new MapConfig();
             config.entities = data.entities;
             config.settings = new MapConfig.LevelSettings(); 
-            
+
             if (data.metadata != null && data.metadata.gameplay != null) {
+                System.out.println("[MapService] Found gameplay metadata. Weapons count: " + 
+                    (data.metadata.gameplay.startingEquipment.weapons != null ? data.metadata.gameplay.startingEquipment.weapons.size() : "null"));
                 config.settings.startingEquipment.weapons = data.metadata.gameplay.startingEquipment.weapons;
                 config.settings.startingEquipment.ammo = data.metadata.gameplay.startingEquipment.ammo;
+            } else {
+                System.out.println("[MapService] Gameplay metadata is NULL or gameplay is NULL");
             }
-            
+
             v2Loader.spawnEntities(config);
         }
     }
