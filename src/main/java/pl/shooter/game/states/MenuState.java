@@ -97,7 +97,7 @@ public class MenuState extends GameState {
             mapBtn.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
-                    gsm.setAbsoluteState(new LoadingState(gsm, "assets/maps/" + mapId));
+                    gsm.setAbsoluteState(new LoadingState(gsm, mapId));
                 }
             });
             mapTable.add(mapBtn).width(300).height(40).padBottom(5).row();

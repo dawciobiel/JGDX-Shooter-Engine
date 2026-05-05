@@ -125,12 +125,14 @@ public class LoadingState extends GameState {
         this.entityFactory = new EntityFactory(engine.getEntityManager(), assetService, configService, prefabService);
         this.mapService = new MapService(entityFactory, assetService, configService, prefabService);
         
-        assetService.setCurrentMapFolder(mapPath);
+        String fullMapFolder = "assets/world/maps/" + mapPath;
+        assetService.setCurrentMap(mapPath, fullMapFolder);
         this.mapData = mapService.loadMap(mapPath);
         
         // Use RenderingConfig for UI cursor - simplified call
         if (renderingConfig.ui.useCustomCursor && renderingConfig.ui.cursorImagePath != null) {
-            assetService.loadTexture(renderingConfig.ui.cursorImagePath);
+            String resolved = assetService.resolveUIAsset(renderingConfig.ui.cursorImagePath);
+            if (resolved != null) assetService.loadTexture(resolved);
         }
         
         loadStarted = true;

@@ -90,11 +90,11 @@ public class PrefabService {
     }
 
     private EntityPrefab loadPrefabRaw(String prefabId) {
-        // Construct path: assets/shared/entities/<prefabId>/config.json
+        // Construct path: assets/entities/<prefabId>/data/config.json
         var paths = configService.getEngineConfig().paths;
         String assetsRoot = paths.assetsRoot;
-        String prefabsDir = paths.prefabs;
-        String fullPath = assetsRoot + "/" + prefabsDir + "/" + prefabId + "/config.json";
+        String entitiesDir = paths.entities;
+        String fullPath = assetsRoot + "/" + entitiesDir + "/" + prefabId + "/data/config.json";
 
         return configService.loadAssetConfig(fullPath, EntityPrefab.class);
     }

@@ -1,0 +1,22 @@
+version = 1
+
+[data]
+[data.paths]
+assetsRoot = "assets"
+entities = "entities"
+world = "world"
+ui = "ui"
+audio = "audio"
+shaders = "shaders"
+fonts = "fonts"
+configs = "data/configs"
+
+[data.debug]
+showHitboxes = true
+showFps = true
+showPaths = true
+showProfiler = false
+
+[data.performance]
+targetFps = 60
+maxGlobalEntities = 100

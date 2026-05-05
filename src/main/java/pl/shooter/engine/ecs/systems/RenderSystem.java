@@ -70,7 +70,7 @@ public class RenderSystem extends GameSystem {
     }
 
     private void initShaders(EngineConfig config) {
-        String shaderBase = config.paths.globalRoot + "/" + config.paths.shaders + "/";
+        String shaderBase = "assets/" + config.paths.shaders + "/";
         String vert = Gdx.files.internal(shaderBase + "lighting.vert").readString();
         String frag = Gdx.files.internal(shaderBase + "lighting.frag").readString();
         this.lightingShader = new ShaderProgram(vert, frag);

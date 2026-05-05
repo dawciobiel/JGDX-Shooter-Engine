@@ -46,13 +46,8 @@ public class SoundSystem extends GameSystem {
     }
 
     private void discoverTaunts() {
-        // Taunts are optional, resolvePath will log error if missing, but we handle it
-        String resolvedDir = assetService.resolvePath("characters/taunt", "audio/sfx");
-        if (resolvedDir == null) {
-            System.out.println("[SoundSystem] No taunts discovered for this map/setup.");
-            return;
-        }
-
+        // Taunts are in audio/sfx/global/taunt/
+        String resolvedDir = "assets/audio/sfx/global/taunt"; 
         try {
             FileHandle dir = Gdx.files.internal(resolvedDir);
             if (dir.exists() && dir.isDirectory()) {
@@ -65,7 +60,7 @@ public class SoundSystem extends GameSystem {
                 }
             }
         } catch (Exception e) {
-            System.err.println("[SoundSystem] Error listing taunts: " + e.getMessage());
+            System.err.println("[SoundSystem] No taunts found in " + resolvedDir);
         }
     }
 
@@ -77,42 +72,46 @@ public class SoundSystem extends GameSystem {
     }
 
     private void handleBulletFired(BulletFiredEvent event) {
-        String fallbackSound = assetService.resolvePath("weapons/default/shoot.wav", "audio/sfx");
         if (event.soundPath != null && !event.soundPath.equals("null")) {
-            String resolved = assetService.resolvePath(event.soundPath, "audio/sfx");
-            if (resolved != null && Gdx.files.internal(resolved).exists()) {
-                audioService.playSound(resolved, 0.4f);
+            // Path should be already resolved by EntityFactory/CombatSystem
+            if (Gdx.files.internal(event.soundPath).exists()) {
+                audioService.playSound(event.soundPath, 0.4f);
                 return;
             }
         }
-        if (fallbackSound != null) audioService.playSound(fallbackSound, 0.3f);
+        
+        // Fallback to global shoot sound if any
+        String fallback = assetService.resolveAudioPath("shoot.wav", "sfx", null);
+        if (fallback != null) audioService.playSound(fallback, 0.3f);
     }
 
     private void handleHitSound(HitEvent event) {
         SoundComponent sc = entityManager.getComponent(event.victim, SoundComponent.class);
         if (sc != null && sc.soundPaths.containsKey(SoundComponent.Action.HIT)) {
-            String soundName = sc.soundPaths.get(SoundComponent.Action.HIT);
-            String resolved = assetService.resolvePath(soundName, "audio/sfx");
-            if (resolved != null) audioService.playSound(resolved, 0.6f);
+            String resolved = sc.soundPaths.get(SoundComponent.Action.HIT);
+            if (resolved != null && Gdx.files.internal(resolved).exists()) {
+                audioService.playSound(resolved, 0.6f);
+            }
         }
     }
 
     private void handleDeathSound(DeathEvent event) {
         SoundComponent sc = entityManager.getComponent(event.victim, SoundComponent.class);
         if (sc != null && sc.soundPaths.containsKey(SoundComponent.Action.DEATH)) {
-            String soundName = sc.soundPaths.get(SoundComponent.Action.DEATH);
-            String resolved = assetService.resolvePath(soundName, "audio/sfx");
-            if (resolved != null) audioService.playSound(resolved, 0.8f);
+            String resolved = sc.soundPaths.get(SoundComponent.Action.DEATH);
+            if (resolved != null && Gdx.files.internal(resolved).exists()) {
+                audioService.playSound(resolved, 0.8f);
+            }
         }
     }
 
     private void handleEmptyClick(EmptyWeaponEvent event) {
-        String sound = assetService.resolvePath("weapons/default/empty.wav", "audio/sfx");
+        String sound = assetService.resolveAudioPath("empty.wav", "sfx", null);
         if (sound != null) audioService.playSound(sound, 0.3f);
     }
 
     private void handlePickupSound(PickupEvent event) {
-        String sound = assetService.resolvePath("weapons/default/pickup.wav", "audio/sfx");
+        String sound = assetService.resolveAudioPath("pickup.wav", "sfx", null);
         if (sound != null) audioService.playSound(sound, 0.5f);
     }
 

@@ -50,6 +50,7 @@ public class EntityFactory {
      * @return The created entity.
      */
     public Entity instantiate(String prefabId, float x, float y) {
+        System.out.println("[EntityFactory] Instantiating: " + prefabId + " at " + x + "," + y);
         EntityPrefab prefab = prefabService.getPrefab(prefabId);
         if (prefab == null) {
             System.err.println("[EntityFactory] Prefab NOT FOUND: " + prefabId);
@@ -57,6 +58,7 @@ public class EntityFactory {
         }
 
         Entity entity = entityManager.createEntity();
+        System.out.println("[EntityFactory] Created entity ID: " + entity.getId());
         
         for (Map.Entry<String, JsonNode> entry : prefab.components.entrySet()) {
             String alias = entry.getKey();
@@ -67,6 +69,7 @@ public class EntityFactory {
                 try {
                     Component component = mapper.treeToValue(componentData, componentClass);
                     entityManager.addComponent(entity, component);
+                    System.out.println("[EntityFactory] Added component: " + alias);
                 } catch (Exception e) {
                     System.err.println("[EntityFactory] Error deserializing component '" + alias + "': " + e.getMessage());
                 }
@@ -85,12 +88,13 @@ public class EntityFactory {
             transform.y = y;
         }
 
-        postProcessEntity(entity);
+        postProcessEntity(entity, prefabId);
         return entity;
     }
 
-    private void postProcessEntity(Entity entity) {
-        // Handle CharacterRenderer initialization
+    private void postProcessEntity(Entity entity, String prefabId) {
+        System.out.println("[EntityFactory] Post-processing entity ID: " + entity.getId());
+        // ... (rest of method)
         CharacterRendererComponent crc = entityManager.getComponent(entity, CharacterRendererComponent.class);
         if (crc != null && crc.renderer == null) {
             crc.renderer = CharacterRendererFactory.create(crc);
@@ -103,26 +107,32 @@ public class EntityFactory {
                 AnimationComponent.AnimationData data = entry.getValue();
                 Animation<TextureRegion> animation = null;
 
-                if ("SHEET".equals(data.type)) {
-                    Texture sheet = assetService.getTexture(data.path);
-                    if (sheet != null) {
-                        TextureRegion[][] tmp = TextureRegion.split(sheet, sheet.getWidth() / data.cols, sheet.getHeight() / data.rows);
-                        TextureRegion[] frames = new TextureRegion[data.count > 0 ? data.count : data.cols * data.rows];
-                        int index = 0;
-                        for (int i = 0; i < data.rows; i++) {
-                            for (int j = 0; j < data.cols; j++) {
-                                if (index < frames.length) frames[index++] = tmp[i][j];
+                String resolvedPath = assetService.resolveEntityAsset(prefabId, data.path, "sprites");
+                if (resolvedPath != null) {
+                    if ("SHEET".equals(data.type)) {
+                        Texture sheet = assetService.getTexture(resolvedPath);
+                        if (sheet != null) {
+                            TextureRegion[][] tmp = TextureRegion.split(sheet, sheet.getWidth() / data.cols, sheet.getHeight() / data.rows);
+                            TextureRegion[] frames = new TextureRegion[data.count > 0 ? data.count : data.cols * data.rows];
+                            int index = 0;
+                            for (int i = 0; i < data.rows; i++) {
+                                for (int j = 0; j < data.cols; j++) {
+                                    if (index < frames.length) frames[index++] = tmp[i][j];
+                                }
+                            }
+                            animation = new Animation<>(data.frameDuration, frames);
+                        }
+                    } else if ("FILES".equals(data.type)) {
+                        Array<TextureRegion> frames = new Array<>();
+                        for (int i = 0; i < data.count; i++) {
+                            String framePath = assetService.resolveEntityAsset(prefabId, data.path + "_" + i + ".png", "sprites");
+                            if (framePath != null) {
+                                Texture tex = assetService.getTexture(framePath);
+                                if (tex != null) frames.add(new TextureRegion(tex));
                             }
                         }
-                        animation = new Animation<>(data.frameDuration, frames);
+                        if (frames.size > 0) animation = new Animation<>(data.frameDuration, frames);
                     }
-                } else if ("FILES".equals(data.type)) {
-                    Array<TextureRegion> frames = new Array<>();
-                    for (int i = 0; i < data.count; i++) {
-                        Texture tex = assetService.getTexture(data.path + "_" + i + ".png");
-                        if (tex != null) frames.add(new TextureRegion(tex));
-                    }
-                    if (frames.size > 0) animation = new Animation<>(data.frameDuration, frames);
                 }
 
                 if (animation != null) {
@@ -131,10 +141,50 @@ public class EntityFactory {
             }
         }
 
+        // Handle Static Texture initialization
+        TextureComponent tex = entityManager.getComponent(entity, TextureComponent.class);
+        if (tex != null && tex.assetPath != null && !tex.assetPath.isEmpty()) {
+            String resolved = assetService.resolveEntityAsset(prefabId, tex.assetPath, "sprites");
+            if (resolved != null) {
+                tex.assetPath = resolved; 
+            }
+        }
+
+        // Handle Sound initialization
+        SoundComponent sound = entityManager.getComponent(entity, SoundComponent.class);
+        if (sound != null) {
+            for (Map.Entry<SoundComponent.Action, String> entry : sound.soundPaths.entrySet()) {
+                String resolved = assetService.resolveEntityAsset(prefabId, entry.getValue(), "audio");
+                if (resolved != null) {
+                    entry.setValue(resolved);
+                }
+            }
+        }
+
         // Handle Weapon initialization
         WeaponComponent weapon = entityManager.getComponent(entity, WeaponComponent.class);
         if (weapon != null) {
             weapon.magazineAmmo = weapon.magazineSize;
+            
+            // Resolve weapon icon
+            if (weapon.iconPath != null) {
+                String resolvedIcon = assetService.resolveUIAsset("icons/" + weapon.iconPath);
+                if (resolvedIcon != null) weapon.iconPath = resolvedIcon;
+            }
+            
+            // Resolve weapon sounds
+            if (weapon.shootSound != null) {
+                String resolved = assetService.resolveEntityAsset(prefabId, weapon.shootSound, "audio");
+                if (resolved != null) weapon.shootSound = resolved;
+            }
+            if (weapon.reloadSound != null) {
+                String resolved = assetService.resolveEntityAsset(prefabId, weapon.reloadSound, "audio");
+                if (resolved != null) weapon.reloadSound = resolved;
+            }
+            if (weapon.emptySound != null) {
+                String resolved = assetService.resolveEntityAsset(prefabId, weapon.emptySound, "audio");
+                if (resolved != null) weapon.emptySound = resolved;
+            }
         }
 
         // Handle Steering initialization

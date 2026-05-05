@@ -31,20 +31,20 @@ public class MapServiceV1 {
         try {
             MapConfig aggregate = new MapConfig();
             assetService.setCurrentMapFolder(mapFolderPath);
+            String dataPath = mapFolderPath + "/data";
 
             // 1. Tilemap
-            MapConfig.TileLayer tileData = configService.loadAssetConfig(mapFolderPath + "/map.json", MapConfig.TileLayer.class);
+            MapConfig.TileLayer tileData = configService.loadAssetConfig(dataPath + "/map.json", MapConfig.TileLayer.class);
             if (tileData != null) aggregate.tileLayer = tileData;
 
-            // 2. Settings
-            MapConfig.LevelSettings settings = configService.loadAssetConfig(mapFolderPath + "/config.json", MapConfig.LevelSettings.class);
+            // 2. Settings (config.json)
+            MapConfig.LevelSettings settings = configService.loadAssetConfig(dataPath + "/config.json", MapConfig.LevelSettings.class);
             if (settings != null) aggregate.settings = settings;
 
             // 3. Entities & Player Assets
-            EntityListWrapper wrapper = configService.loadAssetConfig(mapFolderPath + "/entities.json", EntityListWrapper.class);
+            EntityListWrapper wrapper = configService.loadAssetConfig(dataPath + "/entities.json", EntityListWrapper.class);
             if (wrapper != null && wrapper.entities != null) {
                 aggregate.entities = wrapper.entities;
-                preloadEntityAssets(aggregate.entities);
             }
 
             // Preload player assets
@@ -63,23 +63,15 @@ public class MapServiceV1 {
     }
 
     private void preloadPlayerAssets() {
-        PlayerConfig pc = configService.loadAssetConfig("assets/global/config/player.json", PlayerConfig.class);
+        PlayerConfig pc = configService.loadAssetConfig("assets/data/configs/player.json", PlayerConfig.class);
         if (pc != null && pc.characterPrefab != null) {
             prefabService.getPrefab(pc.characterPrefab);
         }
     }
 
-    private void preloadEntityAssets(List<MapConfig.EntityEntry> entities) {
-        for (MapConfig.EntityEntry entry : entities) {
-            if (entry.prefabPath != null) {
-                prefabService.getPrefab(entry.prefabPath);
-            }
-        }
-    }
-
     public void spawnEntities(MapConfig config) {
         if (config.entities == null) return;
-        PlayerConfig playerConfig = configService.loadAssetConfig("assets/global/config/player.json", PlayerConfig.class);
+        PlayerConfig playerConfig = configService.loadAssetConfig("assets/data/configs/player.json", PlayerConfig.class);
         
         for (MapConfig.EntityEntry entry : config.entities) {
             switch (entry.role.toUpperCase()) {

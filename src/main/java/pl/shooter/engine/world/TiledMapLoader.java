@@ -21,15 +21,16 @@ public class TiledMapLoader implements MapLoader {
 
     @Override
     public MapData load(String mapFolderPath) {
-        String mapFilePath = mapFolderPath + "/map.tmx";
+        String dataPath = mapFolderPath + "/data";
+        String mapFilePath = dataPath + "/map.tmx";
         
         MapData data = new MapData();
         
         // 1. Load Tiled Map
         data.tiledMap = new TmxMapLoader(new InternalFileHandleResolver()).load(mapFilePath);
         
-        // 2. Load Meta
-        data.metadata = configService.loadAssetConfig(mapFolderPath + "/map.meta.json", MapMetadata.class);
+        // 2. Load Meta (config.json)
+        data.metadata = configService.loadAssetConfig(dataPath + "/config.json", MapMetadata.class);
         
         // 3. Extract entities from Tiled Object Layer
         data.entities = new ArrayList<>();
@@ -54,7 +55,7 @@ public class TiledMapLoader implements MapLoader {
     @Override
     public void spawnEntities(MapConfig config) {
         if (config.entities == null) return;
-        PlayerConfig playerConfig = configService.loadAssetConfig("assets/global/config/player.json", PlayerConfig.class);
+        PlayerConfig playerConfig = configService.loadAssetConfig("assets/data/configs/player.json", PlayerConfig.class);
 
         for (MapConfig.EntityEntry entry : config.entities) {
             if ("PLAYER".equalsIgnoreCase(entry.role)) {

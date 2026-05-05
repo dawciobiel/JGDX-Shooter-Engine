@@ -1,0 +1,21 @@
+{
+  "components": {
+    "Weapon": {
+      "id": "lightning_gun",
+      "name": "Lightning Gun",
+      "allowedAmmoCategories": [
+        "LIGHTNING"
+      ],
+      "fireRate": 0.05,
+      "spread": 3.0,
+      "magazineSize": 500,
+      "isAutomatic": true,
+      "recoil": 0.1,
+      "iconPath": "ui/icons/weapon_lightning.png",
+      "muzzleFlashParticle": "particles/muzzle_flash_lightning",
+      "shootSound": "sfx/shoot.wav",
+      "reloadSound": "sfx/reload.wav",
+      "emptySound": "sfx/empty.wav"
+    }
+  }
+}

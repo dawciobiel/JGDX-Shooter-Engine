@@ -27,23 +27,28 @@ public class MapService {
             // For Tiled map, we create a temporary MapConfig to hold entities
             MapConfig config = new MapConfig();
             config.entities = data.entities;
-            config.settings = new MapConfig.LevelSettings(); // Use defaults or map from metadata
-            if (data.metadata != null) {
-                // Map metadata to config.settings if needed
+            config.settings = new MapConfig.LevelSettings(); 
+            
+            if (data.metadata != null && data.metadata.gameplay != null) {
+                config.settings.startingEquipment.weapons = data.metadata.gameplay.startingEquipment.weapons;
+                config.settings.startingEquipment.ammo = data.metadata.gameplay.startingEquipment.ammo;
             }
+            
             v2Loader.spawnEntities(config);
         }
     }
     
     public List<String> getAvailableMaps() {
-        com.badlogic.gdx.files.FileHandle mapsDir = Gdx.files.internal("assets/maps");
+        String worldPath = "assets/world/maps";
+        com.badlogic.gdx.files.FileHandle mapsDir = Gdx.files.internal(worldPath);
         java.util.List<String> mapIds = new java.util.ArrayList<>();
         
         if (mapsDir.exists() && mapsDir.isDirectory()) {
             for (com.badlogic.gdx.files.FileHandle folder : mapsDir.list()) {
                 if (folder.isDirectory()) {
-                    boolean hasTmx = folder.child("map.tmx").exists();
-                    boolean hasJson = folder.child("map.json").exists();
+                    com.badlogic.gdx.files.FileHandle dataDir = folder.child("data");
+                    boolean hasTmx = dataDir.child("map.tmx").exists();
+                    boolean hasJson = dataDir.child("map.json").exists();
                     System.out.println("[MapService] Checking " + folder.name() + ": hasTmx=" + hasTmx + ", hasJson=" + hasJson);
                     if (hasTmx || hasJson) {
                         mapIds.add(folder.name());
@@ -54,8 +59,9 @@ public class MapService {
         return mapIds;
     }
 
-    public MapData loadMap(String mapFolderPath) {
-        if (Gdx.files.internal(mapFolderPath + "/map.tmx").exists()) {
+    public MapData loadMap(String mapId) {
+        String mapFolderPath = "assets/world/maps/" + mapId;
+        if (Gdx.files.internal(mapFolderPath + "/data/map.tmx").exists()) {
             return v2Loader.load(mapFolderPath);
         }
         return v1Loader.load(mapFolderPath);

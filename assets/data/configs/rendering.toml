@@ -1,0 +1,25 @@
+version = 1
+
+[data]
+width = 1024
+height = 768
+fullscreen = false
+[data.ambientColor]
+r = 1.0
+g = 1.0
+b = 1.0
+a = 1.0
+brightness = 1.0
+
+[data.ui]
+useCustomCursor = true
+cursorImagePath = "crosshairs/image0000.png"
+defaultCrosshair = "crosshairs/image0000.png"
+defaultWeaponIconPath = "icons/weapon_default.png"
+
+[data.ui.crosshairMap]
+pistol = "crosshairs/image0000.png"
+rifle = "crosshairs/image0001.png"
+sniper = "crosshairs/image0002.png"
+rocket = "crosshairs/image0003.png"
+laser = "crosshairs/image0004.png"

@@ -61,7 +61,7 @@ public class ConfigService {
 
     public GameplayConfig getGameplayConfig() {
         if (gameplayConfig == null) {
-            String path = "assets/global/config/game.json";
+            String path = "assets/data/configs/game.json";
             gameplayConfig = loadAssetConfig(path, GameplayConfig.class);
             if (gameplayConfig == null) gameplayConfig = new GameplayConfig();
         }
@@ -70,7 +70,7 @@ public class ConfigService {
 
     public InputConfig getDefaultInputConfig() {
         if (defaultInputConfig == null) {
-            String path = "assets/global/config/input.json";
+            String path = "assets/data/configs/input.json";
             defaultInputConfig = loadAssetConfig(path, InputConfig.class);
             if (defaultInputConfig == null) defaultInputConfig = new InputConfig();
         }
@@ -78,7 +78,7 @@ public class ConfigService {
     }
 
     private <T> T loadExternalConfig(String fileName, Class<T> dataClass) {
-        String fullPath = "config/" + fileName;
+        String fullPath = "assets/data/configs/" + fileName;
         File file = new File(fullPath);
         if (file.exists()) {
             try (FileInputStream is = new FileInputStream(file)) {

@@ -13,18 +13,13 @@ public class EngineConfig {
 
     public static class PathsConfig {
         public String assetsRoot = "assets";
-        public String globalRoot = "assets/global";
-        public String mapsRoot = "assets/maps";
-        
-        public String textures = "textures";
-        public String audio = "audio";
-        public String fonts = "fonts";
-        public String shaders = "shaders";
+        public String entities = "entities";
+        public String world = "world";
         public String ui = "ui";
-        public String materials = "materials";
-        public String particles = "particles";
-        public String prefabs = "prefabs";
-        public String globalConfig = "config";
+        public String audio = "audio";
+        public String shaders = "shaders";
+        public String fonts = "fonts";
+        public String configs = "data/configs";
     }
 
     public static class DebugConfig {

@@ -12,13 +12,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Strict Asset Resolver. 
- * Only checks explicitly defined locations (Map-Local then Global).
- * Provides detailed debug output for missing files.
+ * Professional Asset Resolver. 
+ * Enforces Convention over Configuration using strict tiers:
+ * 1. Map-Local (world/maps/[id]/local/)
+ * 2. Shared Entities (entities/[id]/)
+ * 3. Shared Resources (world/[type]/common/)
+ * 4. Global Resources (ui/, audio/, etc.)
  */
 public class AssetService implements AssetErrorListener {
     private final AssetManager manager;
     private final EngineConfig config;
+    private String currentMapId = null;
     private String currentMapFolder = null;
     private final List<String> loadingErrors = new ArrayList<>();
 
@@ -30,103 +34,120 @@ public class AssetService implements AssetErrorListener {
 
     @Override
     public void error(AssetDescriptor asset, Throwable throwable) {
-        String msg = "[AssetManager] CRITICAL: File not found in internal storage: " + asset.fileName;
+        String msg = "[AssetManager] CRITICAL: File not found: " + asset.fileName;
         System.err.println(msg);
         if (!loadingErrors.contains(msg)) loadingErrors.add(msg);
     }
 
     public List<String> getLoadingErrors() { return loadingErrors; }
-    public void setCurrentMapFolder(String folderPath) { this.currentMapFolder = folderPath; }
+    
+    public void setCurrentMap(String mapId, String folderPath) { 
+        this.currentMapId = mapId;
+        this.currentMapFolder = folderPath; 
+    }
+    
     public float getProgress() { return manager.getProgress(); }
     public boolean update() { return manager.update(); }
 
-    public void loadTexture(String path) {
-        if (path == null || path.isEmpty()) return;
-        String resolved = resolvePath(path, "textures");
-        if (resolved != null) {
-            if (!manager.isLoaded(resolved)) manager.load(resolved, Texture.class);
-        } else {
-            // Error already logged by resolvePath
-        }
-    }
+    /**
+     * Resolves a path for an entity-specific asset (sprites, audio).
+     * Rule: entities/[id]/[type]/[file]
+     */
+    public String resolveEntityAsset(String entityId, String fileName, String type) {
+        if (entityId == null || fileName == null) return null;
 
-    public void loadAtlas(String path) {
-        if (path == null || path.isEmpty()) return;
-        String resolved = resolvePath(path, "textures");
-        if (resolved != null) {
-            if (!manager.isLoaded(resolved)) manager.load(resolved, TextureAtlas.class);
+        // 1. Map-Local override: world/maps/[map]/local/entities/[id]/[type]/[file]
+        if (currentMapFolder != null) {
+            String mapLocalPath = currentMapFolder + "/local/entities/" + entityId + "/" + type + "/" + fileName;
+            if (Gdx.files.internal(mapLocalPath).exists()) return mapLocalPath;
         }
+
+        // 2. Shared Entity: assets/entities/[id]/[type]/[file]
+        String sharedPath = "assets/" + config.paths.entities + "/" + entityId + "/" + type + "/" + fileName;
+        if (Gdx.files.internal(sharedPath).exists()) return sharedPath;
+
+        return null;
     }
 
     /**
-     * Strict path resolution. Checks only MapLocal and Global folders for entities.
-     * Fallback to 'assets/' allowed only for global UI/fonts/etc.
+     * Resolves a UI asset (icons, crosshairs).
+     * Rule: assets/ui/[id]/[file]
+     */
+    public String resolveUIAsset(String relativePath) {
+        if (relativePath == null) return null;
+        String fullPath = "assets/" + config.paths.ui + "/" + relativePath;
+        if (Gdx.files.internal(fullPath).exists()) return fullPath;
+        return null;
+    }
+
+    /**
+     * Resolves a map asset (tilesets, backgrounds).
+     * Rule: world/maps/[id]/[type]/[file]
+     */
+    public String resolveMapAsset(String mapId, String fileName, String type) {
+        // 1. Specific to this map
+        String fullPath = "assets/" + config.paths.world + "/maps/" + mapId + "/" + type + "/" + fileName;
+        if (Gdx.files.internal(fullPath).exists()) return fullPath;
+        
+        // 2. Common fallback: world/[type]/common/
+        String commonPath = "assets/" + config.paths.world + "/" + type + "/common/" + fileName;
+        if (Gdx.files.internal(commonPath).exists()) return commonPath;
+
+        return null;
+    }
+
+    /**
+     * Resolves an audio asset using mirrored structure.
+     * Rule: audio/[category]/maps/[mapId]/[file] or global/
+     */
+    public String resolveAudioPath(String fileName, String category, String mapId) {
+        // 1. Map-specific audio
+        if (mapId != null) {
+            String mapAudioPath = "assets/audio/" + category + "/maps/" + mapId + "/" + fileName;
+            if (Gdx.files.internal(mapAudioPath).exists()) return mapAudioPath;
+        }
+        
+        // 2. Global fallback
+        String globalAudioPath = "assets/audio/" + category + "/global/" + fileName;
+        if (Gdx.files.internal(globalAudioPath).exists()) return globalAudioPath;
+
+        return null;
+    }
+
+    /**
+     * Legacy/Generic resolver for simple cases (shaders, fonts).
      */
     public String resolvePath(String originalPath, String assetTypeSubfolder) {
-        if (originalPath == null || originalPath.isEmpty() || originalPath.equals("null")) return null;
-
-        // Path is like "ui/icons/weapon_pistol.png"
-        String cleanPath = originalPath.replace("assets/", "").replace("global/", "").replace("local/", "");
-
-        // 1. Try Map Local (if we are loading an entity asset)
-        if (currentMapFolder != null && assetTypeSubfolder != null) {
-             String mapPath = currentMapFolder + "/local/entities/" + originalPath;
-             if (Gdx.files.internal(mapPath).exists()) return mapPath;
-        }
-
-        // 2. Try Shared Entities (Global)
-        String sharedEntityPath = "assets/shared/entities/" + originalPath;
-        if (Gdx.files.internal(sharedEntityPath).exists()) return sharedEntityPath;
-
-        // 3. Try Shared Textures/Assets (Global)
-        String sharedAssetsPath = "assets/shared/" + assetTypeSubfolder + "/" + cleanPath;
-        if (Gdx.files.internal(sharedAssetsPath).exists()) return sharedAssetsPath;
-        
-        // 4. Fallback for global UI, fonts, etc.
+        if (originalPath == null || originalPath.isEmpty()) return null;
         if (Gdx.files.internal(originalPath).exists()) return originalPath;
-
-        // FAILED
-        System.err.println("[AssetService] ERROR: Could not find " + assetTypeSubfolder + ": " + originalPath);
-        
-        String err = "MISSING: " + originalPath;
-        if (!loadingErrors.contains(err)) loadingErrors.add(err);
-        
+        String fallback = "assets/" + originalPath;
+        if (Gdx.files.internal(fallback).exists()) return fallback;
         return null;
+    }
+
+    // --- Loading Helpers ---
+
+    public void loadTexture(String path) {
+        if (path == null || path.isEmpty()) return;
+        if (!manager.isLoaded(path)) manager.load(path, Texture.class);
     }
 
     public Texture getTexture(String path) {
         if (path == null) return null;
         if (manager.isLoaded(path)) return manager.get(path, Texture.class);
         
-        String resolved = resolvePath(path, "textures");
-        if (resolved == null) return null;
-        
-        if (manager.isLoaded(resolved)) {
-            return manager.get(resolved, Texture.class);
-        } else {
-            // Lazy load synchronously if not already loaded
-            manager.load(resolved, Texture.class);
-            manager.finishLoadingAsset(resolved);
-            return manager.get(resolved, Texture.class);
+        // Lazy load
+        if (Gdx.files.internal(path).exists()) {
+            manager.load(path, Texture.class);
+            manager.finishLoadingAsset(path);
+            return manager.get(path, Texture.class);
         }
-    }
-
-    public TextureAtlas getAtlas(String path) {
-        if (path == null) return null;
-        if (manager.isLoaded(path)) return manager.get(path, TextureAtlas.class);
-        
-        String resolved = resolvePath(path, "textures");
-        if (resolved == null) return null;
-        
-        if (manager.isLoaded(resolved)) {
-            return manager.get(resolved, TextureAtlas.class);
-        } else {
-            // Lazy load synchronously if not already loaded
-            manager.load(resolved, TextureAtlas.class);
-            manager.finishLoadingAsset(resolved);
-            return manager.get(resolved, TextureAtlas.class);
-        }
+        return null;
     }
 
     public void dispose() { manager.dispose(); }
+
+    public void setCurrentMapFolder(String folder) {
+        this.currentMapFolder = folder;
+    }
 }
