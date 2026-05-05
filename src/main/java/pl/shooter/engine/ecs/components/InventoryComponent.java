@@ -36,7 +36,7 @@ public class InventoryComponent implements Component {
         String ammoId = activeAmmoPerCategory.get(category);
         if (ammoId == null) return null;
         
-        EntityPrefab prefab = prefabService.getPrefab("ammunitions/" + ammoId);
+        EntityPrefab prefab = prefabService.getPrefab("ammunitions/" + ammoId, "AMMUNITION");
         if (prefab != null && prefab.components.containsKey("Ammo")) {
             try {
                 return mapper.treeToValue(prefab.components.get("Ammo"), AmmoComponent.class);
@@ -54,7 +54,7 @@ public class InventoryComponent implements Component {
             for (String category : weapon.allowedAmmoCategories) {
                 if (!activeAmmoPerCategory.containsKey(category)) {
                     for (String ammoId : ammoCounts.keySet()) {
-                        EntityPrefab ammoPrefab = prefabService.getPrefab("ammunitions/" + ammoId);
+                        EntityPrefab ammoPrefab = prefabService.getPrefab("ammunitions/" + ammoId, "AMMUNITION");
                         if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
                             try {
                                 AmmoComponent ac = mapper.treeToValue(ammoPrefab.components.get("Ammo"), AmmoComponent.class);

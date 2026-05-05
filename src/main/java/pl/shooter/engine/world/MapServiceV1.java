@@ -65,7 +65,7 @@ public class MapServiceV1 {
     private void preloadPlayerAssets() {
         PlayerConfig pc = configService.loadAssetConfig("assets/data/configs/player.json", PlayerConfig.class);
         if (pc != null && pc.characterPrefab != null) {
-            prefabService.getPrefab(pc.characterPrefab);
+            prefabService.getPrefab(pc.characterPrefab, "PLAYER");
         }
     }
 
@@ -76,7 +76,7 @@ public class MapServiceV1 {
         for (MapConfig.EntityEntry entry : config.entities) {
             switch (entry.role.toUpperCase()) {
                 case "PLAYER" -> entityFactory.createPlayer(entry.x, entry.y, playerConfig, config.settings.startingEquipment);
-                case "ENEMY", "NEUTRAL", "OBJECT" -> entityFactory.instantiate(entry.prefabPath, entry.x, entry.y);
+                case "ENEMY", "NEUTRAL", "OBJECT" -> entityFactory.instantiate(entry.prefabPath, entry.role.toUpperCase(), entry.x, entry.y);
             }
         }
     }

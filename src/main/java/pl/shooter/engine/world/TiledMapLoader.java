@@ -66,16 +66,12 @@ public class TiledMapLoader implements MapLoader {
     public void spawnEntities(MapConfig config) {
         if (config.entities == null) return;
         PlayerConfig playerConfig = configService.loadAssetConfig("assets/data/configs/player.json", PlayerConfig.class);
-        Map<String, String> roles = configService.getEngineConfig().entityRoles;
 
         for (MapConfig.EntityEntry entry : config.entities) {
-            String roleFolder = roles.getOrDefault(entry.role.toUpperCase(), "entities");
-            String fullPrefabPath = roleFolder + "/" + entry.prefabPath;
-
             if ("PLAYER".equalsIgnoreCase(entry.role)) {
                 entityFactory.createPlayer(entry.x, entry.y, playerConfig, config.settings.startingEquipment);
             } else if (entry.prefabPath != null) {
-                entityFactory.instantiate(fullPrefabPath, entry.x, entry.y);
+                entityFactory.instantiate(entry.prefabPath, entry.role != null ? entry.role.toUpperCase() : "OBJECT", entry.x, entry.y);
             }
         }
     }

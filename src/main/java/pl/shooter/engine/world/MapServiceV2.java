@@ -72,13 +72,13 @@ public class MapServiceV2 {
 
     public void spawnEntities(MapConfig config) {
         if (config.entities == null) return;
-        PlayerConfig playerConfig = configService.loadAssetConfig("assets/global/config/player.json", PlayerConfig.class);
+        PlayerConfig playerConfig = configService.loadAssetConfig("assets/data/configs/player.json", PlayerConfig.class);
 
         for (MapConfig.EntityEntry entry : config.entities) {
             if ("PLAYER".equalsIgnoreCase(entry.role)) {
                 entityFactory.createPlayer(entry.x, entry.y, playerConfig, config.settings.startingEquipment);
             } else if (entry.prefabPath != null) {
-                entityFactory.instantiate(entry.prefabPath, entry.x, entry.y);
+                entityFactory.instantiate(entry.prefabPath, entry.role != null ? entry.role.toUpperCase() : "OBJECT", entry.x, entry.y);
             }
         }
     }
