@@ -13,7 +13,7 @@
       "radius": 3
     },
     "Texture": {
-      "assetPath": "projectiles/bullet_yellow.png",
+      "assetPath": "sprites/bullet_yellow.png",
       "width": 12,
       "height": 24
     },

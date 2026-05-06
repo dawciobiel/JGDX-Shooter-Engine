@@ -9,6 +9,10 @@
 - [ ] **Wsparcie dla kontrolerów i Keymappingu** (Implementacja obsługi gamepadów oraz UI do zmiany klawiszy)
 - [ ] **Trafiona postać powinna dostawać feedback po trafieniu pociskiem** (W przypadku trafienia wroga pociskiem, wróg powinien zostać odrzucony w kierunku zgodnym z torem lotu pocisku)
 - [ ] **Architektura tekstur** (Zaprojektowanie ostatecznego formatu przechowywania tekstur dla obiektów. Jakie pliki (png, jpg?), jaki format (pliki graficzne, asset), format pojedynczych plików czy raczej jako paczka np. zip )
+- [ ] **System pocisków i ich wystrzeliwanie** (Implementacja poprawnego poruszania się pocisków po mapie)
+- [ ] **Wdrożenie poruszających się przeciwników (AI)** (Naprawa/podłączenie AI pathfinding dla wrogów)
+- [ ] **Animacje stanu uszkodzenia obiektów statycznych** (Animacja zmiany stanu/wyglądu skrzynki w zależności od HP)
+- [ ] **Profesjonalny System Logowania** (Wdrożenie SLF4J lub dedykowanego loggera silnika)
 
 ## Etap 11: Optymalizacja i Stabilizacja (W TRAKCIE)
 - [ ] **Task Management za pomocą GitHub Issue** (Przejście z plików markdown na GitHub Issue)

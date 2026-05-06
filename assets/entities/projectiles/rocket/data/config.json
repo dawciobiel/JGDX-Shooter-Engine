@@ -13,7 +13,7 @@
       "radius": 8
     },
     "Texture": {
-      "assetPath": "projectiles/rocket.png",
+      "assetPath": "sprites/rocket.png",
       "width": 16,
       "height": 32
     },

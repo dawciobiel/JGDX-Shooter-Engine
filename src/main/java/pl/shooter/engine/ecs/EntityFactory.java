@@ -100,6 +100,7 @@ public class EntityFactory {
             if (equipment.weapons != null) {
                 for (String weaponPrefabPath : equipment.weapons) {
                     System.err.println("[DEBUG] [EntityFactory] weaponPath: " + weaponPrefabPath);
+                    System.err.println("[DEBUG] [EntityFactory] Próbuję wczytać prefab broni: " + weaponPrefabPath);
                     EntityPrefab weaponPrefab = prefabService.getPrefab(weaponPrefabPath, "WEAPON");
                     if (weaponPrefab != null && weaponPrefab.components.containsKey("Weapon")) {
                         try {

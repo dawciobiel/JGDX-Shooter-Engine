@@ -18,6 +18,7 @@ NEUTRAL = "neutrals"
 OBJECT = "props"
 AMMUNITION = "ammunitions"
 PROJECTILE = "projectiles"
+WEAPON = ""
 
 [data.debug]
 showHitboxes = true
