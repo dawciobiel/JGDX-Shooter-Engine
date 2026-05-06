@@ -93,8 +93,35 @@ public class EntityFactory {
         
         entityManager.addComponent(entity, new NameComponent(playerConfig.nickname));
         
+        
         if (equipment != null) {
-            // ... (inventory logic)
+            System.err.println("[DEBUG] [EntityFactory] equipment: " + equipment);
+            System.err.println("[DEBUG] [EntityFactory] weapons: " + equipment.weapons);
+            if (equipment.weapons != null) {
+                for (String weaponPrefabPath : equipment.weapons) {
+                    System.err.println("[DEBUG] [EntityFactory] weaponPath: " + weaponPrefabPath);
+                    EntityPrefab weaponPrefab = prefabService.getPrefab(weaponPrefabPath, "WEAPON");
+                    if (weaponPrefab != null && weaponPrefab.components.containsKey("Weapon")) {
+                        try {
+                            WeaponComponent wc = mapper.treeToValue(weaponPrefab.components.get("Weapon"), WeaponComponent.class);
+                            wc.magazineAmmo = wc.magazineSize;
+                            inv.addWeapon(wc, prefabService, mapper);
+                        } catch (Exception e) {
+                            System.err.println("[DEBUG] [EntityFactory] CRITICAL: Error adding weapon: " + e.getMessage());
+                            e.printStackTrace();
+                        }
+                    } else {
+                        System.err.println("[DEBUG] [EntityFactory] Weapon prefab NULL lub brak komponentu 'Weapon' dla: " + weaponPrefabPath);
+                    }
+                }
+            }
+            if (equipment.ammo != null) {
+                for (Map.Entry<String, Integer> entry : equipment.ammo.entrySet()) {
+                    inv.addAmmo(entry.getKey(), entry.getValue());
+                }
+            }
+        } else {
+            System.err.println("[DEBUG] [EntityFactory] equipment IS NULL!");
         }
         return entity;
     }

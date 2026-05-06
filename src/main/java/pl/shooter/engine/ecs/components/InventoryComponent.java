@@ -49,6 +49,8 @@ public class InventoryComponent implements Component {
 
     public void addWeapon(WeaponComponent weapon, PrefabService prefabService, ObjectMapper mapper) {
         weapons.add(weapon);
+        System.err.println("[DEBUG] [Inventory] Dodaję broń: " + weapon.id + " (kat: " + weapon.allowedAmmoCategories + ")");
+        System.err.println("[DEBUG] [Inventory] Aktualna amunicja w ekwipunku: " + ammoCounts.keySet());
         
         if (weapon.allowedAmmoCategories != null) {
             for (String category : weapon.allowedAmmoCategories) {
@@ -58,8 +60,10 @@ public class InventoryComponent implements Component {
                         if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
                             try {
                                 AmmoComponent ac = mapper.treeToValue(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
+                                System.err.println("[DEBUG] [Inventory] Sprawdzam: " + ammoId + " (kat: " + ac.category + ") vs " + category);
                                 if (ac.category != null && ac.category.equalsIgnoreCase(category)) {
                                     activeAmmoPerCategory.put(category, ammoId);
+                                    System.err.println("[DEBUG] [Inventory] DOPASOWANO: " + ammoId + " do " + category);
                                     break;
                                 }
                             } catch (Exception e) {
