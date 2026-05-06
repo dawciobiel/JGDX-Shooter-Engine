@@ -96,17 +96,29 @@ public class EntityFactory {
         
         if (equipment != null) {
             System.err.println("[DEBUG] [EntityFactory] equipment: " + equipment);
+            
+            // 1. First, add all ammo to the inventory
+            if (equipment.ammo != null) {
+                for (Map.Entry<String, Integer> entry : equipment.ammo.entrySet()) {
+                    inv.addAmmo(entry.getKey(), entry.getValue());
+                }
+            }
+
+            // 2. Then, add weapons so they can auto-pair with existing ammo
             System.err.println("[DEBUG] [EntityFactory] weapons: " + equipment.weapons);
             if (equipment.weapons != null) {
                 for (String weaponPrefabPath : equipment.weapons) {
-                    System.err.println("[DEBUG] [EntityFactory] weaponPath: " + weaponPrefabPath);
-                    System.err.println("[DEBUG] [EntityFactory] Próbuję wczytać prefab broni: " + weaponPrefabPath);
-                    EntityPrefab weaponPrefab = prefabService.getPrefab(weaponPrefabPath, "WEAPON");
+                    // Extract ID (e.g., 'weapons/pistol' -> 'pistol')
+                    String weaponId = weaponPrefabPath.contains("/") ? weaponPrefabPath.substring(weaponPrefabPath.lastIndexOf("/") + 1) : weaponPrefabPath;
+                    
+                    System.err.println("[DEBUG] [EntityFactory] Próbuję wczytać prefab broni: " + weaponId);
+                    EntityPrefab weaponPrefab = prefabService.getPrefab(weaponId, "WEAPON");
                     if (weaponPrefab != null && weaponPrefab.components.containsKey("Weapon")) {
                         try {
                             WeaponComponent wc = mapper.treeToValue(weaponPrefab.components.get("Weapon"), WeaponComponent.class);
                             wc.magazineAmmo = wc.magazineSize;
                             inv.addWeapon(wc, prefabService, mapper);
+                            entityManager.addComponent(entity, wc); // Force component addition
                         } catch (Exception e) {
                             System.err.println("[DEBUG] [EntityFactory] CRITICAL: Error adding weapon: " + e.getMessage());
                             e.printStackTrace();
@@ -114,11 +126,6 @@ public class EntityFactory {
                     } else {
                         System.err.println("[DEBUG] [EntityFactory] Weapon prefab NULL lub brak komponentu 'Weapon' dla: " + weaponPrefabPath);
                     }
-                }
-            }
-            if (equipment.ammo != null) {
-                for (Map.Entry<String, Integer> entry : equipment.ammo.entrySet()) {
-                    inv.addAmmo(entry.getKey(), entry.getValue());
                 }
             }
         } else {

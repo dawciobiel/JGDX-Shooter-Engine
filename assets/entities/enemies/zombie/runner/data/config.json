@@ -15,20 +15,20 @@
       "radius": 12
     },
     "Texture": {
-      "assetPath": "characters/zombie/skeleton-idle_0.png",
+      "assetPath": "zombie/runnder/sprites/skeleton-idle_0.png",
       "width": 64,
       "height": 64
     },
     "Animation": {
       "config": {
         "IDLE": {
-          "path": "characters/zombie/skeleton-idle",
+          "path": "zombie/runnder/sprites/skeleton-idle",
           "type": "FILES",
           "count": 16,
           "frameDuration": 0.03
         },
         "WALK": {
-          "path": "characters/zombie/skeleton-move",
+          "path": "zombie/runnder/sprites/skeleton-move",
           "type": "FILES",
           "count": 16,
           "frameDuration": 0.03
@@ -37,8 +37,8 @@
     },
     "Sound": {
       "soundPaths": {
-        "HIT": "characters/zombie/hit.wav",
-        "DEATH": "characters/zombie/death.wav"
+        "HIT": "zombie/runnder/audio/zombie/hit.wav",
+        "DEATH": "zombie/runnder/audio/death.wav"
       }
     }
   }

@@ -76,22 +76,30 @@ private void handleShoot(ShootEvent event) {
     InventoryComponent inv = entityManager.getComponent(shooter, InventoryComponent.class);
 
     AmmoComponent ammo = null;
-    if (inv != null && weapon.allowedAmmoCategories != null) {
+    if (inv != null && weapon != null && weapon.allowedAmmoCategories != null) {
+        System.err.println("[DEBUG] [CombatSystem] Szukam amunicji dla kategorii: " + weapon.allowedAmmoCategories);
         for (String category : weapon.allowedAmmoCategories) {
-            ammo = inv.getActiveAmmo(category, prefabService, mapper);
-            if (ammo != null) break;
+            ammo = inv.getAmmoByCategory(category, prefabService, mapper);
+            if (ammo != null) {
+                System.err.println("[DEBUG] [CombatSystem] Znaleziono amunicję: " + ammo.id + " dla kategorii: " + category);
+                break;
+            } else {
+                System.err.println("[DEBUG] [CombatSystem] Nie znaleziono amunicji w inv dla kategorii: " + category);
+            }
         }
+    } else {
+        System.err.println("[DEBUG] [CombatSystem] Inv lub Weapon są NULL lub brak kategorii!");
     }
+
     weapon.activeAmmo = ammo;
 
-    System.out.println("[DEBUG] [CombatSystem] Broń: " + (weapon != null ? weapon.id : "NULL") + 
-                       ", activeAmmo: " + (weapon != null && weapon.activeAmmo != null ? weapon.activeAmmo.id : "NULL"));
+    System.err.println("[DEBUG] [CombatSystem] Broń: " + (weapon != null ? weapon.id : "NULL") + 
+                       ", ostatecznie activeAmmo: " + (weapon != null && weapon.activeAmmo != null ? weapon.activeAmmo.id : "NULL"));
 
     if (weapon == null || weapon.isReloading) return;
     TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
     if (shooterTransform == null) return;
-    if (totalTime - weapon.lastShotTime < weapon.fireRate) return;
-        boolean infinite = isInfiniteAmmo(shooter);
+    if (totalTime - weapon.lastShotTime < weapon.fireRate) return;        boolean infinite = isInfiniteAmmo(shooter);
 
         // Check ammo
         if (!infinite && weapon.magazineAmmo <= 0 && weapon.magazineSize > 0) {

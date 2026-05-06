@@ -7,7 +7,9 @@ import pl.shooter.engine.ecs.Component;
 /**
  * Stores health data and corpse/blood settings for entities.
  */
-public class HealthComponent implements Component {
+public class
+
+HealthComponent implements Component {
     public float hp = 100f;
     public float maxHp = 100f;
     

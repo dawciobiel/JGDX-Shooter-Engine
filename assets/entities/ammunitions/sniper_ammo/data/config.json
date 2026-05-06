@@ -4,7 +4,7 @@
       "id": "sniper_ammo",
       "name": "Sniper Rounds",
       "category": "SNIPER",
-      "projectilePrefabPath": "projectiles/bullet_9mm",
+      "projectilePrefabPath": "bullet_9mm",
       "projectilesPerUnit": 1,
       "spreadMultiplier": 1.0,
       "iconPath": "ui/icons/ammo_sniper.png"

@@ -32,16 +32,18 @@ public class InventoryComponent implements Component {
     // Tracks which AmmoPrefab.id is currently selected for which category
     public Map<String, String> activeAmmoPerCategory = new HashMap<>();
 
-    public AmmoComponent getActiveAmmo(String category, PrefabService prefabService, ObjectMapper mapper) {
-        String ammoId = activeAmmoPerCategory.get(category);
-        if (ammoId == null) return null;
-        
-        EntityPrefab prefab = prefabService.getPrefab("ammunitions/" + ammoId, "AMMUNITION");
-        if (prefab != null && prefab.components.containsKey("Ammo")) {
-            try {
-                return mapper.treeToValue(prefab.components.get("Ammo"), AmmoComponent.class);
-            } catch (Exception e) {
-                System.err.println("[InventoryComponent] Error resolving ammo: " + e.getMessage());
+    public AmmoComponent getAmmoByCategory(String category, PrefabService prefabService, ObjectMapper mapper) {
+        for (String ammoId : ammoCounts.keySet()) {
+            EntityPrefab ammoPrefab = prefabService.getPrefab(ammoId, "AMMUNITION");
+            if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
+                try {
+                    AmmoComponent ac = mapper.treeToValue(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
+                    if (ac.category != null && ac.category.equalsIgnoreCase(category)) {
+                        return ac;
+                    }
+                } catch (Exception e) {
+                    System.err.println("[InventoryComponent] Error resolving ammo: " + e.getMessage());
+                }
             }
         }
         return null;
@@ -56,7 +58,7 @@ public class InventoryComponent implements Component {
             for (String category : weapon.allowedAmmoCategories) {
                 if (!activeAmmoPerCategory.containsKey(category)) {
                     for (String ammoId : ammoCounts.keySet()) {
-                        EntityPrefab ammoPrefab = prefabService.getPrefab("ammunitions/" + ammoId, "AMMUNITION");
+                        EntityPrefab ammoPrefab = prefabService.getPrefab(ammoId, "AMMUNITION");
                         if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
                             try {
                                 AmmoComponent ac = mapper.treeToValue(ammoPrefab.components.get("Ammo"), AmmoComponent.class);

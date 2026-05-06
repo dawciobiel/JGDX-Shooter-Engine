@@ -4,7 +4,7 @@
       "id": "machine_gun_ammo",
       "name": "5.56mm Rounds",
       "category": "MG_AMMO",
-      "projectilePrefabPath": "projectiles/bullet_9mm",
+      "projectilePrefabPath": "bullet_9mm",
       "projectilesPerUnit": 1,
       "spreadMultiplier": 1.0,
       "iconPath": "ui/icons/ammo_mg.png"
