@@ -1,5 +1,5 @@
 {
-  "parent": "enemies/base_enemy",
+  "parent": "base_enemy",
   "components": {
     "Name": {
       "name": "Fast Zombie"

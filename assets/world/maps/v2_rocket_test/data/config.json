@@ -1,5 +1,4 @@
 {
-  "version": 2,
   "mapId": "v2_rocket_test",
   "displayName": "Rocket Test Range v2",
   "description": "Migration of rocket_test to v2 architecture using Tiled.",
@@ -22,12 +21,10 @@
     "maxPlayers": 1,
     "startingEquipment": {
       "weapons": [
-        "weapons/pistol",
-        "weapons/rocket_launcher"
+        "weapons/pistol"
       ],
       "ammo": {
-        "9mm_regular": 100,
-        "rocket_ammo": 90
+        "9mm_regular": 100
       }
     }
   },

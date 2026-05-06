@@ -21,6 +21,7 @@ public class JsonService {
         // Configure JSON
         jsonMapper.configure(SerializationFeature.INDENT_OUTPUT, true);
         jsonMapper.configure(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES, true);
+        jsonMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, true);
 
         jsonMapper.addHandler(new DeserializationProblemHandler() {
             @Override

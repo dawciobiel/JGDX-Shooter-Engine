@@ -36,7 +36,12 @@ public class EntityFactory {
         this.mapper = JsonService.getMapper();
     }
 
+    public EntityManager getEntityManager() {
+        return entityManager;
+    }
+
     public Entity instantiate(String prefabId, String role, float x, float y) {
+        System.err.println("[DEBUG] [EntityFactory] Instantiating: " + prefabId + " (role: " + role + ")");
         EntityPrefab prefab = prefabService.getPrefab(prefabId, role);
         if (prefab == null) return null;
 
@@ -65,7 +70,32 @@ public class EntityFactory {
 
     public Entity createPlayer(float x, float y, PlayerConfig playerConfig, MapConfig.LevelSettings.StartingEquipment equipment) {
         Entity entity = instantiate(playerConfig.characterPrefab, "PLAYER", x, y);
-        // ... (inventory logic)
+        if (entity == null) return null;
+        
+        InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
+        if (inv == null) {
+            inv = new InventoryComponent();
+            entityManager.addComponent(entity, inv);
+        }
+        
+        PlayerComponent pc = entityManager.getComponent(entity, PlayerComponent.class);
+        System.err.println("[DEBUG] [EntityFactory] PlayerComponent przed dodaniem: " + (pc != null ? "ISTNIEJE" : "NULL"));
+        if (pc == null) {
+            pc = new PlayerComponent();
+            entityManager.addComponent(entity, pc);
+            System.err.println("[DEBUG] [EntityFactory] Dodano nowy PlayerComponent.");
+        } else {
+            System.err.println("[DEBUG] [EntityFactory] PlayerComponent już istniał.");
+        }
+        
+        pc.invincible = playerConfig.invincible;
+        pc.infiniteAmmo = playerConfig.infiniteAmmo;
+        
+        entityManager.addComponent(entity, new NameComponent(playerConfig.nickname));
+        
+        if (equipment != null) {
+            // ... (inventory logic)
+        }
         return entity;
     }
 

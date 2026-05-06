@@ -8,6 +8,7 @@ public abstract class GameSystem {
 
     public GameSystem(EntityManager entityManager) {
         this.entityManager = entityManager;
+        System.out.println("[DEBUG] [" + this.getClass().getSimpleName() + "] EntityManager hash: " + System.identityHashCode(entityManager));
     }
 
     /**

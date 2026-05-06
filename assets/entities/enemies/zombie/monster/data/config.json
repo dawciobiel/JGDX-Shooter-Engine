@@ -1,5 +1,5 @@
 {
-  "parent": "enemies/base_enemy",
+  "parent": "base_enemy",
   "components": {
     "Health": { "hp": 150, "maxHp": 150 },
     "Velocity": { "baseSpeed": 50 },

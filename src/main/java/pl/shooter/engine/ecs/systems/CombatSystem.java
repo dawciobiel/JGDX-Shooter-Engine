@@ -75,23 +75,22 @@ private void handleShoot(ShootEvent event) {
     WeaponComponent weapon = entityManager.getComponent(shooter, WeaponComponent.class);
     InventoryComponent inv = entityManager.getComponent(shooter, InventoryComponent.class);
 
-    // Dynamically resolve or refresh ammo pairing
-    if (inv != null && weapon.allowedAmmoCategories != null && !weapon.allowedAmmoCategories.isEmpty()) {
-        if (weapon.activeAmmo == null) {
-            weapon.activeAmmo = inv.getActiveAmmo(weapon.allowedAmmoCategories.get(0), prefabService, mapper);
+    AmmoComponent ammo = null;
+    if (inv != null && weapon.allowedAmmoCategories != null) {
+        for (String category : weapon.allowedAmmoCategories) {
+            ammo = inv.getActiveAmmo(category, prefabService, mapper);
+            if (ammo != null) break;
         }
     }
+    weapon.activeAmmo = ammo;
 
     System.out.println("[DEBUG] [CombatSystem] Broń: " + (weapon != null ? weapon.id : "NULL") + 
                        ", activeAmmo: " + (weapon != null && weapon.activeAmmo != null ? weapon.activeAmmo.id : "NULL"));
 
     if (weapon == null || weapon.isReloading) return;
-        TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
-
-        if (weapon == null || shooterTransform == null || weapon.isReloading) return;
-        if (totalTime - weapon.lastShotTime < weapon.fireRate) return;
-        if (totalTime - weapon.lastShotTime < weapon.fireRate) return;
-
+    TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
+    if (shooterTransform == null) return;
+    if (totalTime - weapon.lastShotTime < weapon.fireRate) return;
         boolean infinite = isInfiniteAmmo(shooter);
 
         // Check ammo
@@ -116,9 +115,8 @@ private void handleShoot(ShootEvent event) {
         }
 
         // Spawn Projectiles based on current AmmoComponent
-        if (weapon.activeAmmo != null) {
-            System.out.println("[CombatSystem] Attempting to spawn projectile: " + weapon.activeAmmo.projectilePrefabPath);
-            AmmoComponent ammo = weapon.activeAmmo;
+        if (ammo != null) {
+            System.out.println("[CombatSystem] Attempting to spawn projectile: " + ammo.projectilePrefabPath);
             for (int i = 0; i < ammo.projectilesPerUnit; i++) {
                 float finalAngle = baseAngle;
                 float currentSpread = weapon.spread * ammo.spreadMultiplier;

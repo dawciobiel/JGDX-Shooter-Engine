@@ -10,12 +10,13 @@ import com.badlogic.gdx.graphics.glutils.ShaderProgram;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.ExtendViewport;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import pl.shooter.engine.ai.pathfinding.Node;
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.config.models.EngineConfig;
 import pl.shooter.engine.config.models.GameplayConfig;
+import pl.shooter.engine.config.models.RenderingConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
@@ -40,6 +41,7 @@ public class RenderSystem extends GameSystem {
     private final AssetService assetService;
     private EngineConfig config;
     private GameplayConfig gameplayConfig;
+    private RenderingConfig renderingConfig;
     private final BitmapFont nameFont;
 
     private GameMap currentMap;
@@ -55,13 +57,14 @@ public class RenderSystem extends GameSystem {
     private TextureRegion[][] cachedTiles;
     private String lastTilesetPath;
 
-    public RenderSystem(EntityManager entityManager, AssetService assetService, SpriteBatch batch, ShapeRenderer shapeRenderer) {
+    public RenderSystem(EntityManager entityManager, AssetService assetService, SpriteBatch batch, ShapeRenderer shapeRenderer, RenderingConfig renderingConfig) {
         super(entityManager);
         this.assetService = assetService;
         this.spriteBatch = batch;
         this.shapeRenderer = shapeRenderer;
+        this.renderingConfig = renderingConfig;
         this.camera = new OrthographicCamera();
-        this.viewport = new ExtendViewport(800, 600, camera);
+        this.viewport = new FitViewport(renderingConfig.width, renderingConfig.height, camera);
         this.nameFont = new BitmapFont();
         this.nameFont.getData().setScale(0.8f);
     }
@@ -98,12 +101,11 @@ public class RenderSystem extends GameSystem {
     public void setLightSystem(LightSystem lightSystem) { this.lightSystem = lightSystem; }
     public void setShowDebugPaths(boolean show) { this.showDebugPaths = show; }
     public void setShowDebugHitboxes(boolean show) { this.showDebugHitboxes = show; }
+@Override
+public void update(float deltaTime) {
+    updateCamera();
 
-    @Override
-    public void update(float deltaTime) {
-        updateCamera();
-
-        List<Entity> texturedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, TextureComponent.class);
+    List<Entity> texturedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, TextureComponent.class);    // ... rest of method
         List<Entity> animatedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, AnimationComponent.class);
         List<Entity> primitiveEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, ObjectRendererComponent.class);
         List<Entity> hybridEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, CharacterRendererComponent.class);
@@ -405,6 +407,10 @@ public class RenderSystem extends GameSystem {
     }
 
     public OrthographicCamera getCamera() { return camera; }
+
+    public EntityManager getEntityManager() {
+        return entityManager;
+    }
 
     @Override
     public void dispose() {

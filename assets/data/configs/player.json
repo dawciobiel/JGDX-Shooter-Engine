@@ -1,6 +1,6 @@
 {
   "nickname": "gracz",
-  "characterPrefab": "characters/template/procedural",
+  "characterPrefab": "template/procedural",
   "initialScore": 0,
   "invincible": false,
   "infiniteAmmo": false
