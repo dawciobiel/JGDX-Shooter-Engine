@@ -4,7 +4,7 @@
       "name": "Temmplate Sprite"
     },
     "Health": {
-      "canBeDestroyed": false,
+      "canBeDestroyed": true,
       "hp": 150,
       "maxHp": 150
     },
@@ -14,24 +14,33 @@
     "Collider": {
       "radius": 18
     },
+    "CharacterRenderer": {
+      "type": "SPRITE"
+    },
     "Texture": {
-      "assetPath": "characters/soldier/survivor/textures/",
+      "assetPath": "sprites/idle.png",
       "width": 64,
       "height": 64
     },
     "Animation": {
       "config": {
-        "idle": {
-          "path": "idle.png",
+        "IDLE": {
+          "path": "sprites/idle.png",
           "type": "SHEET",
           "rows": 1,
           "cols": 1
         },
-        "walk": {
-          "path": "walk.png",
+        "WALK": {
+          "path": "sprites/walk.png",
           "type": "SHEET",
           "rows": 1,
-          "cols": 4
+          "cols": 1
+        },
+        "DIE": {
+          "path": "sprites/death.png",
+          "type": "SHEET",
+          "rows": 1,
+          "cols": 1
         }
       }
     },

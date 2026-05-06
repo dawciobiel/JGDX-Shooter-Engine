@@ -105,13 +105,13 @@ public class RenderSystem extends GameSystem {
 public void update(float deltaTime) {
     updateCamera();
 
-    List<Entity> texturedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, TextureComponent.class);    // ... rest of method
-        List<Entity> animatedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, AnimationComponent.class);
-        List<Entity> primitiveEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, ObjectRendererComponent.class);
-        List<Entity> hybridEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, CharacterRendererComponent.class);
-        List<Entity> healthEntities = entityManager.getEntitiesWithComponents(HealthComponent.class, TransformComponent.class);
-        List<Entity> namedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, NameComponent.class);
+    List<Entity> animatedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, AnimationComponent.class);
+    for (Entity e : animatedEntities) {
+        AnimationComponent anim = entityManager.getComponent(e, AnimationComponent.class);
+        System.err.println("[DEBUG] [RenderSystem] Encja " + e.getId() + " ma animacji: " + (anim.animations != null ? anim.animations.size() : "NULL"));
+    }
 
+    List<Entity> texturedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, TextureComponent.class);
         if (sceneFbo != null) {
             sceneFbo.begin();
             ScreenUtils.clear(0.05f, 0.05f, 0.05f, 1);
