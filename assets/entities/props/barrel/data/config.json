@@ -6,7 +6,8 @@
     "Collider": { "radius": 12 },
     "Obstacle": {},
     "Pushable": { "mass": 2.0, "friction": 8.0, "playerOnly": true },
-    "Health": { "hp": 50, "maxHp": 50, "isDead": false, "hasBlood": false },
+    "Health": { "hp": 50, "maxHp": 50, "isDead": false, "hasBlood": false, "canBeDestroyed": true },
+      "canBeDestroyed": false,
     "Destructible": {},
     "Name": { "name": "Wooden Barrel" }
   }

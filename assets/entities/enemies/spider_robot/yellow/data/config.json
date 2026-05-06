@@ -5,6 +5,7 @@
       "name": "Chrono Robot"
     },
     "Health": {
+      "canBeDestroyed": false,
       "hp": 250,
       "maxHp": 250
     },

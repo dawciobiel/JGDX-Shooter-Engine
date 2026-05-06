@@ -2,7 +2,8 @@
   "components": {
     "Transform": {},
     "Velocity": { "baseSpeed": 100 },
-    "Health": { "hp": 100, "maxHp": 100 },
+    "Health": { "hp": 100, "maxHp": 100, "canBeDestroyed": true },
+      "canBeDestroyed": false,
     "Collider": { "radius": 16 },
     "AI": { "behavior": "CHASE", "detectRange": 400 },
     "Steering": { "maxLinearSpeed": 100, "maxLinearAcceleration": 500 }

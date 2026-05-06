@@ -5,6 +5,7 @@
       "name": "Elite Soldier"
     },
     "Health": {
+      "canBeDestroyed": false,
       "hp": 100,
       "maxHp": 100
     },

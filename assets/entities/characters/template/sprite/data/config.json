@@ -4,6 +4,7 @@
       "name": "Temmplate Sprite"
     },
     "Health": {
+      "canBeDestroyed": false,
       "hp": 150,
       "maxHp": 150
     },

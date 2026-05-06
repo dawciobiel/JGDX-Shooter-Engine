@@ -16,6 +16,7 @@ HealthComponent implements Component {
     @JsonIgnore
     public boolean isDead = false;
     public boolean isIndestructible = false;
+    public boolean canBeDestroyed = false;
     @JsonIgnore
     public float deathTimer = 0f;
     public float corpseDuration = 3.0f;

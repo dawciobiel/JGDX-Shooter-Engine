@@ -4,6 +4,7 @@
       "name": "Template Procedural"
     },
     "Health": {
+      "canBeDestroyed": false,
       "hp": 150,
       "maxHp": 150
     },

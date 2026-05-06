@@ -5,6 +5,7 @@
       "name": "Fast Zombie"
     },
     "Health": {
+      "canBeDestroyed": false,
       "hp": 30,
       "maxHp": 30
     },

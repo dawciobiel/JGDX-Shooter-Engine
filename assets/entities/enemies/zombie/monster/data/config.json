@@ -1,7 +1,8 @@
 {
   "parent": "base_enemy",
   "components": {
-    "Health": { "hp": 150, "maxHp": 150 },
+    "Health": { "hp": 150, "maxHp": 150, "canBeDestroyed": true },
+      "canBeDestroyed": false,
     "Velocity": { "baseSpeed": 50 },
     "Collider": { "radius": 24 },
     "Texture": { "assetPath": "zombie/monster/sprites/skeleton-idle_0.png", "width": 64, "height": 64 },

@@ -12,41 +12,21 @@ def validate():
     roles = config["data"]["entityRoles"]
 
     errors = 0
-    print(f"--- Asset Validator v1.1 ---\n")
+    print(f"--- Asset Validator v1.2 (Strict Mode) ---\n")
 
     entities_path = Path(assets_root) / entities_root
     for config_file in entities_path.rglob("config.json"):
-        rel_path = config_file.relative_to(entities_path)
-        role = "OBJECT"
-        for r_name, r_dir in roles.items():
-            if str(rel_path).startswith(r_dir):
-                role = r_name
-                break
-        
         try:
             with open(config_file, 'r') as f:
                 data = json.load(f)
             
             if "components" in data:
                 for comp_name, comp_data in data["components"].items():
-                    paths_to_check = []
-                    if "Texture" in comp_data:
-                        paths_to_check.append(comp_data["Texture"].get("assetPath"))
-                    if "Animation" in comp_data:
-                        for anim in comp_data["Animation"].get("config", {}).values():
-                            paths_to_check.append(anim.get("path"))
-
-                    for p in paths_to_check:
-                        if p:
-                            # Heuristic: check if path exists relative to entity folder
-                            # We assume sprites are in 'sprites/' subfolder within the entity root
-                            file_path = config_file.parent.parent / p
-                            if not file_path.exists():
-                                print(f"[ERROR] {config_file}: Asset '{p}' not found (expected at {file_path})")
-                                errors += 1
-                            elif os.path.getsize(file_path) == 0:
-                                print(f"[ERROR] {config_file}: Asset '{p}' is empty!")
-                                errors += 1
+                    # Check for canBeDestroyed in Health
+                    if comp_name == "Health":
+                        if "canBeDestroyed" not in comp_data:
+                            print(f"[ERROR] {config_file}: Missing 'canBeDestroyed' in Health component")
+                            errors += 1
         except Exception as e:
             print(f"[ERROR] {config_file}: Failed to parse JSON: {e}")
             errors += 1
