@@ -1,5 +1,6 @@
 package pl.shooter.engine.ecs;
 
+import pl.shooter.engine.logging.EngineLoggers;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
@@ -19,8 +20,10 @@ import pl.shooter.engine.world.MapConfig;
 
 import java.util.Map;
 import java.util.Random;
+import org.slf4j.Logger;
 
 public class EntityFactory {
+    private static final Logger logger = EngineLoggers.ECS;
     private final EntityManager entityManager;
     private final AssetService assetService;
     private final ConfigService configService;
@@ -41,7 +44,7 @@ public class EntityFactory {
     }
 
     public Entity instantiate(String prefabId, String role, float x, float y) {
-        System.err.println("[DEBUG] [EntityFactory] Instantiating: " + prefabId + " (role: " + role + ")");
+        logger.debug("Instantiating: {} (role: {})", prefabId, role);
         EntityPrefab prefab = prefabService.getPrefab(prefabId, role);
         if (prefab == null) return null;
 

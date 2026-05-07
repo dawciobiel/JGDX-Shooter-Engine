@@ -26,7 +26,11 @@ import java.util.List;
  * Handles the logic of combat, weapon firing, reloading, and projectile spawning.
  * Updated to use new Prefab-based architecture and Ammo Categories.
  */
+import org.slf4j.Logger;
+import pl.shooter.engine.logging.EngineLoggers;
+
 public class CombatSystem extends GameSystem {
+    private static final Logger logger = EngineLoggers.COMBAT;
     private final EventBus eventBus;
     private final EntityFactory entityFactory;
     private final ConfigService configService;
@@ -77,25 +81,25 @@ private void handleShoot(ShootEvent event) {
 
     AmmoComponent ammo = null;
     if (inv != null && weapon != null && weapon.allowedAmmoCategories != null) {
-        System.err.println("[DEBUG] [CombatSystem] Szukam amunicji dla kategorii: " + weapon.allowedAmmoCategories);
+        logger.debug("Szukam amunicji dla kategorii: {}", weapon.allowedAmmoCategories);
         for (String category : weapon.allowedAmmoCategories) {
             ammo = inv.getAmmoByCategory(category, prefabService, mapper);
             if (ammo != null) {
-                System.err.println("[DEBUG] [CombatSystem] Znaleziono amunicję: " + ammo.id + " dla kategorii: " + category);
+                logger.debug("Znaleziono amunicję: {} dla kategorii: {}", ammo.id, category);
                 break;
             } else {
-                System.err.println("[DEBUG] [CombatSystem] Nie znaleziono amunicji w inv dla kategorii: " + category);
+                logger.debug("Nie znaleziono amunicji w inv dla kategorii: {}", category);
             }
         }
     } else {
-        System.err.println("[DEBUG] [CombatSystem] Inv lub Weapon są NULL lub brak kategorii!");
+        logger.warn("Inv lub Weapon są NULL lub brak kategorii!");
     }
 
     weapon.activeAmmo = ammo;
 
-    System.err.println("[DEBUG] [CombatSystem] Broń: " + (weapon != null ? weapon.id : "NULL") + 
-                       ", ostatecznie activeAmmo: " + (weapon != null && weapon.activeAmmo != null ? weapon.activeAmmo.id : "NULL"));
-
+    logger.debug("Broń: {}, ostatecznie activeAmmo: {}", 
+                       (weapon != null ? weapon.id : "NULL"), 
+                       (weapon != null && weapon.activeAmmo != null ? weapon.activeAmmo.id : "NULL"));
     if (weapon == null || weapon.isReloading) return;
     TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
     if (shooterTransform == null) return;
