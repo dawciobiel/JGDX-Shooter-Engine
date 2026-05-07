@@ -112,6 +112,11 @@ public void update(float deltaTime) {
     }
 
     List<Entity> texturedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, TextureComponent.class);
+    List<Entity> primitiveEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, ObjectRendererComponent.class);
+    List<Entity> hybridEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, CharacterRendererComponent.class);
+    List<Entity> healthEntities = entityManager.getEntitiesWithComponents(HealthComponent.class, TransformComponent.class);
+    List<Entity> namedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, NameComponent.class);
+
         if (sceneFbo != null) {
             sceneFbo.begin();
             ScreenUtils.clear(0.05f, 0.05f, 0.05f, 1);
