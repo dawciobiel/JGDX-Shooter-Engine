@@ -35,6 +35,7 @@ public class PrefabService {
         registerComponent("ObjectRenderer", ObjectRendererComponent.class);
         registerComponent("Texture", TextureComponent.class);
         registerComponent("Animation", AnimationComponent.class);
+        registerComponent("Renderer", RendererComponent.class);
         registerComponent("AI", AIComponent.class);
         registerComponent("Collider", ColliderComponent.class);
         registerComponent("Weapon", WeaponComponent.class);

@@ -42,37 +42,22 @@ public class EntityFactory {
     public Entity instantiate(EntityRole role, String prefabPath, float x, float y) {
         logger.debug("Instantiating: {} (role: {})", prefabPath, role);
         
-        ConfigNode node = configService.getConfigLoader().load(prefabPath);
-        if (node == null) {
+        // Build the entity using the registry (calls PrefabEntityBuilder)
+        Entity entity = configService.get(prefabPath);
+        if (entity == null) {
             logger.error("Failed to build entity from prefab path: {}", prefabPath);
             return null;
         }
 
-        Entity entity = entityManager.createEntity();
-        
-        ConfigNode components = node.getNode("components");
-        for (String key : components.asMap().keySet()) {
-            Class<? extends Component> compClass = prefabService.getComponentClass(key);
-            if (compClass != null) {
-                try {
-                    entityManager.addComponent(entity, mapper.treeToValue(mapper.valueToTree(components.getNode(key).asMap()), compClass));
-                } catch (Exception e) { logger.error("Error adding component: {}", key, e); }
-            }
-        }
-        
         TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
-        if (t == null) entityManager.addComponent(entity, new TransformComponent(x, y));
-        else { t.x = x; t.y = y; }
-        
-        postProcessEntity(entity, prefabPath, role.name());
-        return entity;
-    }
-
-    private void postProcessEntity(Entity entity, String prefabId, String role) {
-        RendererComponent rc = entityManager.getComponent(entity, RendererComponent.class);
-        if (rc != null && rc.renderer == null) {
-            rc.renderer = CharacterRendererFactory.create(rc);
+        if (t == null) {
+            entityManager.addComponent(entity, new TransformComponent(x, y));
+        } else {
+            t.x = x;
+            t.y = y;
         }
+        
+        return entity;
     }
 
     public Entity createPlayer(float x, float y, String configPath, MapConfig.LevelSettings.StartingEquipment equipment) {
@@ -107,17 +92,16 @@ public class EntityFactory {
 
             if (equipment.weapons != null) {
                 for (String weaponPath : equipment.weapons) {
-                    ConfigNode weaponNode = configService.getConfigLoader().load(weaponPath);
-                    if (weaponNode != null && weaponNode.has("components")) {
-                        JsonNode weaponComp = mapper.valueToTree(weaponNode.getNode("components").asMap().get("Weapon"));
-                        try {
-                            WeaponComponent wc = mapper.treeToValue(weaponComp, WeaponComponent.class);
+                    Entity weaponEntity = configService.get(weaponPath);
+                    if (weaponEntity != null) {
+                        WeaponComponent wc = entityManager.getComponent(weaponEntity, WeaponComponent.class);
+                        if (wc != null) {
                             wc.magazineAmmo = wc.magazineSize;
                             inv.addWeapon(wc, prefabService, mapper);
                             entityManager.addComponent(entity, wc);
-                        } catch (Exception e) {
-                            logger.error("Error adding weapon: {}", e.getMessage(), e);
                         }
+                        // Weapon entity is just used as a template, it shouldn't exist in the world
+                        entityManager.removeEntity(weaponEntity);
                     }
                 }
             }

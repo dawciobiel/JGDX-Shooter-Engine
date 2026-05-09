@@ -1,5 +1,5 @@
 {
-  "type": "PLAYER",
+  "type": "CHARACTER",
   "components": {
     "Name": {
       "name": "Template Player"
