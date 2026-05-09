@@ -1,10 +1,20 @@
 {
+  "type": "ENEMY",
   "components": {
     "Transform": {},
     "Velocity": { "baseSpeed": 100 },
     "Health": { "hp": 100, "maxHp": 100, "canBeDestroyed": true },
-      "canBeDestroyed": false,
     "Collider": { "radius": 16 },
+    "Renderer": {
+      "mode": "PROCEDURAL",
+      "properties": {
+        "primaryColor": "#FF5722",
+        "accentColor": "#BF360C",
+        "radius": 16,
+        "isCircle": true,
+        "useWeaponGraphic": true
+      }
+    },
     "AI": { "behavior": "CHASE", "detectRange": 400 },
     "Steering": { "maxLinearSpeed": 100, "maxLinearAcceleration": 500 }
   }

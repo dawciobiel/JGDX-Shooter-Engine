@@ -2,8 +2,8 @@ package pl.shooter.engine.world;
 
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.config.ConfigService;
-import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.ecs.EntityFactory;
+import pl.shooter.engine.ecs.EntityRole;
 
 /**
  * Modern map service (V2).
@@ -72,13 +72,13 @@ public class MapServiceV2 {
 
     public void spawnEntities(MapConfig config) {
         if (config.entities == null) return;
-        PlayerConfig playerConfig = configService.loadAssetConfig("assets/data/configs/player.json", PlayerConfig.class);
 
         for (MapConfig.EntityEntry entry : config.entities) {
-            if ("PLAYER".equalsIgnoreCase(entry.role)) {
-                entityFactory.createPlayer(entry.x, entry.y, playerConfig, config.settings.startingEquipment);
+            EntityRole role = EntityRole.valueOf(entry.role != null ? entry.role.toUpperCase() : "OBJECT");
+            if (role == EntityRole.PLAYER) {
+                entityFactory.createPlayer(entry.x, entry.y, "assets/data/configs/session.toml", config.settings.startingEquipment);
             } else if (entry.prefabPath != null) {
-                entityFactory.instantiate(entry.prefabPath, entry.role != null ? entry.role.toUpperCase() : "OBJECT", entry.x, entry.y);
+                entityFactory.instantiate(role, entry.prefabPath, entry.x, entry.y);
             }
         }
     }

@@ -1,12 +1,11 @@
 package pl.shooter.engine.world;
 
-import com.badlogic.gdx.Gdx;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.PrefabService;
-import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.ecs.EntityFactory;
+import pl.shooter.engine.ecs.EntityRole;
 
 import java.util.List;
 
@@ -47,9 +46,6 @@ public class MapServiceV1 {
                 aggregate.entities = wrapper.entities;
             }
 
-            // Preload player assets
-            preloadPlayerAssets();
-
             // Textures
             if (aggregate.tileLayer != null && aggregate.tileLayer.tilesetPath != null) {
                 assetService.loadTexture(aggregate.tileLayer.tilesetPath);
@@ -62,21 +58,15 @@ public class MapServiceV1 {
         }
     }
 
-    private void preloadPlayerAssets() {
-        PlayerConfig pc = configService.loadAssetConfig("assets/data/configs/player.json", PlayerConfig.class);
-        if (pc != null && pc.characterPrefab != null) {
-            prefabService.getPrefab(pc.characterPrefab, "PLAYER");
-        }
-    }
-
     public void spawnEntities(MapConfig config) {
         if (config.entities == null) return;
-        PlayerConfig playerConfig = configService.loadAssetConfig("assets/data/configs/player.json", PlayerConfig.class);
         
         for (MapConfig.EntityEntry entry : config.entities) {
-            switch (entry.role.toUpperCase()) {
-                case "PLAYER" -> entityFactory.createPlayer(entry.x, entry.y, playerConfig, config.settings.startingEquipment);
-                case "ENEMY", "NEUTRAL", "OBJECT" -> entityFactory.instantiate(entry.prefabPath, entry.role.toUpperCase(), entry.x, entry.y);
+            EntityRole role = EntityRole.valueOf(entry.role.toUpperCase());
+            if (role == EntityRole.PLAYER) {
+                entityFactory.createPlayer(entry.x, entry.y, "assets/data/configs/session.toml", config.settings.startingEquipment);
+            } else {
+                entityFactory.instantiate(role, entry.prefabPath, entry.x, entry.y);
             }
         }
     }

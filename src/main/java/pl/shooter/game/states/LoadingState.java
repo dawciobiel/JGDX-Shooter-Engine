@@ -122,6 +122,11 @@ public class LoadingState extends GameState {
         this.assetService = new AssetService(engineConfig);
         this.audioService = new AudioService();
         this.prefabService = new PrefabService(configService);
+        
+        // Connect services and register builders
+        this.configService.setAssetService(assetService);
+        this.configService.registerBuilders(engine, engine.getEntityManager(), prefabService);
+        
         this.entityFactory = new EntityFactory(engine.getEntityManager(), assetService, configService, prefabService);
         this.mapService = new MapService(entityFactory, assetService, configService, prefabService);
         
@@ -129,7 +134,7 @@ public class LoadingState extends GameState {
         assetService.setCurrentMap(mapPath, fullMapFolder);
         this.mapData = mapService.loadMap(mapPath);
         
-        // Use RenderingConfig for UI cursor - simplified call
+        // Use RenderingConfig for UI cursor
         if (renderingConfig.ui.useCustomCursor && renderingConfig.ui.cursorImagePath != null) {
             String resolved = assetService.resolveUIAsset(renderingConfig.ui.cursorImagePath);
             if (resolved != null) assetService.loadTexture(resolved);
@@ -158,8 +163,12 @@ public class LoadingState extends GameState {
 
         // If no errors and loading finished, proceed
         if (assetsLoaded && minLoadTimer >= MIN_LOAD_TIME && errors.isEmpty()) {
-            gsm.setState(new PlayState(gsm, mapPath, engine, assetService, audioService, configService, prefabService, entityFactory, mapService, mapData, 
-                    engineConfig, renderingConfig, gameplayConfig, defaultInputConfig, userInputConfig));
+            pl.shooter.engine.context.GameContext context = new pl.shooter.engine.context.GameContext(
+                engine, engine.getEntityManager(), assetService, audioService, configService, 
+                prefabService, entityFactory, mapService, engine.getEventBus(), 
+                engineConfig, renderingConfig, gameplayConfig, userInputConfig, defaultInputConfig
+            );
+            gsm.setState(new PlayState(gsm, mapPath, context, mapData));
         }
         
         stage.act(deltaTime);

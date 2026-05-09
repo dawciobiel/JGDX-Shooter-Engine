@@ -26,10 +26,11 @@ public class EngineConfig {
     }
 
     public static class DebugConfig {
-        public boolean showHitboxes = false;
+        public boolean showHitboxes = true;
         public boolean showFps = true;
-        public boolean showPaths = false;
+        public boolean showPaths = true;
         public boolean showProfiler = false;
+        public String startMap = null;
         public boolean invinciblePlayer = false;
         public boolean infiniteAmmo = false;
     }

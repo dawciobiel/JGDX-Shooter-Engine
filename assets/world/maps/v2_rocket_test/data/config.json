@@ -14,14 +14,14 @@
     "shadowsEnabled": false
   },
   "audio": {
-    "backgroundMusic": "global/audio/music/fato_shadow_-_military.mp3",
+    "backgroundMusic": null,
     "ambientSounds": []
   },
   "gameplay": {
     "maxPlayers": 1,
     "startingEquipment": {
       "weapons": [
-        "weapons/pistol"
+        "entities/weapons/pistol/data/config.json"
       ],
       "ammo": {
         "9mm_regular": 100

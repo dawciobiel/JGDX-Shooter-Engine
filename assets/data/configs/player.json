@@ -1,7 +1,0 @@
-{
-  "nickname": "gracz",
-  "characterPrefab": "template/sprite",
-  "initialScore": 0,
-  "invincible": false,
-  "infiniteAmmo": false
-}

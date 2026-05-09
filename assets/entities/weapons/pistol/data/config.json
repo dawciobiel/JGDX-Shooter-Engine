@@ -1,4 +1,5 @@
 {
+  "type": "WEAPON",
   "components": {
     "Weapon": {
       "id": "pistol_m9",
@@ -13,9 +14,19 @@
       "recoil": 0.5,
       "iconPath": "ui/icons/weapon_pistol.png",
       "muzzleFlashParticle": "particles/muzzle_flash_small",
-      "shootSound": "sfx/shoot.wav",
-      "reloadSound": "sfx/reload.wav",
-      "emptySound": "sfx/empty.wav"
+      "shootSound": "audio/sfx/global/shoot.wav",
+      "reloadSound": "audio/sfx/global/reload.wav",
+      "emptySound": "audio/sfx/global/empty.wav"
+    },
+    "Renderer": {
+      "mode": "PROCEDURAL",
+      "properties": {
+        "primaryColor": "#757575",
+        "accentColor": "#BDBDBD",
+        "radius": 8,
+        "isCircle": true,
+        "useWeaponGraphic": true
+      }
     }
   }
 }

@@ -27,21 +27,15 @@ import pl.shooter.engine.world.TiledGameMap;
 
 import java.util.List;
 
+import pl.shooter.engine.context.GameContext;
+// ... (existing imports)
+
 /**
  * Main gameplay state.
  */
 public class PlayState extends GameState {
-    private final Engine engine;
-    private final AssetService assetService;
-    private final AudioService audioService;
-    private final ConfigService configService;
-    private final PrefabService prefabService;
-    private final EntityFactory entityFactory;
-    private final MapService mapService;
+    private final GameContext context;
     private final MapData mapData;
-    private final EngineConfig engineConfig;
-    private final RenderingConfig renderingConfig;
-    private final GameplayConfig gameplayConfig;
     private final InputMapper inputMapper;
     private final SpriteBatch spriteBatch;
     private final ShapeRenderer shapeRenderer;
@@ -49,97 +43,86 @@ public class PlayState extends GameState {
     private final String mapPath;
     private boolean isGameOver = false;
 
-    public PlayState(GameStateManager gsm, String mapPath, Engine engine, AssetService assetService, 
-                     AudioService audioService, ConfigService configService, PrefabService prefabService,
-                     EntityFactory entityFactory, MapService mapService, MapData mapData,
-                     EngineConfig engineConfig, RenderingConfig renderingConfig, GameplayConfig gameplayConfig,
-                     InputConfig defaultInput, InputConfig userOverrides) {
+    public PlayState(GameStateManager gsm, String mapPath, GameContext context, MapData mapData) {
         super(gsm);
         this.mapPath = mapPath;
-        this.engine = engine;
-        this.assetService = assetService;
-        this.audioService = audioService;
-        this.configService = configService;
-        this.prefabService = prefabService;
-        this.entityFactory = entityFactory;
-        this.mapService = mapService;
+        this.context = context;
         this.mapData = mapData;
-        this.engineConfig = engineConfig;
-        this.renderingConfig = renderingConfig;
-        this.gameplayConfig = gameplayConfig;
-        this.inputMapper = new InputMapper(defaultInput, userOverrides);
+        
+        this.inputMapper = new InputMapper(context.defaultInputConfig, context.userInputConfig);
         this.spriteBatch = new SpriteBatch();
         this.shapeRenderer = new ShapeRenderer();
-        this.uiViewport = new FitViewport(renderingConfig.width, renderingConfig.height);
+        this.uiViewport = new FitViewport(context.renderingConfig.width, context.renderingConfig.height);
+        
         initializeSystems();
     }
 
     private void initializeSystems() {
-        System.err.println("[DEBUG] [PlayState] EntityManager hash: " + System.identityHashCode(engine.getEntityManager()));
-        System.err.println("[DEBUG] [PlayState] EntityFactory EM hash: " + System.identityHashCode(entityFactory.getEntityManager()));
+        System.err.println("[DEBUG] [PlayState] EntityManager hash: " + System.identityHashCode(context.entityManager));
+        System.err.println("[DEBUG] [PlayState] EntityFactory EM hash: " + System.identityHashCode(context.entityFactory.getEntityManager()));
 
         TiledGameMap map = new TiledGameMap(mapData.tiledMap);
-        RenderSystem renderSystem = new RenderSystem(engine.getEntityManager(), assetService, spriteBatch, shapeRenderer, renderingConfig);
+        RenderSystem renderSystem = new RenderSystem(context.entityManager, context.assetService, spriteBatch, shapeRenderer, context.renderingConfig);
         
         System.err.println("[DEBUG] [PlayState] RenderSystem EM hash: " + System.identityHashCode(renderSystem.getEntityManager()));
         
-        renderSystem.init(engineConfig, gameplayConfig);
+        renderSystem.init(context.engineConfig, context.gameplayConfig);
         renderSystem.setMap(map);
-        renderSystem.setShowDebugPaths(engineConfig.debug.showPaths);
-        renderSystem.setShowDebugHitboxes(engineConfig.debug.showHitboxes);
+        renderSystem.setShowDebugPaths(context.engineConfig.debug.showPaths);
+        renderSystem.setShowDebugHitboxes(context.engineConfig.debug.showHitboxes);
 
-        LightSystem lightSystem = new LightSystem(engine.getEntityManager(), spriteBatch);
+        LightSystem lightSystem = new LightSystem(context.entityManager, spriteBatch);
         lightSystem.setAmbientColor(
-            renderingConfig.ambientColor.r, 
-            renderingConfig.ambientColor.g, 
-            renderingConfig.ambientColor.b, 
-            renderingConfig.ambientColor.a,
-            renderingConfig.ambientColor.brightness
+            context.renderingConfig.ambientColor.r, 
+            context.renderingConfig.ambientColor.g, 
+            context.renderingConfig.ambientColor.b, 
+            context.renderingConfig.ambientColor.a,
+            context.renderingConfig.ambientColor.brightness
         );
         renderSystem.setLightSystem(lightSystem);
 
-        UISystem uiSystem = new UISystem(engine.getEntityManager(), assetService, spriteBatch, shapeRenderer);
-        uiSystem.setRenderingConfig(renderingConfig);
-        uiSystem.init(engine, engineConfig);
+        UISystem uiSystem = new UISystem(context.entityManager, context.assetService, spriteBatch, shapeRenderer);
+        uiSystem.setRenderingConfig(context.renderingConfig);
+        uiSystem.init(context.engine, context.engineConfig);
 
-        AISystem aiSystem = new AISystem(engine.getEntityManager(), engine.getEventBus());
+        AISystem aiSystem = new AISystem(context.entityManager, context.eventBus);
         aiSystem.setMap(map);
 
-        engine.addSystem(new InputSystem(engine.getEntityManager(), engine.getEventBus(), renderSystem.getCamera(), inputMapper));
-        engine.addSystem(new PathfindingSystem(engine.getEntityManager(), map, engine.getEventBus())); 
-        engine.addSystem(aiSystem);
-        engine.addSystem(new SteeringSystem(engine.getEntityManager())); 
-        engine.addSystem(new CombatSystem(engine.getEntityManager(), engine.getEventBus(), entityFactory, configService, prefabService, map, renderingConfig));
-        engine.addSystem(new ProjectileSystem(engine.getEntityManager()));
-        engine.addSystem(new ParticleUpdateSystem(engine.getEntityManager()));
-        engine.addSystem(new PushingSystem(engine.getEntityManager(), map));
-        engine.addSystem(new InteractionSystem(engine.getEntityManager(), engine.getEventBus()));
-        engine.addSystem(new MapSystem(engine.getEntityManager(), map, engine.getEventBus()));
-        engine.addSystem(new LocalAvoidanceSystem(engine.getEntityManager(), map));
-        engine.addSystem(new MovementSystem(engine.getEntityManager(), map)); 
-        engine.addSystem(new TriggerSystem(engine.getEntityManager(), engine.getEventBus()));
-        engine.addSystem(new CollisionSystem(engine.getEntityManager(), engine.getEventBus(), entityFactory));
-        engine.addSystem(new DamageSystem(engine.getEntityManager(), entityFactory, gameplayConfig, configService));
-        engine.addSystem(new SoundSystem(engine.getEntityManager(), engine.getEventBus(), audioService, assetService));
-        engine.addSystem(new AmbientSoundSystem(engine.getEntityManager(), engine.getEventBus(), audioService, assetService));
-        engine.addSystem(new MultiKillSystem(engine.getEntityManager(), engine.getEventBus(), gameplayConfig));
-        engine.addSystem(new AnimationSystem(engine.getEntityManager()));
-        engine.addSystem(new WaveSystem(engine.getEntityManager(), entityFactory, map, gameplayConfig));
-        engine.addSystem(renderSystem);
-        engine.addSystem(uiSystem);
+        context.engine.addSystem(new InputSystem(context.entityManager, context.eventBus, renderSystem.getCamera(), inputMapper));
+        context.engine.addSystem(new PathfindingSystem(context.entityManager, map, context.eventBus)); 
+        context.engine.addSystem(aiSystem);
+        context.engine.addSystem(new SteeringSystem(context.entityManager)); 
+        context.engine.addSystem(new CombatSystem(context.entityManager, context.eventBus, context.entityFactory, context.configService, context.prefabService, map, context.renderingConfig));
+        context.engine.addSystem(new ProjectileSystem(context.entityManager));
+        context.engine.addSystem(new ParticleUpdateSystem(context.entityManager));
+        context.engine.addSystem(new PushingSystem(context.entityManager, map));
+        context.engine.addSystem(new InteractionSystem(context.entityManager, context.eventBus));
+        context.engine.addSystem(new MapSystem(context.entityManager, map, context.eventBus));
+        context.engine.addSystem(new LocalAvoidanceSystem(context.entityManager, map));
+        context.engine.addSystem(new MovementSystem(context.entityManager, map)); 
+        context.engine.addSystem(new TriggerSystem(context.entityManager, context.eventBus));
+        context.engine.addSystem(new CollisionSystem(context.entityManager, context.eventBus, context.entityFactory));
+        context.engine.addSystem(new DamageSystem(context.entityManager, context.entityFactory, context.gameplayConfig, context.configService));
+        context.engine.addSystem(new SoundSystem(context.entityManager, context.eventBus, context.audioService, context.assetService));
+        context.engine.addSystem(new AmbientSoundSystem(context.entityManager, context.eventBus, context.audioService, context.assetService));
+        context.engine.addSystem(new MultiKillSystem(context.entityManager, context.eventBus, context.gameplayConfig));
+        context.engine.addSystem(new AnimationSystem(context.entityManager));
+        context.engine.addSystem(new WaveSystem(context.entityManager, context.entityFactory, map, context.gameplayConfig));
+        context.engine.addSystem(renderSystem);
+        context.engine.addSystem(uiSystem);
 
-        mapService.spawnEntities(mapData);
+        context.mapService.spawnEntities(mapData);
         
         checkGameOver();
     }
 
     private void checkGameOver() {
-        List<Entity> players = engine.getEntityManager().getEntitiesWithComponents(PlayerComponent.class);
-        boolean dead = players.isEmpty() || (engine.getEntityManager().getComponent(players.getFirst(), HealthComponent.class).isDead);
+        List<Entity> players = context.entityManager.getEntitiesWithComponents(PlayerComponent.class);
+        boolean dead = players.isEmpty() || (context.entityManager.getComponent(players.getFirst(), HealthComponent.class).isDead);
         
         if (dead && !isGameOver) {
             isGameOver = true;
-            engine.getEventBus().publish(new MessageEvent("GAME OVER! Press R to restart", 9999f));
+            context.eventBus.publish(new MessageEvent("GAME OVER! Press R to restart", 9999f));
         }
     }
 
@@ -150,7 +133,7 @@ public class PlayState extends GameState {
             return;
         }
 
-        engine.update(deltaTime);
+        context.engine.update(deltaTime);
 
         if (isGameOver) {
             if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.RESTART)) {
@@ -169,15 +152,15 @@ public class PlayState extends GameState {
 
     @Override public void resize(int width, int height) {
         if (uiViewport != null) uiViewport.update(width, height, true);
-        if (engine != null) engine.resize(width, height);
+        if (context.engine != null) context.engine.resize(width, height);
     }
     @Override public void dispose() {
-        if (engine != null) engine.dispose();
-        if (assetService != null) assetService.dispose();
-        if (audioService != null) audioService.dispose();
+        if (context.engine != null) context.engine.dispose();
+        if (context.assetService != null) context.assetService.dispose();
+        if (context.audioService != null) context.audioService.dispose();
         if (spriteBatch != null) spriteBatch.dispose();
         if (shapeRenderer != null) shapeRenderer.dispose();
-        if (renderingConfig != null && renderingConfig.ui.useCustomCursor) {
+        if (context.renderingConfig != null && context.renderingConfig.ui.useCustomCursor) {
             Gdx.graphics.setSystemCursor(Cursor.SystemCursor.Arrow);
         }
     }

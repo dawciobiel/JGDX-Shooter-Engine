@@ -1,0 +1,6 @@
+nickname = "gracz"
+type = "PLAYER"
+characterPrefab = "entities/characters/template/procedural/data/config.json"
+initialScore = 0
+invincible = false
+infiniteAmmo = false

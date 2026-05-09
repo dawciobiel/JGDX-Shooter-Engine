@@ -1,4 +1,5 @@
 {
+  "type": "PROJECTILE",
   "components": {
     "Name": {
       "name": "9mm Bullet"
@@ -12,15 +13,20 @@
     "Collider": {
       "radius": 3
     },
-    "Texture": {
-      "assetPath": "sprites/bullet_yellow.png",
-      "width": 12,
-      "height": 24
+    "Renderer": {
+      "mode": "PROCEDURAL",
+      "properties": {
+        "primaryColor": "#FFFF00",
+        "accentColor": "#FFFFFF",
+        "radius": 3,
+        "isCircle": true,
+        "useWeaponGraphic": false
+      }
     },
     "Health": {
       "hp": 1,
       "maxHp": 1,
-      "canBeDestroyed": false
+      "canBeDestroyed": true
     }
   }
 }

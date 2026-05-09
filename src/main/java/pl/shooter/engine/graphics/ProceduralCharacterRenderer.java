@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.MathUtils;
 import pl.shooter.engine.ecs.components.AnimationComponent;
-import pl.shooter.engine.ecs.components.CharacterRendererComponent;
 
 /**
  * Renders characters using geometric shapes.
@@ -14,16 +13,22 @@ public class ProceduralCharacterRenderer implements CharacterRenderer {
     private final Color primaryColor;
     private final Color accentColor;
     private final float baseRadius;
+    private final boolean isCircle;
+    private final boolean useWeaponGraphic;
 
-    public ProceduralCharacterRenderer(CharacterRendererComponent config) {
+    public ProceduralCharacterRenderer(CharacterRendererFactory.ProceduralSettings config) {
         if (config != null) {
             this.primaryColor = Color.valueOf(config.primaryColor);
             this.accentColor = Color.valueOf(config.accentColor);
             this.baseRadius = config.radius;
+            this.isCircle = config.isCircle;
+            this.useWeaponGraphic = config.useWeaponGraphic;
         } else {
             this.primaryColor = Color.WHITE;
             this.accentColor = Color.RED;
             this.baseRadius = 16f;
+            this.isCircle = true;
+            this.useWeaponGraphic = true;
         }
     }
 
@@ -48,17 +53,23 @@ public class ProceduralCharacterRenderer implements CharacterRenderer {
 
         // Draw main body
         shapeRenderer.setColor(primaryColor.r, primaryColor.g, primaryColor.b, primaryColor.a * alpha);
-        shapeRenderer.circle(x, y, radius);
+        if (isCircle) {
+            shapeRenderer.circle(x, y, radius);
+        } else {
+            shapeRenderer.rect(x - radius, y - radius, radius * 2, radius * 2);
+        }
 
-        // Draw direction indicator (eyes/weapon)
-        shapeRenderer.setColor(accentColor.r, accentColor.g, accentColor.b, accentColor.a * alpha);
-        float dirX = MathUtils.cosDeg(rotation);
-        float dirY = MathUtils.sinDeg(rotation);
-        
-        // Small "head" or "front" indicator
-        shapeRenderer.circle(x + dirX * (radius * 0.7f), y + dirY * (radius * 0.7f), radius * 0.4f);
-        
-        // Weapon-like line
-        shapeRenderer.rectLine(x, y, x + dirX * radius * 1.5f, y + dirY * radius * 1.5f, 4f);
+        if (useWeaponGraphic) {
+            // Draw direction indicator (eyes/weapon)
+            shapeRenderer.setColor(accentColor.r, accentColor.g, accentColor.b, accentColor.a * alpha);
+            float dirX = MathUtils.cosDeg(rotation);
+            float dirY = MathUtils.sinDeg(rotation);
+            
+            // Small "head" or "front" indicator
+            shapeRenderer.circle(x + dirX * (radius * 0.7f), y + dirY * (radius * 0.7f), radius * 0.4f);
+            
+            // Weapon-like line
+            shapeRenderer.rectLine(x, y, x + dirX * radius * 1.5f, y + dirY * radius * 1.5f, 4f);
+        }
     }
 }

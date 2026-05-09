@@ -1,26 +1,22 @@
 package pl.shooter.engine.ecs;
 
-import pl.shooter.engine.logging.EngineLoggers;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.Animation;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.utils.Array;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.slf4j.Logger;
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.JsonService;
 import pl.shooter.engine.config.PrefabService;
-import pl.shooter.engine.config.models.*;
+import pl.shooter.engine.config.loader.ConfigNode;
+import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.ecs.components.*;
-import pl.shooter.engine.ecs.systems.DamageSystem;
 import pl.shooter.engine.graphics.CharacterRendererFactory;
+import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.world.MapConfig;
 
 import java.util.Map;
 import java.util.Random;
-import org.slf4j.Logger;
 
 public class EntityFactory {
     private static final Logger logger = EngineLoggers.ECS;
@@ -43,36 +39,46 @@ public class EntityFactory {
         return entityManager;
     }
 
-    public Entity instantiate(String prefabId, String role, float x, float y) {
-        logger.debug("Instantiating: {} (role: {})", prefabId, role);
-        EntityPrefab prefab = prefabService.getPrefab(prefabId, role);
-        if (prefab == null) return null;
+    public Entity instantiate(EntityRole role, String prefabPath, float x, float y) {
+        logger.debug("Instantiating: {} (role: {})", prefabPath, role);
+        
+        ConfigNode node = configService.getConfigLoader().load(prefabPath);
+        if (node == null) {
+            logger.error("Failed to build entity from prefab path: {}", prefabPath);
+            return null;
+        }
 
         Entity entity = entityManager.createEntity();
-        for (Map.Entry<String, JsonNode> entry : prefab.components.entrySet()) {
-            Class<? extends Component> compClass = prefabService.getComponentClass(entry.getKey());
+        
+        ConfigNode components = node.getNode("components");
+        for (String key : components.asMap().keySet()) {
+            Class<? extends Component> compClass = prefabService.getComponentClass(key);
             if (compClass != null) {
                 try {
-                    entityManager.addComponent(entity, mapper.treeToValue(entry.getValue(), compClass));
-                } catch (Exception e) { e.printStackTrace(); }
+                    entityManager.addComponent(entity, mapper.treeToValue(mapper.valueToTree(components.getNode(key).asMap()), compClass));
+                } catch (Exception e) { logger.error("Error adding component: {}", key, e); }
             }
         }
+        
         TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
         if (t == null) entityManager.addComponent(entity, new TransformComponent(x, y));
         else { t.x = x; t.y = y; }
         
-        postProcessEntity(entity, prefabId, role);
+        postProcessEntity(entity, prefabPath, role.name());
         return entity;
     }
 
     private void postProcessEntity(Entity entity, String prefabId, String role) {
-        CharacterRendererComponent crc = entityManager.getComponent(entity, CharacterRendererComponent.class);
-        if (crc != null && crc.renderer == null) crc.renderer = CharacterRendererFactory.create(crc);
-        // ... (rest of logic)
+        RendererComponent rc = entityManager.getComponent(entity, RendererComponent.class);
+        if (rc != null && rc.renderer == null) {
+            rc.renderer = CharacterRendererFactory.create(rc);
+        }
     }
 
-    public Entity createPlayer(float x, float y, PlayerConfig playerConfig, MapConfig.LevelSettings.StartingEquipment equipment) {
-        Entity entity = instantiate(playerConfig.characterPrefab, "PLAYER", x, y);
+    public Entity createPlayer(float x, float y, String configPath, MapConfig.LevelSettings.StartingEquipment equipment) {
+        PlayerConfig playerConfig = configService.get(configPath);
+        
+        Entity entity = instantiate(EntityRole.PLAYER, playerConfig.characterPrefab, x, y);
         if (entity == null) return null;
         
         InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
@@ -82,13 +88,9 @@ public class EntityFactory {
         }
         
         PlayerComponent pc = entityManager.getComponent(entity, PlayerComponent.class);
-        System.err.println("[DEBUG] [EntityFactory] PlayerComponent przed dodaniem: " + (pc != null ? "ISTNIEJE" : "NULL"));
         if (pc == null) {
             pc = new PlayerComponent();
             entityManager.addComponent(entity, pc);
-            System.err.println("[DEBUG] [EntityFactory] Dodano nowy PlayerComponent.");
-        } else {
-            System.err.println("[DEBUG] [EntityFactory] PlayerComponent już istniał.");
         }
         
         pc.invincible = playerConfig.invincible;
@@ -96,53 +98,39 @@ public class EntityFactory {
         
         entityManager.addComponent(entity, new NameComponent(playerConfig.nickname));
         
-        
         if (equipment != null) {
-            System.err.println("[DEBUG] [EntityFactory] equipment: " + equipment);
-            
-            // 1. First, add all ammo to the inventory
             if (equipment.ammo != null) {
                 for (Map.Entry<String, Integer> entry : equipment.ammo.entrySet()) {
                     inv.addAmmo(entry.getKey(), entry.getValue());
                 }
             }
 
-            // 2. Then, add weapons so they can auto-pair with existing ammo
-            System.err.println("[DEBUG] [EntityFactory] weapons: " + equipment.weapons);
             if (equipment.weapons != null) {
-                for (String weaponPrefabPath : equipment.weapons) {
-                    // Extract ID (e.g., 'weapons/pistol' -> 'pistol')
-                    String weaponId = weaponPrefabPath.contains("/") ? weaponPrefabPath.substring(weaponPrefabPath.lastIndexOf("/") + 1) : weaponPrefabPath;
-                    
-                    System.err.println("[DEBUG] [EntityFactory] Próbuję wczytać prefab broni: " + weaponId);
-                    EntityPrefab weaponPrefab = prefabService.getPrefab(weaponId, "WEAPON");
-                    if (weaponPrefab != null && weaponPrefab.components.containsKey("Weapon")) {
+                for (String weaponPath : equipment.weapons) {
+                    ConfigNode weaponNode = configService.getConfigLoader().load(weaponPath);
+                    if (weaponNode != null && weaponNode.has("components")) {
+                        JsonNode weaponComp = mapper.valueToTree(weaponNode.getNode("components").asMap().get("Weapon"));
                         try {
-                            WeaponComponent wc = mapper.treeToValue(weaponPrefab.components.get("Weapon"), WeaponComponent.class);
+                            WeaponComponent wc = mapper.treeToValue(weaponComp, WeaponComponent.class);
                             wc.magazineAmmo = wc.magazineSize;
                             inv.addWeapon(wc, prefabService, mapper);
-                            entityManager.addComponent(entity, wc); // Force component addition
+                            entityManager.addComponent(entity, wc);
                         } catch (Exception e) {
-                            System.err.println("[DEBUG] [EntityFactory] CRITICAL: Error adding weapon: " + e.getMessage());
-                            e.printStackTrace();
+                            logger.error("Error adding weapon: {}", e.getMessage(), e);
                         }
-                    } else {
-                        System.err.println("[DEBUG] [EntityFactory] Weapon prefab NULL lub brak komponentu 'Weapon' dla: " + weaponPrefabPath);
                     }
                 }
             }
-        } else {
-            System.err.println("[DEBUG] [EntityFactory] equipment IS NULL!");
         }
         return entity;
     }
 
-    // Helper methods
-    public Entity createEnemy(String p, float x, float y) { return instantiate(p, "ENEMY", x, y); }
-    public Entity createNeutral(String p, float x, float y) { return instantiate(p, "NEUTRAL", x, y); }
-    public Entity createObject(String p, float x, float y, boolean push, boolean dest) { return instantiate(p, "OBJECT", x, y); }
-    public Entity createProjectile(String p, Entity o, float x, float y, float a) { return instantiate(p, "PROJECTILE", x, y); }
-    public void createAmmoBox(String p, int q, float x, float y) { instantiate(p, "AMMUNITION", x, y); }
+    public Entity createEnemy(EntityRole role, String p, float x, float y) { return instantiate(role, p, x, y); }
+    public Entity createNeutral(EntityRole role, String p, float x, float y) { return instantiate(role, p, x, y); }
+    public Entity createObject(EntityRole role, String p, float x, float y) { return instantiate(role, p, x, y); }
+    public Entity createProjectile(String p, Entity o, float x, float y, float a) { return instantiate(EntityRole.PROJECTILE, p, x, y); }
+    public void createAmmoBox(String p, int q, float x, float y) { instantiate(EntityRole.AMMUNITION, p, x, y); }
+    
     public void createExplosion(float x, float y, Color c) { /*...*/ }
     public void createShellEjection(float x, float y, float a) { /*...*/ }
     public void createHealthPickup(float x, float y, float a) { /*...*/ }

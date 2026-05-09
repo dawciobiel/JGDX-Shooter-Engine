@@ -5,6 +5,7 @@ import pl.shooter.engine.config.models.GameplayConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.EntityManager;
+import pl.shooter.engine.ecs.EntityRole;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.AIComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
@@ -80,7 +81,7 @@ public class WaveSystem extends GameSystem {
             // Using pool from config
             if (config.enemyPool != null && !config.enemyPool.isEmpty()) {
                 String enemyType = config.enemyPool.get(MathUtils.random(0, config.enemyPool.size() - 1));
-                entityFactory.createEnemy(enemyType, spawnX, spawnY);
+                entityFactory.createEnemy(EntityRole.ENEMY, enemyType, spawnX, spawnY);
             }
         }
     }

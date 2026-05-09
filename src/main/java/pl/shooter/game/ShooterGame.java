@@ -3,6 +3,8 @@ package pl.shooter.game;
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import pl.shooter.engine.state.GameStateManager;
+import pl.shooter.engine.config.ConfigService;
+import pl.shooter.game.states.LoadingState;
 import pl.shooter.game.states.MenuState;
 
 /**
@@ -14,8 +16,15 @@ public class ShooterGame extends ApplicationAdapter {
     @Override
     public void create() {
         gsm = new GameStateManager();
-        // Start directly with MenuState, PlayState handles its own loading
-        gsm.push(new MenuState(gsm));
+        
+        ConfigService configService = new ConfigService();
+        String startMap = configService.getEngineConfig().debug.startMap;
+
+        if (startMap != null && !startMap.isEmpty()) {
+            gsm.push(new LoadingState(gsm, startMap));
+        } else {
+            gsm.push(new MenuState(gsm));
+        }
     }
 
     @Override

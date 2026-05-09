@@ -10,6 +10,11 @@ import pl.shooter.engine.ecs.components.AnimationComponent;
  * Renders characters using sprite animations.
  */
 public class SpriteCharacterRenderer implements CharacterRenderer {
+    
+    public SpriteCharacterRenderer(CharacterRendererFactory.SpriteSettings settings) {
+        // Initial setup for sprites could happen here
+    }
+
     @Override
     public void render(SpriteBatch batch, ShapeRenderer shapeRenderer, float x, float y, float rotation, AnimationComponent anim, Color tint) {
         if (batch == null || anim == null) return;

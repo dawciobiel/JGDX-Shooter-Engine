@@ -1,21 +1,53 @@
 package pl.shooter.engine.graphics;
 
-import pl.shooter.engine.ecs.components.CharacterRendererComponent;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.slf4j.Logger;
+import pl.shooter.engine.config.JsonService;
+import pl.shooter.engine.ecs.components.RendererComponent;
+import pl.shooter.engine.logging.EngineLoggers;
 
 /**
- * Factory for creating character renderers based on component configuration.
+ * Factory for creating character renderers based on RendererComponent configuration.
  */
 public class CharacterRendererFactory {
-    public static CharacterRenderer create(CharacterRendererComponent component) {
-        if (component == null) {
-            return new SpriteCharacterRenderer();
-        }
+    private static final Logger logger = EngineLoggers.RENDER;
+    private static final ObjectMapper mapper = JsonService.getMapper();
 
-        if (component.type == CharacterRendererComponent.Type.PROCEDURAL) {
-            return new ProceduralCharacterRenderer(component);
-        }
+    public static CharacterRenderer create(RendererComponent rendererComp) {
+        String mode = rendererComp.mode;
+        logger.debug("Creating renderer. Mode: {}", mode);
 
-        // Default to sprite renderer
-        return new SpriteCharacterRenderer();
+        try {
+            if ("PROCEDURAL".equalsIgnoreCase(mode)) {
+                if (!rendererComp.properties.has("primaryColor") || !rendererComp.properties.has("radius")) {
+                    throw new IllegalStateException("Procedural renderer requires 'primaryColor' and 'radius' in properties.");
+                }
+                ProceduralSettings settings = mapper.treeToValue(rendererComp.properties, ProceduralSettings.class);
+                return new ProceduralCharacterRenderer(settings);
+            } else if ("SPRITE".equalsIgnoreCase(mode)) {
+                if (!rendererComp.properties.has("texturePath")) {
+                    throw new IllegalStateException("Sprite renderer requires 'texturePath' in properties.");
+                }
+                SpriteSettings settings = mapper.treeToValue(rendererComp.properties, SpriteSettings.class);
+                return new SpriteCharacterRenderer(settings);
+            } else {
+                throw new IllegalStateException("Unknown renderer mode: " + mode);
+            }
+        } catch (Exception e) {
+            logger.error("Failed to create renderer: {}", e.getMessage(), e);
+            throw new IllegalStateException("Fatal error initializing renderer for mode: " + mode, e);
+        }
+    }
+
+    public static class ProceduralSettings {
+        public String primaryColor;
+        public String accentColor;
+        public float radius;
+        public boolean isCircle = true;
+        public boolean useWeaponGraphic;
+    }
+
+    public static class SpriteSettings {
+        public String texturePath;
     }
 }

@@ -5,9 +5,8 @@ import com.badlogic.gdx.assets.loaders.resolvers.InternalFileHandleResolver;
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.Entity;
-import pl.shooter.engine.config.models.PlayerConfig;
+import pl.shooter.engine.ecs.EntityRole;
 import java.util.ArrayList;
-import java.util.Map;
 
 /**
  * Modern loader for Tiled-based maps (expects .tmx / XML).
@@ -67,14 +66,16 @@ public class TiledMapLoader implements MapLoader {
     public void spawnEntities(MapConfig config) {
         System.err.println("[DEBUG] [TiledMapLoader] Liczba encji w configu: " + (config.entities != null ? config.entities.size() : "NULL"));
         if (config.entities == null) return;
-        PlayerConfig playerConfig = configService.loadAssetConfig("assets/data/configs/player.json", PlayerConfig.class);
 
         for (MapConfig.EntityEntry entry : config.entities) {
-            if ("PLAYER".equalsIgnoreCase(entry.role)) {
-                Entity player = entityFactory.createPlayer(entry.x, entry.y, playerConfig, config.settings.startingEquipment);
-                System.out.println("[TiledMapLoader] Gracz stworzony! ID: " + (player != null ? player.getId() : "NULL"));
+            EntityRole role = EntityRole.valueOf(entry.role != null ? entry.role.toUpperCase() : "OBJECT");
+            if (role == EntityRole.PLAYER) {
+                Entity player = entityFactory.createPlayer(entry.x, entry.y, "assets/data/configs/session.toml", config.settings.startingEquipment);
+                if (player != null) {
+                    System.out.println("[TiledMapLoader] Gracz stworzony! ID: " + player.getId());
+                }
             } else if (entry.prefabPath != null) {
-                entityFactory.instantiate(entry.prefabPath, entry.role != null ? entry.role.toUpperCase() : "OBJECT", entry.x, entry.y);
+                entityFactory.instantiate(role, entry.prefabPath, entry.x, entry.y);
             }
         }
     }
