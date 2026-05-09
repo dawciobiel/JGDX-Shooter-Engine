@@ -10,6 +10,9 @@ import java.util.Map;
 public class WeaponComponent implements Component {
     public String id;
     public String name;
+    public List<String> allowedAmmoTags; // Used for validation (does weapon support this ammo?)
+    public String activeAmmoId;          // The current ammo type selected by the player
+    public Map<String, String> fireModes; // Trigger -> Projectile path
     public float fireRate;
     public float spread;
     public int magazineSize;
@@ -23,15 +26,8 @@ public class WeaponComponent implements Component {
     public String emptySound;
     public float reloadTime;
     
-    // Config: Allowed ammo categories
-    public List<String> allowedAmmoCategories;
-    
-    // Map of trigger mode ("primary", "alt") to projectile prefab path
-    public Map<String, String> fireModes;
-    
     // Runtime transient data
     public float lastShotTime;
     public float reloadTimer;
     public boolean isReloading;
-    public AmmoComponent activeAmmo;
 }

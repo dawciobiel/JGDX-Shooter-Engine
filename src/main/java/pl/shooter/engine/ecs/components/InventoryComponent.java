@@ -2,6 +2,7 @@ package pl.shooter.engine.ecs.components;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.config.PrefabService;
 import pl.shooter.engine.config.models.EntityPrefab;
 import pl.shooter.engine.ecs.Component;
@@ -29,12 +30,16 @@ public class InventoryComponent implements Component {
     @JsonIgnore
     public Map<String, Integer> ammoCounts = new HashMap<>();
     
+    @JsonIgnore
+    public List<AmmoComponent> ammo = new ArrayList<>();
+    
     // Tracks which AmmoPrefab.id is currently selected for which category
     public Map<String, String> activeAmmoPerCategory = new HashMap<>();
 
     public AmmoComponent getAmmoByCategory(String category, PrefabService prefabService, ObjectMapper mapper) {
         for (String ammoId : ammoCounts.keySet()) {
-            EntityPrefab ammoPrefab = prefabService.getPrefab(ammoId, "AMMUNITION");
+            String path = "entities/prefabs/" + ammoId + "/config.json";
+            EntityPrefab ammoPrefab = prefabService.getPrefab(path, "AMMUNITION");
             if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
                 try {
                     AmmoComponent ac = mapper.treeToValue(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
@@ -42,7 +47,7 @@ public class InventoryComponent implements Component {
                         return ac;
                     }
                 } catch (Exception e) {
-                    System.err.println("[InventoryComponent] Error resolving ammo: " + e.getMessage());
+                    EngineLoggers.COMBAT.error("Error resolving ammo: {}", e.getMessage());
                 }
             }
         }
@@ -51,26 +56,21 @@ public class InventoryComponent implements Component {
 
     public void addWeapon(WeaponComponent weapon, PrefabService prefabService, ObjectMapper mapper) {
         weapons.add(weapon);
-        System.err.println("[DEBUG] [Inventory] Dodaję broń: " + weapon.id + " (kat: " + weapon.allowedAmmoCategories + ")");
-        System.err.println("[DEBUG] [Inventory] Aktualna amunicja w ekwipunku: " + ammoCounts.keySet());
         
-        if (weapon.allowedAmmoCategories != null) {
-            for (String category : weapon.allowedAmmoCategories) {
-                if (!activeAmmoPerCategory.containsKey(category)) {
-                    for (String ammoId : ammoCounts.keySet()) {
-                        EntityPrefab ammoPrefab = prefabService.getPrefab(ammoId, "AMMUNITION");
-                        if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
-                            try {
-                                AmmoComponent ac = mapper.treeToValue(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
-                                System.err.println("[DEBUG] [Inventory] Sprawdzam: " + ammoId + " (kat: " + ac.category + ") vs " + category);
-                                if (ac.category != null && ac.category.equalsIgnoreCase(category)) {
-                                    activeAmmoPerCategory.put(category, ammoId);
-                                    System.err.println("[DEBUG] [Inventory] DOPASOWANO: " + ammoId + " do " + category);
-                                    break;
-                                }
-                            } catch (Exception e) {
-                                System.err.println("[InventoryComponent] Error checking ammo category: " + e.getMessage());
+        if (weapon.allowedAmmoTags != null) {
+            for (String tag : weapon.allowedAmmoTags) {
+                for (String ammoId : ammoCounts.keySet()) {
+                    String path = "entities/prefabs/" + ammoId + "/config.json";
+                    EntityPrefab ammoPrefab = prefabService.getPrefab(path, "AMMUNITION");
+                    if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
+                        try {
+                            AmmoComponent ac = mapper.treeToValue(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
+                            if (ac.tags != null && ac.tags.contains(tag)) {
+                                activeAmmoPerCategory.put(tag, ammoId);
+                                break;
                             }
+                        } catch (Exception e) {
+                            EngineLoggers.COMBAT.error("Error pairing ammo: {}", e.getMessage());
                         }
                     }
                 }
@@ -94,9 +94,7 @@ public class InventoryComponent implements Component {
     }
 
     public void addAmmo(String ammoId, int amount) {
-        System.out.println("[DEBUG] [Inventory] Dodaję " + amount + " amunicji typu: " + ammoId);
         ammoCounts.put(ammoId, ammoCounts.getOrDefault(ammoId, 0) + amount);
-        System.out.println("[DEBUG] [Inventory] Nowy stan " + ammoId + ": " + ammoCounts.get(ammoId));
     }
 
     public int getAmmoCount(String ammoId) {

@@ -229,7 +229,7 @@ public class UISystem extends GameSystem {
             
             String ammoText;
             if (weapon.magazineSize > 0) {
-                int reserve = (inv != null && weapon.activeAmmo != null) ? inv.getAmmoCount(weapon.activeAmmo.id) : 0;
+                int reserve = (inv != null && weapon.activeAmmoId != null) ? inv.getAmmoCount(weapon.activeAmmoId) : 0;
                 ammoText = weapon.magazineAmmo + " / " + reserve;
             } else {
                 ammoText = "---";

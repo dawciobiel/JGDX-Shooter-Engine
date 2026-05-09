@@ -1,6 +1,7 @@
 package pl.shooter.engine.ecs.components;
 
 import pl.shooter.engine.ecs.Component;
+import java.util.List;
 
 /**
  * Stores properties of a specific ammunition type.
@@ -9,6 +10,7 @@ public class AmmoComponent implements Component {
     public String id;
     public String name;
     public String category; // e.g. "9MM"
+    public List<String> tags; // e.g. ["bullet"]
     
     // Modifiers
     public float damageMultiplier = 1.0f;

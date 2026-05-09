@@ -21,13 +21,11 @@ import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ShootEvent;
 import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.world.GameMap;
-import pl.shooter.events.HitEvent;
 
 import java.util.List;
 
 /**
  * Handles the logic of combat, weapon firing, reloading, and projectile spawning.
- * Updated to use new Prefab-based architecture and Ammo Categories.
  */
 public class CombatSystem extends GameSystem {
     private static final Logger logger = EngineLoggers.COMBAT;
@@ -81,35 +79,28 @@ public class CombatSystem extends GameSystem {
         try {
             WeaponComponent weapon = entityManager.getComponent(shooter, WeaponComponent.class);
             InventoryComponent inv = entityManager.getComponent(shooter, InventoryComponent.class);
-
-            AmmoComponent ammo = null;
-            if (inv != null && weapon != null && weapon.allowedAmmoCategories != null) {
-                logger.debug("Szukam amunicji dla kategorii: {}", weapon.allowedAmmoCategories);
-                for (String category : weapon.allowedAmmoCategories) {
-                    ammo = inv.getAmmoByCategory(category, prefabService, mapper);
-                    if (ammo != null) {
-                        logger.debug("Znaleziono amunicję: {} dla kategorii: {}", ammo.id, category);
+            
+            if (weapon == null || weapon.isReloading) return;
+            
+            // 1. Verify ammo availability
+            if (weapon.activeAmmoId == null) {
+                for (AmmoComponent ammo : inv.ammo) {
+                    if (hasMatchingTag(weapon.allowedAmmoTags, ammo.tags)) {
+                        weapon.activeAmmoId = ammo.id;
                         break;
-                    } else {
-                        logger.debug("Nie znaleziono amunicji w inv dla kategorii: {}", category);
                     }
                 }
-            } else {
-                logger.warn("Inv lub Weapon są NULL lub brak kategorii!");
             }
 
-            weapon.activeAmmo = ammo;
-            logger.debug("Broń: {}, ostatecznie activeAmmo: {}", 
-                               (weapon != null ? weapon.id : "NULL"), 
-                               (weapon != null && weapon.activeAmmo != null ? weapon.activeAmmo.id : "NULL"));
-
-            if (weapon == null || weapon.isReloading) return;
-            TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
-            if (shooterTransform == null) return;
-            if (totalTime - weapon.lastShotTime < weapon.fireRate) return;
+            if (weapon.activeAmmoId == null) {
+                logger.error("Weapon fired without activeAmmo: {}", weapon.name);
+                return;
+            }
 
             boolean infinite = isInfiniteAmmo(shooter);
 
+            if (totalTime - weapon.lastShotTime < weapon.fireRate) return;
+            
             // Check ammo
             if (!infinite && weapon.magazineAmmo <= 0 && weapon.magazineSize > 0) {
                 eventBus.publish(new EmptyWeaponEvent(shooter));
@@ -121,33 +112,31 @@ public class CombatSystem extends GameSystem {
             weapon.lastShotTime = totalTime;
             if (!infinite && weapon.magazineSize > 0) {
                 weapon.magazineAmmo--;
+                if (weapon.magazineAmmo <= 0) {
+                    weapon.activeAmmoId = null;
+                }
             }
 
             // Audio and Shells
             eventBus.publish(new BulletFiredEvent(shooter, weapon.shootSound));
             
+            TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
+            if (shooterTransform == null) return;
+
             float baseAngle = MathUtils.atan2(event.targetY - shooterTransform.y, event.targetX - shooterTransform.x) * MathUtils.radiansToDegrees;
             if (entityFactory != null) {
                  entityFactory.createShellEjection(shooterTransform.x, shooterTransform.y, baseAngle);
             }
 
-            // Spawn Projectiles based on current AmmoComponent
-            if (ammo != null) {
-                logger.debug("Attempting to spawn projectile: {}", ammo.projectilePrefabPath);
-                for (int i = 0; i < ammo.projectilesPerUnit; i++) {
-                    float finalAngle = baseAngle;
-                    float currentSpread = weapon.spread * ammo.spreadMultiplier;
-                    if (currentSpread > 0) {
-                        finalAngle += MathUtils.random(-currentSpread, currentSpread);
-                    }
-                    Entity proj = entityFactory.createProjectile(ammo.projectilePrefabPath, shooter, shooterTransform.x, shooterTransform.y, finalAngle);
-                    if (proj == null) {
-                        logger.error("FAILED to spawn projectile with path: {}", ammo.projectilePrefabPath);
-                    }
-                }
-            } else {
-                logger.error("Weapon fired without activeAmmo: {}", weapon.name);
+            // Spawn Projectiles based on fireModes
+            String projPath = weapon.fireModes.get("primary");
+            logger.debug("Attempting to spawn projectile: {}", projPath);
+            
+            Entity proj = entityFactory.createProjectile(projPath, shooter, shooterTransform.x, shooterTransform.y, baseAngle);
+            if (proj == null) {
+                logger.error("FAILED to spawn projectile with path: {}", projPath);
             }
+
         } finally {
             MDC.remove("playerId");
         }
@@ -160,23 +149,31 @@ public class CombatSystem extends GameSystem {
     }
 
     private void startReload(WeaponComponent weapon, InventoryComponent inv) {
-        if (weapon.isReloading || weapon.activeAmmo == null) return;
+        if (weapon.isReloading || weapon.activeAmmoId == null) return;
         
-        int available = inv.getAmmoCount(weapon.activeAmmo.id);
+        int available = inv.getAmmoCount(weapon.activeAmmoId);
         if (available > 0) {
             weapon.isReloading = true;
             weapon.reloadTimer = 0;
-            eventBus.publish(new BulletFiredEvent(null, weapon.reloadSound));
+            logger.debug("Starting reload for: {}", weapon.id);
         }
+    }
+
+    private boolean hasMatchingTag(List<String> weaponTags, List<String> ammoTags) {
+        if (weaponTags == null || ammoTags == null) return false;
+        for (String tag : weaponTags) {
+            if (ammoTags.contains(tag)) return true;
+        }
+        return false;
     }
 
     private void finishReload(WeaponComponent weapon, InventoryComponent inv) {
         weapon.isReloading = false;
         weapon.reloadTimer = 0;
-        int available = inv.getAmmoCount(weapon.activeAmmo.id);
+        int available = inv.getAmmoCount(weapon.activeAmmoId);
         int needed = weapon.magazineSize - weapon.magazineAmmo;
         int take = Math.min(available, needed);
-        inv.addAmmo(weapon.activeAmmo.id, -take);
+        inv.addAmmo(weapon.activeAmmoId, -take);
         weapon.magazineAmmo += take;
     }
 }
