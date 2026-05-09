@@ -4,9 +4,9 @@
     "Weapon": {
       "id": "pistol_m9",
       "name": "M9 Pistol",
-      "allowedAmmoCategories": [
-        "9MM"
-      ],
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_bullet/config.json"
+      },
       "fireRate": 0.3,
       "spread": 2.0,
       "magazineSize": 15,

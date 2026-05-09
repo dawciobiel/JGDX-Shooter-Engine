@@ -49,15 +49,14 @@ public class ConfigService {
         this.assetLoader = new AssetLoader(assetService);
     }
 
-    public void registerBuilders(Engine engine, EntityManager entityManager, PrefabService prefabService) {
-        this.engine = engine;
+    public void registerBuilders(EngineConfig engineConfig, EntityManager entityManager, PrefabService prefabService) {
         builders.register(new PlayerBuilder()); // For session.toml
-        builders.register(new PrefabEntityBuilder("CHARACTER", entityManager, prefabService)); // For character prefabs
-        builders.register(new PrefabEntityBuilder(EntityRole.ENEMY.name(), entityManager, prefabService));
-        builders.register(new PrefabEntityBuilder(EntityRole.OBJECT.name(), entityManager, prefabService));
-        builders.register(new PrefabEntityBuilder(EntityRole.AMMUNITION.name(), entityManager, prefabService));
-        builders.register(new PrefabEntityBuilder(EntityRole.PROJECTILE.name(), entityManager, prefabService));
-        builders.register(new PrefabEntityBuilder(EntityRole.WEAPON.name(), entityManager, prefabService));
+        builders.register(new PrefabEntityBuilder("CHARACTER", entityManager, prefabService, engineConfig));
+        builders.register(new PrefabEntityBuilder(EntityRole.ENEMY.name(), entityManager, prefabService, engineConfig));
+        builders.register(new PrefabEntityBuilder(EntityRole.OBJECT.name(), entityManager, prefabService, engineConfig));
+        builders.register(new PrefabEntityBuilder(EntityRole.AMMUNITION.name(), entityManager, prefabService, engineConfig));
+        builders.register(new PrefabEntityBuilder(EntityRole.PROJECTILE.name(), entityManager, prefabService, engineConfig));
+        builders.register(new PrefabEntityBuilder(EntityRole.WEAPON.name(), entityManager, prefabService, engineConfig));
     }
 
     public ConfigLoader getConfigLoader() {

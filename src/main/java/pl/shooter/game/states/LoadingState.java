@@ -125,7 +125,7 @@ public class LoadingState extends GameState {
         
         // Connect services and register builders
         this.configService.setAssetService(assetService);
-        this.configService.registerBuilders(engine, engine.getEntityManager(), prefabService);
+        this.configService.registerBuilders(engineConfig, engine.getEntityManager(), prefabService);
         
         this.entityFactory = new EntityFactory(engine.getEntityManager(), assetService, configService, prefabService);
         this.mapService = new MapService(entityFactory, assetService, configService, prefabService);

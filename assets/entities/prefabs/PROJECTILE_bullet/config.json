@@ -5,7 +5,10 @@
       "name": "Bullet"
     },
     "Projectile": {
-      "damage": 150
+      "damage": 150,
+      "piercing": false,
+      "lifetime": 2.0,
+      "speed": 600
     },
     "Velocity": {
       "baseSpeed": 600

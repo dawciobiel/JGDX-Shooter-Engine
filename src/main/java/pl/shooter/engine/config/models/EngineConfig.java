@@ -31,6 +31,7 @@ public class EngineConfig {
         public boolean showPaths = true;
         public boolean showProfiler = false;
         public String startMap = null;
+        public String forceRendererMode = null; // null = follow entity config
         public boolean invinciblePlayer = false;
         public boolean infiniteAmmo = false;
     }

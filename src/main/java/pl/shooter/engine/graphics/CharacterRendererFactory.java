@@ -3,6 +3,7 @@ package pl.shooter.engine.graphics;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import pl.shooter.engine.config.JsonService;
+import pl.shooter.engine.config.models.EngineConfig;
 import pl.shooter.engine.ecs.components.RendererComponent;
 import pl.shooter.engine.logging.EngineLoggers;
 
@@ -13,8 +14,9 @@ public class CharacterRendererFactory {
     private static final Logger logger = EngineLoggers.RENDER;
     private static final ObjectMapper mapper = JsonService.getMapper();
 
-    public static CharacterRenderer create(RendererComponent rendererComp) {
-        String mode = rendererComp.mode;
+    public static CharacterRenderer create(RendererComponent rendererComp, EngineConfig config) {
+        String mode = (config.debug.forceRendererMode != null) ? config.debug.forceRendererMode : rendererComp.mode;
+
         logger.debug("Creating renderer. Mode: {}", mode);
 
         try {

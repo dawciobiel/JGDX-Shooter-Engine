@@ -1,48 +1,37 @@
 package pl.shooter.engine.ecs.components;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import pl.shooter.engine.ecs.Component;
-
 import java.util.List;
+import java.util.Map;
 
 /**
- * Stores operational weapon data. 
- * Fully data-driven, replacing the old WeaponPrefab.
+ * Component defining weapon capabilities and firing modes.
  */
 public class WeaponComponent implements Component {
     public String id;
     public String name;
-    
-    // Stats
-    public float fireRate = 0.5f;      
-    public float spread = 2.0f;        
-    public int magazineSize = 10;     
-    public boolean isAutomatic = false;
-    public float reloadTime = 1.5f;  
-    public float recoil = 1.0f;
-
-    // Decoupled Ammo Info
-    public List<String> allowedAmmoCategories;
-    
-    @JsonIgnore
-    public AmmoComponent activeAmmo; 
-    @JsonIgnore
-    public float lastShotTime;
-    @JsonIgnore
-    public int magazineAmmo;     
-    @JsonIgnore
-    public float reloadTimer = 0;    
-    @JsonIgnore
-    public boolean isReloading = false;
-    
-    // Visuals & Audio
+    public float fireRate;
+    public float spread;
+    public int magazineSize;
+    public int magazineAmmo;
+    public boolean isAutomatic;
+    public float recoil;
     public String iconPath;
     public String muzzleFlashParticle;
     public String shootSound;
     public String reloadSound;
     public String emptySound;
-
-    public String projectilePrefabPath; // Path to projectile prefab to spawn
-
-    public WeaponComponent() {}
+    public float reloadTime;
+    
+    // Config: Allowed ammo categories
+    public List<String> allowedAmmoCategories;
+    
+    // Map of trigger mode ("primary", "alt") to projectile prefab path
+    public Map<String, String> fireModes;
+    
+    // Runtime transient data
+    public float lastShotTime;
+    public float reloadTimer;
+    public boolean isReloading;
+    public AmmoComponent activeAmmo;
 }
