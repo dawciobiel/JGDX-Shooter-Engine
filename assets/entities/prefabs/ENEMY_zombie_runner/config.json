@@ -1,0 +1,30 @@
+{
+  "type": "ENEMY",
+  "parent": "assets/entities/prefabs/ENEMY_base/config.json",
+  "components": {
+    "Name": {
+      "name": "Fast Zombie"
+    },
+    "Health": {
+      "canBeDestroyed": true,
+      "hp": 30,
+      "maxHp": 30
+    },
+    "Velocity": {
+      "baseSpeed": 160
+    },
+    "Collider": {
+      "radius": 12
+    },
+    "Renderer": {
+      "mode": "PROCEDURAL",
+      "properties": {
+        "primaryColor": "#4CAF50",
+        "accentColor": "#1B5E20",
+        "radius": 12,
+        "isCircle": true,
+        "useWeaponGraphic": false
+      }
+    }
+  }
+}

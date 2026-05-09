@@ -21,7 +21,7 @@
     "maxPlayers": 1,
     "startingEquipment": {
       "weapons": [
-        "entities/weapons/pistol/data/config.json"
+        "entities/prefabs/WEAPON_pistol/config.json"
       ],
       "ammo": {
         "9mm_regular": 100

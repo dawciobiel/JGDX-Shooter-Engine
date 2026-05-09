@@ -52,27 +52,27 @@
  <objectgroup id="3" name="entities">
   <object id="5" name="player_start" type="spawn" x="436.287" y="482.271" width="72.9015" height="39.2546">
    <properties>
-    <property name="prefab" value="entities/characters/template/procedural/data/config.json"/>
+    <property name="prefab" value="entities/prefabs/PLAYER_template_procedural/config.json"/>
     <property name="role" value="PLAYER"/>
    </properties>
   </object>
   <object id="6" name="zombie_runner_01" type="spawn" x="651.489" y="484.187" width="29.1606" height="34.7684">
    <properties>
-    <property name="prefab" value="entities/enemies/zombie/runner/data/config.json"/>
+    <property name="prefab" value="entities/prefabs/ENEMY_zombie_runner/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
   <object id="7" name="ammunitions_9mm_regular_02" type="spawn" x="281.512" y="483.393" width="44.8624" height="41.4978">
    <properties>
-    <property name="prefab" value="entities/ammunitions/9mm_regular/data/config.json"/>
+    <property name="prefab" value="entities/prefabs/AMMO_9mm/config.json"/>
     <property name="role" value="AMMUNITION"/>
-   </properties>
-  </object>
-  <object id="8" name="ammunitions_9mm_regular_01" type="spawn" x="284.876" y="408.248" width="38.1331" height="32.5253">
-   <properties>
-    <property name="prefab" value="entities/ammunitions/9mm_regular/data/config.json"/>
+    </properties>
+    </object>
+    <object id="8" name="ammunitions_9mm_regular_01" type="spawn" x="284.876" y="408.248" width="38.1331" height="32.5253">
+    <properties>
+    <property name="prefab" value="entities/prefabs/AMMO_9mm/config.json"/>
     <property name="role" value="AMMUNITION"/>
-   </properties>
+    </properties>
   </object>
  </objectgroup>
 </map>
