@@ -1,10 +1,11 @@
 <configuration>
+    <conversionRule conversionWord="levelColor" converterClass="pl.shooter.engine.logging.ColoredLevelConverter" />
     <property name="LOG_DIR" value="logs" />
 
     <!-- Console Appender -->
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
-            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} [%X] - %msg%n</pattern>
+            <pattern>%d{HH:mm:ss.SSS} %levelColor %cyan(%logger{20}) [%X] - %replace(%msg){'Exception', '\u001B[31;1mException\u001B[0m'}%n</pattern>
         </encoder>
     </appender>
 
@@ -27,21 +28,20 @@
             <level>ERROR</level>
         </filter>
         <encoder>
-            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n%ex</pattern>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} [%X] - %msg%n%ex</pattern>
         </encoder>
     </appender>
 
-    <root level="INFO">
+    <root level="DEBUG">
         <appender-ref ref="CONSOLE" />
         <appender-ref ref="FILE" />
         <appender-ref ref="CRASH" />
     </root>
 
-    <!-- Subsystem Log Levels -->
     <logger name="ecs" level="DEBUG" />
-    <logger name="physics" level="INFO" />
-    <logger name="render" level="INFO" />
-    <logger name="net" level="INFO" />
+    <logger name="physics" level="DEBUG" />
+    <logger name="render" level="DEBUG" />
+    <logger name="net" level="DEBUG" />
     <logger name="asset" level="DEBUG" />
     <logger name="combat" level="DEBUG" />
 </configuration>
