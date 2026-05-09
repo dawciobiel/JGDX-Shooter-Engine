@@ -6,4 +6,4 @@ invincible = false
 infiniteAmmo = false
 
 [startingEquipment]
-ammo = { "entities/prefabs/AMMO_9mm/config.json" = 100 }
+ammo = { "entities/prefabs/AMMUNITION_9mm_regular/config.json" = 100 }

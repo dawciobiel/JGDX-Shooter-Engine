@@ -4,6 +4,7 @@
     "Weapon": {
       "id": "pistol_m9",
       "name": "M9 Pistol",
+      "allowedAmmoTags": ["bullet"],
       "fireModes": {
         "primary": "entities/prefabs/PROJECTILE_bullet/config.json"
       },

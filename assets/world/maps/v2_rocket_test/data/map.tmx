@@ -64,13 +64,13 @@
   </object>
   <object id="7" name="ammunitions_9mm_regular_02" type="spawn" x="281.512" y="483.393" width="44.8624" height="41.4978">
    <properties>
-    <property name="prefab" value="entities/prefabs/AMMUNITION_9mm/config.json"/>
+    <property name="prefab" value="entities/prefabs/AMMUNITION_9mm_regular/config.json"/>
     <property name="role" value="AMMUNITION"/>
     </properties>
     </object>
     <object id="8" name="ammunitions_9mm_regular_01" type="spawn" x="284.876" y="408.248" width="38.1331" height="32.5253">
     <properties>
-    <property name="prefab" value="entities/prefabs/AMMUNITION_9mm/config.json"/>
+    <property name="prefab" value="entities/prefabs/AMMUNITION_9mm_regular/config.json"/>
     <property name="role" value="AMMUNITION"/>
     </properties>  </object>
  </objectgroup>

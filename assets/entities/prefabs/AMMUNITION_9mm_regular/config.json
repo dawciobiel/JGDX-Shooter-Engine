@@ -1,12 +1,11 @@
 {
-  "version": "1.0.0",
   "type": "AMMUNITION",
   "components": {
     "Ammo": {
       "id": "9mm_regular",
       "name": "Standard 9mm Rounds",
-      "category": "9MM",
-      "projectilePrefabPath": "entities/projectiles/bullet_9mm/config.json",
+      "tags": ["bullet"],
+      "projectilePrefabPath": "entities/prefabs/PROJECTILE_bullet/config.json",
       "projectilesPerUnit": 1,
       "spreadMultiplier": 1.0,
       "iconPath": "ui/icons/ammo_9mm.png"
