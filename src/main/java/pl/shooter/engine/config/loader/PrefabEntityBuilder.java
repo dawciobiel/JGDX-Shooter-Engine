@@ -39,30 +39,32 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
     @Override
     public Entity build(ConfigNode node, AssetLoader assets) {
         EntityPrefab config = JsonService.getMapper().convertValue(node.asMap(), EntityPrefab.class);
-        
+
         if (config.version == null || !config.version.startsWith("1.")) {
             logger.warn("Potentially unsupported entity config version: {}. Expected 1.x.x", config.version);
         }
 
         Entity entity = entityManager.createEntity();
-        
+
         if (config.components != null) {
             for (Map.Entry<String, JsonNode> entry : config.components.entrySet()) {
                 String alias = entry.getKey();
-                if (alias == null || alias.trim().isEmpty()) {
-                    continue; // Skip blank or empty keys
+
+                // Robust filtering for artifacts like "empty"
+                if (alias == null || alias.equals("empty") || alias.trim().isEmpty()) {
+                    continue;
                 }
-                
+
                 Class<? extends Component> compClass = prefabService.getComponentClass(alias);
                 if (compClass != null) {
                     try {
-                        Component component = mapper.treeToValue(entry.getValue(), compClass);
+                        Component component = JsonService.getMapper().treeToValue(entry.getValue(), compClass);
                         entityManager.addComponent(entity, component);
                     } catch (Exception e) {
                         logger.error("Error building component: {} for entity role: {}. Reason: {}", alias, role, e.getMessage());
                     }
                 } else {
-                    logger.warn("Unknown component alias: '{}' in entity type: {}", alias, role);
+                    logger.warn("Unknown component alias: '{}' in entity type: {}. The alias is not registered in PrefabService.", alias, role);
                 }
             }
         }
@@ -70,6 +72,7 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
         postProcess(entity);
         return entity;
     }
+
 
     private void postProcess(Entity entity) {
         RendererComponent rc = entityManager.getComponent(entity, RendererComponent.class);

@@ -42,7 +42,7 @@ public class EntityFactory {
     public Entity instantiate(EntityRole role, String prefabPath, float x, float y) {
         logger.debug("Instantiating: {} (role: {})", prefabPath, role);
         
-        // Build the entity using the registry (calls PrefabEntityBuilder)
+        // Pass prefabPath to be available for debugging if needed
         Entity entity = configService.get(prefabPath);
         if (entity == null) {
             logger.error("Failed to build entity from prefab path: {}", prefabPath);
