@@ -25,7 +25,7 @@ public class ConfigService {
     private final EntityBuilderRegistry builders;
 
     private final ObjectMapper jsonMapper;
-    private final ObjectMapper tomlMapper;
+    private final ConfigMapper mapper;
 
     private EngineConfig engineConfig;
     private RenderingConfig renderingConfig;
@@ -42,7 +42,7 @@ public class ConfigService {
         this.builders = new EntityBuilderRegistry();
         
         this.jsonMapper = JsonService.getMapper();
-        this.tomlMapper = JsonService.getTomlMapper();
+        this.mapper = new ConfigMapper(jsonMapper);
     }
 
     public void setAssetService(AssetService assetService) {
@@ -51,7 +51,7 @@ public class ConfigService {
 
     public void registerBuilders(EngineConfig engineConfig, EntityManager entityManager, PrefabService prefabService) {
         builders.register(new PlayerBuilder()); // For session.toml
-        builders.register(new PrefabEntityBuilder("CHARACTER", entityManager, prefabService, engineConfig));
+        builders.register(new PrefabEntityBuilder("CHARACTER", entityManager, prefabService, engineConfig)); // For character prefabs
         builders.register(new PrefabEntityBuilder(EntityRole.ENEMY.name(), entityManager, prefabService, engineConfig));
         builders.register(new PrefabEntityBuilder(EntityRole.OBJECT.name(), entityManager, prefabService, engineConfig));
         builders.register(new PrefabEntityBuilder(EntityRole.AMMUNITION.name(), entityManager, prefabService, engineConfig));
@@ -61,10 +61,6 @@ public class ConfigService {
 
     public ConfigLoader getConfigLoader() {
         return loader;
-    }
-
-    public Engine getEngine() {
-        return engine;
     }
 
     public void preload(String path) {
@@ -78,43 +74,81 @@ public class ConfigService {
         return builders.build(node, assetLoader);
     }
 
+    public <T> T loadAssetConfig(String path, Class<T> dataClass) {
+        ConfigNode node = registry.getOrLoad(path, loader);
+        Object data = node.getConfig().get("data");
+        if (data != null) {
+            return mapper.map(data, dataClass);
+        }
+        return mapper.map(node.getConfig(), dataClass);
+    }
+
     // --- Legacy / Core config methods ---
 
     public EngineConfig getEngineConfig() {
         if (engineConfig == null) {
-            engineConfig = loadExternalConfig("engine.toml", EngineConfig.class);
-            if (engineConfig == null) engineConfig = new EngineConfig();
+            // Break recursion: load base config without calling getEngineConfig()
+            String fullPath = "assets/data/configs/engine.toml";
+            EngineLoggers.ENGINE.debug("Loading base engine config: {}", fullPath);
+            try {
+                ConfigNode node = loader.load(fullPath);
+                ConfigValidator.getEngineSpec().correct(node.getConfig());
+                engineConfig = mapper.map(node.getConfig(), EngineConfig.class);
+            } catch (Exception e) {
+                EngineLoggers.ENGINE.error("Failed to load engine config: {}", e.getMessage());
+                engineConfig = new EngineConfig();
+            }
         }
         return engineConfig;
     }
 
     public RenderingConfig getRenderingConfig() {
         if (renderingConfig == null) {
-            renderingConfig = loadExternalConfig("rendering.toml", RenderingConfig.class);
-            if (renderingConfig == null) renderingConfig = new RenderingConfig();
+            String fullPath = "assets/data/configs/rendering.toml";
+            try {
+                ConfigNode node = loader.load(fullPath);
+                ConfigValidator.getRenderingSpec().correct(node.getConfig());
+                renderingConfig = mapper.map(node.getConfig(), RenderingConfig.class);
+            } catch (Exception e) {
+                EngineLoggers.ENGINE.error("Error loading rendering config: {}", e.getMessage());
+                renderingConfig = new RenderingConfig();
+            }
         }
         return renderingConfig;
     }
 
     public PhysicsConfig getPhysicsConfig() {
         if (physicsConfig == null) {
-            physicsConfig = loadExternalConfig("physics.toml", PhysicsConfig.class);
-            if (physicsConfig == null) physicsConfig = new PhysicsConfig();
+            String fullPath = "assets/data/configs/physics.toml";
+            try {
+                ConfigNode node = loader.load(fullPath);
+                ConfigValidator.getPhysicsSpec().correct(node.getConfig());
+                physicsConfig = mapper.map(node.getConfig(), PhysicsConfig.class);
+            } catch (Exception e) {
+                EngineLoggers.ENGINE.error("Error loading physics config: {}", e.getMessage());
+                physicsConfig = new PhysicsConfig();
+            }
         }
         return physicsConfig;
     }
 
     public InputConfig getUserInputConfig() {
         if (userInputConfig == null) {
-            userInputConfig = loadExternalConfig("input.toml", InputConfig.class);
+            String fullPath = "assets/data/configs/input.toml";
+            try {
+                ConfigNode node = loader.load(fullPath);
+                ConfigValidator.getInputSpec().correct(node.getConfig());
+                userInputConfig = mapper.map(node.getConfig(), InputConfig.class);
+            } catch (Exception e) {
+                EngineLoggers.ENGINE.error("Error loading user input config: {}", e.getMessage());
+            }
         }
         return userInputConfig;
     }
 
     public GameplayConfig getGameplayConfig() {
         if (gameplayConfig == null) {
-            String path = "data/configs/game.json";
-            gameplayConfig = loadAssetConfig(path, GameplayConfig.class);
+            gameplayConfig = loadAssetConfig("data/configs/game.json", GameplayConfig.class);
             if (gameplayConfig == null) gameplayConfig = new GameplayConfig();
         }
         return gameplayConfig;
@@ -122,50 +156,22 @@ public class ConfigService {
 
     public InputConfig getDefaultInputConfig() {
         if (defaultInputConfig == null) {
-            String path = "data/configs/input.json";
-            defaultInputConfig = loadAssetConfig(path, InputConfig.class);
+            defaultInputConfig = loadAssetConfig("data/configs/input.json", InputConfig.class);
             if (defaultInputConfig == null) defaultInputConfig = new InputConfig();
         }
         return defaultInputConfig;
     }
 
-    public <T> T loadAssetConfig(String internalPath, Class<T> dataClass) {
-        if (Gdx.files == null) return null;
-        FileHandle handle = Gdx.files.internal(internalPath);
-        if (handle.exists()) {
-            ObjectMapper mapper = internalPath.endsWith(".toml") ? tomlMapper : jsonMapper;
-            return unwrap(handle, dataClass, mapper);
-        }
-        return null;
-    }
-
     private <T> T loadExternalConfig(String fileName, Class<T> dataClass) {
+        // This method is now effectively replaced by specific getters with validation
+        // but kept for generic external loads if needed (without validation).
         String fullPath = "assets/data/configs/" + fileName;
-        File file = new File(fullPath);
-        if (file.exists()) {
-            try (FileInputStream is = new FileInputStream(file)) {
-                JavaType type = tomlMapper.getTypeFactory().constructParametricType(DataWrapper.class, dataClass);
-                DataWrapper<T> wrapper = tomlMapper.readValue(is, type);
-                return wrapper.data;
-            } catch (Exception e) {
-                EngineLoggers.ENGINE.error("Error loading external config {}: {}", fullPath, e.getMessage());
-            }
-        }
-        return null;
-    }
-
-    private <T> T unwrap(FileHandle file, Class<T> dataClass, ObjectMapper currentMapper) {
-        String content = file.readString();
+        EngineLoggers.ENGINE.debug("Attempting to load external config: {}", fullPath);
         try {
-            JavaType type = currentMapper.getTypeFactory().constructParametricType(DataWrapper.class, dataClass);
-            DataWrapper<T> wrapper = currentMapper.readValue(content, type);
-            if (wrapper != null && wrapper.data != null) return wrapper.data;
-        } catch (Exception ignored) {}
-
-        try {
-            return currentMapper.readValue(content, dataClass);
+            ConfigNode node = loader.load(fullPath);
+            return mapper.map(node.getConfig(), dataClass);
         } catch (Exception e) {
-            EngineLoggers.ENGINE.error("Error unwrapping {}: {}", file.path(), e.getMessage());
+            EngineLoggers.ENGINE.error("Error loading external config {}: {}", fullPath, e.getMessage());
             return null;
         }
     }

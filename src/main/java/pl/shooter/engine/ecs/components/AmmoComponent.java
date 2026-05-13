@@ -11,6 +11,7 @@ public class AmmoComponent implements Component {
     public String name;
     public String category; // e.g. "9MM"
     public List<String> tags; // e.g. ["bullet"]
+    public String configPath;
     
     // Modifiers
     public float damageMultiplier = 1.0f;

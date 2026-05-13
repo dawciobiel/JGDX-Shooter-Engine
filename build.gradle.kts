@@ -12,11 +12,11 @@ repositories {
 
 dependencies {
     // LibGDX Core
-    implementation("com.badlogicgames.gdx:gdx:1.12.1")
+    implementation("com.badlogicgames.gdx:gdx:1.14.0")
     
     // LibGDX Desktop Backend (LWJGL3)
-    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:1.12.1")
-    implementation("com.badlogicgames.gdx:gdx-platform:1.12.1:natives-desktop")
+    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:1.14.0")
+    implementation("com.badlogicgames.gdx:gdx-platform:1.14.0:natives-desktop")
 
     // LibGDX AI
     implementation("com.badlogicgames.gdx:gdx-ai:1.8.2")
@@ -24,8 +24,9 @@ dependencies {
     // JSON support
     implementation("com.fasterxml.jackson.core:jackson-databind:2.15.2")
     
-    // TOML support for external configuration files
-    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-toml:2.15.2")
+    // night-config for unified TOML/JSON configuration
+    implementation("com.electronwill.night-config:toml:3.6.7")
+    implementation("com.electronwill.night-config:json:3.6.7")
 
     // Logging
     implementation("org.slf4j:slf4j-api:2.0.9")

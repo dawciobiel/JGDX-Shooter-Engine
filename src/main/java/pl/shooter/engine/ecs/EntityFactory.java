@@ -60,10 +60,11 @@ public class EntityFactory {
         return entity;
     }
 
-    public Entity createPlayer(float x, float y, String configPath, MapConfig.LevelSettings.StartingEquipment equipment) {
-        PlayerConfig playerConfig = configService.get(configPath);
+    public Entity createPlayer(float x, float y, String configPath, String characterPrefab, MapConfig.LevelSettings.StartingEquipment equipment) {
+        PlayerConfig playerConfig = configService.loadAssetConfig(configPath, PlayerConfig.class);
         
-        Entity entity = instantiate(EntityRole.PLAYER, playerConfig.characterPrefab, x, y);
+        // Use characterPrefab passed from map config
+        Entity entity = instantiate(EntityRole.PLAYER, characterPrefab, x, y);
         if (entity == null) return null;
         
         InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
@@ -92,7 +93,7 @@ public class EntityFactory {
 
             if (equipment.weapons != null) {
                 for (String weaponPath : equipment.weapons) {
-                    Entity weaponEntity = configService.get(weaponPath);
+                    Entity weaponEntity = configService.get(weaponPath); // This line might still be problematic, needs review if 'get' is intended for prefabs
                     if (weaponEntity != null) {
                         WeaponComponent wc = entityManager.getComponent(weaponEntity, WeaponComponent.class);
                         if (wc != null) {

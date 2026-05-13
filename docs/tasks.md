@@ -8,36 +8,38 @@
 - [x] **Centralna konfiguracja sterowania (Input Mapping)** (Stworzenie ustandaryzowanego pliku konfiguracyjnego dla klawiatury, myszy i GamePada z obsługą wielu klawiszy na akcję)
 - [ ] **Wsparcie dla kontrolerów i Keymappingu** (Implementacja obsługi gamepadów oraz UI do zmiany klawiszy)
 - [ ] **Trafiona postać powinna dostawać feedback po trafieniu pociskiem** (W przypadku trafienia wroga pociskiem, wróg powinien zostać odrzucony w kierunku zgodnym z torem lotu pocisku)
-- [ ] **Architektura tekstur** (Zaprojektowanie ostatecznego formatu przechowywania tekstur dla obiektów. Jakie pliki (png, jpg?), jaki format (pliki graficzne, asset), format pojedynczych plików czy raczej jako paczka np. zip )
-- [ ] **System pocisków i ich wystrzeliwanie** (Implementacja poprawnego poruszania się pocisków po mapie)
-- [ ] **Wdrożenie poruszających się przeciwników (AI)** (Naprawa/podłączenie AI pathfinding dla wrogów)
-- [ ] **Animacje stanu uszkodzenia obiektów statycznych** (Animacja zmiany stanu/wyglądu skrzynki w zależności od HP)
-- [ ] **Profesjonalny System Logowania** (Wdrożenie SLF4J lub dedykowanego loggera silnika)
+- [ ] **Architektura tekstur** (Zaprojektowanie ostatecznego formatu przechowywania tekstur dla obiektów)
+- [ ] **System pocisków i ich wystrzeliwanie**
+- [ ] **Wdrożenie poruszających się przeciwników (AI)**
+- [ ] **Animacje stanu uszkodzenia obiektów statycznych**
+- [ ] **Profesjonalny System Logowania**
 
 ## Etap 11: Optymalizacja i Stabilizacja (W TRAKCIE)
-- [ ] **Task Management za pomocą GitHub Issue** (Przejście z plików markdown na GitHub Issue)
+- [ ] **Task Management za pomocą GitHub Issue**
 - [ ] **Podniesienie wersji LibGDX do najnowszej stabilnej (1.14.0)** (Wymaga aktualizacji Gradle i sprawdzenia kompatybilności API)
-- [x] **System wielu różnych broni** (Czy po refactoring-u wciąż działa system wielu broni? System powinien działać na zasadzie dodawania i modyfikowania konfiguracji plików .json)
-- [ ] **Wyłączyć pliki tekstur dla postaci i obiektów** (Na chwile obecna tekstury nie są jednolite, więc trzeba je wyłączyć, posegregować, ustrukturyzować jako całość)
-- [ ] **Zweryfikować elementy mapy, które da się zniszczyć** (Czy obecnie silnik gry to obsługuje? Jeżeli nie, to umożliwić taką funkcjonalność. Stworzyć mapę do testów. Zeryfikować i refaktoryzować kod))
-- [ ] **Zweryfikować obiekty statyczne, które da się umieścić na mapie** (Silnik obsługuje obiekty statyczne, które można i które nie można niszczyć. Stworzyć mapę do testów. Zeryfikować i refaktoryzować kod)
-- [ ] **Dostrajanie fizyki i kolizji** (Przyjrzeć się kolizjom wrogów z obiektami przesuwalnymi jak beczki/skrzynie pod kątem stabilności)
-- [x] **Obiekty typu amunicja lub apteczka powinny mieć właściwość `isWalkable` = `true`** (AI ignoruje je podczas separacji, co pozwala na płynne przechodzenie przez nie)
-- [ ] **Zweryfikować system trigger-ów** (Weryfikacja czy trigger system wciąż działa po refactoring-u)
-- [ ] **Zaprojektować strukturę katalogu wraz z podkatalogami i plikami dla pojedynczej mapy** (Wstępna propozycja dla architektury v2 znajduje się w `docs/tasks/architektura-map/architektura-map.md`)
-- [x] **Automatyczne usuwanie pocisków po uderzeniu w ścianę** (Pocisk po trafieniu w ścianę lub inny "martwy" obiekt otrzymuje FATAL_DAMAGE i jest usuwany, co zapobiega niepożądanym interakcjom)
-- [x] **Refaktoryzacja dokumentacji z katalogu `docs/`** (Posegregować, ujednolicić dokumenty)
-- [x] **Refaktoryzacja kodu (Clean Code)** (Optymalizacja systemów Movement, UI, AI oraz fabryki encji)
-- [x] **Ujednolicenie JSON/Serialization** (Zastąpienie wielokrotnych instancji `ObjectMapper` jednym współdzielonym singletonem)
-- [x] **Izolacja zasobów Map (Asset Isolation)** (Każda mapa jest niezależnym kontenerem zasobów)
-- [x] **Zarządzanie pamięcią** (Centralizacja i współdzielenie SpriteBatch oraz ShapeRenderer w systemach ECS)
-- [x] **Profiler Wydajności** (Analiza czasu trwania update() poszczególnych systemów)
-- [x] **Usprawnienie ładowania zasobów** (Dedykowany LoadingState, profesjonalny pasek postępu z Scene2D i splash screen)
-- [x] **Relokacja `weapons.json`** (Przeniesienie pliku z `assets/config/` do folderów poszczególnych map oraz atomizacja konfiguracji broni)
-- [x] **Konfiguracja ścieżek w kodzie** (Usunięcie zahardkodowanych ścieżek z plików Java i przeniesienie ich do centralnej konfiguracji silnika)
-- [x] **Konwencja nazewnicza trigger-ów** (Usunięcie przedrostka `trigger_` i nadanie sensownych nazw plikom w `assets/maps/*/entities/triggers/`)
-- [x] **Zatrzymywanie dźwięków po mapie** (Zatrzymanie odtwarzanych dźwięków/ambientów przy zakończeniu rozgrywki na mapie lub zmianie poziomu)
-- [x] **Aktualizacja dokumentacji `docs/`** (Odświeżenie struktury katalogów `assets/` oraz opisanie nowych mechanik silnika)
+- [ ] **Weryfikacja formatu plików konfiguracyjnych**:
+    - [ ] Ryzyko: Format .toml obsługiwany przez Jackson jest wysoce niepewny. Konieczna jest migracja wszystkich plików .toml na .json LUB dodanie dedykowanej biblioteki wspierającej TOML (np. Toml4J).
+- [x] **System wielu różnych broni**
+- [ ] **Wyłączyć pliki tekstur dla postaci i obiektów**
+- [ ] **Zweryfikować elementy mapy, które da się zniszczyć**
+- [ ] **Zweryfikować obiekty statyczne, które da się umieścić na mapie**
+- [ ] **Dostrajanie fizyki i kolizji**
+- [x] **Obiekty typu amunicja lub apteczka powinny mieć właściwość `isWalkable` = `true`**
+- [ ] **Zweryfikować system trigger-ów**
+- [ ] **Zaprojektować strukturę katalogu wraz z podkatalogami i plikami dla pojedynczej mapy**
+- [x] **Automatyczne usuwanie pocisków po uderzeniu w ścianę**
+- [x] **Refaktoryzacja dokumentacji z katalogu `docs/`**
+- [x] **Refaktoryzacja kodu (Clean Code)**
+- [x] **Ujednolicenie JSON/Serialization**
+- [x] **Izolacja zasobów Map (Asset Isolation)**
+- [x] **Zarządzanie pamięcią**
+- [x] **Profiler Wydajności**
+- [x] **Usprawnienie ładowania zasobów**
+- [x] **Relokacja `weapons.json`**
+- [x] **Konfiguracja ścieżek w kodzie**
+- [x] **Konwencja nazewnicza trigger-ów**
+- [x] **Zatrzymywanie dźwięków po mapie**
+- [x] **Aktualizacja dokumentacji `docs/`**
 
 ## Etap 10: Architektura map i jednostek na mapie (ZAKOŃCZONE)
 - [x] **Architektura aktywowania jednostek na mapie** (Przeniesiono spawnowanie do JSON mapy przez `MapService`)

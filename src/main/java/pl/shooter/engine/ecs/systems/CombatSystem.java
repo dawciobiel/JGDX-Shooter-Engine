@@ -68,7 +68,6 @@ public class CombatSystem extends GameSystem {
                 finishReload(weapon, inv);
             }
         } else if (weapon.magazineAmmo <= 0 && weapon.magazineSize > 0) {
-            // Auto-reload if empty
             startReload(weapon, inv);
         }
     }
@@ -79,20 +78,36 @@ public class CombatSystem extends GameSystem {
         try {
             WeaponComponent weapon = entityManager.getComponent(shooter, WeaponComponent.class);
             InventoryComponent inv = entityManager.getComponent(shooter, InventoryComponent.class);
-            
-            if (weapon == null || weapon.isReloading) return;
-            
-            // 1. Verify ammo availability
-            if (weapon.activeAmmoId == null) {
-                for (AmmoComponent ammo : inv.ammo) {
-                    if (hasMatchingTag(weapon.allowedAmmoTags, ammo.tags)) {
-                        weapon.activeAmmoId = ammo.id;
+            ActiveWeaponState activeState = entityManager.getComponent(shooter, ActiveWeaponState.class);
+
+            if (weapon == null || inv == null || activeState == null || weapon.isReloading) return;
+
+            // 1. Resolve active ammo from inventory using state ID
+            AmmoComponent ammo = null;
+            if (activeState.activeAmmoId != null) {
+                for (AmmoComponent a : inv.ammo) {
+                    if (a.id.equals(activeState.activeAmmoId)) {
+                        ammo = a;
                         break;
                     }
                 }
             }
 
-            if (weapon.activeAmmoId == null) {
+            // Fallback: Try to find matching ammo by tags
+            if (ammo == null && weapon.allowedAmmoTags != null) {
+                for (String tag : weapon.allowedAmmoTags) {
+                    for (AmmoComponent a : inv.ammo) {
+                        if (a.tags != null && a.tags.contains(tag)) {
+                            ammo = a;
+                            activeState.activeAmmoId = a.id;
+                            break;
+                        }
+                    }
+                    if (ammo != null) break;
+                }
+            }
+
+            if (ammo == null) {
                 logger.error("Weapon fired without activeAmmo: {}", weapon.name);
                 return;
             }
@@ -113,7 +128,8 @@ public class CombatSystem extends GameSystem {
             if (!infinite && weapon.magazineSize > 0) {
                 weapon.magazineAmmo--;
                 if (weapon.magazineAmmo <= 0) {
-                    weapon.activeAmmoId = null;
+                    // Automatically search for next ammo if empty
+                    activeState.activeAmmoId = null;
                 }
             }
 

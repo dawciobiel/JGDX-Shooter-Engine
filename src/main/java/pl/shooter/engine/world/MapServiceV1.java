@@ -64,7 +64,8 @@ public class MapServiceV1 {
         for (MapConfig.EntityEntry entry : config.entities) {
             EntityRole role = EntityRole.valueOf(entry.role.toUpperCase());
             if (role == EntityRole.PLAYER) {
-                entityFactory.createPlayer(entry.x, entry.y, "assets/data/configs/session.toml", config.settings.startingEquipment);
+                String characterPrefab = entry.prefabPath != null ? entry.prefabPath : config.settings.characterPrefab;
+                entityFactory.createPlayer(entry.x, entry.y, "assets/data/configs/session.toml", characterPrefab, config.settings.startingEquipment);
             } else {
                 entityFactory.instantiate(role, entry.prefabPath, entry.x, entry.y);
             }

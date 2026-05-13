@@ -56,17 +56,18 @@ public class InventoryComponent implements Component {
 
     public void addWeapon(WeaponComponent weapon, PrefabService prefabService, ObjectMapper mapper) {
         weapons.add(weapon);
-        
+
         if (weapon.allowedAmmoTags != null) {
             for (String tag : weapon.allowedAmmoTags) {
-                for (String ammoId : ammoCounts.keySet()) {
-                    String path = "entities/prefabs/" + ammoId + "/config.json";
-                    EntityPrefab ammoPrefab = prefabService.getPrefab(path, "AMMUNITION");
+                // Parowanie po tagach zamiast po kategorii
+                for (AmmoComponent ammoComp : ammo) {
+                    // Use explicit configPath instead of building path from ID
+                    EntityPrefab ammoPrefab = prefabService.getPrefab(ammoComp.configPath, "AMMUNITION");
                     if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
                         try {
                             AmmoComponent ac = mapper.treeToValue(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
                             if (ac.tags != null && ac.tags.contains(tag)) {
-                                activeAmmoPerCategory.put(tag, ammoId);
+                                activeAmmoPerCategory.put(tag, ammoComp.id);
                                 break;
                             }
                         } catch (Exception e) {

@@ -1,34 +1,57 @@
 package pl.shooter.engine.config.models;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Visual and display settings. Loaded from config/rendering.toml.
+ * Visual and display settings. Loaded from data/configs/rendering.toml.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class RenderingConfig {
-    public int width = 800;
-    public int height = 600;
-    public boolean fullscreen = false;
-    public AmbientColor ambientColor = new AmbientColor();
-    public UIConfig ui = new UIConfig();
+    public int version = 1;
+
+    @JsonProperty("screen")
+    private ScreenConfig screen = new ScreenConfig();
+
+    public ScreenConfig getScreen() {
+        return screen;
+    }
+
+    // Helper accessors for convenience
+    public int getWidth() { return screen.width; }
+    public int getHeight() { return screen.height; }
+    public boolean isFullscreen() { return screen.fullscreen; }
+    public AmbientColor getAmbientColor() { return screen.ambientColor; }
+    public UIConfig getUi() { return screen.ui; }
+
+    public static class ScreenConfig {
+        public int width = 1024;
+        public int height = 768;
+        public boolean fullscreen = false;
+
+        @JsonProperty("ambientColor")
+        public AmbientColor ambientColor = new AmbientColor();
+        
+        @JsonProperty("ui")
+        public UIConfig ui = new UIConfig();
+    }
 
     public static class AmbientColor {
-        public float r = 0;
-        public float g = 0;
-        public float b = 0;
+        public float r = 1.0f;
+        public float g = 1.0f;
+        public float b = 1.0f;
         public float a = 1.0f;
         public float brightness = 1.0f;
     }
 
     public static class UIConfig {
-        public boolean useCustomCursor = false;
-        public String cursorImagePath = null;
-        public String defaultWeaponIconPath = null;
-        
+        public boolean useCustomCursor = true;
+        public String cursorImagePath = "crosshairs/image0000.png";
+        public String defaultCrosshair = "crosshairs/image0000.png";
+        public String defaultWeaponIconPath = "icons/weapon_default.png";
+
         public Map<String, String> crosshairMap = new HashMap<>();
-        public String defaultCrosshair = "ui/crosshairs/default";
     }
 }

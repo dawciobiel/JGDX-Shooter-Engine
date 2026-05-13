@@ -20,18 +20,26 @@ public class ConfigLoader {
     public ConfigNode load(String path) {
         try {
             String internalPath = path.startsWith("assets/") ? path : "assets/" + path;
-            FileHandle handle = Gdx.files.internal(internalPath);
+            FileHandle handle;
+            
+            if (Gdx.files != null) {
+                handle = Gdx.files.internal(internalPath);
+            } else {
+                // Fallback for pre-initialization (DesktopLauncher)
+                handle = new FileHandle(new java.io.File(internalPath));
+            }
+
             if (!handle.exists()) {
                 String absolute = handle.file().getAbsolutePath();
-                EngineLoggers.ENGINE.error("Config file not found. Internal path: {}, Absolute path: {}", internalPath, absolute);
+                EngineLoggers.ENGINE.error("Config file not found. Path: {}, Absolute path: {}", internalPath, absolute);
                 throw new RuntimeException("Config file not found: " + internalPath);
             }
 
             String ext = handle.extension();
             ConfigParser parser = parsers.stream()
-                    .filter(p -> p.supports(ext))
-                    .findFirst()
-                    .orElseThrow(() -> new RuntimeException("Unsupported config format: " + ext));
+                                         .filter(p -> p.supports(ext))
+                                         .findFirst()
+                                         .orElseThrow(() -> new RuntimeException("Unsupported config format: " + ext));
 
             return parser.parse(handle);
         } catch (Exception e) {

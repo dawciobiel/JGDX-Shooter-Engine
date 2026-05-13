@@ -52,7 +52,7 @@ public class PlayState extends GameState {
         this.inputMapper = new InputMapper(context.defaultInputConfig, context.userInputConfig);
         this.spriteBatch = new SpriteBatch();
         this.shapeRenderer = new ShapeRenderer();
-        this.uiViewport = new FitViewport(context.renderingConfig.width, context.renderingConfig.height);
+        this.uiViewport = new FitViewport(context.renderingConfig.getWidth(), context.renderingConfig.getHeight());
         
         initializeSystems();
     }
@@ -73,11 +73,11 @@ public class PlayState extends GameState {
 
         LightSystem lightSystem = new LightSystem(context.entityManager, spriteBatch);
         lightSystem.setAmbientColor(
-            context.renderingConfig.ambientColor.r, 
-            context.renderingConfig.ambientColor.g, 
-            context.renderingConfig.ambientColor.b, 
-            context.renderingConfig.ambientColor.a,
-            context.renderingConfig.ambientColor.brightness
+            context.renderingConfig.getAmbientColor().r, 
+            context.renderingConfig.getAmbientColor().g, 
+            context.renderingConfig.getAmbientColor().b, 
+            context.renderingConfig.getAmbientColor().a,
+            context.renderingConfig.getAmbientColor().brightness
         );
         renderSystem.setLightSystem(lightSystem);
 
@@ -118,7 +118,12 @@ public class PlayState extends GameState {
 
     private void checkGameOver() {
         List<Entity> players = context.entityManager.getEntitiesWithComponents(PlayerComponent.class);
-        boolean dead = players.isEmpty() || (context.entityManager.getComponent(players.getFirst(), HealthComponent.class).isDead);
+        if (players.isEmpty()) return;
+        
+        Entity player = players.getFirst();
+        HealthComponent health = context.entityManager.getComponent(player, HealthComponent.class);
+        
+        boolean dead = (health != null && health.isDead);
         
         if (dead && !isGameOver) {
             isGameOver = true;
@@ -160,7 +165,7 @@ public class PlayState extends GameState {
         if (context.audioService != null) context.audioService.dispose();
         if (spriteBatch != null) spriteBatch.dispose();
         if (shapeRenderer != null) shapeRenderer.dispose();
-        if (context.renderingConfig != null && context.renderingConfig.ui.useCustomCursor) {
+        if (context.renderingConfig != null && context.renderingConfig.getUi().useCustomCursor) {
             Gdx.graphics.setSystemCursor(Cursor.SystemCursor.Arrow);
         }
     }

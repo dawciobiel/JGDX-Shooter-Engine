@@ -56,6 +56,7 @@ public class PrefabService {
         registerComponent("AmmoPickup", AmmoPickupComponent.class);
         registerComponent("HealthPickup", HealthPickupComponent.class);
         registerComponent("CharacterRenderer", CharacterRendererComponent.class);
+        registerComponent("ActiveWeaponState", ActiveWeaponState.class);
     }
 
     public void registerComponent(String alias, Class<? extends Component> componentClass) {

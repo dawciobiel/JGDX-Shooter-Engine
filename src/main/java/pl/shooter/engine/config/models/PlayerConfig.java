@@ -12,7 +12,7 @@ import java.util.Map;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class PlayerConfig {
     public String nickname = "Unknown Player";
-    public String characterPrefab = null;
+    public String type = "PLAYER";
     
     public float initialScore = 0;
     public boolean invincible = false;

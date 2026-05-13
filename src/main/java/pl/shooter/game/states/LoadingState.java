@@ -65,7 +65,7 @@ public class LoadingState extends GameState {
         this.defaultInputConfig = configService.getDefaultInputConfig();
         this.userInputConfig = configService.getUserInputConfig();
 
-        this.stage = new Stage(new FitViewport(renderingConfig.width, renderingConfig.height));
+        this.stage = new Stage(new FitViewport(renderingConfig.getWidth(), renderingConfig.getHeight()));
         this.skin = createLoadingSkin();
         initUI();
     }
@@ -135,8 +135,8 @@ public class LoadingState extends GameState {
         this.mapData = mapService.loadMap(mapPath);
         
         // Use RenderingConfig for UI cursor
-        if (renderingConfig.ui.useCustomCursor && renderingConfig.ui.cursorImagePath != null) {
-            String resolved = assetService.resolveUIAsset(renderingConfig.ui.cursorImagePath);
+        if (renderingConfig.getUi().useCustomCursor && renderingConfig.getUi().cursorImagePath != null) {
+            String resolved = assetService.resolveUIAsset(renderingConfig.getUi().cursorImagePath);
             if (resolved != null) assetService.loadTexture(resolved);
         }
         

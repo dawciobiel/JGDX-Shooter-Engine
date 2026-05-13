@@ -1,9 +1,5 @@
 nickname = "gracz"
 type = "PLAYER"
-characterPrefab = "entities/prefabs/PLAYER_template_procedural/config.json"
 initialScore = 0
 invincible = false
 infiniteAmmo = false
-
-[startingEquipment]
-ammo = { "entities/prefabs/AMMUNITION_9mm_regular/config.json" = 100 }

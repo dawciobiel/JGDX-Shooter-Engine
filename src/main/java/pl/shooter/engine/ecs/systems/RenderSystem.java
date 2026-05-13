@@ -64,7 +64,7 @@ public class RenderSystem extends GameSystem {
         this.shapeRenderer = shapeRenderer;
         this.renderingConfig = renderingConfig;
         this.camera = new OrthographicCamera();
-        this.viewport = new FitViewport(renderingConfig.width, renderingConfig.height, camera);
+        this.viewport = new FitViewport(renderingConfig.getWidth(), renderingConfig.getHeight(), camera);
         this.nameFont = new BitmapFont();
         this.nameFont.getData().setScale(0.8f);
     }

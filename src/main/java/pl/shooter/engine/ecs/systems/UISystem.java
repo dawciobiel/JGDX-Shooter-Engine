@@ -69,13 +69,13 @@ public class UISystem extends GameSystem {
 
     public void setRenderingConfig(RenderingConfig config) {
         this.renderingConfig = config;
-        this.viewport.setWorldSize(config.width, config.height);
-        if (config.ui.useCustomCursor) {
-            String resolved = assetService.resolveUIAsset(config.ui.cursorImagePath);
+        this.viewport.setWorldSize(config.getWidth(), config.getHeight());
+        if (config.getUi().useCustomCursor) {
+            String resolved = assetService.resolveUIAsset(config.getUi().cursorImagePath);
             if (resolved != null) assetService.loadTexture(resolved);
         }
-        if (config.ui.defaultWeaponIconPath != null) {
-            String resolved = assetService.resolveUIAsset(config.ui.defaultWeaponIconPath);
+        if (config.getUi().defaultWeaponIconPath != null) {
+            String resolved = assetService.resolveUIAsset(config.getUi().defaultWeaponIconPath);
             if (resolved != null) assetService.loadTexture(resolved);
         }
     }
@@ -114,7 +114,7 @@ public class UISystem extends GameSystem {
                 }
             }
             if (cachedWeaponIcon == null && renderingConfig != null) {
-                String resolvedDefault = assetService.resolveUIAsset(renderingConfig.ui.defaultWeaponIconPath);
+                String resolvedDefault = assetService.resolveUIAsset(renderingConfig.getUi().defaultWeaponIconPath);
                 cachedWeaponIcon = assetService.getTexture(resolvedDefault);
             }
         }
@@ -124,7 +124,7 @@ public class UISystem extends GameSystem {
             String profile = (aim != null) ? aim.profile : "default";
             if (lastProfile == null || !lastProfile.equals(profile)) {
                 lastProfile = profile;
-                String relativePath = renderingConfig.ui.crosshairMap.getOrDefault(profile, renderingConfig.ui.defaultCrosshair);
+                String relativePath = renderingConfig.getUi().crosshairMap.getOrDefault(profile, renderingConfig.getUi().defaultCrosshair);
                 String fullPath = assetService.resolveUIAsset(relativePath);
                 if (fullPath != null) {
                     cachedCrosshair = assetService.getTexture(fullPath);
@@ -147,7 +147,7 @@ public class UISystem extends GameSystem {
         }
 
         // RENDER CUSTOM CURSOR (If different from crosshair or always visible)
-        if (renderingConfig != null && renderingConfig.ui.useCustomCursor && cachedCrosshair == null) {
+        if (renderingConfig != null && renderingConfig.getUi().useCustomCursor && cachedCrosshair == null) {
             renderCursor();
         }
 
@@ -176,7 +176,7 @@ public class UISystem extends GameSystem {
     }
 
     private void renderCursor() {
-        String path = assetService.resolveUIAsset(renderingConfig.ui.cursorImagePath);
+        String path = assetService.resolveUIAsset(renderingConfig.getUi().cursorImagePath);
         Texture cursorTex = assetService.getTexture(path);
         if (cursorTex != null) {
             float mx = Gdx.input.getX();

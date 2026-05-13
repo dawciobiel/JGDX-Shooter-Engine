@@ -1,6 +1,6 @@
 package pl.shooter.engine.config.loader;
 
-import pl.shooter.engine.config.models.EntityConfig;
+import pl.shooter.engine.config.models.EntityPrefab;
 import pl.shooter.engine.config.models.EngineConfig;
 import pl.shooter.engine.config.JsonService;
 import pl.shooter.engine.config.PrefabService;
@@ -10,6 +10,7 @@ import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.components.RendererComponent;
 import pl.shooter.engine.graphics.CharacterRendererFactory;
 import pl.shooter.engine.logging.EngineLoggers;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 
@@ -37,26 +38,31 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
 
     @Override
     public Entity build(ConfigNode node, AssetLoader assets) {
-        EntityConfig config = mapper.convertValue(node.asMap(), EntityConfig.class);
+        EntityPrefab config = JsonService.getMapper().convertValue(node.asMap(), EntityPrefab.class);
         
-        if (!"1.0.0".equals(config.version)) {
-            throw new IllegalStateException("Unsupported entity config version: " + config.version);
+        if (config.version == null || !config.version.startsWith("1.")) {
+            logger.warn("Potentially unsupported entity config version: {}. Expected 1.x.x", config.version);
         }
 
         Entity entity = entityManager.createEntity();
         
         if (config.components != null) {
-            for (Map.Entry<String, com.fasterxml.jackson.databind.JsonNode> entry : config.components.entrySet()) {
-                Class<? extends Component> compClass = prefabService.getComponentClass(entry.getKey());
+            for (Map.Entry<String, JsonNode> entry : config.components.entrySet()) {
+                String alias = entry.getKey();
+                if (alias == null || alias.trim().isEmpty()) {
+                    continue; // Skip blank or empty keys
+                }
+                
+                Class<? extends Component> compClass = prefabService.getComponentClass(alias);
                 if (compClass != null) {
                     try {
                         Component component = mapper.treeToValue(entry.getValue(), compClass);
                         entityManager.addComponent(entity, component);
                     } catch (Exception e) {
-                        logger.error("Error building component: {} for entity role: {}. Reason: {}", entry.getKey(), role, e.getMessage());
+                        logger.error("Error building component: {} for entity role: {}. Reason: {}", alias, role, e.getMessage());
                     }
                 } else {
-                    logger.warn("Unknown component alias: {} in entity type: {}", entry.getKey(), role);
+                    logger.warn("Unknown component alias: '{}' in entity type: {}", alias, role);
                 }
             }
         }

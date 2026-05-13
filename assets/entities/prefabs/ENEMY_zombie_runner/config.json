@@ -2,7 +2,6 @@
   "version": "1.0.0",
   "type": "ENEMY",
   "parent": "assets/entities/prefabs/ENEMY_base/config.json",
-  "type": "ENEMY",
   "components": {
     "Name": {
       "name": "Fast Zombie"

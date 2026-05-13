@@ -1,25 +1,40 @@
 package pl.shooter.engine.config.models;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 /**
- * High-level game rules. Loaded from assets/global/config/game.json.
+ * High-level game rules. Loaded from data/configs/game.json.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class GameplayConfig {
+    @JsonProperty("showUnitNames")
     public boolean showUnitNames = true;
+    
+    @JsonProperty("multiKillThreshold")
     public int multiKillThreshold = 3;
+    
+    @JsonProperty("multiKillWindow")
     public float multiKillWindow = 3.0f;
+    
+    @JsonProperty("difficulty")
     public Difficulty difficulty = Difficulty.NORMAL;
 
     // Wave settings
+    @JsonProperty("spawnInterval")
     public float spawnInterval = 5.0f;
+    
+    @JsonProperty("maxEnemiesBase")
     public int maxEnemiesBase = 8;
+    
+    @JsonProperty("killsPerWave")
     public int killsPerWave = 5;
-    public List<String> enemyPool = new ArrayList<>(Arrays.asList("characters/zombie", "characters/zombie_fat")); //todo Wartości te powinny być ustawione w konfigu mapy, a nie na sztywno w kodzie całego silnika
+    
+    @JsonProperty("enemyPool")
+    public List<String> enemyPool = new ArrayList<>(Arrays.asList("characters/zombie", "characters/zombie_fat"));
 
     public enum Difficulty {
         EASY, NORMAL, HARD, NIGHTMARE

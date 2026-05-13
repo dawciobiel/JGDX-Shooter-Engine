@@ -21,6 +21,7 @@ public class MapConfig {
     public static class LevelSettings {
         public String mapName = "Unnamed Map";
         public String backgroundTexture;
+        public String characterPrefab; // Path to player character prefab
         public AmbientColor ambientColor = new AmbientColor();
         public StartingEquipment startingEquipment = new StartingEquipment();
         

@@ -1,18 +1,17 @@
 package pl.shooter.engine.config.loader;
 
 import com.badlogic.gdx.files.FileHandle;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import pl.shooter.engine.config.JsonService;
-
-import java.util.Map;
+import com.electronwill.nightconfig.core.Config;
+import com.electronwill.nightconfig.toml.TomlParser;
+import pl.shooter.engine.logging.EngineLoggers;
 
 public class TomlConfigParser implements ConfigParser {
-    private final ObjectMapper mapper = JsonService.getTomlMapper();
+    private final TomlParser parser = new TomlParser();
 
     @Override
     public ConfigNode parse(FileHandle file) throws Exception {
-        Map<String, Object> data = mapper.readValue(file.readString(), new TypeReference<Map<String, Object>>() {});
+        EngineLoggers.ENGINE.debug("Parsing TOML file using night-config: {}", file.path());
+        Config data = parser.parse(file.readString());
         return new ConfigNode(data);
     }
 

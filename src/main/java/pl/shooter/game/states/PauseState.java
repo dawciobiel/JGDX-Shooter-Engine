@@ -31,7 +31,7 @@ public class PauseState extends GameState {
         ConfigService configService = new ConfigService();
         RenderingConfig renderingConfig = configService.getRenderingConfig();
 
-        this.stage = new Stage(new FitViewport(renderingConfig.width, renderingConfig.height));
+        this.stage = new Stage(new FitViewport(renderingConfig.getWidth(), renderingConfig.getHeight()));
         this.skin = createBasicSkin();
         Gdx.input.setInputProcessor(stage);
         initUI();

@@ -70,7 +70,8 @@ public class TiledMapLoader implements MapLoader {
         for (MapConfig.EntityEntry entry : config.entities) {
             EntityRole role = EntityRole.valueOf(entry.role != null ? entry.role.toUpperCase() : "OBJECT");
             if (role == EntityRole.PLAYER) {
-                Entity player = entityFactory.createPlayer(entry.x, entry.y, "assets/data/configs/session.toml", config.settings.startingEquipment);
+                String characterPrefab = entry.prefabPath != null ? entry.prefabPath : config.settings.characterPrefab;
+                Entity player = entityFactory.createPlayer(entry.x, entry.y, "assets/data/configs/session.toml", characterPrefab, config.settings.startingEquipment);
                 if (player != null) {
                     System.out.println("[TiledMapLoader] Gracz stworzony! ID: " + player.getId());
                 }

@@ -11,6 +11,8 @@ import java.util.Map;
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class EntityPrefab {
+    public String version = "1.0.0";
+    public String type;
     public String parent; // Path to the parent prefab
     public Map<String, JsonNode> components;
 }

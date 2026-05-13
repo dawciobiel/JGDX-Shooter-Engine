@@ -40,7 +40,7 @@ public class MenuState extends GameState {
         this.renderingConfig = configService.getRenderingConfig();
 
         Gdx.graphics.setSystemCursor(Cursor.SystemCursor.Arrow);
-        this.stage = new Stage(new FitViewport(renderingConfig.width, renderingConfig.height));
+        this.stage = new Stage(new FitViewport(renderingConfig.getWidth(), renderingConfig.getHeight()));
         this.skin = createBasicSkin();
         Gdx.input.setInputProcessor(stage);
         initUI();

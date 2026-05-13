@@ -20,10 +20,10 @@ public class DesktopLauncher {
         config.setForegroundFPS(60); // Default or get from future PerformanceConfig
         config.setTitle("Shooter Game Engine");
         
-        if (rendering.fullscreen) {
+        if (rendering.isFullscreen()) {
             config.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
         } else {
-            config.setWindowedMode(rendering.width, rendering.height);
+            config.setWindowedMode(rendering.getWidth(), rendering.getHeight());
         }
         
         new Lwjgl3Application(new ShooterGame(), config);
