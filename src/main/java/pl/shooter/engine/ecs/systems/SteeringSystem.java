@@ -21,6 +21,7 @@ public class SteeringSystem extends GameSystem {
     @Override
     public void update(float deltaTime) {
         List<Entity> steerables = entityManager.getEntitiesWithComponents(SteeringComponent.class, VelocityComponent.class);
+        // System.out.println("[DEBUG] [SteeringSystem] Found steerables: " + steerables.size());
         
         for (Entity entity : steerables) {
             SteeringComponent sc = entityManager.getComponent(entity, SteeringComponent.class);
@@ -31,6 +32,8 @@ public class SteeringSystem extends GameSystem {
                 sc.getSteeringOutput().setZero();
                 sc.behavior.calculateSteering(sc.getSteeringOutput());
                 
+                System.out.println("[DEBUG] [SteeringSystem] Entity " + entity.getId() + " steering output: " + sc.getSteeringOutput().linear);
+
                 // Kinematic update: assign linear acceleration directly to velocity
                 // This makes the movement very responsive
                 float lx = sc.getSteeringOutput().linear.x;

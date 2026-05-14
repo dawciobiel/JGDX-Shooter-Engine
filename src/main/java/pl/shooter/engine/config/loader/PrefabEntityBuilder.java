@@ -8,6 +8,9 @@ import pl.shooter.engine.ecs.Component;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.components.RendererComponent;
+import pl.shooter.engine.ecs.components.SteeringComponent;
+import pl.shooter.engine.ecs.components.TransformComponent;
+import pl.shooter.engine.ecs.components.VelocityComponent;
 import pl.shooter.engine.graphics.CharacterRendererFactory;
 import pl.shooter.engine.logging.EngineLoggers;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -38,6 +41,7 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
 
     @Override
     public Entity build(ConfigNode node, AssetLoader assets) {
+        System.err.println("[DEBUG] [PrefabEntityBuilder] Building entity from map: " + node.asMap());
         EntityPrefab config = JsonService.getMapper().convertValue(node.asMap(), EntityPrefab.class);
 
         if (config.version == null || !config.version.startsWith("1.")) {
@@ -60,6 +64,7 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
                     try {
                         Component component = JsonService.getMapper().treeToValue(entry.getValue(), compClass);
                         entityManager.addComponent(entity, component);
+                        System.err.println("[DEBUG] [PrefabEntityBuilder] Added component " + alias + " to entity " + entity.getId());
                     } catch (Exception e) {
                         logger.error("Error building component: {} for entity role: {}. Reason: {}", alias, role, e.getMessage());
                     }
@@ -78,6 +83,12 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
         RendererComponent rc = entityManager.getComponent(entity, RendererComponent.class);
         if (rc != null && rc.renderer == null) {
             rc.renderer = CharacterRendererFactory.create(rc, engineConfig);
+        }
+
+        SteeringComponent sc = entityManager.getComponent(entity, SteeringComponent.class);
+        if (sc != null) {
+            sc.transform = entityManager.getComponent(entity, TransformComponent.class);
+            sc.velocity = entityManager.getComponent(entity, VelocityComponent.class);
         }
     }
 

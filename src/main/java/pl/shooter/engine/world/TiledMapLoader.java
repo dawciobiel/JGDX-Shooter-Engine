@@ -39,23 +39,31 @@ public class TiledMapLoader implements MapLoader {
         }
         
         // 3. Extract entities from Tiled Object Layer
+        System.out.println("[TiledMapLoader] Available layers: ");
+        for (com.badlogic.gdx.maps.MapLayer layer : data.tiledMap.getLayers()) {
+            System.out.println("  - " + layer.getName() + " (type: " + layer.getClass().getSimpleName() + ")");
+        }
+        
         data.entities = new ArrayList<>();
         com.badlogic.gdx.maps.MapLayer entityLayer = data.tiledMap.getLayers().get("entities");
         if (entityLayer != null) {
             for (com.badlogic.gdx.maps.MapObject object : entityLayer.getObjects()) {
-                com.badlogic.gdx.maps.MapProperties props = object.getProperties();
-                
-                MapConfig.EntityEntry entry = new MapConfig.EntityEntry();
-                entry.x = props.get("x", Float.class);
-                entry.y = props.get("y", Float.class);
-                
-                Object roleObj = props.get("role");
-                entry.role = roleObj != null ? roleObj.toString() : null;
-                
-                Object prefabObj = props.get("prefab");
-                entry.prefabPath = prefabObj != null ? prefabObj.toString() : null;
-                
-                data.entities.add(entry);
+                if (object instanceof com.badlogic.gdx.maps.objects.RectangleMapObject rect) {
+                    com.badlogic.gdx.maps.MapProperties props = object.getProperties();
+                    
+                    MapConfig.EntityEntry entry = new MapConfig.EntityEntry();
+                    entry.x = rect.getRectangle().x;
+                    entry.y = rect.getRectangle().y;
+                    
+                    Object roleObj = props.get("role");
+                    entry.role = roleObj != null ? roleObj.toString() : null;
+                    
+                    Object prefabObj = props.get("prefab");
+                    entry.prefabPath = prefabObj != null ? prefabObj.toString() : null;
+                    
+                    data.entities.add(entry);
+                    System.out.println("[TiledMapLoader] Found entity entry: " + entry.role + " at " + entry.x + ", " + entry.y);
+                }
             }
         }
         

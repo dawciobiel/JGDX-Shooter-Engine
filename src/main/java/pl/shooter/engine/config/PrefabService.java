@@ -37,6 +37,7 @@ public class PrefabService {
         registerComponent("Animation", AnimationComponent.class);
         registerComponent("Renderer", RendererComponent.class);
         registerComponent("AI", AIComponent.class);
+        registerComponent("Steering", SteeringComponent.class);
         registerComponent("Collider", ColliderComponent.class);
         registerComponent("Weapon", WeaponComponent.class);
         registerComponent("Player", PlayerComponent.class);
@@ -55,7 +56,7 @@ public class PrefabService {
         registerComponent("Ammo", AmmoComponent.class);
         registerComponent("AmmoPickup", AmmoPickupComponent.class);
         registerComponent("HealthPickup", HealthPickupComponent.class);
-        registerComponent("CharacterRenderer", CharacterRendererComponent.class);
+
         registerComponent("ActiveWeaponState", ActiveWeaponState.class);
     }
 

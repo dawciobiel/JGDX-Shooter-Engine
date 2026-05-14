@@ -113,7 +113,23 @@ public class EntityFactory {
     public Entity createEnemy(EntityRole role, String p, float x, float y) { return instantiate(role, p, x, y); }
     public Entity createNeutral(EntityRole role, String p, float x, float y) { return instantiate(role, p, x, y); }
     public Entity createObject(EntityRole role, String p, float x, float y) { return instantiate(role, p, x, y); }
-    public Entity createProjectile(String p, Entity o, float x, float y, float a) { return instantiate(EntityRole.PROJECTILE, p, x, y); }
+    public Entity createProjectile(String p, Entity o, float x, float y, float a) {
+        Entity entity = instantiate(EntityRole.PROJECTILE, p, x, y);
+        if (entity != null) {
+            TransformComponent tc = entityManager.getComponent(entity, TransformComponent.class);
+            if (tc != null) tc.rotation = a;
+            
+            VelocityComponent vc = entityManager.getComponent(entity, VelocityComponent.class);
+            if (vc != null) {
+                vc.vx = com.badlogic.gdx.math.MathUtils.cosDeg(a) * vc.baseSpeed;
+                vc.vy = com.badlogic.gdx.math.MathUtils.sinDeg(a) * vc.baseSpeed;
+            }
+            
+            ProjectileComponent pc = entityManager.getComponent(entity, ProjectileComponent.class);
+            if (pc != null) pc.ownerId = o.getId();
+        }
+        return entity;
+    }
     public void createAmmoBox(String p, int q, float x, float y) { instantiate(EntityRole.AMMUNITION, p, x, y); }
     
     public void createExplosion(float x, float y, Color c) { /*...*/ }

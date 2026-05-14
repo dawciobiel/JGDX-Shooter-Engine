@@ -21,6 +21,7 @@ PROJECTILE = "projectiles"
 WEAPON = "weapons"
 
 [data.debug]
+startMap = "v2_rocket_test"
 showHitboxes = true
 showFps = true
 showPaths = true

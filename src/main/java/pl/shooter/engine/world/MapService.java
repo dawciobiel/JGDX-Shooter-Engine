@@ -31,10 +31,12 @@ public class MapService {
             if (data.metadata != null && data.metadata.gameplay != null) {
                 System.out.println("[MapService] Found gameplay metadata. Weapons count: " + 
                     (data.metadata.gameplay.startingEquipment.weapons != null ? data.metadata.gameplay.startingEquipment.weapons.size() : "null"));
+                config.settings.characterPrefab = data.metadata.gameplay.characterPrefab;
                 config.settings.startingEquipment.weapons = data.metadata.gameplay.startingEquipment.weapons;
                 config.settings.startingEquipment.ammo = data.metadata.gameplay.startingEquipment.ammo;
                 System.out.println("[MapService] DEBUG: Ekwipunek: " + config.settings.startingEquipment.weapons);
-            } else {
+            }
+ else {
                 System.out.println("[MapService] Gameplay metadata is NULL or gameplay is NULL");
             }
 
@@ -66,7 +68,11 @@ public class MapService {
     public MapData loadMap(String mapId) {
         String mapFolderPath = "assets/world/maps/" + mapId;
         if (Gdx.files.internal(mapFolderPath + "/data/map.tmx").exists()) {
-            return v2Loader.load(mapFolderPath);
+            MapData data = v2Loader.load(mapFolderPath);
+            if (data.metadata != null) {
+                System.out.println("[MapService] Metadata gameplay characterPrefab: " + data.metadata.gameplay.characterPrefab);
+            }
+            return data;
         }
         return v1Loader.load(mapFolderPath);
     }

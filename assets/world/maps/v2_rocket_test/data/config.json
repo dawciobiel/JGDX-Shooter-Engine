@@ -1,36 +1,39 @@
 {
-  "mapId": "v2_rocket_test",
-  "displayName": "Rocket Test Range v2",
-  "description": "Migration of rocket_test to v2 architecture using Tiled.",
-  "render": {
-    "ambientColor": {
-      "r": 1.0,
-      "g": 1.0,
-      "b": 1.0,
-      "a": 1.0,
-      "brightness": 1.0
+  "version": 1,
+  "data": {
+    "mapId": "v2_rocket_test",
+    "displayName": "Rocket Test Range v2",
+    "description": "Migration of rocket_test to v2 architecture using Tiled.",
+    "render": {
+      "ambientColor": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0,
+        "brightness": 1.0
+      },
+      "lightingEnabled": true,
+      "shadowsEnabled": false
     },
-    "lightingEnabled": true,
-    "shadowsEnabled": false
-  },
-  "audio": {
-    "backgroundMusic": null,
-    "ambientSounds": []
-  },
-  "gameplay": {
-    "maxPlayers": 1,
-    "characterPrefab": "entities/prefabs/PLAYER_template_procedural/config.json",
-    "startingEquipment": {
-      "weapons": [
-        "entities/prefabs/WEAPON_pistol/config.json"
-      ],
-      "ammo": {
-        "9mm_regular": 100
+    "audio": {
+      "backgroundMusic": null,
+      "ambientSounds": []
+    },
+    "gameplay": {
+      "maxPlayers": 1,
+      "characterPrefab": "entities/prefabs/PLAYER_template_procedural/config.json",
+      "startingEquipment": {
+        "weapons": [
+          "entities/prefabs/WEAPON_pistol/config.json"
+        ],
+        "ammo": {
+          "9mm_regular": 100
+        }
       }
+    },
+    "scripts": {
+      "init": null,
+      "onUpdate": null
     }
-  },
-  "scripts": {
-    "init": null,
-    "onUpdate": null
   }
 }

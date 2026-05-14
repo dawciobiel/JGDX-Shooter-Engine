@@ -36,6 +36,7 @@ public class MapMetadata {
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class GameplaySettings {
         public int maxPlayers;
+        public String characterPrefab;
         public StartingEquipment startingEquipment = new StartingEquipment();
     }
 

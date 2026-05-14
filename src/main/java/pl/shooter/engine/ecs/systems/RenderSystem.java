@@ -104,6 +104,7 @@ public class RenderSystem extends GameSystem {
 @Override
 public void update(float deltaTime) {
     updateCamera();
+    System.out.println("[DEBUG] [RenderSystem] Updating render system");
 
     List<Entity> animatedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, AnimationComponent.class);
     for (Entity e : animatedEntities) {
@@ -113,7 +114,7 @@ public void update(float deltaTime) {
 
     List<Entity> texturedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, TextureComponent.class);
     List<Entity> primitiveEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, ObjectRendererComponent.class);
-    List<Entity> hybridEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, CharacterRendererComponent.class);
+    List<Entity> hybridEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, RendererComponent.class);
     List<Entity> healthEntities = entityManager.getEntitiesWithComponents(HealthComponent.class, TransformComponent.class);
     List<Entity> namedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, NameComponent.class);
 
@@ -179,9 +180,11 @@ public void update(float deltaTime) {
     private void renderHybridEntities(List<Entity> entities, SpriteBatch batch, ShapeRenderer shapes) {
         for (Entity entity : entities) {
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
-            CharacterRendererComponent crc = entityManager.getComponent(entity, CharacterRendererComponent.class);
+            RendererComponent rc = entityManager.getComponent(entity, RendererComponent.class);
             AnimationComponent anim = entityManager.getComponent(entity, AnimationComponent.class);
-            crc.renderer.render(batch, shapes, t.x, t.y, t.rotation, anim, getEntityTint(entity));
+            if (rc != null && rc.renderer != null) {
+                rc.renderer.render(batch, shapes, t.x, t.y, t.rotation, anim, getEntityTint(entity));
+            }
         }
     }
 
@@ -259,7 +262,7 @@ public void update(float deltaTime) {
         for (Entity entity : entities) {
             if (entityManager.hasComponent(entity, TextureComponent.class) || 
                 entityManager.hasComponent(entity, AnimationComponent.class) ||
-                entityManager.hasComponent(entity, CharacterRendererComponent.class)) continue;
+                entityManager.hasComponent(entity, RendererComponent.class)) continue;
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             ObjectRendererComponent r = entityManager.getComponent(entity, ObjectRendererComponent.class);
             HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
@@ -273,7 +276,7 @@ public void update(float deltaTime) {
     private void renderTexturedEntities(List<Entity> entities) {
         for (Entity entity : entities) {
             if (entityManager.hasComponent(entity, AnimationComponent.class) ||
-                entityManager.hasComponent(entity, CharacterRendererComponent.class)) continue;
+                entityManager.hasComponent(entity, RendererComponent.class)) continue;
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             TextureComponent tex = entityManager.getComponent(entity, TextureComponent.class);
             Texture texture = assetService.getTexture(tex.assetPath);
@@ -290,7 +293,7 @@ public void update(float deltaTime) {
 
     private void renderAnimatedEntities(List<Entity> entities) {
         for (Entity entity : entities) {
-            if (entityManager.hasComponent(entity, CharacterRendererComponent.class)) continue;
+            if (entityManager.hasComponent(entity, RendererComponent.class)) continue;
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             AnimationComponent anim = entityManager.getComponent(entity, AnimationComponent.class);
             TextureRegion frame = anim.getCurrentKeyFrame();

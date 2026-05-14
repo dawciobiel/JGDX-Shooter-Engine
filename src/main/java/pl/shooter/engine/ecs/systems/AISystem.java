@@ -36,7 +36,10 @@ public class AISystem extends GameSystem {
         List<Entity> allEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, ColliderComponent.class);
         List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class, TransformComponent.class);
 
-        if (players.isEmpty()) return;
+        if (players.isEmpty()) {
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.info("[DEBUG] [AISystem] No players found!");
+            return;
+        }
         Entity player = players.getFirst();
         TransformComponent playerTrans = entityManager.getComponent(player, TransformComponent.class);
         HealthComponent playerHealth = entityManager.getComponent(player, HealthComponent.class);
@@ -50,6 +53,7 @@ public class AISystem extends GameSystem {
             float dist = Vector2.dst(t.x, t.y, playerTrans.x, playerTrans.y);
             
             if (ai.behavior == AIComponent.Behavior.CHASE && dist < 800f && (playerHealth == null || !playerHealth.isDead)) {
+                pl.shooter.engine.logging.EngineLoggers.ENGINE.info("[DEBUG] [AISystem] Entity {} is chasing player. Dist: {}", entity.getId(), dist);
                 // Manual separation: apply slight force away from nearby entities
                 Vector2 separationForce = new Vector2();
                 for (Entity other : allEntities) {
