@@ -15,6 +15,7 @@
       "baseSpeed": 120
     },
     "Player": {},
+    "ActiveWeaponState": {},
     "Collider": {
       "radius": 18
     },

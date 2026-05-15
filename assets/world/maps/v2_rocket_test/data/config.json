@@ -27,8 +27,9 @@
           "entities/prefabs/WEAPON_pistol/config.json"
         ],
         "ammo": {
-          "9mm_regular": 100
+          "entities/prefabs/AMMUNITION_9mm_regular/config.json": 100
         }
+
       }
     },
     "scripts": {

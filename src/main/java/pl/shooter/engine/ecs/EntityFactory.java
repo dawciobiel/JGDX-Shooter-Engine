@@ -9,6 +9,7 @@ import pl.shooter.engine.config.ConfigMapper;
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.JsonService;
 import pl.shooter.engine.config.PrefabService;
+import pl.shooter.engine.config.models.EntityPrefab;
 import pl.shooter.engine.config.loader.ConfigNode;
 import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.ecs.components.*;
@@ -57,7 +58,6 @@ public class EntityFactory {
             t.y = y;
         }
         
-        logger.info("[DEBUG] [EntityFactory] Entity {} instantiated at: {}, {}", entity.getId(), x, y);
         return entity;
     }
 
@@ -89,7 +89,19 @@ public class EntityFactory {
         if (equipment != null) {
             if (equipment.ammo != null) {
                 for (Map.Entry<String, Integer> entry : equipment.ammo.entrySet()) {
-                    inv.addAmmo(entry.getKey(), entry.getValue());
+                    String ammoPath = entry.getKey();
+                    int amount = entry.getValue();
+                    
+                    // Load ammo prefab to get AmmoComponent
+                    EntityPrefab ammoPrefab = prefabService.getPrefab(ammoPath, "AMMUNITION");
+                    if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
+                        AmmoComponent ac = mapper.map(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
+                        if (ac != null) {
+                            ac.configPath = ammoPath; // Ensure path is set
+                            inv.addAmmo(ac.id, amount); // Add using ID from prefab
+                            inv.ammo.add(ac);
+                        }
+                    }
                 }
             }
 
