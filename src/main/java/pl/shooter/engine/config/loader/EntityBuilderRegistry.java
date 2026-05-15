@@ -16,7 +16,6 @@ public class EntityBuilderRegistry {
     @SuppressWarnings("unchecked")
     public <T> T build(ConfigNode node, AssetLoader assets) {
         String type = node.getString("type", "UNKNOWN").toUpperCase();
-        System.err.println("[DEBUG] [EntityBuilderRegistry] Building type: " + type);
         EntityBuilder<?> builder = builders.get(type);
         
         if (builder == null) {

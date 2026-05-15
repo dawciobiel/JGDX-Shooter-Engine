@@ -29,15 +29,11 @@ public class MapService {
             config.settings = new MapConfig.LevelSettings(); 
 
             if (data.metadata != null && data.metadata.gameplay != null) {
-                System.out.println("[MapService] Found gameplay metadata. Weapons count: " + 
-                    (data.metadata.gameplay.startingEquipment.weapons != null ? data.metadata.gameplay.startingEquipment.weapons.size() : "null"));
                 config.settings.characterPrefab = data.metadata.gameplay.characterPrefab;
                 config.settings.startingEquipment.weapons = data.metadata.gameplay.startingEquipment.weapons;
                 config.settings.startingEquipment.ammo = data.metadata.gameplay.startingEquipment.ammo;
-                System.out.println("[MapService] DEBUG: Ekwipunek: " + config.settings.startingEquipment.weapons);
             }
  else {
-                System.out.println("[MapService] Gameplay metadata is NULL or gameplay is NULL");
             }
 
             v2Loader.spawnEntities(config);
@@ -70,7 +66,6 @@ public class MapService {
         if (Gdx.files.internal(mapFolderPath + "/data/map.tmx").exists()) {
             MapData data = v2Loader.load(mapFolderPath);
             if (data.metadata != null) {
-                System.out.println("[MapService] Metadata gameplay characterPrefab: " + data.metadata.gameplay.characterPrefab);
             }
             return data;
         }

@@ -1,7 +1,6 @@
 package pl.shooter.engine.config.models;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.Map;
 
 /**
@@ -14,5 +13,5 @@ public class EntityPrefab {
     public String version = "1.0.0";
     public String type;
     public String parent; // Path to the parent prefab
-    public Map<String, JsonNode> components;
+    public Map<String, Object> components;
 }

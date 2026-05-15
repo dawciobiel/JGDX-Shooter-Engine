@@ -3,6 +3,7 @@ package pl.shooter.engine.ecs.components;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import pl.shooter.engine.logging.EngineLoggers;
+import pl.shooter.engine.config.ConfigMapper;
 import pl.shooter.engine.config.PrefabService;
 import pl.shooter.engine.config.models.EntityPrefab;
 import pl.shooter.engine.ecs.Component;
@@ -36,13 +37,13 @@ public class InventoryComponent implements Component {
     // Tracks which AmmoPrefab.id is currently selected for which category
     public Map<String, String> activeAmmoPerCategory = new HashMap<>();
 
-    public AmmoComponent getAmmoByCategory(String category, PrefabService prefabService, ObjectMapper mapper) {
+    public AmmoComponent getAmmoByCategory(String category, PrefabService prefabService, ConfigMapper mapper) {
         for (String ammoId : ammoCounts.keySet()) {
             String path = "entities/prefabs/" + ammoId + "/config.json";
             EntityPrefab ammoPrefab = prefabService.getPrefab(path, "AMMUNITION");
             if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
                 try {
-                    AmmoComponent ac = mapper.treeToValue(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
+                    AmmoComponent ac = mapper.map(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
                     if (ac.category != null && ac.category.equalsIgnoreCase(category)) {
                         return ac;
                     }
@@ -54,7 +55,7 @@ public class InventoryComponent implements Component {
         return null;
     }
 
-    public void addWeapon(WeaponComponent weapon, PrefabService prefabService, ObjectMapper mapper) {
+    public void addWeapon(WeaponComponent weapon, PrefabService prefabService, ConfigMapper mapper) {
         weapons.add(weapon);
 
         if (weapon.allowedAmmoTags != null) {
@@ -65,7 +66,7 @@ public class InventoryComponent implements Component {
                     EntityPrefab ammoPrefab = prefabService.getPrefab(ammoComp.configPath, "AMMUNITION");
                     if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
                         try {
-                            AmmoComponent ac = mapper.treeToValue(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
+                            AmmoComponent ac = mapper.map(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
                             if (ac.tags != null && ac.tags.contains(tag)) {
                                 activeAmmoPerCategory.put(tag, ammoComp.id);
                                 break;

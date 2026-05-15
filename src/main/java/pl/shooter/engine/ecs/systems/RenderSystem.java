@@ -101,22 +101,16 @@ public class RenderSystem extends GameSystem {
     public void setLightSystem(LightSystem lightSystem) { this.lightSystem = lightSystem; }
     public void setShowDebugPaths(boolean show) { this.showDebugPaths = show; }
     public void setShowDebugHitboxes(boolean show) { this.showDebugHitboxes = show; }
-@Override
-public void update(float deltaTime) {
-    updateCamera();
-    System.out.println("[DEBUG] [RenderSystem] Updating render system");
+    @Override
+    public void update(float deltaTime) {
+        updateCamera();
 
-    List<Entity> animatedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, AnimationComponent.class);
-    for (Entity e : animatedEntities) {
-        AnimationComponent anim = entityManager.getComponent(e, AnimationComponent.class);
-        System.err.println("[DEBUG] [RenderSystem] Encja " + e.getId() + " ma animacji: " + (anim.animations != null ? anim.animations.size() : "NULL"));
-    }
-
-    List<Entity> texturedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, TextureComponent.class);
-    List<Entity> primitiveEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, ObjectRendererComponent.class);
-    List<Entity> hybridEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, RendererComponent.class);
-    List<Entity> healthEntities = entityManager.getEntitiesWithComponents(HealthComponent.class, TransformComponent.class);
-    List<Entity> namedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, NameComponent.class);
+        List<Entity> texturedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, TextureComponent.class);
+        List<Entity> animatedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, AnimationComponent.class);
+        List<Entity> primitiveEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, ObjectRendererComponent.class);
+        List<Entity> hybridEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, RendererComponent.class);
+        List<Entity> healthEntities = entityManager.getEntitiesWithComponents(HealthComponent.class, TransformComponent.class);
+        List<Entity> namedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, NameComponent.class);
 
         if (sceneFbo != null) {
             sceneFbo.begin();

@@ -58,13 +58,10 @@ public class PlayState extends GameState {
     }
 
     private void initializeSystems() {
-        System.err.println("[DEBUG] [PlayState] EntityManager hash: " + System.identityHashCode(context.entityManager));
-        System.err.println("[DEBUG] [PlayState] EntityFactory EM hash: " + System.identityHashCode(context.entityFactory.getEntityManager()));
 
         TiledGameMap map = new TiledGameMap(mapData.tiledMap);
         RenderSystem renderSystem = new RenderSystem(context.entityManager, context.assetService, spriteBatch, shapeRenderer, context.renderingConfig);
         
-        System.err.println("[DEBUG] [PlayState] RenderSystem EM hash: " + System.identityHashCode(renderSystem.getEntityManager()));
         
         renderSystem.init(context.engineConfig, context.gameplayConfig);
         renderSystem.setMap(map);

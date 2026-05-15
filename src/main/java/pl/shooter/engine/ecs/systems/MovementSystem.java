@@ -52,7 +52,6 @@ public class MovementSystem extends GameSystem {
 
             // Apply movement based on velocity already filtered by LocalAvoidanceSystem
             if (v.vx != 0 || v.vy != 0) {
-                pl.shooter.engine.logging.EngineLoggers.ENGINE.info("[DEBUG] [MovementSystem] Moving entity {} by {}, {}", entity.getId(), dx, dy);
                 t.x += dx;
                 t.y += dy;
             }

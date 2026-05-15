@@ -2,8 +2,8 @@ package pl.shooter.engine.config;
 
 import com.badlogic.gdx.Gdx;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.electronwill.nightconfig.core.Config;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import pl.shooter.engine.config.models.EntityPrefab;
 import pl.shooter.engine.ecs.Component;
 import pl.shooter.engine.ecs.components.*;
@@ -117,41 +117,14 @@ public class PrefabService {
 
     private EntityPrefab mergePrefabs(EntityPrefab parent, EntityPrefab child) {
         EntityPrefab merged = new EntityPrefab();
-        merged.parent = parent.parent; // Keep track of ultimate ancestor if needed
+        merged.parent = parent.parent; 
         merged.components = new HashMap<>(parent.components);
 
-        for (Map.Entry<String, JsonNode> entry : child.components.entrySet()) {
+        for (Map.Entry<String, Object> entry : child.components.entrySet()) {
             String componentName = entry.getKey();
-            JsonNode childComponentData = entry.getValue();
-
-            if (merged.components.containsKey(componentName)) {
-                JsonNode parentComponentData = merged.components.get(componentName);
-                merged.components.put(componentName, mergeNodes(parentComponentData, childComponentData));
-            } else {
-                merged.components.put(componentName, childComponentData);
-            }
+            merged.components.put(componentName, entry.getValue());
         }
 
         return merged;
-    }
-
-    private JsonNode mergeNodes(JsonNode mainNode, JsonNode updateNode) {
-        if (mainNode.isObject() && updateNode.isObject()) {
-            ObjectNode mainObject = (ObjectNode) mainNode.deepCopy();
-            Iterator<Map.Entry<String, JsonNode>> fields = updateNode.fields();
-            while (fields.hasNext()) {
-                Map.Entry<String, JsonNode> field = fields.next();
-                String fieldName = field.getKey();
-                JsonNode value = field.getValue();
-                
-                if (mainObject.has(fieldName)) {
-                    mainObject.set(fieldName, mergeNodes(mainObject.get(fieldName), value));
-                } else {
-                    mainObject.set(fieldName, value);
-                }
-            }
-            return mainObject;
-        }
-        return updateNode.deepCopy();
     }
 }

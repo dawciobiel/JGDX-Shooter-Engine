@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import pl.shooter.engine.assets.AssetService;
+import pl.shooter.engine.config.ConfigMapper;
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.JsonService;
 import pl.shooter.engine.config.PrefabService;
@@ -24,7 +25,7 @@ public class EntityFactory {
     private final AssetService assetService;
     private final ConfigService configService;
     private final PrefabService prefabService;
-    private final ObjectMapper mapper;
+    private final ConfigMapper mapper;
     private final Random random = new Random();
 
     public EntityFactory(EntityManager entityManager, AssetService assetService, ConfigService configService, PrefabService prefabService) {
@@ -32,7 +33,7 @@ public class EntityFactory {
         this.assetService = assetService;
         this.configService = configService;
         this.prefabService = prefabService;
-        this.mapper = JsonService.getMapper();
+        this.mapper = new ConfigMapper(JsonService.getMapper());
     }
 
     public EntityManager getEntityManager() {
@@ -41,8 +42,7 @@ public class EntityFactory {
 
     public Entity instantiate(EntityRole role, String prefabPath, float x, float y) {
         logger.debug("Instantiating: {} (role: {})", prefabPath, role);
-        
-        // Pass prefabPath to be available for debugging if needed
+
         Entity entity = configService.get(prefabPath);
         if (entity == null) {
             logger.error("Failed to build entity from prefab path: {}", prefabPath);
@@ -57,6 +57,7 @@ public class EntityFactory {
             t.y = y;
         }
         
+        logger.info("[DEBUG] [EntityFactory] Entity {} instantiated at: {}, {}", entity.getId(), x, y);
         return entity;
     }
 
@@ -66,7 +67,7 @@ public class EntityFactory {
         // Use characterPrefab passed from map config
         Entity entity = instantiate(EntityRole.PLAYER, characterPrefab, x, y);
         if (entity == null) return null;
-        
+
         InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
         if (inv == null) {
             inv = new InventoryComponent();
@@ -84,6 +85,7 @@ public class EntityFactory {
         
         entityManager.addComponent(entity, new NameComponent(playerConfig.nickname));
         
+        
         if (equipment != null) {
             if (equipment.ammo != null) {
                 for (Map.Entry<String, Integer> entry : equipment.ammo.entrySet()) {
@@ -93,7 +95,7 @@ public class EntityFactory {
 
             if (equipment.weapons != null) {
                 for (String weaponPath : equipment.weapons) {
-                    Entity weaponEntity = configService.get(weaponPath); // This line might still be problematic, needs review if 'get' is intended for prefabs
+                    Entity weaponEntity = configService.get(weaponPath); 
                     if (weaponEntity != null) {
                         WeaponComponent wc = entityManager.getComponent(weaponEntity, WeaponComponent.class);
                         if (wc != null) {

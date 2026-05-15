@@ -2,6 +2,7 @@
   "version": "1.0.0",
   "type": "CHARACTER",
   "components": {
+    "Transform": {},
     "Name": {
       "name": "Template Player"
     },
@@ -13,6 +14,7 @@
     "Velocity": {
       "baseSpeed": 120
     },
+    "Player": {},
     "Collider": {
       "radius": 18
     },

@@ -1,5 +1,7 @@
 package pl.shooter.engine.config.loader;
 
+import com.electronwill.nightconfig.core.Config;
+import pl.shooter.engine.config.ConfigMapper;
 import pl.shooter.engine.config.models.EntityPrefab;
 import pl.shooter.engine.config.models.EngineConfig;
 import pl.shooter.engine.config.JsonService;
@@ -13,7 +15,6 @@ import pl.shooter.engine.ecs.components.TransformComponent;
 import pl.shooter.engine.ecs.components.VelocityComponent;
 import pl.shooter.engine.graphics.CharacterRendererFactory;
 import pl.shooter.engine.logging.EngineLoggers;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 
@@ -28,7 +29,7 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
     private final String role;
     private final EntityManager entityManager;
     private final PrefabService prefabService;
-    private final ObjectMapper mapper;
+    private final ConfigMapper mapper;
     private final EngineConfig engineConfig;
 
     public PrefabEntityBuilder(String role, EntityManager entityManager, PrefabService prefabService, EngineConfig engineConfig) {
@@ -36,13 +37,13 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
         this.entityManager = entityManager;
         this.prefabService = prefabService;
         this.engineConfig = engineConfig;
-        this.mapper = JsonService.getMapper();
+        this.mapper = new ConfigMapper(JsonService.getMapper());
     }
 
     @Override
     public Entity build(ConfigNode node, AssetLoader assets) {
-        System.err.println("[DEBUG] [PrefabEntityBuilder] Building entity from map: " + node.asMap());
-        EntityPrefab config = JsonService.getMapper().convertValue(node.asMap(), EntityPrefab.class);
+        // Map the main prefab using the ConfigMapper
+        EntityPrefab config = mapper.map(node.getConfig(), EntityPrefab.class);
 
         if (config.version == null || !config.version.startsWith("1.")) {
             logger.warn("Potentially unsupported entity config version: {}. Expected 1.x.x", config.version);
@@ -51,20 +52,14 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
         Entity entity = entityManager.createEntity();
 
         if (config.components != null) {
-            for (Map.Entry<String, JsonNode> entry : config.components.entrySet()) {
+            for (Map.Entry<String, Object> entry : config.components.entrySet()) {
                 String alias = entry.getKey();
-
-                // Robust filtering for artifacts like "empty"
-                if (alias == null || alias.equals("empty") || alias.trim().isEmpty()) {
-                    continue;
-                }
 
                 Class<? extends Component> compClass = prefabService.getComponentClass(alias);
                 if (compClass != null) {
                     try {
-                        Component component = JsonService.getMapper().treeToValue(entry.getValue(), compClass);
+                        Component component = mapper.map(entry.getValue(), compClass);
                         entityManager.addComponent(entity, component);
-                        System.err.println("[DEBUG] [PrefabEntityBuilder] Added component " + alias + " to entity " + entity.getId());
                     } catch (Exception e) {
                         logger.error("Error building component: {} for entity role: {}. Reason: {}", alias, role, e.getMessage());
                     }

@@ -7,6 +7,7 @@ import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityRole;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Modern loader for Tiled-based maps (expects .tmx / XML).
@@ -32,19 +33,9 @@ public class TiledMapLoader implements MapLoader {
         
         // 2. Load Meta (config.json)
         data.metadata = configService.loadAssetConfig(dataPath + "/config.json", MapMetadata.class);
-        if (data.metadata == null) {
-            System.err.println("[TiledMapLoader] WARNING: Could not load metadata from " + dataPath + "/config.json");
-        } else {
-            System.out.println("[TiledMapLoader] Loaded metadata successfully");
-        }
         
         // 3. Extract entities from Tiled Object Layer
-        System.out.println("[TiledMapLoader] Available layers: ");
-        for (com.badlogic.gdx.maps.MapLayer layer : data.tiledMap.getLayers()) {
-            System.out.println("  - " + layer.getName() + " (type: " + layer.getClass().getSimpleName() + ")");
-        }
-        
-        data.entities = new ArrayList<>();
+        List<MapConfig.EntityEntry> entities = new ArrayList<>();
         com.badlogic.gdx.maps.MapLayer entityLayer = data.tiledMap.getLayers().get("entities");
         if (entityLayer != null) {
             for (com.badlogic.gdx.maps.MapObject object : entityLayer.getObjects()) {
@@ -61,18 +52,17 @@ public class TiledMapLoader implements MapLoader {
                     Object prefabObj = props.get("prefab");
                     entry.prefabPath = prefabObj != null ? prefabObj.toString() : null;
                     
-                    data.entities.add(entry);
-                    System.out.println("[TiledMapLoader] Found entity entry: " + entry.role + " at " + entry.x + ", " + entry.y);
+                    entities.add(entry);
                 }
             }
         }
         
+        data.entities = entities;
         return data;
     }
 
     @Override
     public void spawnEntities(MapConfig config) {
-        System.err.println("[DEBUG] [TiledMapLoader] Liczba encji w configu: " + (config.entities != null ? config.entities.size() : "NULL"));
         if (config.entities == null) return;
 
         for (MapConfig.EntityEntry entry : config.entities) {
@@ -81,7 +71,6 @@ public class TiledMapLoader implements MapLoader {
                 String characterPrefab = entry.prefabPath != null ? entry.prefabPath : config.settings.characterPrefab;
                 Entity player = entityFactory.createPlayer(entry.x, entry.y, "assets/data/configs/session.toml", characterPrefab, config.settings.startingEquipment);
                 if (player != null) {
-                    System.out.println("[TiledMapLoader] Gracz stworzony! ID: " + player.getId());
                 }
             } else if (entry.prefabPath != null) {
                 entityFactory.instantiate(role, entry.prefabPath, entry.x, entry.y);
