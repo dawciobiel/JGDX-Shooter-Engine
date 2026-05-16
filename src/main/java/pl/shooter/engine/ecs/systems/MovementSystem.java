@@ -37,17 +37,26 @@ public class MovementSystem extends GameSystem {
 
             // Special case for Projectiles: they hit walls and die
             if (entityManager.hasComponent(entity, ProjectileComponent.class)) {
-                if (!map.isWalkable(t.x + dx, t.y + dy)) {
-                    ProjectileComponent pc = entityManager.getComponent(entity, ProjectileComponent.class);
-                    if (pc != null && !pc.hasImpacted) {
-                        pc.hasImpacted = true;
-                        // Add self-damage request to trigger destruction in DamageSystem
-                        entityManager.addComponent(entity, new DamageRequest(-1, DamageSystem.FATAL_DAMAGE));
-                        v.vx = 0;
-                        v.vy = 0;
+                // Sub-stepping for projectiles to prevent tunneling through walls
+                int steps = 3; 
+                float stepDx = dx / steps;
+                float stepDy = dy / steps;
+                boolean hit = false;
+                
+                for (int i = 1; i <= steps; i++) {
+                    if (!map.isWalkable(t.x + stepDx * i, t.y + stepDy * i)) {
+                        ProjectileComponent pc = entityManager.getComponent(entity, ProjectileComponent.class);
+                        if (pc != null && !pc.hasImpacted) {
+                            pc.hasImpacted = true;
+                            entityManager.addComponent(entity, new DamageRequest(-1, DamageSystem.FATAL_DAMAGE));
+                            v.vx = 0;
+                            v.vy = 0;
+                        }
+                        hit = true;
+                        break;
                     }
-                    continue; // Skip position update
                 }
+                if (hit) continue;
             }
 
             // Apply movement based on velocity already filtered by LocalAvoidanceSystem
