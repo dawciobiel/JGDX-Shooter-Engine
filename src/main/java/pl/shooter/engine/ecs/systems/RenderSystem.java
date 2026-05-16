@@ -104,6 +104,7 @@ public class RenderSystem extends GameSystem {
     @Override
     public void update(float deltaTime) {
         updateCamera();
+        viewport.apply();
 
         List<Entity> texturedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, TextureComponent.class);
         List<Entity> animatedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, AnimationComponent.class);

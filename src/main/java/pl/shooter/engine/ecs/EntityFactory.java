@@ -1,7 +1,6 @@
 package pl.shooter.engine.ecs;
 
 import com.badlogic.gdx.graphics.Color;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import pl.shooter.engine.assets.AssetService;
@@ -10,10 +9,8 @@ import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.JsonService;
 import pl.shooter.engine.config.PrefabService;
 import pl.shooter.engine.config.models.EntityPrefab;
-import pl.shooter.engine.config.loader.ConfigNode;
 import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.ecs.components.*;
-import pl.shooter.engine.graphics.CharacterRendererFactory;
 import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.world.MapConfig;
 
@@ -64,10 +61,9 @@ public class EntityFactory {
     public Entity createPlayer(float x, float y, String configPath, String characterPrefab, MapConfig.LevelSettings.StartingEquipment equipment) {
         PlayerConfig playerConfig = configService.loadAssetConfig(configPath, PlayerConfig.class);
         
-        // Use characterPrefab passed from map config
         Entity entity = instantiate(EntityRole.PLAYER, characterPrefab, x, y);
         if (entity == null) return null;
-
+        
         InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
         if (inv == null) {
             inv = new InventoryComponent();
@@ -85,20 +81,18 @@ public class EntityFactory {
         
         entityManager.addComponent(entity, new NameComponent(playerConfig.nickname));
         
-        
         if (equipment != null) {
             if (equipment.ammo != null) {
                 for (Map.Entry<String, Integer> entry : equipment.ammo.entrySet()) {
                     String ammoPath = entry.getKey();
                     int amount = entry.getValue();
                     
-                    // Load ammo prefab to get AmmoComponent
                     EntityPrefab ammoPrefab = prefabService.getPrefab(ammoPath, "AMMUNITION");
                     if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
                         AmmoComponent ac = mapper.map(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
                         if (ac != null) {
-                            ac.configPath = ammoPath; // Ensure path is set
-                            inv.addAmmo(ac.id, amount); // Add using ID from prefab
+                            ac.configPath = ammoPath;
+                            inv.addAmmo(ac.id, amount);
                             inv.ammo.add(ac);
                         }
                     }
@@ -115,7 +109,6 @@ public class EntityFactory {
                             inv.addWeapon(wc, prefabService, mapper);
                             entityManager.addComponent(entity, wc);
                         }
-                        // Weapon entity is just used as a template, it shouldn't exist in the world
                         entityManager.removeEntity(weaponEntity);
                     }
                 }
@@ -127,6 +120,7 @@ public class EntityFactory {
     public Entity createEnemy(EntityRole role, String p, float x, float y) { return instantiate(role, p, x, y); }
     public Entity createNeutral(EntityRole role, String p, float x, float y) { return instantiate(role, p, x, y); }
     public Entity createObject(EntityRole role, String p, float x, float y) { return instantiate(role, p, x, y); }
+    
     public Entity createProjectile(String p, Entity o, float x, float y, float a) {
         Entity entity = instantiate(EntityRole.PROJECTILE, p, x, y);
         if (entity != null) {
@@ -144,9 +138,18 @@ public class EntityFactory {
         }
         return entity;
     }
+    
     public void createAmmoBox(String p, int q, float x, float y) { instantiate(EntityRole.AMMUNITION, p, x, y); }
     
-    public void createExplosion(float x, float y, Color c) { /*...*/ }
-    public void createShellEjection(float x, float y, float a) { /*...*/ }
-    public void createHealthPickup(float x, float y, float a) { /*...*/ }
+    public void createExplosion(float x, float y, Color c) {
+        // TODO: Implement visual effect
+    }
+    
+    public void createShellEjection(float x, float y, float a) {
+        // TODO: Implement visual effect
+    }
+    
+    public void createHealthPickup(float x, float y, float a) {
+        // TODO: Implement health pickup
+    }
 }

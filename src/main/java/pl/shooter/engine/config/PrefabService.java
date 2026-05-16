@@ -79,13 +79,15 @@ public class PrefabService {
         }
 
         EntityPrefab prefab = loadPrefabRaw(prefabId, role);
-        if (prefab == null) return null;
+        if (prefab == null) {
+            return null;
+        }
 
         if (prefab.parent != null && !prefab.parent.isEmpty()) {
-            // Inherit role from parent if not specified
             EntityPrefab parentPrefab = getPrefab(prefab.parent, role);
             if (parentPrefab != null) {
                 prefab = mergePrefabs(parentPrefab, prefab);
+            } else {
             }
         }
 
@@ -95,7 +97,8 @@ public class PrefabService {
 
     private EntityPrefab loadPrefabRaw(String prefabId, String role) {
         if (prefabId.endsWith(".json")) {
-            return configService.loadAssetConfig("assets/" + prefabId, EntityPrefab.class);
+            String path = prefabId.startsWith("assets/") ? prefabId : "assets/" + prefabId;
+            return configService.loadAssetConfig(path, EntityPrefab.class);
         }
 
         var config = configService.getEngineConfig();

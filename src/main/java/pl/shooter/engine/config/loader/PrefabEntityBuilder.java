@@ -45,6 +45,23 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
         // Map the main prefab using the ConfigMapper
         EntityPrefab config = mapper.map(node.getConfig(), EntityPrefab.class);
 
+        // Resolve inheritance if parent is specified
+        if (config.parent != null && !config.parent.isEmpty()) {
+            EntityPrefab parentPrefab = prefabService.getPrefab(config.parent, role);
+            if (parentPrefab != null) {
+                // Merge parent components that are not present in child
+                if (parentPrefab.components != null) {
+                    if (config.components == null) {
+                        config.components = new java.util.HashMap<>(parentPrefab.components);
+                    } else {
+                        for (Map.Entry<String, Object> entry : parentPrefab.components.entrySet()) {
+                            config.components.putIfAbsent(entry.getKey(), entry.getValue());
+                        }
+                    }
+                }
+            }
+        }
+
         if (config.version == null || !config.version.startsWith("1.")) {
             logger.warn("Potentially unsupported entity config version: {}. Expected 1.x.x", config.version);
         }
