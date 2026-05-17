@@ -43,6 +43,8 @@ public class ConfigValidator {
     public static ConfigSpec getPhysicsSpec() {
         ConfigSpec spec = new ConfigSpec();
         spec.define("data.gravity", 0.0);
+        spec.define("data.baseKnockbackForce", 400.0);
+        spec.define("data.knockbackDamping", 0.9);
         return spec;
     }
 

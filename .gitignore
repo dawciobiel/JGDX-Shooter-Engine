@@ -25,7 +25,7 @@ Thumbs.db
 
 # logs
 logs/
-*.log
+#*.log
 
 # tmp, temp
 tmp/

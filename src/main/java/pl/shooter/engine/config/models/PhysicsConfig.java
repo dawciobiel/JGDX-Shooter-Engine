@@ -19,4 +19,10 @@ public class PhysicsConfig {
     
     @JsonProperty("pushForceMultiplier")
     public float pushForceMultiplier = 1.0f;
+    
+    @JsonProperty("baseKnockbackForce")
+    public float baseKnockbackForce = 400.0f;
+    
+    @JsonProperty("knockbackDamping")
+    public float knockbackDamping = 0.9f;
 }

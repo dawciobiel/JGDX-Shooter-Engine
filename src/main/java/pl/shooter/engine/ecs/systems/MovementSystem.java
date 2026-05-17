@@ -1,5 +1,6 @@
 package pl.shooter.engine.ecs.systems;
 
+import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
@@ -14,11 +15,13 @@ import java.util.List;
  */
 public class MovementSystem extends GameSystem {
     private final GameMap map;
+    private final ConfigService configService;
     private static final float MAX_PHYSICAL_RADIUS = 14f;
 
-    public MovementSystem(EntityManager entityManager, GameMap map) {
+    public MovementSystem(EntityManager entityManager, GameMap map, ConfigService configService) {
         super(entityManager);
         this.map = map;
+        this.configService = configService;
     }
 
     @Override
@@ -31,6 +34,22 @@ public class MovementSystem extends GameSystem {
         for (Entity entity : entities) {
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             VelocityComponent v = entityManager.getComponent(entity, VelocityComponent.class);
+
+            // Update stun timer and apply knockback damping
+            if (v.stunTimer > 0) {
+                v.stunTimer -= deltaTime;
+                
+                // Apply damping from config (default to 0.9 if not available)
+                float damping = (configService != null) ? configService.getPhysicsConfig().knockbackDamping : 0.9f;
+                v.vx *= damping;
+                v.vy *= damping;
+                
+                // If velocity becomes very small during stun, just zero it out to provide a clean stop
+                if (Math.abs(v.vx) < 1f && Math.abs(v.vy) < 1f) {
+                    v.vx = 0;
+                    v.vy = 0;
+                }
+            }
 
             float dx = v.vx * v.terrainMultiplier * deltaTime;
             float dy = v.vy * v.terrainMultiplier * deltaTime;

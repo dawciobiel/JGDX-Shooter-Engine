@@ -82,37 +82,39 @@ public class CombatSystem extends GameSystem {
 
             if (weapon == null || inv == null || activeState == null || weapon.isReloading) return;
 
-            // 1. Resolve active ammo from inventory using state ID
+            boolean infinite = isInfiniteAmmo(shooter);
             AmmoComponent ammo = null;
-            if (activeState.activeAmmoId != null) {
-                for (AmmoComponent a : inv.ammo) {
-                    if (a.id.equals(activeState.activeAmmoId)) {
-                        ammo = a;
-                        break;
-                    }
-                }
-            }
 
-            // Fallback: Try to find matching ammo by tags
-            if (ammo == null && weapon.allowedAmmoTags != null) {
-                for (String tag : weapon.allowedAmmoTags) {
+            if (!infinite) {
+                // 1. Resolve active ammo from inventory using state ID
+                if (activeState.activeAmmoId != null) {
                     for (AmmoComponent a : inv.ammo) {
-                        if (a.tags != null && a.tags.contains(tag)) {
+                        if (a.id.equals(activeState.activeAmmoId)) {
                             ammo = a;
-                            activeState.activeAmmoId = a.id;
                             break;
                         }
                     }
-                    if (ammo != null) break;
+                }
+
+                // Fallback: Try to find matching ammo by tags
+                if (ammo == null && weapon.allowedAmmoTags != null) {
+                    for (String tag : weapon.allowedAmmoTags) {
+                        for (AmmoComponent a : inv.ammo) {
+                            if (a.tags != null && a.tags.contains(tag)) {
+                                ammo = a;
+                                activeState.activeAmmoId = a.id;
+                                break;
+                            }
+                        }
+                        if (ammo != null) break;
+                    }
+                }
+
+                if (ammo == null) {
+                    logger.error("Weapon fired without activeAmmo: {}", weapon.name);
+                    return;
                 }
             }
-
-            if (ammo == null) {
-                logger.error("Weapon fired without activeAmmo: {}", weapon.name);
-                return;
-            }
-
-            boolean infinite = isInfiniteAmmo(shooter);
 
             if (totalTime - weapon.lastShotTime < weapon.fireRate) return;
             
@@ -160,8 +162,13 @@ public class CombatSystem extends GameSystem {
 
     private boolean isInfiniteAmmo(Entity entity) {
         if (configService.getEngineConfig().debug.infiniteAmmo) return true;
+        
+        // Players can have infinite ammo flag
         PlayerComponent pc = entityManager.getComponent(entity, PlayerComponent.class);
-        return pc != null && pc.infiniteAmmo;
+        if (pc != null && pc.infiniteAmmo) return true;
+        
+        // AI entities have infinite ammo for simplicity
+        return entityManager.hasComponent(entity, AIComponent.class);
     }
 
     private void startReload(WeaponComponent weapon, InventoryComponent inv) {

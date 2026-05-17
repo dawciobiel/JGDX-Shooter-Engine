@@ -58,6 +58,15 @@ public class DamageSystem extends GameSystem {
                         onEntityDeath(victim, request.attackerId);
                     } else if (!health.isIndestructible) {
                         health.hp -= request.damage;
+
+                        // Apply knockback if victim is alive and has velocity
+                        VelocityComponent v = entityManager.getComponent(victim, VelocityComponent.class);
+                        if (v != null && health.hp > 0) {
+                            v.vx = request.knockbackX;
+                            v.vy = request.knockbackY;
+                            v.stunTimer = 0.25f; // Short stun to show impact
+                        }
+
                         if (health.hp <= 0) {
                             onEntityDeath(victim, request.attackerId);
                         }

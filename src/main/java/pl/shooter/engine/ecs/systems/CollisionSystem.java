@@ -1,6 +1,7 @@
 package pl.shooter.engine.ecs.systems;
 
 import com.badlogic.gdx.math.Vector2;
+import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.EntityManager;
@@ -18,11 +19,13 @@ import java.util.List;
 public class CollisionSystem extends GameSystem {
     private final EventBus eventBus;
     private final EntityFactory entityFactory;
+    private final ConfigService configService;
 
-    public CollisionSystem(EntityManager entityManager, EventBus eventBus, EntityFactory entityFactory) {
+    public CollisionSystem(EntityManager entityManager, EventBus eventBus, EntityFactory entityFactory, ConfigService configService) {
         super(entityManager);
         this.eventBus = eventBus;
         this.entityFactory = entityFactory;
+        this.configService = configService;
     }
 
     @Override
@@ -89,8 +92,23 @@ public class CollisionSystem extends GameSystem {
         ProjectileComponent pc = entityManager.getComponent(projectile, ProjectileComponent.class);
         if (pc == null || victim.getId() == pc.ownerId || pc.hasImpacted) return;
 
-        // Add DamageRequest to victim
-        entityManager.addComponent(victim, new DamageRequest(pc.ownerId, (int)pc.damage));
+        // Calculate knockback direction and force
+        float kbX = 0, kbY = 0;
+        VelocityComponent projVel = entityManager.getComponent(projectile, VelocityComponent.class);
+        if (projVel != null) {
+            float vLen = (float) Math.sqrt(projVel.vx * projVel.vx + projVel.vy * projVel.vy);
+            if (vLen > 0) {
+                // Combine projectile knockback force and engine default
+                float engineBase = configService != null ? configService.getPhysicsConfig().baseKnockbackForce : 0;
+                float totalStrength = pc.knockbackForce + engineBase;
+
+                kbX = (projVel.vx / vLen) * totalStrength;
+                kbY = (projVel.vy / vLen) * totalStrength;
+            }
+        }
+
+        // Add DamageRequest to victim with knockback
+        entityManager.addComponent(victim, new DamageRequest(pc.ownerId, (int)pc.damage, kbX, kbY));
         
         // Projectile takes self-damage to die (unless piercing)
         if (pc.behavior != ProjectileComponent.Behavior.PIERCING) {

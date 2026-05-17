@@ -60,15 +60,17 @@ public class InputSystem extends GameSystem {
             TransformComponent tc = entityManager.getComponent(player, TransformComponent.class);
             InventoryComponent inv = entityManager.getComponent(player, InventoryComponent.class);
 
-            // 1. Movement using abstract actions
-            float vx = 0, vy = 0;
-            if (inputMapper.isPressed(GameAction.MOVE_UP)) vy += pc.speed;
-            if (inputMapper.isPressed(GameAction.MOVE_DOWN)) vy -= pc.speed;
-            if (inputMapper.isPressed(GameAction.MOVE_LEFT)) vx -= pc.speed;
-            if (inputMapper.isPressed(GameAction.MOVE_RIGHT)) vx += pc.speed;
-            
-            vc.vx = vx;
-            vc.vy = vy;
+            // 1. Movement using abstract actions - skip if stunned (knockback)
+            if (vc.stunTimer <= 0) {
+                float vx = 0, vy = 0;
+                if (inputMapper.isPressed(GameAction.MOVE_UP)) vy += pc.speed;
+                if (inputMapper.isPressed(GameAction.MOVE_DOWN)) vy -= pc.speed;
+                if (inputMapper.isPressed(GameAction.MOVE_LEFT)) vx -= pc.speed;
+                if (inputMapper.isPressed(GameAction.MOVE_RIGHT)) vx += pc.speed;
+                
+                vc.vx = vx;
+                vc.vy = vy;
+            }
 
             // 2. Aiming
             tc.rotation = MathUtils.atan2(worldMouseY - tc.y, worldMouseX - tc.x) * MathUtils.radiansToDegrees;

@@ -1,6 +1,20 @@
 {
   "type": "AMMUNITION",
   "components": {
+    "Transform": {},
+    "Collider": {
+      "radius": 12
+    },
+    "Renderer": {
+      "mode": "PROCEDURAL",
+      "properties": {
+        "primaryColor": "#FFD700",
+        "accentColor": "#DAA520",
+        "radius": 8,
+        "isCircle": false,
+        "useWeaponGraphic": false
+      }
+    },
     "Ammo": {
       "id": "9mm_regular",
       "name": "Standard 9mm Rounds",

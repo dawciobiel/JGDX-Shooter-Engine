@@ -10,6 +10,7 @@ public class ProjectileComponent implements Component {
     public boolean piercing;
     public float lifetime;
     public float speed;
+    public float knockbackForce = 200.0f;
     public int ownerId;
     public boolean hasImpacted;
     public Behavior behavior = Behavior.STANDARD;

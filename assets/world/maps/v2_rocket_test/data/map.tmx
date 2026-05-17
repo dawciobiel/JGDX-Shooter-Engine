@@ -56,9 +56,9 @@
     <property name="role" value="PLAYER"/>
    </properties>
   </object>
-  <object id="6" name="zombie_runner_01" type="spawn" x="651.489" y="484.187" width="29.1606" height="34.7684">
+  <object id="6" name="soldier_01" type="spawn" x="651.489" y="484.187" width="29.1606" height="34.7684">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_zombie_runner/config.json"/>
+    <property name="prefab" value="entities/prefabs/ENEMY_soldier/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>

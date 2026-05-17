@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "type": "ENEMY",
+  "parent": "assets/entities/prefabs/ENEMY_base/config.json",
+  "components": {
+    "Name": {
+      "name": "Soldier"
+    },
+    "Health": {
+      "hp": 100,
+      "maxHp": 100
+    },
+    "Velocity": {
+      "baseSpeed": 100
+    },
+    "Renderer": {
+      "mode": "PROCEDURAL",
+      "properties": {
+        "primaryColor": "#2E7D32",
+        "accentColor": "#1B5E20",
+        "radius": 16,
+        "isCircle": true,
+        "useWeaponGraphic": true
+      }
+    },
+    "Inventory": {},
+    "ActiveWeaponState": {},
+    "Weapon": {
+      "id": "pistol_m9",
+      "name": "M9 Pistol",
+      "allowedAmmoTags": ["bullet"],
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_bullet/config.json"
+      },
+      "fireRate": 1.0,
+      "spread": 5.0,
+      "magazineSize": 15,
+      "isAutomatic": false,
+      "recoil": 0.5,
+      "shootSound": "audio/sfx/global/shoot.wav"
+    }
+  }
+}

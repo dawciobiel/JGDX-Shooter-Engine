@@ -8,11 +8,21 @@ import pl.shooter.engine.ecs.Component;
 public class DamageRequest implements Component {
     public int attackerId;
     public int damage;
+    
+    // Knockback force applied to the victim
+    public float knockbackX;
+    public float knockbackY;
 
     public DamageRequest() {}
 
     public DamageRequest(int attackerId, int damage) {
+        this(attackerId, damage, 0, 0);
+    }
+
+    public DamageRequest(int attackerId, int damage, float kbX, float kbY) {
         this.attackerId = attackerId;
         this.damage = damage;
+        this.knockbackX = kbX;
+        this.knockbackY = kbY;
     }
 }

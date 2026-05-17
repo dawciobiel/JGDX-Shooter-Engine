@@ -37,7 +37,6 @@ public class AISystem extends GameSystem {
         List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class, TransformComponent.class);
 
         if (players.isEmpty()) {
-            pl.shooter.engine.logging.EngineLoggers.ENGINE.info("[DEBUG] [AISystem] No players found!");
             return;
         }
         Entity player = players.getFirst();
@@ -53,7 +52,6 @@ public class AISystem extends GameSystem {
             float dist = Vector2.dst(t.x, t.y, playerTrans.x, playerTrans.y);
             
             if (ai.behavior == AIComponent.Behavior.CHASE && dist < 800f && (playerHealth == null || !playerHealth.isDead)) {
-                pl.shooter.engine.logging.EngineLoggers.ENGINE.info("[DEBUG] [AISystem] Entity {} is chasing player. Dist: {}", entity.getId(), dist);
                 // Manual separation: apply slight force away from nearby entities
                 Vector2 separationForce = new Vector2();
                 for (Entity other : allEntities) {
@@ -94,7 +92,9 @@ public class AISystem extends GameSystem {
                         ai.lastAttackTime = com.badlogic.gdx.utils.TimeUtils.nanoTime();
                     }
                 } else if (dist < 350f) {
-                    eventBus.publish(new ShootEvent(entity, playerTrans.x, playerTrans.y));
+                    if (entityManager.hasComponent(entity, WeaponComponent.class)) {
+                        eventBus.publish(new ShootEvent(entity, playerTrans.x, playerTrans.y));
+                    }
                 }
             } else {
                 steering.behavior = null;

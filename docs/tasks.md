@@ -16,30 +16,29 @@
 
 ## Etap 11: Optymalizacja i Stabilizacja (W TRAKCIE)
 - [ ] **Task Management za pomocą GitHub Issue**
-- [ ] **Podniesienie wersji LibGDX do najnowszej stabilnej (1.14.0)** (Wymaga aktualizacji Gradle i sprawdzenia kompatybilności API)
-- [ ] **Weryfikacja formatu plików konfiguracyjnych**:
-    - [ ] Ryzyko: Format .toml obsługiwany przez Jackson jest wysoce niepewny. Konieczna jest migracja wszystkich plików .toml na .json LUB dodanie dedykowanej biblioteki wspierającej TOML (np. Toml4J).
+- [x] **Podniesienie wersji LibGDX do najnowszej stabilnej (1.14.0)**
+- [x] **Weryfikacja formatu plików konfiguracyjnych**: (Zastosowano bibliotekę `night-config` dla TOML)
 - [x] **System wielu różnych broni**
 - [ ] **Wyłączyć pliki tekstur dla postaci i obiektów**
 - [ ] **Zweryfikować elementy mapy, które da się zniszczyć**
 - [ ] **Zweryfikować obiekty statyczne, które da się umieścić na mapie**
-- [ ] **Dostrajanie fizyki i kolizji**
+- [x] **Dostrajanie fizyki i kolizji** (Wdrożono sub-stepping dla pocisków)
 - [x] **Obiekty typu amunicja lub apteczka powinny mieć właściwość `isWalkable` = `true`**
 - [ ] **Zweryfikować system trigger-ów**
-- [ ] **Zaprojektować strukturę katalogu wraz z podkatalogami i plikami dla pojedynczej mapy**
+- [x] **Zaprojektować strukturę katalogu wraz z podkatalogami i plikami dla pojedynczej mapy**
 - [x] **Automatyczne usuwanie pocisków po uderzeniu w ścianę**
-- [x] **Refaktoryzacja dokumentacji z katalogu `docs/`**
+- [ ] **Refaktoryzacja dokumentacji z katalogu `docs/`**
 - [x] **Refaktoryzacja kodu (Clean Code)**
-- [x] **Ujednolicenie JSON/Serialization**
+- [x] **Ujednolicenie JSON/Serialization** (Model `EntityPrefab` + `ConfigMapper`)
 - [x] **Izolacja zasobów Map (Asset Isolation)**
-- [x] **Zarządzanie pamięcią**
-- [x] **Profiler Wydajności**
-- [x] **Usprawnienie ładowania zasobów**
-- [x] **Relokacja `weapons.json`**
-- [x] **Konfiguracja ścieżek w kodzie**
-- [x] **Konwencja nazewnicza trigger-ów**
-- [x] **Zatrzymywanie dźwięków po mapie**
-- [x] **Aktualizacja dokumentacji `docs/`**
+- [ ] **Zarządzanie pamięcią**
+- [ ] **Profiler Wydajności**
+- [x] **Usprawnienie ładowania zasobów** (Zintegrowane z `MapService` i `ConfigService`)
+- [x] **Relokacja `weapons.json`** (Teraz jako prefaby w `assets/shared/entities/weapons/`)
+- [x] **Konfiguracja ścieżek w kodzie** (Zdefiniowane w `engine.toml`)
+- [ ] **Konwencja nazewnicza trigger-ów**
+- [ ] **Zatrzymywanie dźwięków po mapie**
+- [ ] **Aktualizacja dokumentacji `docs/`**
 
 ## Etap 10: Architektura map i jednostek na mapie (ZAKOŃCZONE)
 - [x] **Architektura aktywowania jednostek na mapie** (Przeniesiono spawnowanie do JSON mapy przez `MapService`)
