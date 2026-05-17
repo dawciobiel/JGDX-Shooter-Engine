@@ -1,50 +1,49 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Character Prefab",
+  "title": "Character Prefab (Player or Enemy)",
   "type": "object",
   "properties": {
-    "version": { "type": "integer" },
-    "data": {
+    "version": { "type": "string" },
+    "type": { "type": "string", "enum": ["CHARACTER", "PLAYER", "ENEMY"] },
+    "parent": { "type": "string" },
+    "components": {
       "type": "object",
       "properties": {
-        "name": { "type": "string" },
-        "stats": {
+        "Transform": { "type": "object" },
+        "Velocity": { 
           "type": "object",
           "properties": {
-            "health": { "type": "number" },
-            "speed": { "type": "number" },
-            "radius": { "type": "number" }
+            "baseSpeed": { "type": "number" }
+          }
+        },
+        "Health": { 
+          "type": "object",
+          "properties": {
+            "hp": { "type": "number" },
+            "maxHp": { "type": "number" },
+            "canBeDestroyed": { "type": "boolean" },
+            "isIndestructible": { "type": "boolean" }
           },
-          "required": ["health", "speed", "radius"]
+          "required": ["hp", "maxHp"]
         },
-        "melee": {
+        "AI": {
           "type": "object",
           "properties": {
-            "range": { "type": "number" },
-            "damage": { "type": "integer" },
-            "attackRate": { "type": "number" }
+            "behavior": { "type": "string", "enum": ["STATIONARY", "CHASE", "WANDER"] },
+            "detectRange": { "type": "number" },
+            "attackRange": { "type": "number" }
           }
         },
-        "visuals": {
+        "Steering": {
           "type": "object",
           "properties": {
-            "style": { "type": "string" },
-            "texturePath": { "type": "string" },
-            "frameWidth": { "type": "integer" },
-            "frameHeight": { "type": "integer" },
-            "animations": { "type": "object" },
-            "procedural": { "type": "object" }
+            "maxLinearSpeed": { "type": "number" },
+            "maxLinearAcceleration": { "type": "number" }
           }
         },
-        "visualsAudio": {
-          "type": "object",
-          "properties": {
-            "sounds": { "type": "object" }
-          }
-        }
-      },
-      "required": ["name", "stats"]
+        "Player": { "type": "object" }
+      }
     }
   },
-  "required": ["version", "data"]
+  "required": ["type", "components"]
 }

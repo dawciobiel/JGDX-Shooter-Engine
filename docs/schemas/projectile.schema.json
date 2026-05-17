@@ -3,22 +3,25 @@
   "title": "Projectile Prefab",
   "type": "object",
   "properties": {
-    "version": { "type": "integer" },
-    "data": {
+    "version": { "type": "string" },
+    "type": { "type": "string", "const": "PROJECTILE" },
+    "components": {
       "type": "object",
       "properties": {
-        "name": { "type": "string" },
-        "baseDamage": { "type": "number" },
-        "speed": { "type": "number" },
-        "radius": { "type": "number" },
-        "visualWidth": { "type": "number" },
-        "visualHeight": { "type": "number" },
-        "texturePath": { "type": "string" },
-        "canBeDestroyed": { "type": "boolean" },
-        "health": { "type": "integer" }
+        "Projectile": {
+          "type": "object",
+          "properties": {
+            "damage": { "type": "number" },
+            "speed": { "type": "number" },
+            "lifetime": { "type": "number" },
+            "piercing": { "type": "boolean" },
+            "knockbackForce": { "type": "number" }
+          },
+          "required": ["damage", "speed"]
+        }
       },
-      "required": ["name", "baseDamage", "speed", "radius", "texturePath"]
+      "required": ["Projectile"]
     }
   },
-  "required": ["version", "data"]
+  "required": ["type", "components"]
 }

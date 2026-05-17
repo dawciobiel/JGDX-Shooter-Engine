@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Ammunition Prefab",
+  "type": "object",
+  "properties": {
+    "version": { "type": "string" },
+    "type": { "type": "string", "const": "AMMUNITION" },
+    "components": {
+      "type": "object",
+      "properties": {
+        "Ammo": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string" },
+            "name": { "type": "string" },
+            "category": { "type": "string" },
+            "tags": { "type": "array", "items": { "type": "string" } },
+            "damageMultiplier": { "type": "number" },
+            "spreadMultiplier": { "type": "number" },
+            "projectilesPerUnit": { "type": "integer" },
+            "projectilePrefabPath": { "type": "string" },
+            "iconPath": { "type": "string" }
+          },
+          "required": ["id", "name", "category", "projectilePrefabPath"]
+        }
+      },
+      "required": ["Ammo"]
+    }
+  },
+  "required": ["type", "components"]
+}

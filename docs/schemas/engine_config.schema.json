@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Engine Main Configuration",
+  "type": "object",
+  "properties": {
+    "version": { "type": "integer" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "paths": {
+          "type": "object",
+          "properties": {
+            "assetsRoot": { "type": "string" },
+            "entities": { "type": "string" },
+            "world": { "type": "string" }
+          }
+        },
+        "debug": {
+          "type": "object",
+          "properties": {
+            "startMap": { "type": "string" },
+            "showHitboxes": { "type": "boolean" },
+            "showFps": { "type": "boolean" }
+          }
+        },
+        "performance": {
+          "type": "object",
+          "properties": {
+            "targetFps": { "type": "integer" },
+            "maxGlobalEntities": { "type": "integer" }
+          }
+        }
+      }
+    }
+  },
+  "required": ["version", "data"]
+}

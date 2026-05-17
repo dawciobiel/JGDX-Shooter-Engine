@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Engine Configuration File",
+  "description": "Schema for TOML/JSON configuration files using the data wrapper pattern",
+  "type": "object",
+  "properties": {
+    "version": { "type": "integer" },
+    "data": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": ["version", "data"]
+}

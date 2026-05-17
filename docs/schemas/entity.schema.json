@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Universal Entity Prefab",
+  "description": "Base schema for all ECS entities in the engine",
+  "type": "object",
+  "properties": {
+    "version": { 
+      "type": "string",
+      "default": "1.0.0"
+    },
+    "type": { 
+      "type": "string",
+      "enum": ["PLAYER", "ENEMY", "NEUTRAL", "OBJECT", "AMMUNITION", "PROJECTILE", "WEAPON", "PICKUP", "CHARACTER"]
+    },
+    "parent": { 
+      "type": "string",
+      "description": "Path to the parent prefab for inheritance"
+    },
+    "components": {
+      "type": "object",
+      "properties": {
+        "Transform": { "type": "object" },
+        "Velocity": { 
+          "type": "object",
+          "properties": {
+            "baseSpeed": { "type": "number" }
+          }
+        },
+        "Health": { 
+          "type": "object",
+          "properties": {
+            "hp": { "type": "number" },
+            "maxHp": { "type": "number" },
+            "canBeDestroyed": { "type": "boolean" },
+            "isIndestructible": { "type": "boolean" }
+          }
+        },
+        "Renderer": { 
+          "type": "object",
+          "properties": {
+            "mode": { "type": "string", "enum": ["PROCEDURAL", "SPRITE"] },
+            "properties": { "type": "object" }
+          }
+        },
+        "Collider": { 
+          "type": "object",
+          "properties": {
+            "radius": { "type": "number" }
+          }
+        },
+        "Name": { 
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" }
+          }
+        }
+      },
+      "additionalProperties": { "type": "object" }
+    }
+  },
+  "required": ["type", "components"]
+}

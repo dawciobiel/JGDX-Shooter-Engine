@@ -3,42 +3,32 @@
   "title": "Weapon Prefab",
   "type": "object",
   "properties": {
-    "version": { "type": "integer" },
-    "data": {
+    "version": { "type": "string" },
+    "type": { "type": "string", "const": "WEAPON" },
+    "components": {
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "name": { "type": "string" },
-        "allowedAmmoCategories": { "type": "array", "items": { "type": "string" } },
-        "stats": {
+        "Weapon": {
           "type": "object",
           "properties": {
+            "id": { "type": "string" },
+            "name": { "type": "string" },
+            "allowedAmmoTags": { "type": "array", "items": { "type": "string" } },
+            "fireModes": { "type": "object" },
             "fireRate": { "type": "number" },
             "spread": { "type": "number" },
             "magazineSize": { "type": "integer" },
             "isAutomatic": { "type": "boolean" },
-            "recoil": { "type": "number" }
-          },
-          "required": ["fireRate", "magazineSize"]
-        },
-        "visuals": {
-          "type": "object",
-          "properties": {
-            "iconPath": { "type": ["string", "null"] },
-            "muzzleFlashParticle": { "type": ["string", "null"] }
-          }
-        },
-        "audio": {
-          "type": "object",
-          "properties": {
+            "recoil": { "type": "number" },
             "shootSound": { "type": ["string", "null"] },
             "reloadSound": { "type": ["string", "null"] },
             "emptySound": { "type": ["string", "null"] }
-          }
+          },
+          "required": ["id", "name"]
         }
       },
-      "required": ["id", "name", "stats"]
+      "required": ["Weapon"]
     }
   },
-  "required": ["version", "data"]
+  "required": ["type", "components"]
 }
