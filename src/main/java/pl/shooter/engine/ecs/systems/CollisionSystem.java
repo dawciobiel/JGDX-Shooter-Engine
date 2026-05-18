@@ -52,6 +52,12 @@ public class CollisionSystem extends GameSystem {
             return;
         }
 
+        // --- Ignore Triggers for Projectiles ---
+        if ((entityManager.hasComponent(e1, TriggerComponent.class) && entityManager.hasComponent(e2, ProjectileComponent.class)) ||
+            (entityManager.hasComponent(e2, TriggerComponent.class) && entityManager.hasComponent(e1, ProjectileComponent.class))) {
+            return;
+        }
+
         TransformComponent t1 = entityManager.getComponent(e1, TransformComponent.class);
         ColliderComponent c1 = entityManager.getComponent(e1, ColliderComponent.class);
         TransformComponent t2 = entityManager.getComponent(e2, TransformComponent.class);
