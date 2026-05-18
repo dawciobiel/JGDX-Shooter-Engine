@@ -220,7 +220,7 @@ public class CombatSystem extends GameSystem {
             if (found != null) {
                 weapon.activeAmmoId = found.id;
             } else {
-                System.out.println("[DEBUG] [CombatSystem] Cannot reload: No compatible ammo found in inventory.");
+                logger.debug("Cannot reload: No compatible ammo found in inventory.");
                 return;
             }
         }
@@ -229,7 +229,7 @@ public class CombatSystem extends GameSystem {
         if (available > 0) {
             weapon.isReloading = true;
             weapon.reloadTimer = 0;
-            System.out.println("[DEBUG] [CombatSystem] Starting reload for: " + weapon.id + ". AmmoId: " + weapon.activeAmmoId);
+            logger.debug("Starting reload for: {}. AmmoId: {}", weapon.id, weapon.activeAmmoId);
         }
     }
 
@@ -247,9 +247,9 @@ public class CombatSystem extends GameSystem {
         int available = inv.getAmmoCount(weapon.activeAmmoId);
         int needed = weapon.magazineSize - weapon.magazineAmmo;
         int take = Math.min(available, needed);
-        System.out.println("[DEBUG] [CombatSystem] Finishing reload. Taking " + take + " rounds from inv. Weapon: " + weapon.id + ". Magazine was: " + weapon.magazineAmmo);
+        logger.debug("Finishing reload. Taking {} rounds from inv. Weapon: {}. Magazine was: {}", take, weapon.id, weapon.magazineAmmo);
         inv.addAmmo(weapon.activeAmmoId, -take);
         weapon.magazineAmmo += take;
-        System.out.println("[DEBUG] [CombatSystem] Finished reload. Magazine is now: " + weapon.magazineAmmo);
+        logger.debug("Finished reload. Magazine is now: {}", weapon.magazineAmmo);
     }
 }

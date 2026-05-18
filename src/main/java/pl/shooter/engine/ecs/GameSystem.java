@@ -1,14 +1,18 @@
 package pl.shooter.engine.ecs;
 
+import org.slf4j.Logger;
+import pl.shooter.engine.logging.EngineLoggers;
+
 /**
  * Base class for all game systems that process entities every frame.
  */
 public abstract class GameSystem {
     protected final EntityManager entityManager;
+    private static final Logger logger = EngineLoggers.ECS;
 
     public GameSystem(EntityManager entityManager) {
         this.entityManager = entityManager;
-        System.out.println("[DEBUG] [" + this.getClass().getSimpleName() + "] EntityManager hash: " + System.identityHashCode(entityManager));
+        logger.debug("EntityManager hash: {}", System.identityHashCode(entityManager));
     }
 
     /**

@@ -1,4 +1,6 @@
 {
+  "version": "1.0.0",
+  "type": "OBJECT",
   "components": {
     "Transform": {},
     "ObjectRenderer": { "color": { "r": 1, "g": 0.8, "b": 0, "a": 1 }, "radius": 12, "isCircle": true },

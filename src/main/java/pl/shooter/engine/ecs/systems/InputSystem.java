@@ -1,13 +1,10 @@
 package pl.shooter.engine.ecs.systems;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Cursor;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
-import pl.shooter.engine.config.ConfigService;
-import pl.shooter.engine.config.models.EngineConfig;
-import pl.shooter.engine.config.models.InputConfig;
+import org.slf4j.Logger;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
@@ -16,6 +13,7 @@ import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ShootEvent;
 import pl.shooter.engine.input.GameAction;
 import pl.shooter.engine.input.InputMapper;
+import pl.shooter.engine.logging.EngineLoggers;
 
 import java.util.List;
 
@@ -23,6 +21,7 @@ import java.util.List;
  * Handles player input using abstract GameActions via InputMapper.
  */
 public class InputSystem extends GameSystem {
+    private static final Logger logger = EngineLoggers.ENGINE;
     private final EventBus eventBus;
     private final OrthographicCamera camera;
     private final Vector3 mouseBuffer = new Vector3();
@@ -77,7 +76,6 @@ public class InputSystem extends GameSystem {
 
             // 3. Shooting using abstract actions
             if (inputMapper.isPressed(GameAction.SHOOT)) {
-                System.out.println("[DEBUG] [InputSystem] SHOOT action detected!");
                 eventBus.publish(new ShootEvent(player, worldMouseX, worldMouseY));
             }
 
@@ -110,7 +108,7 @@ public class InputSystem extends GameSystem {
         
         // Handle manual reload
         if (inputMapper.isJustPressed(GameAction.RELOAD)) {
-            System.out.println("[DEBUG] [InputSystem] RELOAD key pressed!");
+            logger.debug("RELOAD key pressed!");
             eventBus.publish(new pl.shooter.engine.events.ReloadEvent(player));
         }
     }

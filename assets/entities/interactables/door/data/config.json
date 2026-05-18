@@ -1,4 +1,6 @@
 {
+  "version": "1.0.0",
+  "type": "OBJECT",
   "components": {
     "Transform": {},
     "Texture": { "assetPath": "environment/door.png", "width": 48, "height": 48 },
