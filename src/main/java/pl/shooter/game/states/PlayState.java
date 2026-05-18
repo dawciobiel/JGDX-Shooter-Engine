@@ -124,7 +124,7 @@ public class PlayState extends GameState {
         
         if (dead && !isGameOver) {
             isGameOver = true;
-            context.eventBus.publish(new MessageEvent("GAME OVER! Press R to restart", 9999f));
+            context.eventBus.publish(new MessageEvent("GAME OVER! Press SPACE to restart", 9999f));
         }
     }
 
