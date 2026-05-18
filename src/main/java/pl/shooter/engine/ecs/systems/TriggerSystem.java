@@ -78,10 +78,10 @@ public class TriggerSystem extends GameSystem {
 
     private TriggerEvent.Type mapType(TriggerComponent.TriggerType type) {
         return switch (type) {
-            case AMBIENT_SOUND -> TriggerEvent.Type.AMBIENT_SOUND;
-            case STOP_AMBIENT -> TriggerEvent.Type.STOP_AMBIENT;
-            case MUSIC_CHANGE -> TriggerEvent.Type.MUSIC_CHANGE;
-            case STOP_MUSIC -> TriggerEvent.Type.STOP_MUSIC;
+            case AMBIENT_PLAY -> TriggerEvent.Type.AMBIENT_PLAY;
+            case AMBIENT_STOP -> TriggerEvent.Type.AMBIENT_STOP;
+            case MUSIC_PLAY -> TriggerEvent.Type.MUSIC_PLAY;
+            case MUSIC_STOP -> TriggerEvent.Type.MUSIC_STOP;
             case TRAP -> TriggerEvent.Type.TRAP;
             case MESSAGE -> TriggerEvent.Type.MESSAGE;
             case ZONE_ENTER -> TriggerEvent.Type.TELEPORT;

@@ -36,17 +36,22 @@ public class AudioService {
     public long playSound(String path, float volume) {
         if (path == null) return -1;
         Sound s = getOrLoadSound(path);
-        return (s != null) ? s.play(volume) : -1;
+        if (s == null) {
+            Gdx.app.error("AudioService", "[" + serviceId + "] Cannot play sound, asset not found: " + path);
+            return -1;
+        }
+        return s.play(volume);
     }
 
     public long playLoop(String path, float volume) {
         if (path == null) return -1;
         Sound s = getOrLoadSound(path);
-        if (s != null) {
-            Gdx.app.log("AudioService", "[" + serviceId + "] Starting loop: " + path);
-            return s.loop(volume);
+        if (s == null) {
+            Gdx.app.error("AudioService", "[" + serviceId + "] Cannot loop sound, asset not found: " + path);
+            return -1;
         }
-        return -1;
+        Gdx.app.log("AudioService", "[" + serviceId + "] Starting loop: " + path);
+        return s.loop(volume);
     }
 
     public void stopAllInstances(String path) {

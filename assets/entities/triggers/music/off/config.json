@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "type": "OBJECT",
+  "components": {
+    "Transform": {},
+    "Collider": { "radius": 64 },
+    "Trigger": {
+      "type": "MUSIC_STOP"
+    }
+  }
+}

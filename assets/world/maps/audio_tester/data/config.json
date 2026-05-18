@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "data": {
+    "mapId": "audio_tester",
+    "displayName": "Audio Tester Map",
+    "description": "Audio testing environment for triggers.",
+    "render": {
+      "ambientColor": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0,
+        "brightness": 1.0
+      },
+      "lightingEnabled": true,
+      "shadowsEnabled": false
+    },
+    "audio": {
+      "backgroundMusic": null,
+      "ambientSounds": []
+    },
+    "gameplay": {
+      "maxPlayers": 1,
+      "characterPrefab": "entities/prefabs/PLAYER_template_procedural/config.json",
+      "startingEquipment": {
+        "weapons": [
+          "entities/prefabs/WEAPON_pistol/config.json"
+        ],
+        "ammo": {
+          "entities/prefabs/AMMUNITION_9mm_regular/config.json": 500
+        }
+
+      }
+    },
+    "scripts": {
+      "init": null,
+      "onUpdate": null
+    }
+  }
+}

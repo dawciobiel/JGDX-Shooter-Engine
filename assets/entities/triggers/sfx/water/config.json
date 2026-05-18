@@ -2,6 +2,6 @@
   "components": {
     "Transform": {},
     "Collider": { "radius": 100 },
-    "Trigger": { "type": "AMBIENT_SOUND", "value": "audio/ambience/water_loop.wav" }
+    "Trigger": { "type": "AMBIENT_PLAY", "value": "audio/ambience/water_loop.wav" }
   }
 }

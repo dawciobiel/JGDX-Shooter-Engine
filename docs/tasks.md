@@ -32,7 +32,7 @@
 - [x] **Ujednolicenie JSON/Serialization** (Model `EntityPrefab` + `ConfigMapper`)
 - [x] **Izolacja zasobów Map (Asset Isolation)**
 - [ ] **Zarządzanie pamięcią**
-- [ ] **Profiler Wydajności**
+- [x] **Profiler Wydajności** (Zaimplementowany, silnik wykazuje wysoką wydajność)
 - [x] **Usprawnienie ładowania zasobów** (Zintegrowane z `MapService` i `ConfigService`)
 - [x] **Relokacja `weapons.json`** (Teraz jako prefaby w `assets/shared/entities/weapons/`)
 - [x] **Konfiguracja ścieżek w kodzie** (Zdefiniowane w `engine.toml`)

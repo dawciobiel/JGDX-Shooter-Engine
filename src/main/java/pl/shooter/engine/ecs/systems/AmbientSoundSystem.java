@@ -9,6 +9,7 @@ import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.TerrainChangeEvent;
 import pl.shooter.engine.events.TriggerEvent;
 import pl.shooter.engine.world.Tile;
+import pl.shooter.engine.logging.EngineLoggers;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -41,24 +42,24 @@ public class AmbientSoundSystem extends GameSystem {
     private void handleTrigger(TriggerEvent event) {
         if (event.type == null) return;
         switch (event.type) {
-            case AMBIENT_SOUND:
+            case AMBIENT_PLAY:
                 if (event.state == TriggerEvent.State.ENTER) {
                     startAmbiance(event.value, event.volume, event.isLooping);
                 } else {
                     stopAmbiance(event.value);
                 }
                 break;
-            case STOP_AMBIENT:
+            case AMBIENT_STOP:
                 if (event.state == TriggerEvent.State.ENTER) {
                     stopAllAmbiance();
                 }
                 break;
-            case MUSIC_CHANGE:
+            case MUSIC_PLAY:
                 if (event.state == TriggerEvent.State.ENTER) {
                     playMusic(event.value, event.volume, event.isLooping);
                 }
                 break;
-            case STOP_MUSIC:
+            case MUSIC_STOP:
                 if (event.state == TriggerEvent.State.ENTER) {
                     stopMusic();
                 }
@@ -116,6 +117,12 @@ public class AmbientSoundSystem extends GameSystem {
     private void playMusic(String path, float volume, boolean loop) {
         if (path == null) return;
         String resolved = assetService.resolvePath(path, "audio/music");
+        
+        if (resolved == null) {
+            EngineLoggers.COMBAT.error("Failed to resolve music asset: {}", path);
+            return;
+        }
+        
         if (resolved.equals(currentMusicPath)) return;
         
         stopMusic();

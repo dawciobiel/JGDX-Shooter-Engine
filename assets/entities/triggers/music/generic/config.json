@@ -4,6 +4,6 @@
   "components": {
     "Transform": {},
     "Collider": { "radius": 100 },
-    "Trigger": { "type": "MUSIC_CHANGE", "value": "audio/ambience/generic.wav" }
+    "Trigger": { "type": "MUSIC_PLAY", "value": "audio/ambience/generic.wav" }
   }
 }

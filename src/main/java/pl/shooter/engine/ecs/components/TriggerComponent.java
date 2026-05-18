@@ -8,10 +8,10 @@ import pl.shooter.engine.ecs.Component;
  */
 public class TriggerComponent implements Component {
     public enum TriggerType {
-        AMBIENT_SOUND,
-        STOP_AMBIENT,
-        MUSIC_CHANGE,
-        STOP_MUSIC,
+        AMBIENT_PLAY,
+        AMBIENT_STOP,
+        MUSIC_PLAY,
+        MUSIC_STOP,
         TRAP,
         MESSAGE,
         ZONE_ENTER
