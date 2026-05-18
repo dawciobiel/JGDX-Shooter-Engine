@@ -1,237 +1,65 @@
-To jest klasyczny problem rozdzielenia: **weapon logic / ammo definition / projectile behavior**. Najważniejsze: nie łącz tego przez dziedziczenie, tylko przez **kompozycję + „typy kompatybilności” (tags / constraints)**.
+# Architektura Systemu Broni i Amunicji
+
+Silnik wykorzystuje podejście komponentowe (ECS) do zarządzania uzbrojeniem. Zamiast dziedziczenia, używamy kompozycji komponentów, co pozwala na pełną elastyczność w projektowaniu broni.
 
 ---
 
-# 1. Rozdziel trzy byty (to klucz)
+# 1. Główne byty
 
 ## WEAPON
+Encja posiadająca komponent `WeaponComponent` oraz `ActiveWeaponState`.
+Definiuje:
+- szybkostrzelność (`fireRate`)
+- czas przeładowania (`reloadTime`)
+- tryb przeładowania (`autoReload`)
+- rozrzut (`spread`)
 
-* źródło strzału
-* kontroluje:
-
-  * fire rate
-  * recoil
-  * input
-* NIE definiuje pocisku bezpośrednio
-
-## AMMUNITION (definicja „ładunku”)
-
-* mówi *co ma powstać*
-* np. „explosive_grenade_ammo”
+## AMMUNITION
+Encja posiadająca komponent `AmmoPickupComponent` (dla pickupów) oraz logiczny wpis w `InventoryComponent` gracza/AI.
 
 ## PROJECTILE
-
-* runtime entity
-* fizyka + kolizje + efekt końcowy
+Encja posiadająca `ProjectileComponent` oraz fizykę.
 
 ---
 
-# 2. Problem który rozwiązujesz
+# 2. Model "Weapon → Ammo → Projectile"
 
-Musisz obsłużyć:
+Relacje łączymy poprzez tagi kompatybilności oraz ścieżki do prefabów.
 
-### ✔ wiele weapon → wiele ammo
-
-### ✔ ammo → wiele projectile types
-
-### ✔ kompatybilność (nie wszystko pasuje do wszystkiego)
-
----
-
-# 3. Najlepszy model: "Weapon → AmmoType → ProjectileType"
-
-## WARSTWA 1: Weapon
-
-```json id="wep1"
+## Przykładowy Prefab Broni
+```json
 {
-  "id": "rifle",
-  "allowedAmmo": ["rifle_standard", "rifle_incendiary"]
-}
-```
-
----
-
-## WARSTWA 2: Ammo (definicja strzału)
-
-```json id="ammo1"
-{
-  "id": "rifle_incendiary",
-  "projectile": "bullet_fire",
-  "damage": 10,
-  "tags": ["fire", "light"]
-}
-```
-
----
-
-## WARSTWA 3: Projectile (runtime behavior)
-
-```json id="proj1"
-{
-  "id": "bullet_fire",
-  "speed": 40,
-  "lifetime": 2,
-  "onHit": "burn_effect",
-  "explosionRadius": 0
-}
-```
-
----
-
-# 4. Kompatybilność (najważniejszy mechanizm)
-
-Zamiast twardych klas:
-
-## TAG SYSTEM
-
-### Weapon ma whitelist:
-
-```text id="tag1"
-allowedAmmoTags: ["bullet", "explosive_light"]
-```
-
-### Ammo ma tag:
-
-```text id="tag2"
-tags: ["bullet", "incendiary"]
-```
-
-### Sprawdzenie:
-
-```java id="logic1"
-if (weapon.allowedTags intersects ammo.tags) → OK
-```
-
----
-
-# 5. Przykład Twojego przypadku
-
-## Rifle
-
-* strzela:
-
-  * standard bullet
-  * incendiary bullet
-
-## Grenade launcher
-
-* strzela:
-
-  * explosive grenade
-
-## Rocket launcher
-
-* strzela:
-
-  * heavy rocket
-
----
-
-### Ammo mapping
-
-```json id="map1"
-rifle_standard → bullet_normal
-rifle_incendiary → bullet_fire
-
-grenade_heavy → grenade_explosive
-
-rocket_heavy → rocket_explosive_big
-```
-
----
-
-# 6. Dlaczego to działa
-
-✔ Weapon nie zna projectile
-✔ Projectile nie zna weapon
-✔ Ammo jest „mostem”
-
-➡️ pełna separacja odpowiedzialności
-
----
-
-# 7. Alternatywa (bardziej ECS-owa)
-
-Zamiast AMMO jako byt:
-
-### Weapon ma listę "fire modes"
-
-```json id="ecs1"
-{
-  "weapon": "rifle",
-  "modes": [
-    {
-      "trigger": "primary",
-      "projectile": "bullet_normal"
-    },
-    {
-      "trigger": "alt",
-      "projectile": "bullet_fire"
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "components": {
+    "Weapon": {
+      "id": "pistol_m9",
+      "name": "M9 Pistol",
+      "allowedAmmoTags": ["bullet"],
+      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet/config.json" },
+      "fireRate": 0.3,
+      "magazineSize": 15,
+      "autoReload": false,
+      "reloadTime": 1.5
     }
-  ]
+  }
 }
 ```
 
-➡️ jeszcze prostsze w runtime
-
 ---
 
-# 8. Najczęstszy błąd (którego unikaj)
+# 3. Kompatybilność (System Tagów)
 
-❌ „Weapon tworzy Bullet class”
-
-❌ „RocketLauncher extends Weapon”
-
-❌ „if weapon == rocket → spawn RocketProjectile”
-
-➡️ to zabija rozszerzalność
-
----
-
-# 9. Dodatkowy upgrade (bardzo przydatny)
-
-## Projectile + Modifiers
-
-```json id="mod1"
-{
-  "base": "bullet",
-  "modifiers": [
-    "incendiary",
-    "explosive",
-    "piercing"
-  ]
-}
+Sprawdzenie, czy broń pasuje do amunicji odbywa się przez porównanie tagów:
+```java
+// W CombatSystem
+if (weapon.allowedAmmoTags.contains(ammo.tag)) -> OK
 ```
 
-➡️ wtedy:
-
-* jedna baza
-* wiele efektów
-
 ---
 
-# 10. Minimalny stabilny model (polecany)
-
-Jeśli chcesz prostoty:
-
-### WEAPON
-
-* fire modes
-
-### FIRE MODE
-
-* wskazuje projectile
-
-### PROJECTILE
-
-* zachowanie
-
----
-
-# 11. Wniosek
-
-Najlepsze rozwiązanie dla Twojego przypadku:
-
-➡️ **Weapon → Ammo (lub FireMode) → Projectile**
-➡️ plus **tag-based compatibility**
-
+# 4. Dodawanie nowej broni
+1. **Pocisk**: Dodaj prefab pocisku w `assets/entities/prefabs/PROJECTILE_.../`.
+2. **Amunicja**: Dodaj prefab amunicji w `assets/entities/prefabs/AMMUNITION_.../` (komponent `AmmoPickup`).
+3. **Broń**: Dodaj prefab broni w `assets/entities/prefabs/WEAPON_.../` (komponent `Weapon`).
+4. **Mapa**: Zarejestruj broń i amunicję w `startingEquipment` w `config.json` mapy.

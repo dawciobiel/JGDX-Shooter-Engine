@@ -94,7 +94,7 @@ Przechowuje instancję interfejsu `CharacterRenderer`. `EntityFactory` decyduje,
 *   `SpriteCharacterRenderer`: Używa `SpriteBatch` do rysowania tekstur z `AnimationComponent`.
 
 ### AnimationComponent
-Zarządza stanem animacji (`stateTime`, `currentState`). Nawet w trybie proceduralnym, komponent ten dostarcza informacji o stanie (np. czy postać idzie), co pozwala na dodanie efektów takich jak "bobbing" (kołysanie) figur geometrycznych.
+Zarządza stanem animacji (`stateTime`, `currentState`). Wartością dodaną jest obsługa `stunTimer` w komponencie prędkości — jeśli jest aktywny, renderer może zatrzymać animację, sygnalizując "ogłuszenie" lub reakcję na trafienie (knockback).
 
 ---
 
