@@ -1,4 +1,4 @@
-# Texture - źródło
+# Creation of textures
 
 Szukać fraz:
 

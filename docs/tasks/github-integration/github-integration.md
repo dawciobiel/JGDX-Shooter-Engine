@@ -7,6 +7,6 @@
 integracja z Jira / YouTrack / GitHub Issues
 task switching (zmieniasz zadanie → IntelliJ zmienia kontekst pracy)
 
-**Problem:**
+**Problemy:**
 
-NIE działa dobrze z plikami .md. To rozwiązanie to raczej alternatywa dla `docs/tasks.md`
+**GitHub Issues** nie działa dobrze z plikami .md. To rozwiązanie to raczej alternatywa dla `docs/tasks.md`
