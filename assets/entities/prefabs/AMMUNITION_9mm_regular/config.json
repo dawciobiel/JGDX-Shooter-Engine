@@ -19,12 +19,11 @@
       "id": "9mm_regular",
       "name": "Standard 9mm Rounds",
       "category": "9MM",
-      "tags": ["bullet"],
-      "configPath": "entities/prefabs/AMMUNITION_9mm_regular/config.json",
-      "projectilePrefabPath": "entities/prefabs/PROJECTILE_bullet/config.json",
-      "projectilesPerUnit": 1,
-      "spreadMultiplier": 1.0,
-      "iconPath": "ui/icons/ammo_9mm.png"
+      "tags": ["bullet"]
+    },
+    "AmmoPickup": {
+      "ammoId": "9mm_regular",
+      "amount": 30
     }
   }
 }

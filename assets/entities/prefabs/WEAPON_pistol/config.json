@@ -12,6 +12,8 @@
       "spread": 2.0,
       "magazineSize": 15,
       "isAutomatic": false,
+      "autoReload": false,
+      "reloadTime": 1.5,
       "recoil": 0.5,
       "iconPath": "ui/icons/weapon_pistol.png",
       "muzzleFlashParticle": "particles/muzzle_flash_small",

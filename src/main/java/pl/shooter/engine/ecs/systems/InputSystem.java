@@ -77,6 +77,7 @@ public class InputSystem extends GameSystem {
 
             // 3. Shooting using abstract actions
             if (inputMapper.isPressed(GameAction.SHOOT)) {
+                System.out.println("[DEBUG] [InputSystem] SHOOT action detected!");
                 eventBus.publish(new ShootEvent(player, worldMouseX, worldMouseY));
             }
 
@@ -105,6 +106,12 @@ public class InputSystem extends GameSystem {
         WeaponComponent active = inv.getActiveWeapon();
         if (active != null) {
             entityManager.addComponent(player, active);
+        }
+        
+        // Handle manual reload
+        if (inputMapper.isJustPressed(GameAction.RELOAD)) {
+            System.out.println("[DEBUG] [InputSystem] RELOAD key pressed!");
+            eventBus.publish(new pl.shooter.engine.events.ReloadEvent(player));
         }
     }
 }

@@ -18,6 +18,7 @@ import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.events.BulletFiredEvent;
 import pl.shooter.engine.events.EmptyWeaponEvent;
 import pl.shooter.engine.events.EventBus;
+import pl.shooter.engine.events.ReloadEvent;
 import pl.shooter.engine.events.ShootEvent;
 import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.world.GameMap;
@@ -48,6 +49,11 @@ public class CombatSystem extends GameSystem {
         this.map = map;
         this.renderingConfig = renderingConfig;
         eventBus.subscribe(ShootEvent.class, this::handleShoot);
+        eventBus.subscribe(ReloadEvent.class, this::handleReloadEvent);
+    }
+
+    private void handleReloadEvent(ReloadEvent event) {
+        handleManualReload(event.shooter);
     }
 
     @Override
@@ -62,12 +68,35 @@ public class CombatSystem extends GameSystem {
     }
 
     private void updateWeaponState(WeaponComponent weapon, InventoryComponent inv, float deltaTime) {
+        // Auto-initialize activeAmmoId if null
+        if (weapon.activeAmmoId == null && weapon.allowedAmmoTags != null) {
+            for (String tag : weapon.allowedAmmoTags) {
+                for (AmmoComponent a : inv.ammo) {
+                    if (a.tags != null && a.tags.contains(tag) && inv.getAmmoCount(a.id) > 0) {
+                        weapon.activeAmmoId = a.id;
+                        break;
+                    }
+                }
+                if (weapon.activeAmmoId != null) break;
+            }
+        }
+
         if (weapon.isReloading) {
             weapon.reloadTimer += deltaTime;
             if (weapon.reloadTimer >= weapon.reloadTime) {
                 finishReload(weapon, inv);
             }
         } else if (weapon.magazineAmmo <= 0 && weapon.magazineSize > 0) {
+            if (weapon.autoReload) {
+                startReload(weapon, inv);
+            }
+        }
+    }
+
+    public void handleManualReload(Entity shooter) {
+        WeaponComponent weapon = entityManager.getComponent(shooter, WeaponComponent.class);
+        InventoryComponent inv = entityManager.getComponent(shooter, InventoryComponent.class);
+        if (weapon != null && inv != null) {
             startReload(weapon, inv);
         }
     }
@@ -172,13 +201,35 @@ public class CombatSystem extends GameSystem {
     }
 
     private void startReload(WeaponComponent weapon, InventoryComponent inv) {
-        if (weapon.isReloading || weapon.activeAmmoId == null) return;
+        if (weapon.isReloading) return;
+        
+        // If activeAmmoId is null or missing in inventory, try to resolve it from tags
+        if (weapon.activeAmmoId == null || inv.getAmmoCount(weapon.activeAmmoId) == 0) {
+            AmmoComponent found = null;
+            if (weapon.allowedAmmoTags != null) {
+                for (String tag : weapon.allowedAmmoTags) {
+                    for (AmmoComponent a : inv.ammo) {
+                        if (a.tags != null && a.tags.contains(tag) && inv.getAmmoCount(a.id) > 0) {
+                            found = a;
+                            break;
+                        }
+                    }
+                    if (found != null) break;
+                }
+            }
+            if (found != null) {
+                weapon.activeAmmoId = found.id;
+            } else {
+                System.out.println("[DEBUG] [CombatSystem] Cannot reload: No compatible ammo found in inventory.");
+                return;
+            }
+        }
         
         int available = inv.getAmmoCount(weapon.activeAmmoId);
         if (available > 0) {
             weapon.isReloading = true;
             weapon.reloadTimer = 0;
-            logger.debug("Starting reload for: {}", weapon.id);
+            System.out.println("[DEBUG] [CombatSystem] Starting reload for: " + weapon.id + ". AmmoId: " + weapon.activeAmmoId);
         }
     }
 
@@ -196,7 +247,9 @@ public class CombatSystem extends GameSystem {
         int available = inv.getAmmoCount(weapon.activeAmmoId);
         int needed = weapon.magazineSize - weapon.magazineAmmo;
         int take = Math.min(available, needed);
+        System.out.println("[DEBUG] [CombatSystem] Finishing reload. Taking " + take + " rounds from inv. Weapon: " + weapon.id + ". Magazine was: " + weapon.magazineAmmo);
         inv.addAmmo(weapon.activeAmmoId, -take);
         weapon.magazineAmmo += take;
+        System.out.println("[DEBUG] [CombatSystem] Finished reload. Magazine is now: " + weapon.magazineAmmo);
     }
 }

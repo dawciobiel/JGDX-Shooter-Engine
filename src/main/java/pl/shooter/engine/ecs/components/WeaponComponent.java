@@ -24,7 +24,8 @@ public class WeaponComponent implements Component {
     public String shootSound;
     public String reloadSound;
     public String emptySound;
-    public float reloadTime;
+    public float reloadTime = 2.0f; // Default
+    public boolean autoReload = false;
     
     // Runtime transient data
     public float lastShotTime;

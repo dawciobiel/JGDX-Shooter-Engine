@@ -85,5 +85,17 @@
     <property name="role" value="OBJECT"/>
    </properties>
   </object>
+  <object id="11" name="crate_01" type="spawn" x="600" y="300" width="32" height="32">
+   <properties>
+    <property name="prefab" value="entities/props/crate/data/config.json"/>
+    <property name="role" value="OBJECT"/>
+   </properties>
+  </object>
+  <object id="12" name="crate_02" type="spawn" x="640" y="300" width="32" height="32">
+   <properties>
+    <property name="prefab" value="entities/props/crate/data/config.json"/>
+    <property name="role" value="OBJECT"/>
+   </properties>
+  </object>
  </objectgroup>
 </map>

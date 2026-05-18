@@ -19,6 +19,8 @@
             "spread": { "type": "number" },
             "magazineSize": { "type": "integer" },
             "isAutomatic": { "type": "boolean" },
+            "autoReload": { "type": "boolean" },
+            "reloadTime": { "type": "number" },
             "recoil": { "type": "number" },
             "shootSound": { "type": ["string", "null"] },
             "reloadSound": { "type": ["string", "null"] },
