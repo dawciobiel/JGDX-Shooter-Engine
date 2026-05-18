@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.1" orientation="orthogonal" renderorder="right-down" width="60" height="40" tilewidth="32" tileheight="32" infinite="0" nextlayerid="3" nextobjectid="10">
+ <tileset firstgid="1" name="city" tilewidth="32" tileheight="32" tilecount="8100" columns="90">
+  <image source="../tilesets/city.png" width="2904" height="2904"/>
+ </tileset>
+ <layer id="1" name="ground" width="60" height="40">
+  <data encoding="csv">
+  <!-- Simplified ground fill for 60x40 -->
+  </data>
+ </layer>
+ <objectgroup id="2" name="walls">
+  <!-- Obramowanie mapy -->
+  <object id="1" name="wall" type="collidable" x="0" y="0" width="1920" height="32"/>
+  <object id="2" name="wall" type="collidable" x="0" y="32" width="32" height="1248"/>
+  <object id="3" name="wall" type="collidable" x="1888" y="32" width="32" height="1248"/>
+  <object id="4" name="wall" type="collidable" x="0" y="1248" width="1920" height="32"/>
+  <!-- Przeszkody wewnętrzne -->
+  <object id="5" name="wall" type="collidable" x="400" y="400" width="200" height="32"/>
+  <object id="6" name="wall" type="collidable" x="1200" y="800" width="32" height="300"/>
+ </objectgroup>
+ <objectgroup id="3" name="entities">
+  <object id="7" name="player_start" type="spawn" x="100" y="100" width="64" height="64">
+   <properties>
+    <property name="prefab" value="entities/prefabs/PLAYER_template_procedural/config.json"/>
+    <property name="role" value="PLAYER"/>
+   </properties>
+  </object>
+  <object id="8" name="ammo_01" type="spawn" x="1800" y="1200" width="32" height="32">
+   <properties>
+    <property name="prefab" value="entities/prefabs/AMMUNITION_9mm_regular/config.json"/>
+    <property name="role" value="AMMUNITION"/>
+   </properties>
+  </object>
+ </objectgroup>
+</map>
