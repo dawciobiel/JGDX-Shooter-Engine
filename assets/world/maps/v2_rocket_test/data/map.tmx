@@ -73,5 +73,17 @@
     <property name="prefab" value="entities/prefabs/AMMUNITION_9mm_regular/config.json"/>
     <property name="role" value="AMMUNITION"/>
     </properties>  </object>
+  <object id="9" name="barrel_01" type="spawn" x="500" y="500" width="32" height="32">
+   <properties>
+    <property name="prefab" value="entities/props/barrel/data/config.json"/>
+    <property name="role" value="OBJECT"/>
+   </properties>
+  </object>
+  <object id="10" name="welcome_trigger" type="spawn" x="200" y="200" width="64" height="64">
+   <properties>
+    <property name="prefab" value="entities/triggers/message/config.json"/>
+    <property name="role" value="OBJECT"/>
+   </properties>
+  </object>
  </objectgroup>
 </map>

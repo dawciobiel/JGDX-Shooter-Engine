@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "type": "OBJECT",
+  "components": {
+    "Transform": {},
+    "Collider": { "radius": 64 },
+    "Trigger": {
+      "type": "MESSAGE",
+      "value": "Witaj na poligonie! Powodzenia!",
+      "isLooping": false,
+      "volume": 1.0
+    }
+  }
+}
