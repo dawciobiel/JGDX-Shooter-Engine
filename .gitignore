@@ -42,8 +42,9 @@ download/
 # AI chats
 # GEMINI.md
 GEMINI.md
-tools/dev/gemini-with-loh-history.sh
-tools/dev/gemini-with-loh-history.last-resume.txt
+tools/dev/gemini-with-log-history.sh
+tools/dev/gemini-with-compressed-log-history.sh
+tools/dev/gemini-with-log-history.last-resume.txt
 
 # Keep Gradle wrapper JAR
 !gradle/wrapper/gradle-wrapper.jar
