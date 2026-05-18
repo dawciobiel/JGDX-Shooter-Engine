@@ -87,9 +87,14 @@ Przy wczytywaniu mapy, `ConfigService` automatycznie ładuje pliki JSON z folder
 
 ## 6. System Triggerów na Mapie
 
-Triggery są definiowane jako encje z komponentem `TriggerComponent`. Obsługiwane akcje:
-- `AMBIENT_SOUND`: Uruchamia pętlę dźwiękową (parametry `isLooping`, `volume`).
-- `STOP_AMBIENT`: Ucisza wszystkie pętle ambientowe.
-- `MUSIC_CHANGE`: Zmienia ścieżkę muzyczną.
-- `MESSAGE`: Wyświetla komunikat na ekranie (UI).
-- `TRAP`: Aktywuje pułapkę.
+Triggery są definiowane jako encje z komponentem `TriggerComponent`. Obsługiwane typy akcji:
+
+| Typ | Opis |
+| :--- | :--- |
+| `AMBIENT_PLAY` | Uruchamia dźwięk tła/pętli ambient |
+| `AMBIENT_STOP` | Zatrzymuje dźwięki tła |
+| `MUSIC_PLAY` | Uruchamia/zmienia utwór muzyczny |
+| `MUSIC_STOP` | Zatrzymuje odtwarzanie muzyki |
+| `MESSAGE` | Wyświetla wiadomość na ekranie |
+| `TRAP` | Aktywuje pułapkę |
+| `TELEPORT` | Przenosi gracza w inne miejsce (typ `ZONE_ENTER`) |
