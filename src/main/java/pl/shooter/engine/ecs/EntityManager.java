@@ -22,6 +22,39 @@ public class EntityManager {
     }
 
     /**
+     * Restores an entity with a specific ID (used during loading).
+     */
+    public Entity restoreEntity(int id) {
+        Entity entity = new Entity(id);
+        entities.add(entity);
+        componentsByEntity.put(id, new HashMap<>());
+        return entity;
+    }
+
+    /**
+     * Sets the ID to be used for the next created entity.
+     */
+    public void setNextEntityId(int id) {
+        nextEntityId.set(id);
+    }
+
+    /**
+     * Clears all entities and components from the system.
+     */
+    public void clear() {
+        entities.clear();
+        componentsByEntity.clear();
+        nextEntityId.set(1);
+    }
+
+    /**
+     * Gets all components attached to an entity.
+     */
+    public Map<Class<? extends Component>, Component> getComponents(Entity entity) {
+        return componentsByEntity.getOrDefault(entity.getId(), Collections.emptyMap());
+    }
+
+    /**
      * Checks if an entity is still active in the system.
      */
     public boolean isValid(Entity entity) {

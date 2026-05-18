@@ -5,6 +5,7 @@ import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.SteeringComponent;
+import pl.shooter.engine.ecs.components.TransformComponent;
 import pl.shooter.engine.ecs.components.VelocityComponent;
 
 import java.util.List;
@@ -19,11 +20,12 @@ public class SteeringSystem extends GameSystem {
 
     @Override
     public void update(float deltaTime) {
-        List<Entity> steerables = entityManager.getEntitiesWithComponents(SteeringComponent.class, VelocityComponent.class);
+        List<Entity> steerables = entityManager.getEntitiesWithComponents(SteeringComponent.class, VelocityComponent.class, TransformComponent.class);
 
         for (Entity entity : steerables) {
             SteeringComponent sc = entityManager.getComponent(entity, SteeringComponent.class);
             VelocityComponent vc = entityManager.getComponent(entity, VelocityComponent.class);
+            TransformComponent tc = entityManager.getComponent(entity, TransformComponent.class);
 
             if (sc.behavior != null) {
                 // Use gdx-ai to calculate the steering output

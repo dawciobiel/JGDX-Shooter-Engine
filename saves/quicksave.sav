@@ -1,0 +1,533 @@
+{
+  "version" : 1,
+  "mapId" : "v2_rocket_test",
+  "playTime" : 0.0,
+  "timestamp" : 1779143171413,
+  "entities" : [ {
+    "id" : 1,
+    "role" : "PLAYER",
+    "prefabPath" : "entities/prefabs/PLAYER_template_procedural/config.json",
+    "components" : {
+      "Player" : {
+        "speed" : 150.0,
+        "tauntsDir" : null,
+        "invincible" : false,
+        "infiniteAmmo" : false
+      },
+      "ActiveWeaponState" : {
+        "activeWeaponId" : null,
+        "activeAmmoId" : "9mm_regular"
+      },
+      "Collider" : {
+        "radius" : 18.0
+      },
+      "Health" : {
+        "hp" : 100.0,
+        "maxHp" : 150.0,
+        "isIndestructible" : false,
+        "canBeDestroyed" : true,
+        "corpseDuration" : 3.0,
+        "corpseStayPermanent" : false,
+        "hasBlood" : true,
+        "bloodColor" : "#cc0000ff",
+        "bloodSize" : 25.0
+      },
+      "Renderer" : {
+        "mode" : "PROCEDURAL",
+        "properties" : {
+          "isCircle" : true,
+          "accentColor" : "#FF0000",
+          "primaryColor" : "#FFFFFF",
+          "useWeaponGraphic" : true,
+          "radius" : 32
+        }
+      },
+      "Metadata" : {
+        "role" : "PLAYER",
+        "prefabPath" : "entities/prefabs/PLAYER_template_procedural/config.json"
+      },
+      "Transform" : {
+        "x" : 542.611,
+        "y" : 512.81714,
+        "rotation" : 13.403452
+      },
+      "Velocity" : {
+        "baseSpeed" : 120.0
+      },
+      "Weapon" : {
+        "id" : "pistol_m9",
+        "name" : "M9 Pistol",
+        "allowedAmmoTags" : [ "bullet" ],
+        "activeAmmoId" : "9mm_regular",
+        "fireModes" : {
+          "primary" : "entities/prefabs/PROJECTILE_bullet/config.json"
+        },
+        "fireRate" : 0.3,
+        "spread" : 2.0,
+        "magazineSize" : 15,
+        "magazineAmmo" : 14,
+        "isAutomatic" : false,
+        "recoil" : 0.5,
+        "iconPath" : "ui/icons/weapon_pistol.png",
+        "muzzleFlashParticle" : "particles/muzzle_flash_small",
+        "shootSound" : "audio/sfx/global/shoot.wav",
+        "reloadSound" : "audio/sfx/global/reload.wav",
+        "emptySound" : "audio/sfx/global/empty.wav",
+        "reloadTime" : 1.5,
+        "autoReload" : false,
+        "lastShotTime" : 1.6609806,
+        "reloadTimer" : 0.0,
+        "isReloading" : false
+      },
+      "Inventory" : {
+        "startingWeapons" : [ ],
+        "startingAmmo" : { },
+        "weapons" : [ {
+          "id" : "pistol_m9",
+          "name" : "M9 Pistol",
+          "allowedAmmoTags" : [ "bullet" ],
+          "activeAmmoId" : "9mm_regular",
+          "fireModes" : {
+            "primary" : "entities/prefabs/PROJECTILE_bullet/config.json"
+          },
+          "fireRate" : 0.3,
+          "spread" : 2.0,
+          "magazineSize" : 15,
+          "magazineAmmo" : 14,
+          "isAutomatic" : false,
+          "recoil" : 0.5,
+          "iconPath" : "ui/icons/weapon_pistol.png",
+          "muzzleFlashParticle" : "particles/muzzle_flash_small",
+          "shootSound" : "audio/sfx/global/shoot.wav",
+          "reloadSound" : "audio/sfx/global/reload.wav",
+          "emptySound" : "audio/sfx/global/empty.wav",
+          "reloadTime" : 1.5,
+          "autoReload" : false,
+          "lastShotTime" : 1.6609806,
+          "reloadTimer" : 0.0,
+          "isReloading" : false
+        } ],
+        "currentWeaponIndex" : 0,
+        "ammoCounts" : {
+          "9mm_regular" : 500
+        },
+        "ammo" : [ {
+          "id" : "9mm_regular",
+          "name" : "Standard 9mm Rounds",
+          "category" : "9MM",
+          "tags" : [ "bullet" ],
+          "configPath" : "entities/prefabs/AMMUNITION_9mm_regular/config.json",
+          "damageMultiplier" : 1.0,
+          "spreadMultiplier" : 1.0,
+          "projectilesPerUnit" : 1,
+          "projectilePrefabPath" : null,
+          "iconPath" : null
+        } ],
+        "activeAmmoPerCategory" : {
+          "bullet" : "9mm_regular"
+        }
+      },
+      "Name" : {
+        "name" : "gracz"
+      }
+    }
+  }, {
+    "id" : 3,
+    "role" : "ENEMY",
+    "prefabPath" : "entities/prefabs/ENEMY_soldier/config.json",
+    "components" : {
+      "ActiveWeaponState" : {
+        "activeWeaponId" : null,
+        "activeAmmoId" : null
+      },
+      "Steering" : {
+        "maxLinearSpeed" : 100.0,
+        "maxLinearAcceleration" : 500.0,
+        "maxAngularSpeed" : 300.0,
+        "maxAngularAcceleration" : 500.0,
+        "zeroLinearSpeedThreshold" : 0.001
+      },
+      "Collider" : {
+        "radius" : 16.0
+      },
+      "Health" : {
+        "hp" : 100.0,
+        "maxHp" : 100.0,
+        "isIndestructible" : false,
+        "canBeDestroyed" : false,
+        "corpseDuration" : 3.0,
+        "corpseStayPermanent" : false,
+        "hasBlood" : true,
+        "bloodColor" : "#cc0000ff",
+        "bloodSize" : 25.0
+      },
+      "Renderer" : {
+        "mode" : "PROCEDURAL",
+        "properties" : {
+          "isCircle" : true,
+          "accentColor" : "#1B5E20",
+          "primaryColor" : "#2E7D32",
+          "useWeaponGraphic" : true,
+          "radius" : 16
+        }
+      },
+      "Metadata" : {
+        "role" : "ENEMY",
+        "prefabPath" : "entities/prefabs/ENEMY_soldier/config.json"
+      },
+      "AI" : {
+        "behavior" : "CHASE",
+        "detectRange" : 400.0,
+        "speed" : 75.0,
+        "preferredRange" : 0.0,
+        "stopToShoot" : false,
+        "attackRange" : 40.0,
+        "attackDamage" : 10,
+        "attackRate" : 1.0
+      },
+      "Transform" : {
+        "x" : 502.5619,
+        "y" : 309.42072,
+        "rotation" : 78.00125
+      },
+      "Velocity" : {
+        "baseSpeed" : 100.0
+      },
+      "Weapon" : {
+        "id" : "pistol_m9",
+        "name" : "M9 Pistol",
+        "allowedAmmoTags" : [ "bullet" ],
+        "activeAmmoId" : null,
+        "fireModes" : {
+          "primary" : "entities/prefabs/PROJECTILE_bullet/config.json"
+        },
+        "fireRate" : 1.0,
+        "spread" : 5.0,
+        "magazineSize" : 15,
+        "magazineAmmo" : 0,
+        "isAutomatic" : false,
+        "recoil" : 0.5,
+        "iconPath" : null,
+        "muzzleFlashParticle" : null,
+        "shootSound" : "audio/sfx/global/shoot.wav",
+        "reloadSound" : null,
+        "emptySound" : null,
+        "reloadTime" : 2.0,
+        "autoReload" : false,
+        "lastShotTime" : 5.718515,
+        "reloadTimer" : 0.0,
+        "isReloading" : false
+      },
+      "Inventory" : {
+        "startingWeapons" : [ ],
+        "startingAmmo" : { },
+        "weapons" : [ ],
+        "currentWeaponIndex" : 0,
+        "ammoCounts" : { },
+        "ammo" : [ ],
+        "activeAmmoPerCategory" : { }
+      },
+      "Name" : {
+        "name" : "Soldier"
+      }
+    }
+  }, {
+    "id" : 4,
+    "role" : "AMMUNITION",
+    "prefabPath" : "entities/prefabs/AMMUNITION_9mm_regular/config.json",
+    "components" : {
+      "Ammo" : {
+        "id" : "9mm_regular",
+        "name" : "Standard 9mm Rounds",
+        "category" : "9MM",
+        "tags" : [ "bullet" ],
+        "configPath" : null,
+        "damageMultiplier" : 1.0,
+        "spreadMultiplier" : 1.0,
+        "projectilesPerUnit" : 1,
+        "projectilePrefabPath" : null,
+        "iconPath" : null
+      },
+      "Collider" : {
+        "radius" : 12.0
+      },
+      "Renderer" : {
+        "mode" : "PROCEDURAL",
+        "properties" : {
+          "isCircle" : false,
+          "accentColor" : "#DAA520",
+          "primaryColor" : "#FFD700",
+          "useWeaponGraphic" : false,
+          "radius" : 8
+        }
+      },
+      "Metadata" : {
+        "role" : "AMMUNITION",
+        "prefabPath" : "entities/prefabs/AMMUNITION_9mm_regular/config.json"
+      },
+      "Transform" : {
+        "x" : 281.512,
+        "y" : 115.10919,
+        "rotation" : 0.0
+      },
+      "AmmoPickup" : {
+        "amount" : 30,
+        "ammoId" : "9mm_regular"
+      }
+    }
+  }, {
+    "id" : 5,
+    "role" : "AMMUNITION",
+    "prefabPath" : "entities/prefabs/AMMUNITION_9mm_regular/config.json",
+    "components" : {
+      "Ammo" : {
+        "id" : "9mm_regular",
+        "name" : "Standard 9mm Rounds",
+        "category" : "9MM",
+        "tags" : [ "bullet" ],
+        "configPath" : null,
+        "damageMultiplier" : 1.0,
+        "spreadMultiplier" : 1.0,
+        "projectilesPerUnit" : 1,
+        "projectilePrefabPath" : null,
+        "iconPath" : null
+      },
+      "Collider" : {
+        "radius" : 12.0
+      },
+      "Renderer" : {
+        "mode" : "PROCEDURAL",
+        "properties" : {
+          "isCircle" : false,
+          "accentColor" : "#DAA520",
+          "primaryColor" : "#FFD700",
+          "useWeaponGraphic" : false,
+          "radius" : 8
+        }
+      },
+      "Metadata" : {
+        "role" : "AMMUNITION",
+        "prefabPath" : "entities/prefabs/AMMUNITION_9mm_regular/config.json"
+      },
+      "Transform" : {
+        "x" : 284.876,
+        "y" : 199.22672,
+        "rotation" : 0.0
+      },
+      "AmmoPickup" : {
+        "amount" : 30,
+        "ammoId" : "9mm_regular"
+      }
+    }
+  }, {
+    "id" : 7,
+    "role" : "OBJECT",
+    "prefabPath" : "entities/triggers/message/config.json",
+    "components" : {
+      "Trigger" : {
+        "type" : "MESSAGE",
+        "value" : "Witaj na poligonie! Powodzenia!",
+        "oneShot" : false,
+        "isLooping" : false,
+        "volume" : 1.0
+      },
+      "Collider" : {
+        "radius" : 64.0
+      },
+      "Metadata" : {
+        "role" : "OBJECT",
+        "prefabPath" : "entities/triggers/message/config.json"
+      },
+      "Transform" : {
+        "x" : 200.0,
+        "y" : 376.0,
+        "rotation" : 0.0
+      }
+    }
+  }, {
+    "id" : 8,
+    "role" : "OBJECT",
+    "prefabPath" : "entities/props/crate/data/config.json",
+    "components" : {
+      "Collider" : {
+        "radius" : 16.0
+      },
+      "ObjectRenderer" : {
+        "color" : "#ffffffff",
+        "radius" : 0.0,
+        "isCircle" : false
+      },
+      "Health" : {
+        "hp" : 20.0,
+        "maxHp" : 20.0,
+        "isIndestructible" : false,
+        "canBeDestroyed" : true,
+        "corpseDuration" : 3.0,
+        "corpseStayPermanent" : false,
+        "hasBlood" : true,
+        "bloodColor" : "#cc0000ff",
+        "bloodSize" : 25.0
+      },
+      "Destructible" : {
+        "blocksMovement" : true
+      },
+      "Metadata" : {
+        "role" : "OBJECT",
+        "prefabPath" : "entities/props/crate/data/config.json"
+      },
+      "Transform" : {
+        "x" : 600.0,
+        "y" : 308.0,
+        "rotation" : 0.0
+      },
+      "Name" : {
+        "name" : "Wooden Crate"
+      }
+    }
+  }, {
+    "id" : 9,
+    "role" : "OBJECT",
+    "prefabPath" : "entities/props/crate/data/config.json",
+    "components" : {
+      "Collider" : {
+        "radius" : 16.0
+      },
+      "ObjectRenderer" : {
+        "color" : "#ffffffff",
+        "radius" : 0.0,
+        "isCircle" : false
+      },
+      "Health" : {
+        "hp" : 20.0,
+        "maxHp" : 20.0,
+        "isIndestructible" : false,
+        "canBeDestroyed" : true,
+        "corpseDuration" : 3.0,
+        "corpseStayPermanent" : false,
+        "hasBlood" : true,
+        "bloodColor" : "#cc0000ff",
+        "bloodSize" : 25.0
+      },
+      "Destructible" : {
+        "blocksMovement" : true
+      },
+      "Metadata" : {
+        "role" : "OBJECT",
+        "prefabPath" : "entities/props/crate/data/config.json"
+      },
+      "Transform" : {
+        "x" : 640.0,
+        "y" : 308.0,
+        "rotation" : 0.0
+      },
+      "Name" : {
+        "name" : "Wooden Crate"
+      }
+    }
+  }, {
+    "id" : 10,
+    "role" : "OBJECT",
+    "prefabPath" : "entities/triggers/music/generic/config.json",
+    "components" : {
+      "Trigger" : {
+        "type" : "MUSIC_PLAY",
+        "value" : "audio/ambience/generic.wav",
+        "oneShot" : false,
+        "isLooping" : true,
+        "volume" : 0.7
+      },
+      "Collider" : {
+        "radius" : 100.0
+      },
+      "Metadata" : {
+        "role" : "OBJECT",
+        "prefabPath" : "entities/triggers/music/generic/config.json"
+      },
+      "Transform" : {
+        "x" : 400.0,
+        "y" : 376.0,
+        "rotation" : 0.0
+      }
+    }
+  }, {
+    "id" : 11,
+    "role" : "OBJECT",
+    "prefabPath" : "entities/triggers/music/off/config.json",
+    "components" : {
+      "Trigger" : {
+        "type" : "MUSIC_STOP",
+        "value" : null,
+        "oneShot" : false,
+        "isLooping" : true,
+        "volume" : 0.7
+      },
+      "Collider" : {
+        "radius" : 64.0
+      },
+      "Metadata" : {
+        "role" : "OBJECT",
+        "prefabPath" : "entities/triggers/music/off/config.json"
+      },
+      "Transform" : {
+        "x" : 400.0,
+        "y" : 176.0,
+        "rotation" : 0.0
+      }
+    }
+  }, {
+    "id" : 16,
+    "role" : "PROJECTILE",
+    "prefabPath" : "entities/prefabs/PROJECTILE_bullet/config.json",
+    "components" : {
+      "Collider" : {
+        "radius" : 3.0
+      },
+      "Health" : {
+        "hp" : 1.0,
+        "maxHp" : 1.0,
+        "isIndestructible" : false,
+        "canBeDestroyed" : true,
+        "corpseDuration" : 3.0,
+        "corpseStayPermanent" : false,
+        "hasBlood" : true,
+        "bloodColor" : "#cc0000ff",
+        "bloodSize" : 25.0
+      },
+      "Renderer" : {
+        "mode" : "PROCEDURAL",
+        "properties" : {
+          "isCircle" : true,
+          "accentColor" : "#FFFFFF",
+          "primaryColor" : "#FFFF00",
+          "useWeaponGraphic" : false,
+          "radius" : 3
+        }
+      },
+      "Metadata" : {
+        "role" : "PROJECTILE",
+        "prefabPath" : "entities/prefabs/PROJECTILE_bullet/config.json"
+      },
+      "Transform" : {
+        "x" : 519.8508,
+        "y" : 365.13345,
+        "rotation" : 72.81226
+      },
+      "Velocity" : {
+        "baseSpeed" : 600.0
+      },
+      "Name" : {
+        "name" : "Bullet"
+      },
+      "Projectile" : {
+        "damage" : 50.0,
+        "piercing" : false,
+        "lifetime" : 1.883333,
+        "speed" : 600.0,
+        "knockbackForce" : 200.0,
+        "ownerId" : 3,
+        "hasImpacted" : false,
+        "behavior" : "STANDARD"
+      }
+    }
+  } ]
+}

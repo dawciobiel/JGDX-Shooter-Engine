@@ -57,16 +57,23 @@ public class SteeringComponent implements Component, Steerable<Vector2> {
 
     public SteeringAcceleration<Vector2> getSteeringOutput() { return steeringOutput; }
 
+    @JsonIgnore
     @Override public Vector2 getPosition() {
+        if (transform == null) return position.set(0, 0);
         return position.set(transform.x, transform.y);
     }
 
+    @JsonIgnore
     @Override public float getOrientation() {
+        if (transform == null) return 0;
         return transform.rotation * MathUtils.degreesToRadians;
     }
 
+    @JsonIgnore
     @Override public void setOrientation(float orientation) {
-        transform.rotation = orientation * MathUtils.radiansToDegrees;
+        if (transform != null) {
+            transform.rotation = orientation * MathUtils.radiansToDegrees;
+        }
     }
 
     @Override public float vectorToAngle(Vector2 vector) {
@@ -94,12 +101,16 @@ public class SteeringComponent implements Component, Steerable<Vector2> {
     @Override public float getMaxAngularAcceleration() { return maxAngularAcceleration; }
     @Override public void setMaxAngularAcceleration(float maxAngularAcceleration) { this.maxAngularAcceleration = maxAngularAcceleration; }
     
+    @JsonIgnore
     @Override public Vector2 getLinearVelocity() {
         return linearVelocity.set(velocity.vx, velocity.vy);
     }
 
+    @JsonIgnore
     @Override public float getAngularVelocity() { return 0; }
+    @JsonIgnore
     @Override public float getBoundingRadius() { return 15f; }
+    @JsonIgnore
     @Override public boolean isTagged() { return tagged; }
     @Override public void setTagged(boolean tagged) { this.tagged = tagged; }
 }

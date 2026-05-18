@@ -38,6 +38,12 @@ public class InputConfig {
     
     @JsonProperty("restartKeys")
     public int[] restartKeys = {Input.Keys.SPACE};
+
+    @JsonProperty("quickSaveKeys")
+    public int[] quickSaveKeys = {Input.Keys.F5};
+
+    @JsonProperty("quickLoadKeys")
+    public int[] quickLoadKeys = {Input.Keys.F9};
     
     @JsonProperty("weapon1Keys")
     public int[] weapon1Keys = {Input.Keys.NUM_1};

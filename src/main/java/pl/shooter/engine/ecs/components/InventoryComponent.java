@@ -22,16 +22,12 @@ public class InventoryComponent implements Component {
     public Map<String, Integer> startingAmmo = new HashMap<>();
 
     // Runtime state
-    @JsonIgnore
     public List<WeaponComponent> weapons = new ArrayList<>();
-    @JsonIgnore
     public int currentWeaponIndex = 0;
 
     // Ammunition (AmmoCategoryId -> quantity)
-    @JsonIgnore
     public Map<String, Integer> ammoCounts = new HashMap<>();
     
-    @JsonIgnore
     public List<AmmoComponent> ammo = new ArrayList<>();
     
     // Tracks which AmmoPrefab.id is currently selected for which category
@@ -80,8 +76,10 @@ public class InventoryComponent implements Component {
         }
     }
 
+    @JsonIgnore
     public WeaponComponent getActiveWeapon() {
         if (weapons.isEmpty()) return null;
+        if (currentWeaponIndex < 0 || currentWeaponIndex >= weapons.size()) currentWeaponIndex = 0;
         return weapons.get(currentWeaponIndex);
     }
 

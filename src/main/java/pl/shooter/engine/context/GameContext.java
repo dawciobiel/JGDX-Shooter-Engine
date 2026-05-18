@@ -13,6 +13,7 @@ import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.world.MapService;
+import pl.shooter.engine.save.SaveService;
 
 /**
  * Central container for all engine services and configurations.
@@ -28,6 +29,7 @@ public class GameContext {
     public EntityFactory entityFactory;
     public MapService mapService;
     public EventBus eventBus;
+    public SaveService saveService;
 
     public EngineConfig engineConfig;
     public RenderingConfig renderingConfig;
@@ -37,7 +39,7 @@ public class GameContext {
 
     public GameContext(Engine engine, EntityManager entityManager, AssetService assetService, AudioService audioService, 
                        ConfigService configService, PrefabService prefabService, EntityFactory entityFactory, 
-                       MapService mapService, EventBus eventBus, EngineConfig engineConfig, 
+                       MapService mapService, EventBus eventBus, SaveService saveService, EngineConfig engineConfig, 
                        RenderingConfig renderingConfig, GameplayConfig gameplayConfig, 
                        InputConfig userInputConfig, InputConfig defaultInputConfig) {
         this.engine = engine;
@@ -49,6 +51,7 @@ public class GameContext {
         this.entityFactory = entityFactory;
         this.mapService = mapService;
         this.eventBus = eventBus;
+        this.saveService = saveService;
         this.engineConfig = engineConfig;
         this.renderingConfig = renderingConfig;
         this.gameplayConfig = gameplayConfig;

@@ -58,6 +58,7 @@ public class PrefabService {
         registerComponent("HealthPickup", HealthPickupComponent.class);
         registerComponent("Destructible", DestructibleComponent.class);
 
+        registerComponent("Metadata", MetadataComponent.class);
         registerComponent("ActiveWeaponState", ActiveWeaponState.class);
     }
 
@@ -67,6 +68,15 @@ public class PrefabService {
 
     public Class<? extends Component> getComponentClass(String alias) {
         return componentRegistry.get(alias);
+    }
+
+    public String getComponentAlias(Class<? extends Component> componentClass) {
+        for (Map.Entry<String, Class<? extends Component>> entry : componentRegistry.entrySet()) {
+            if (entry.getValue().equals(componentClass)) {
+                return entry.getKey();
+            }
+        }
+        return null;
     }
 
     /**

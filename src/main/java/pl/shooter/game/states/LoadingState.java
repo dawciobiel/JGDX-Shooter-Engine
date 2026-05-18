@@ -30,6 +30,7 @@ import java.util.List;
  */
 public class LoadingState extends GameState {
     private final String mapPath;
+    private final pl.shooter.engine.save.SaveSnapshot snapshotToLoad;
     private final Stage stage;
     private final Skin skin;
     private ProgressBar progressBar;
@@ -56,8 +57,13 @@ public class LoadingState extends GameState {
     private static final float MIN_LOAD_TIME = 0.8f;
 
     public LoadingState(GameStateManager gsm, String mapPath) {
+        this(gsm, mapPath, null);
+    }
+
+    public LoadingState(GameStateManager gsm, String mapPath, pl.shooter.engine.save.SaveSnapshot snapshot) {
         super(gsm);
         this.mapPath = mapPath;
+        this.snapshotToLoad = snapshot;
         this.configService = new ConfigService();
         this.engineConfig = configService.getEngineConfig();
         this.renderingConfig = configService.getRenderingConfig();
@@ -163,12 +169,20 @@ public class LoadingState extends GameState {
 
         // If no errors and loading finished, proceed
         if (assetsLoaded && minLoadTimer >= MIN_LOAD_TIME && errors.isEmpty()) {
+            pl.shooter.engine.save.SaveService saveService = new pl.shooter.engine.save.SaveService(
+                engine.getEntityManager(), prefabService, mapService, configService
+            );
             pl.shooter.engine.context.GameContext context = new pl.shooter.engine.context.GameContext(
                 engine, engine.getEntityManager(), assetService, audioService, configService, 
-                prefabService, entityFactory, mapService, engine.getEventBus(), 
+                prefabService, entityFactory, mapService, engine.getEventBus(), saveService,
                 engineConfig, renderingConfig, gameplayConfig, userInputConfig, defaultInputConfig
             );
-            gsm.setState(new PlayState(gsm, mapPath, context, mapData));
+            
+            PlayState playState = new PlayState(gsm, mapPath, context, mapData, snapshotToLoad == null);
+            if (snapshotToLoad != null) {
+                saveService.restoreGameState(snapshotToLoad);
+            }
+            gsm.setState(playState);
         }
         
         stage.act(deltaTime);

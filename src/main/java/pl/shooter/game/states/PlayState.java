@@ -27,13 +27,15 @@ import pl.shooter.engine.world.TiledGameMap;
 
 import java.util.List;
 
+import org.slf4j.Logger;
+import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.context.GameContext;
-// ... (existing imports)
 
 /**
  * Main gameplay state.
  */
 public class PlayState extends GameState {
+    private static final Logger logger = EngineLoggers.ENGINE;
     private final GameContext context;
     private final MapData mapData;
     private final InputMapper inputMapper;
@@ -44,6 +46,10 @@ public class PlayState extends GameState {
     private boolean isGameOver = false;
 
     public PlayState(GameStateManager gsm, String mapPath, GameContext context, MapData mapData) {
+        this(gsm, mapPath, context, mapData, true);
+    }
+
+    public PlayState(GameStateManager gsm, String mapPath, GameContext context, MapData mapData, boolean shouldSpawnEntities) {
         super(gsm);
         this.mapPath = mapPath;
         this.context = context;
@@ -54,10 +60,10 @@ public class PlayState extends GameState {
         this.shapeRenderer = new ShapeRenderer();
         this.uiViewport = new FitViewport(context.renderingConfig.getWidth(), context.renderingConfig.getHeight());
         
-        initializeSystems();
+        initializeSystems(shouldSpawnEntities);
     }
 
-    private void initializeSystems() {
+    private void initializeSystems(boolean shouldSpawnEntities) {
 
         TiledGameMap map = new TiledGameMap(mapData.tiledMap);
         RenderSystem renderSystem = new RenderSystem(context.entityManager, context.assetService, spriteBatch, shapeRenderer, context.renderingConfig);
@@ -108,7 +114,9 @@ public class PlayState extends GameState {
         context.engine.addSystem(renderSystem);
         context.engine.addSystem(uiSystem);
 
-        context.mapService.spawnEntities(mapData);
+        if (shouldSpawnEntities) {
+            context.mapService.spawnEntities(mapData);
+        }
         
         checkGameOver();
     }
@@ -135,16 +143,40 @@ public class PlayState extends GameState {
             return;
         }
 
+        // Quick Save
+        if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.QUICK_SAVE) && !isGameOver) {
+            context.saveService.saveGame("quicksave", mapPath);
+            context.eventBus.publish(new MessageEvent("GAME SAVED", 2.0f));
+        }
+
+        // Quick Load
+        if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.QUICK_LOAD) && !isGameOver) {
+            pl.shooter.engine.save.SaveSnapshot state = context.saveService.loadGameState("quicksave");
+            if (state != null) {
+                if (state.mapId != null && !state.mapId.equals(mapPath)) {
+                    logger.info("Loading save from different map: {} -> {}", mapPath, state.mapId);
+                    gsm.setAbsoluteState(new LoadingState(gsm, state.mapId, state));
+                    return; // Stop update cycle for disposed state
+                } else {
+                    context.saveService.restoreGameState(state);
+                    context.eventBus.publish(new MessageEvent("GAME LOADED", 2.0f));
+                }
+            } else {
+                context.eventBus.publish(new MessageEvent("NO SAVE FOUND", 2.0f));
+            }
+        }
+
         context.engine.update(deltaTime);
 
         if (isGameOver) {
             if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.RESTART)) {
                 gsm.setAbsoluteState(new LoadingState(gsm, mapPath));
+                return;
             }
             if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.PAUSE)) {
                 gsm.setAbsoluteState(new MenuState(gsm));
+                return;
             }
-            return;
         }
         
         checkGameOver();

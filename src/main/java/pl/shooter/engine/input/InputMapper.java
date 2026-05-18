@@ -46,6 +46,8 @@ public class InputMapper {
         if (config.interactKeys != null) bindKeys(GameAction.INTERACT, config.interactKeys);
         if (config.pauseKeys != null) bindKeys(GameAction.PAUSE, config.pauseKeys);
         if (config.restartKeys != null) bindKeys(GameAction.RESTART, config.restartKeys);
+        if (config.quickSaveKeys != null) bindKeys(GameAction.QUICK_SAVE, config.quickSaveKeys);
+        if (config.quickLoadKeys != null) bindKeys(GameAction.QUICK_LOAD, config.quickLoadKeys);
         
         if (config.weapon1Keys != null) bindKeys(GameAction.WEAPON_1, config.weapon1Keys);
         if (config.weapon2Keys != null) bindKeys(GameAction.WEAPON_2, config.weapon2Keys);

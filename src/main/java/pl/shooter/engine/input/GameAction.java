@@ -28,5 +28,7 @@ public enum GameAction {
     WEAPON_0,
     
     PAUSE,
-    RESTART
+    RESTART,
+    QUICK_SAVE,
+    QUICK_LOAD
 }

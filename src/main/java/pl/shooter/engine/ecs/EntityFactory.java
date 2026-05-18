@@ -47,6 +47,9 @@ public class EntityFactory {
             return null;
         }
 
+        // Add metadata for Save/Load
+        entityManager.addComponent(entity, new MetadataComponent(role, prefabPath));
+
         TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
         if (t == null) {
             entityManager.addComponent(entity, new TransformComponent(x, y));
