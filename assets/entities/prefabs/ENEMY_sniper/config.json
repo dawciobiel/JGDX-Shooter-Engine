@@ -4,6 +4,7 @@
   "parent": "entities/prefabs/ENEMY_base/config.json",
   "components": {
     "Name": { "name": "Sniper" },
+    "AI": { "behavior": "CHASE", "detectRange": 6500 },
     "Inventory": {},
     "ActiveWeaponState": {},
     "Weapon": {
