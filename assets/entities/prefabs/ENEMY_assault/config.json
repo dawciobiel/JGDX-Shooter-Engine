@@ -4,7 +4,10 @@
   "parent": "entities/prefabs/ENEMY_base/config.json",
   "components": {
     "Name": { "name": "Assault" },
-    "Inventory": {},
+    "Inventory": {
+      "startingWeapons": ["entities/prefabs/WEAPON_pistol/config.json"],
+      "startingAmmo": { "9mm_regular": 50 }
+    },
     "ActiveWeaponState": {},
     "Weapon": {
       "id": "assault_rifle",

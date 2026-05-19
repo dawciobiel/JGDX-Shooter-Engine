@@ -5,7 +5,10 @@
   "components": {
     "Name": { "name": "Sniper" },
     "AI": { "behavior": "CHASE", "detectRange": 6500 },
-    "Inventory": {},
+    "Inventory": {
+      "startingWeapons": ["entities/prefabs/WEAPON_pistol/config.json"],
+      "startingAmmo": { "9mm_regular": 50 }
+    },
     "ActiveWeaponState": {},
     "Weapon": {
       "id": "sniper_rifle",
