@@ -14,7 +14,8 @@
       "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet/config.json" },
       "fireRate": 2.0,
       "spread": 0.5,
-      "magazineSize": 5
+      "magazineSize": 5,
+      "magazineAmmo": 5
     },
     "Decision": {
       "actions": [
