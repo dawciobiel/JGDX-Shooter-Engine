@@ -1,6 +1,5 @@
 package pl.shooter.engine.ecs.systems;
 
-import com.badlogic.gdx.math.MathUtils;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
@@ -16,7 +15,7 @@ import org.slf4j.Logger;
 
 /**
  * Utility-based AI Decision System.
- * Calculates scores for configurable actions based on proximity and weights.
+ * Sets multiple active action flags based on proximity and configuration.
  */
 public class DecisionSystem extends GameSystem {
     private static final Logger logger = EngineLoggers.ECS;
@@ -40,26 +39,23 @@ public class DecisionSystem extends GameSystem {
             
             float distance = (float) Math.sqrt(Math.pow(playerPos.x - enemyPos.x, 2) + Math.pow(playerPos.y - enemyPos.y, 2));
 
-            float bestScore = -1f;
-            String bestAction = "IDLE";
+            // Reset flags
+            dc.wantsToShoot = false;
+            dc.wantsToMelee = false;
+            dc.wantsToChase = false;
+            dc.wantsToFlee = false;
 
             for (DecisionComponent.AIActionConfig config : dc.actions) {
-                logger.debug("Entity {} checking trait {}: dist={}, min={}, max={}", 
-                    entity.getId(), config.type, distance, config.minRange, config.maxRange);
-                
                 if (distance >= config.minRange && distance <= config.maxRange) {
-                    // Score is constant within the optimal range to ensure AI fires as long as the target is within maxRange
-                    float score = config.weight * 100.0f;
-                    if (score > bestScore) {
-                        bestScore = score;
-                        bestAction = config.type;
+                    switch (config.type.toUpperCase()) {
+                        case "SHOOT" -> dc.wantsToShoot = true;
+                        case "MELEE" -> dc.wantsToMelee = true;
+                        case "CHASE" -> dc.wantsToChase = true;
+                        case "FLEE"  -> dc.wantsToFlee = true;
                     }
+                    logger.debug("Entity {} action activated: {}", entity.getId(), config.type);
                 }
             }
-
-            dc.activeActionType = bestAction;
-            dc.confidence = bestScore;
-            logger.debug("Entity {} decided to: {} (score: {})", entity.getId(), bestAction, bestScore);
         }
     }
 }

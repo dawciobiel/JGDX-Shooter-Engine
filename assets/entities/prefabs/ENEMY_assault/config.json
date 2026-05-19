@@ -15,7 +15,9 @@
       "spread": 3.0,
       "magazineSize": 30,
       "magazineAmmo": 30,
-      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet/config.json" }
+      "isAutomatic": true,
+      "recoil": 0.3,
+      "shootSound": "audio/sfx/global/shoot.wav"
     },
     "Decision": {
       "actions": [
