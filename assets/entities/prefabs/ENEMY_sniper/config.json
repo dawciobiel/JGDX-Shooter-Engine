@@ -19,7 +19,7 @@
     },
     "Decision": {
       "actions": [
-        { "type": "SHOOT", "weight": 1.5, "minRange": 10, "maxRange": 6000, "randomness": 0.05 }
+        { "type": "SHOOT", "weight": 1.5, "minRange": 10, "maxRange": 1200, "randomness": 0.05 }
       ]
     },
     "Renderer": {
