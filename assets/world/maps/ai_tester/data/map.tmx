@@ -75,5 +75,17 @@
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
+  <object id="16" name="rusher_01" type="spawn" x="1200" y="1000" width="32" height="32">
+   <properties>
+    <property name="prefab" value="entities/prefabs/ENEMY_rusher/config.json"/>
+    <property name="role" value="ENEMY"/>
+   </properties>
+  </object>
+  <object id="17" name="assault_01" type="spawn" x="1000" y="500" width="32" height="32">
+   <properties>
+    <property name="prefab" value="entities/prefabs/ENEMY_assault/config.json"/>
+    <property name="role" value="ENEMY"/>
+   </properties>
+  </object>
  </objectgroup>
 </map>
