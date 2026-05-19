@@ -53,6 +53,41 @@
           "properties": {
             "name": { "type": "string" }
           }
+        },
+        "Decision": {
+          "type": "object",
+          "properties": {
+            "actions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": { "type": "string" },
+                  "weight": { "type": "number" },
+                  "minRange": { "type": "number" },
+                  "maxRange": { "type": "number" },
+                  "randomness": { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        "Inventory": {
+          "type": "object",
+          "properties": {
+            "startingWeapons": { "type": "array", "items": { "type": "string" } },
+            "startingAmmo": { "type": "object" }
+          }
+        },
+        "Weapon": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string" },
+            "magazineSize": { "type": "number" },
+            "magazineAmmo": { "type": "number" },
+            "fireRate": { "type": "number" },
+            "maxRange": { "type": "number" }
+          }
         }
       },
       "additionalProperties": { "type": "object" }
