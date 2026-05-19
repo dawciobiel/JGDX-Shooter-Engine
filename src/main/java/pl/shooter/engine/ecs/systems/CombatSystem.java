@@ -64,22 +64,34 @@ public class CombatSystem extends GameSystem {
         totalTime += deltaTime;
         for (Entity entity : entityManager.getEntitiesWithComponents(InventoryComponent.class)) {
             InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
+            // Check DecisionComponent if it exists (AI logic)
             DecisionComponent dc = entityManager.getComponent(entity, DecisionComponent.class);
-            
-            // AI decision logic integration
-            if (dc != null) {
-                if (dc.activeActionType.equals("SHOOT")) {
-                    for (WeaponComponent weapon : inv.weapons) {
-                        updateWeaponState(weapon, inv, deltaTime, entity);
+            ShootingTraitComponent st = entityManager.getComponent(entity, ShootingTraitComponent.class);
+
+            boolean shouldShoot = false;
+            if (st != null) {
+                List<Entity> players = entityManager.getEntitiesWithComponents(pl.shooter.engine.ecs.components.PlayerComponent.class, TransformComponent.class);
+                logger.debug("DEBUG: Players found: {}", players.size());
+                if (!players.isEmpty()) {
+                    Entity player = players.getFirst();
+                    TransformComponent pt = entityManager.getComponent(player, TransformComponent.class);
+                    TransformComponent et = entityManager.getComponent(entity, TransformComponent.class);
+                    float dist = (float) Math.sqrt(Math.pow(pt.x - et.x, 2) + Math.pow(pt.y - et.y, 2));
+                    
+                    logger.debug("DEBUG: Entity {} vs Player dist: {}", entity.getId(), dist);
+
+                    if (dist <= st.maxRange && dist >= st.minRange) {
+                        shouldShoot = true;
                     }
-                } else if (dc.activeActionType.equals("MELEE")) {
-                    handleMeleeAttack(entity);
                 }
-            } else {
-                // Default behavior for Player or non-AI
+            }
+
+            if (shouldShoot) {
                 for (WeaponComponent weapon : inv.weapons) {
                     updateWeaponState(weapon, inv, deltaTime, entity);
                 }
+            } else if (dc != null && dc.activeActionType.equals("MELEE")) {
+                handleMeleeAttack(entity);
             }
         }
     }
@@ -129,6 +141,8 @@ public class CombatSystem extends GameSystem {
 
                      ShootingTraitComponent st = entityManager.getComponent(entity, ShootingTraitComponent.class);
                      float range = (st != null) ? st.maxRange : 400f;
+                     
+                     logger.debug("Entity {} firing check: dist={}, st={}, range={}", entity.getId(), dist, (st != null), range);
 
                      if (dist <= range) {
                         logger.debug("Entity {} firing at player. Distance: {}", entity.getId(), dist);
@@ -156,7 +170,7 @@ public class CombatSystem extends GameSystem {
     private void handleShoot(ShootEvent event) {
         Entity shooter = event.shooter;
         MDC.put("playerId", String.valueOf(shooter.getId()));
-        try {
+        try {logger.warn("!!! ATTEMPTING TO SPAWN PROJECTILE FOR ENTITY: {}", shooter.getId());
             WeaponComponent weapon = entityManager.getComponent(shooter, WeaponComponent.class);
             InventoryComponent inv = entityManager.getComponent(shooter, InventoryComponent.class);
             ActiveWeaponState activeState = entityManager.getComponent(shooter, ActiveWeaponState.class);
@@ -229,7 +243,7 @@ public class CombatSystem extends GameSystem {
 
             // Spawn Projectiles based on fireModes
             String projPath = weapon.fireModes.get("primary");
-            logger.debug("Attempting to spawn projectile: {}", projPath);
+            logger.error("!!! ATTEMPTING TO SPAWN PROJECTILE FOR ENTITY: {} at path: {}", shooter.getId(), projPath);
             
             Entity proj = entityFactory.createProjectile(projPath, shooter, shooterTransform.x, shooterTransform.y, baseAngle);
             if (proj == null) {

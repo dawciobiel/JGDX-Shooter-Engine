@@ -9,9 +9,7 @@ import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.events.EventBus;
-import pl.shooter.engine.events.ShootEvent;
 import pl.shooter.engine.world.GameMap;
-import pl.shooter.events.HitEvent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -84,18 +82,6 @@ public class AISystem extends GameSystem {
                 
                 // Rotate towards player
                 t.rotation = (float) Math.toDegrees(Math.atan2(playerTrans.y - t.y, playerTrans.x - t.x));
-                
-                // Shooting/Melee logic
-                if (dist < ai.attackRange) { 
-                    if (ai.lastAttackTime == 0 || (com.badlogic.gdx.utils.TimeUtils.nanoTime() - ai.lastAttackTime) / 1000000000.0 >= ai.attackRate) {
-                        eventBus.publish(new HitEvent(player, entity.getId(), ai.attackDamage));
-                        ai.lastAttackTime = com.badlogic.gdx.utils.TimeUtils.nanoTime();
-                    }
-                } else if (dist < 350f) {
-                    if (entityManager.hasComponent(entity, WeaponComponent.class)) {
-                        eventBus.publish(new ShootEvent(entity, playerTrans.x, playerTrans.y));
-                    }
-                }
             } else {
                 steering.behavior = null;
                 v.vx = 0;
