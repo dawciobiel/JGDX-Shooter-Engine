@@ -158,10 +158,6 @@ public class CombatSystem extends GameSystem {
             boolean infinite = isInfiniteAmmo(shooter);
             // ... (ammo check logic omitted for brevity in log, but kept in code)
 
-            if (totalTime - weapon.lastShotTime < weapon.fireRate) {
-                logger.error("DEBUG: handleShoot - Weapon on cooldown. lastShot={}, fireRate={}", weapon.lastShotTime, weapon.fireRate);
-                return;
-            }
             
             weapon.lastShotTime = totalTime;
             
@@ -174,7 +170,17 @@ public class CombatSystem extends GameSystem {
             
             logger.error("DEBUG: handleShoot - Attempting to spawn projectile at {},{} with angle {}", shooterTransform.x, shooterTransform.y, baseAngle);
             Entity proj = entityFactory.createProjectile(projPath, shooter, shooterTransform.x, shooterTransform.y, baseAngle);
-            logger.error("DEBUG: handleShoot - Projectile spawn result: {}", (proj != null ? "SUCCESS (Entity " + proj.getId() + ")" : "FAILURE (null)"));
+            if (proj != null) {
+                logger.error("DEBUG: Projectile spawned successfully! Entity ID: {}", proj.getId());
+                TransformComponent tc = entityManager.getComponent(proj, TransformComponent.class);
+                if (tc != null) {
+                    logger.error("DEBUG: Projectile pos: {}, {}", tc.x, tc.y);
+                } else {
+                    logger.error("DEBUG: Projectile has no TransformComponent!");
+                }
+            } else {
+                logger.error("DEBUG: Projectile spawning FAILED! (null)");
+            }
 
         } finally {
             MDC.remove("playerId");

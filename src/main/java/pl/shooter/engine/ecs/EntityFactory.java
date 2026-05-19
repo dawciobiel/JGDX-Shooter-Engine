@@ -70,16 +70,16 @@ public class EntityFactory {
                         entityManager.addComponent(entity, wc);
                     }
                     entityManager.removeEntity(weaponEntity);
-                    }
-                    } else {
-                    // Ensure existing weapons are loaded
-                    for (WeaponComponent wc : inv.weapons) {
+                }
+            } else {
+                // Ensure existing weapons are loaded
+                for (WeaponComponent wc : inv.weapons) {
                     wc.magazineAmmo = wc.magazineSize;
                     wc.lastShotTime = -wc.fireRate;
                     logger.error("DEBUG: Entity {} initialized existing weapon with {} ammo", entity.getId(), wc.magazineAmmo);
-                    }
-                    }
-
+                }
+            }
+        }
 
         TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
         if (t == null) {
