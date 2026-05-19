@@ -15,6 +15,7 @@
       "autoReload": false,
       "reloadTime": 1.5,
       "recoil": 0.5,
+      "maxRange": 2000,
       "iconPath": "ui/icons/weapon_pistol.png",
       "muzzleFlashParticle": "particles/muzzle_flash_small",
       "shootSound": "audio/sfx/global/shoot.wav",

@@ -50,6 +50,34 @@ public class EntityFactory {
         // Add metadata for Save/Load
         entityManager.addComponent(entity, new MetadataComponent(role, prefabPath));
 
+        // Force Inventory and default weapon for enemies to ensure CombatSystem processes them
+        if (role == EntityRole.ENEMY) {
+            InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
+            if (inv == null) {
+                inv = new InventoryComponent();
+                entityManager.addComponent(entity, inv);
+            }
+            
+            if (inv.weapons.isEmpty()) {
+                Entity weaponEntity = configService.get("entities/prefabs/WEAPON_pistol/config.json");
+                if (weaponEntity != null) {
+                    WeaponComponent wc = entityManager.getComponent(weaponEntity, WeaponComponent.class);
+                    if (wc != null) {
+                        wc.magazineAmmo = wc.magazineSize;
+                        logger.error("DEBUG: Entity {} initialized with {} ammo", entity.getId(), wc.magazineAmmo);
+                        inv.addWeapon(wc, prefabService, mapper);
+                        entityManager.addComponent(entity, wc);
+                    }
+                    entityManager.removeEntity(weaponEntity);
+                }
+            } else {
+                for (WeaponComponent wc : inv.weapons) {
+                    wc.magazineAmmo = wc.magazineSize;
+                    logger.error("DEBUG: Entity {} initialized existing weapon with {} ammo", entity.getId(), wc.magazineAmmo);
+                }
+            }
+        }
+
         TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
         if (t == null) {
             entityManager.addComponent(entity, new TransformComponent(x, y));

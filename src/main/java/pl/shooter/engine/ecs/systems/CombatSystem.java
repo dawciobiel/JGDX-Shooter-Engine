@@ -116,19 +116,21 @@ public class CombatSystem extends GameSystem {
                 Entity player = players.getFirst();
                 TransformComponent pt = entityManager.getComponent(player, TransformComponent.class);
                 TransformComponent et = entityManager.getComponent(entity, TransformComponent.class);
-                
                 ShootingTraitComponent st = entityManager.getComponent(entity, ShootingTraitComponent.class);
-                float range = (st != null) ? st.maxRange : 400f;
+                float aiRange = (st != null) ? st.maxRange : 400f;
+                float effectiveRange = Math.min(aiRange, weapon.maxRange);
                 float dist = Vector2.dst(pt.x, pt.y, et.x, et.y);
                 float cooldownPassed = totalTime - weapon.lastShotTime;
-                
-                logger.error("DEBUG: Entity {} fire check: dist={}, range={}, cooldownPassed={}, fireRate={}", 
-                    entity.getId(), dist, range, cooldownPassed, weapon.fireRate);
 
-                if (dist <= range && cooldownPassed >= weapon.fireRate) {
+                logger.error("DEBUG: Entity {} fire check: dist={}, aiRange={}, weaponRange={}, effectiveRange={}", 
+                    entity.getId(), dist, aiRange, weapon.maxRange, effectiveRange);
+
+                if (dist <= effectiveRange && cooldownPassed >= weapon.fireRate) {
                     weapon.lastShotTime = totalTime;
-                    weapon.magazineAmmo--;
+                    logger.error("!!! PUBLISHING SHOOT EVENT FOR ENTITY: {}", entity.getId());
                     eventBus.publish(new ShootEvent(entity, pt.x, pt.y));
+                }
+
                     logger.debug("AI Firing at player: {} dist: {}", entity.getId(), dist);
                 }
             }
