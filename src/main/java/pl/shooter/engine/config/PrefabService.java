@@ -64,6 +64,7 @@ public class PrefabService {
         registerComponent("MeleeTrait", pl.shooter.engine.ecs.components.ai.MeleeTraitComponent.class);
         registerComponent("MovementTrait", pl.shooter.engine.ecs.components.ai.MovementTraitComponent.class);
         registerComponent("Decision", pl.shooter.engine.ecs.components.ai.DecisionComponent.class);
+        registerComponent("Intent", pl.shooter.engine.ecs.components.IntentComponent.class);
     }
 
     public void registerComponent(String alias, Class<? extends Component> componentClass) {

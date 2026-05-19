@@ -18,7 +18,6 @@ import pl.shooter.engine.ecs.components.ai.DecisionComponent;
 import pl.shooter.engine.ecs.components.ai.MeleeTraitComponent;
 import pl.shooter.engine.ecs.components.ai.ShootingTraitComponent;
 import pl.shooter.engine.events.BulletFiredEvent;
-import pl.shooter.engine.events.EmptyWeaponEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ReloadEvent;
 import pl.shooter.engine.events.ShootEvent;
@@ -63,31 +62,25 @@ public class CombatSystem extends GameSystem {
         totalTime += deltaTime;
         for (Entity entity : entityManager.getEntitiesWithComponents(InventoryComponent.class)) {
             InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
-            DecisionComponent dc = entityManager.getComponent(entity, DecisionComponent.class);
+            IntentComponent ic = entityManager.getComponent(entity, IntentComponent.class);
             
-            // First, update all weapons state (reload/cooldowns)
+            // 1. Update weapon state (cooldowns, reload)
             for (WeaponComponent weapon : inv.weapons) {
                 updateWeaponState(weapon, inv, deltaTime, entity);
             }
 
-            if (dc != null) {
-                if (dc.wantsToShoot) {
-                    List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class, TransformComponent.class);
-                    if (!players.isEmpty()) {
-                        Entity player = players.getFirst();
-                        TransformComponent pt = entityManager.getComponent(player, TransformComponent.class);
-                        
-                        // Fire logic using weapon readiness
-                        for (WeaponComponent weapon : inv.weapons) {
-                            if (weapon.canShoot(totalTime)) {
-                                weapon.triggerShoot(totalTime);
-                                eventBus.publish(new ShootEvent(entity, pt.x, pt.y));
-                                logger.error("!!! PUBLISHING SHOOT EVENT FOR ENTITY: {}", entity.getId());
-                            }
+            // 2. Process Intentions
+            if (ic != null) {
+                if (ic.wantsToShoot) {
+                    for (WeaponComponent weapon : inv.weapons) {
+                        if (weapon.canShoot(totalTime)) {
+                            weapon.triggerShoot(totalTime);
+                            eventBus.publish(new ShootEvent(entity, ic.targetX, ic.targetY));
+                            logger.error("!!! PUBLISHING SHOOT EVENT FOR ENTITY: {}", entity.getId());
                         }
                     }
                 } 
-                if (dc.wantsToMelee) {
+                if (ic.wantsToMelee) {
                     handleMeleeAttack(entity);
                 }
             }
@@ -107,11 +100,6 @@ public class CombatSystem extends GameSystem {
                 if (weapon.activeAmmoId != null) break;
             }
         }
-
-        // Update readiness state
-        boolean isReloadingOrEmpty = weapon.isReloading || (weapon.magazineAmmo <= 0 && weapon.magazineSize > 0);
-        boolean isOnCooldown = (totalTime - weapon.lastShotTime) < weapon.fireRate;
-        weapon.isReadyToShoot = !isReloadingOrEmpty && !isOnCooldown;
 
         if (weapon.isReloading) {
             weapon.reloadTimer += deltaTime;

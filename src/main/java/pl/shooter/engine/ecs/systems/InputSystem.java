@@ -75,9 +75,14 @@ public class InputSystem extends GameSystem {
             tc.rotation = MathUtils.atan2(worldMouseY - tc.y, worldMouseX - tc.x) * MathUtils.radiansToDegrees;
 
             // 3. Shooting using abstract actions
-            if (inputMapper.isPressed(GameAction.SHOOT)) {
-                eventBus.publish(new ShootEvent(player, worldMouseX, worldMouseY));
+            IntentComponent ic = entityManager.getComponent(player, IntentComponent.class);
+            if (ic == null) {
+                ic = new IntentComponent();
+                entityManager.addComponent(player, ic);
             }
+            ic.wantsToShoot = inputMapper.isPressed(GameAction.SHOOT);
+            ic.targetX = worldMouseX;
+            ic.targetY = worldMouseY;
 
             // 4. Inventory Selection
             if (inv != null) {
