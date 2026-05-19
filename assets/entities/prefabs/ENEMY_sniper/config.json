@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "type": "ENEMY",
+  "parent": "entities/prefabs/ENEMY_base/config.json",
+  "components": {
+    "Name": { "name": "Sniper" },
+    "Inventory": {},
+    "ActiveWeaponState": {},
+    "Weapon": {
+      "id": "sniper_rifle",
+      "name": "Sniper Rifle",
+      "allowedAmmoTags": ["bullet"],
+      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet/config.json" },
+      "fireRate": 2.0,
+      "spread": 0.5,
+      "magazineSize": 5
+    },
+    "Decision": {
+      "actions": [
+        { "type": "SHOOT", "weight": 1.5, "minRange": 300, "maxRange": 1600, "randomness": 0.05 }
+      ]
+    },
+    "Renderer": {
+      "mode": "PROCEDURAL",
+      "properties": {
+        "primaryColor": "#2196F3",
+        "accentColor": "#0D47A1",
+        "radius": 16,
+        "isCircle": true
+      }
+    }
+  }
+}
