@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "type": "ENEMY",
+  "parent": "entities/prefabs/ENEMY_base/config.json",
+  "components": {
+    "Name": { "name": "Rusher" },
+    "Decision": {
+      "actions": [
+        { "type": "MELEE", "weight": 2.0, "minRange": 0, "maxRange": 60, "randomness": 0.1 }
+      ]
+    },
+    "Renderer": {
+      "mode": "PROCEDURAL",
+      "properties": {
+        "primaryColor": "#F44336",
+        "accentColor": "#B71C1C",
+        "radius": 14,
+        "isCircle": true
+      }
+    }
+  }
+}

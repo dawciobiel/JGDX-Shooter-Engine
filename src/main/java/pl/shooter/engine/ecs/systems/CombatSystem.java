@@ -18,6 +18,9 @@ import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.events.BulletFiredEvent;
 import pl.shooter.engine.events.EmptyWeaponEvent;
 import pl.shooter.engine.events.EventBus;
+import pl.shooter.engine.ecs.components.ai.DecisionComponent;
+import pl.shooter.engine.ecs.components.ai.MeleeTraitComponent;
+import pl.shooter.engine.ecs.components.ai.ShootingTraitComponent;
 import pl.shooter.engine.events.ReloadEvent;
 import pl.shooter.engine.events.ShootEvent;
 import pl.shooter.engine.logging.EngineLoggers;
@@ -61,13 +64,36 @@ public class CombatSystem extends GameSystem {
         totalTime += deltaTime;
         for (Entity entity : entityManager.getEntitiesWithComponents(InventoryComponent.class)) {
             InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
-            for (WeaponComponent weapon : inv.weapons) {
-                updateWeaponState(weapon, inv, deltaTime);
+            DecisionComponent dc = entityManager.getComponent(entity, DecisionComponent.class);
+            
+            // AI decision logic integration
+            if (dc != null) {
+                if (dc.activeActionType.equals("SHOOT")) {
+                    for (WeaponComponent weapon : inv.weapons) {
+                        updateWeaponState(weapon, inv, deltaTime, entity);
+                    }
+                } else if (dc.activeActionType.equals("MELEE")) {
+                    handleMeleeAttack(entity);
+                }
+            } else {
+                // Default behavior for Player or non-AI
+                for (WeaponComponent weapon : inv.weapons) {
+                    updateWeaponState(weapon, inv, deltaTime, entity);
+                }
             }
         }
     }
 
-    private void updateWeaponState(WeaponComponent weapon, InventoryComponent inv, float deltaTime) {
+    private void handleMeleeAttack(Entity attacker) {
+        MeleeTraitComponent melee = entityManager.getComponent(attacker, MeleeTraitComponent.class);
+        if (melee == null || (totalTime - melee.lastAttackTime) < melee.cooldown) return;
+
+        melee.lastAttackTime = totalTime;
+        // Logic for melee hit detection will go here
+        logger.debug("Entity {} performed melee attack", attacker.getId());
+    }
+
+    private void updateWeaponState(WeaponComponent weapon, InventoryComponent inv, float deltaTime, Entity entity) {
         // Auto-initialize activeAmmoId if null
         if (weapon.activeAmmoId == null && weapon.allowedAmmoTags != null) {
             for (String tag : weapon.allowedAmmoTags) {
@@ -90,10 +116,36 @@ public class CombatSystem extends GameSystem {
             if (weapon.autoReload) {
                 startReload(weapon, inv);
             }
+        } else if (weapon.magazineAmmo > 0) {
+            // AI Auto-fire logic
+            if (entityManager.hasComponent(entity, pl.shooter.engine.ecs.components.AIComponent.class)) {
+                 // Simple AI shooting logic: always try to shoot at player if activeActionType == SHOOT
+                 List<Entity> players = entityManager.getEntitiesWithComponents(pl.shooter.engine.ecs.components.PlayerComponent.class, TransformComponent.class);
+                 if (!players.isEmpty()) {
+                     Entity player = players.getFirst();
+                     TransformComponent pt = entityManager.getComponent(player, TransformComponent.class);
+                     TransformComponent et = entityManager.getComponent(entity, TransformComponent.class);
+                     float dist = (float) Math.sqrt(Math.pow(pt.x - et.x, 2) + Math.pow(pt.y - et.y, 2));
+
+                     ShootingTraitComponent st = entityManager.getComponent(entity, ShootingTraitComponent.class);
+                     float range = (st != null) ? st.maxRange : 400f;
+
+                     if (dist <= range) {
+                        logger.debug("Entity {} firing at player. Distance: {}", entity.getId(), dist);
+                        eventBus.publish(new ShootEvent(entity, pt.x, pt.y));
+                     }
+                 }
+            }
         }
     }
 
     public void handleManualReload(Entity shooter) {
+        // Only reload if AI decision allows or if it's a player
+        DecisionComponent dc = entityManager.getComponent(shooter, DecisionComponent.class);
+        if (dc != null && !entityManager.hasComponent(shooter, PlayerComponent.class)) {
+            // Simplified: AI reloads whenever magazine is empty
+        }
+
         WeaponComponent weapon = entityManager.getComponent(shooter, WeaponComponent.class);
         InventoryComponent inv = entityManager.getComponent(shooter, InventoryComponent.class);
         if (weapon != null && inv != null) {

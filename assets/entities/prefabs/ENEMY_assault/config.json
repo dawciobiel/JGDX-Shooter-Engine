@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "type": "ENEMY",
+  "parent": "entities/prefabs/ENEMY_base/config.json",
+  "components": {
+    "Name": { "name": "Assault" },
+    "Inventory": {},
+    "ActiveWeaponState": {},
+    "Weapon": {
+      "id": "assault_rifle",
+      "name": "Assault Rifle",
+      "allowedAmmoTags": ["bullet"],
+      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet/config.json" },
+      "fireRate": 0.5,
+      "spread": 3.0,
+      "magazineSize": 30
+    },
+    "Decision": {
+      "actions": [
+        { "type": "SHOOT", "weight": 1.0, "minRange": 0, "maxRange": 400, "randomness": 0.1 },
+        { "type": "MELEE", "weight": 1.5, "minRange": 0, "maxRange": 50, "randomness": 0.05 }
+      ]
+    },
+    "Renderer": {
+      "mode": "PROCEDURAL",
+      "properties": {
+        "primaryColor": "#FFEB3B",
+        "accentColor": "#FBC02D",
+        "radius": 16,
+        "isCircle": true
+      }
+    }
+  }
+}

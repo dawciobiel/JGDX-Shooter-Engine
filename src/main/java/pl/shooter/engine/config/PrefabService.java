@@ -60,6 +60,10 @@ public class PrefabService {
 
         registerComponent("Metadata", MetadataComponent.class);
         registerComponent("ActiveWeaponState", ActiveWeaponState.class);
+        registerComponent("ShootingTrait", pl.shooter.engine.ecs.components.ai.ShootingTraitComponent.class);
+        registerComponent("MeleeTrait", pl.shooter.engine.ecs.components.ai.MeleeTraitComponent.class);
+        registerComponent("MovementTrait", pl.shooter.engine.ecs.components.ai.MovementTraitComponent.class);
+        registerComponent("Decision", pl.shooter.engine.ecs.components.ai.DecisionComponent.class);
     }
 
     public void registerComponent(String alias, Class<? extends Component> componentClass) {
