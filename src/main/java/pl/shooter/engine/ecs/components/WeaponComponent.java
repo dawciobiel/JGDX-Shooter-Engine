@@ -1,8 +1,9 @@
 package pl.shooter.engine.ecs.components;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import pl.shooter.engine.ecs.Component;
-import java.util.List;
 import java.util.Map;
+import java.util.HashMap;
 
 /**
  * Component defining weapon capabilities and firing modes.
@@ -10,9 +11,9 @@ import java.util.Map;
 public class WeaponComponent implements Component {
     public String id;
     public String name;
-    public List<String> allowedAmmoTags; // Used for validation (does weapon support this ammo?)
-    public String activeAmmoId;          // The current ammo type selected by the player
-    public Map<String, String> fireModes; // Trigger -> Projectile path
+    public java.util.List<String> allowedAmmoTags;
+    public String activeAmmoId;
+    public Map<String, String> fireModes;
     public float fireRate;
     public float spread;
     public int magazineSize;
@@ -24,12 +25,22 @@ public class WeaponComponent implements Component {
     public String shootSound;
     public String reloadSound;
     public String emptySound;
-    public float reloadTime = 2.0f; // Default
+    public float reloadTime = 2.0f;
     public boolean autoReload = false;
-    public float maxRange = 400f; // Default range
+    public float maxRange = 400f;
     
     // Runtime transient data
-    public float lastShotTime;
-    public float reloadTimer;
-    public boolean isReloading;
+    @JsonIgnore public boolean isReadyToShoot = true;
+    @JsonIgnore public float lastShotTime;
+    @JsonIgnore public float reloadTimer;
+    @JsonIgnore public boolean isReloading;
+
+    public boolean canShoot(float currentTime) {
+        return !isReloading && magazineAmmo > 0 && (currentTime - lastShotTime) >= fireRate;
+    }
+
+    public void triggerShoot(float currentTime) {
+        lastShotTime = currentTime;
+        magazineAmmo--;
+    }
 }

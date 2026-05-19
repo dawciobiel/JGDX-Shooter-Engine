@@ -65,26 +65,36 @@ public class CombatSystem extends GameSystem {
             InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
             DecisionComponent dc = entityManager.getComponent(entity, DecisionComponent.class);
             
+            // First, update all weapons state (reload/cooldowns)
+            for (WeaponComponent weapon : inv.weapons) {
+                updateWeaponState(weapon, inv, deltaTime, entity);
+            }
+
             if (dc != null) {
                 if (dc.wantsToShoot) {
-                    for (WeaponComponent weapon : inv.weapons) {
-                        updateWeaponState(weapon, inv, deltaTime, entity);
+                    List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class, TransformComponent.class);
+                    if (!players.isEmpty()) {
+                        Entity player = players.getFirst();
+                        TransformComponent pt = entityManager.getComponent(player, TransformComponent.class);
+                        
+                        // Fire logic using weapon readiness
+                        for (WeaponComponent weapon : inv.weapons) {
+                            if (weapon.canShoot(totalTime)) {
+                                weapon.triggerShoot(totalTime);
+                                eventBus.publish(new ShootEvent(entity, pt.x, pt.y));
+                                logger.error("!!! PUBLISHING SHOOT EVENT FOR ENTITY: {}", entity.getId());
+                            }
+                        }
                     }
                 } 
                 if (dc.wantsToMelee) {
                     handleMeleeAttack(entity);
-                }
-            } else {
-                for (WeaponComponent weapon : inv.weapons) {
-                    updateWeaponState(weapon, inv, deltaTime, entity);
                 }
             }
         }
     }
 
     private void updateWeaponState(WeaponComponent weapon, InventoryComponent inv, float deltaTime, Entity entity) {
-        boolean isAI = entityManager.hasComponent(entity, AIComponent.class);
-
         // Auto-initialize activeAmmoId if null
         if (weapon.activeAmmoId == null && weapon.allowedAmmoTags != null) {
             for (String tag : weapon.allowedAmmoTags) {
@@ -98,6 +108,11 @@ public class CombatSystem extends GameSystem {
             }
         }
 
+        // Update readiness state
+        boolean isReloadingOrEmpty = weapon.isReloading || (weapon.magazineAmmo <= 0 && weapon.magazineSize > 0);
+        boolean isOnCooldown = (totalTime - weapon.lastShotTime) < weapon.fireRate;
+        weapon.isReadyToShoot = !isReloadingOrEmpty && !isOnCooldown;
+
         if (weapon.isReloading) {
             weapon.reloadTimer += deltaTime;
             if (weapon.reloadTimer >= weapon.reloadTime) {
@@ -106,24 +121,6 @@ public class CombatSystem extends GameSystem {
         } else if (weapon.magazineAmmo <= 0 && weapon.magazineSize > 0) {
             if (weapon.autoReload) {
                 startReload(weapon, inv);
-            }
-        } else if (isAI && weapon.magazineAmmo > 0) {
-            // AI Action: Fire!
-            List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class, TransformComponent.class);
-            if (!players.isEmpty()) {
-                Entity player = players.getFirst();
-                TransformComponent pt = entityManager.getComponent(player, TransformComponent.class);
-                TransformComponent et = entityManager.getComponent(entity, TransformComponent.class);
-                
-                ShootingTraitComponent st = entityManager.getComponent(entity, ShootingTraitComponent.class);
-                float range = (st != null) ? st.maxRange : 400f;
-                float dist = Vector2.dst(pt.x, pt.y, et.x, et.y);
-
-                if (dist <= range && (totalTime - weapon.lastShotTime) >= weapon.fireRate) {
-                    weapon.lastShotTime = totalTime;
-                    weapon.magazineAmmo--;
-                    eventBus.publish(new ShootEvent(entity, pt.x, pt.y));
-                }
             }
         }
     }
@@ -138,49 +135,52 @@ public class CombatSystem extends GameSystem {
 
     private void handleShoot(ShootEvent event) {
         Entity shooter = event.shooter;
-        logger.error("DEBUG: handleShoot received event for entity {}", shooter.getId());
-        MDC.put("playerId", String.valueOf(shooter.getId()));
         try {
             WeaponComponent weapon = entityManager.getComponent(shooter, WeaponComponent.class);
             InventoryComponent inv = entityManager.getComponent(shooter, InventoryComponent.class);
             ActiveWeaponState activeState = entityManager.getComponent(shooter, ActiveWeaponState.class);
 
-            if (weapon == null) { logger.error("DEBUG: handleShoot - No WeaponComponent"); return; }
-            if (inv == null) { logger.error("DEBUG: handleShoot - No InventoryComponent"); return; }
-            if (activeState == null) { logger.error("DEBUG: handleShoot - No ActiveWeaponState"); return; }
-            if (weapon.isReloading) { logger.error("DEBUG: handleShoot - Weapon is reloading"); return; }
-
-            String projPath = weapon.fireModes.get("primary");
-            logger.error("DEBUG: handleShoot - Using projectile prefab: {}", projPath);
-            
-            if (projPath == null) { logger.error("DEBUG: handleShoot - No projectile path defined in fireModes"); return; }
+            if (weapon == null || inv == null || activeState == null || weapon.isReloading) return;
 
             boolean infinite = isInfiniteAmmo(shooter);
-            // ... (ammo check logic omitted for brevity in log, but kept in code)
+            AmmoComponent ammo = null;
 
-            
-            weapon.lastShotTime = totalTime;
-            
+            if (!infinite) {
+                if (activeState.activeAmmoId != null) {
+                    for (AmmoComponent a : inv.ammo) {
+                        if (a.id.equals(activeState.activeAmmoId)) {
+                            ammo = a;
+                            break;
+                        }
+                    }
+                }
+                if (ammo == null && weapon.allowedAmmoTags != null) {
+                    for (String tag : weapon.allowedAmmoTags) {
+                        for (AmmoComponent a : inv.ammo) {
+                            if (a.tags != null && a.tags.contains(tag)) {
+                                ammo = a;
+                                activeState.activeAmmoId = a.id;
+                                break;
+                            }
+                        }
+                        if (ammo != null) break;
+                    }
+                }
+                if (ammo == null) return;
+            }
+
             eventBus.publish(new BulletFiredEvent(shooter, weapon.shootSound));
             
             TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
-            if (shooterTransform == null) { logger.error("DEBUG: handleShoot - No TransformComponent"); return; }
+            if (shooterTransform == null) return;
 
             float baseAngle = MathUtils.atan2(event.targetY - shooterTransform.y, event.targetX - shooterTransform.x) * MathUtils.radiansToDegrees;
-            
-            logger.error("DEBUG: handleShoot - Attempting to spawn projectile at {},{} with angle {}", shooterTransform.x, shooterTransform.y, baseAngle);
-            Entity proj = entityFactory.createProjectile(projPath, shooter, shooterTransform.x, shooterTransform.y, baseAngle);
-            if (proj != null) {
-                logger.error("DEBUG: Projectile spawned successfully! Entity ID: {}", proj.getId());
-                TransformComponent tc = entityManager.getComponent(proj, TransformComponent.class);
-                if (tc != null) {
-                    logger.error("DEBUG: Projectile pos: {}, {}", tc.x, tc.y);
-                } else {
-                    logger.error("DEBUG: Projectile has no TransformComponent!");
-                }
-            } else {
-                logger.error("DEBUG: Projectile spawning FAILED! (null)");
+            if (entityFactory != null) {
+                 entityFactory.createShellEjection(shooterTransform.x, shooterTransform.y, baseAngle);
             }
+
+            String projPath = weapon.fireModes.get("primary");
+            entityFactory.createProjectile(projPath, shooter, shooterTransform.x, shooterTransform.y, baseAngle);
 
         } finally {
             MDC.remove("playerId");

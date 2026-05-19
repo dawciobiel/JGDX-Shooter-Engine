@@ -1,11 +1,11 @@
 package pl.shooter.engine.ecs.systems;
 
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
-import pl.shooter.engine.ecs.components.AIComponent;
-import pl.shooter.engine.ecs.components.TransformComponent;
-import pl.shooter.engine.ecs.components.PlayerComponent;
+import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.ecs.components.ai.DecisionComponent;
 
 import java.util.List;
@@ -26,7 +26,7 @@ public class DecisionSystem extends GameSystem {
 
     @Override
     public void update(float deltaTime) {
-        List<Entity> aiEntities = entityManager.getEntitiesWithComponents(AIComponent.class, TransformComponent.class, DecisionComponent.class);
+        List<Entity> aiEntities = entityManager.getEntitiesWithComponents(AIComponent.class, TransformComponent.class, DecisionComponent.class, InventoryComponent.class);
         List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class, TransformComponent.class);
 
         if (players.isEmpty()) return;
@@ -35,9 +35,10 @@ public class DecisionSystem extends GameSystem {
 
         for (Entity entity : aiEntities) {
             DecisionComponent dc = entityManager.getComponent(entity, DecisionComponent.class);
+            InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
             TransformComponent enemyPos = entityManager.getComponent(entity, TransformComponent.class);
-            
-            float distance = (float) Math.sqrt(Math.pow(playerPos.x - enemyPos.x, 2) + Math.pow(playerPos.y - enemyPos.y, 2));
+
+            float distance = Vector2.dst(playerPos.x, playerPos.y, enemyPos.x, enemyPos.y);
 
             // Reset flags
             dc.wantsToShoot = false;
@@ -47,13 +48,21 @@ public class DecisionSystem extends GameSystem {
 
             for (DecisionComponent.AIActionConfig config : dc.actions) {
                 if (distance >= config.minRange && distance <= config.maxRange) {
-                    switch (config.type.toUpperCase()) {
-                        case "SHOOT" -> dc.wantsToShoot = true;
-                        case "MELEE" -> dc.wantsToMelee = true;
-                        case "CHASE" -> dc.wantsToChase = true;
-                        case "FLEE"  -> dc.wantsToFlee = true;
+                    if (config.type.equalsIgnoreCase("SHOOT")) {
+                        // Check if weapon is ready (ammo and cooldown)
+                        for (WeaponComponent weapon : inv.weapons) {
+                            if (weapon.magazineAmmo > 0 && (System.nanoTime() / 1_000_000_000.0 - weapon.lastShotTime) >= weapon.fireRate) {
+                                dc.wantsToShoot = true;
+                                break;
+                            }
+                        }
+                    } else if (config.type.equalsIgnoreCase("MELEE")) {
+                        dc.wantsToMelee = true;
+                    } else if (config.type.equalsIgnoreCase("CHASE")) {
+                        dc.wantsToChase = true;
+                    } else if (config.type.equalsIgnoreCase("FLEE")) {
+                        dc.wantsToFlee = true;
                     }
-                    logger.debug("Entity {} action activated: {}", entity.getId(), config.type);
                 }
             }
         }
