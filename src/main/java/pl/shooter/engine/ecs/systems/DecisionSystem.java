@@ -50,6 +50,8 @@ public class DecisionSystem extends GameSystem {
                         for (WeaponComponent weapon : inv.weapons) {
                             if (weapon.magazineAmmo > 0) {
                                 ic.wantsToShoot = true;
+                                ic.targetX = playerPos.x;
+                                ic.targetY = playerPos.y;
                                 break;
                             }
                         }
