@@ -8,7 +8,7 @@ Dokument opisuje system tworzenia i konfiguracji postaci (gracza, przeciwników,
 
 Silnik wspiera dwa tryby wizualizacji postaci:
 1. **Proceduralny**: Rysowanie za pomocą prymitywów geometrycznych (`ShapeRenderer`).
-2. **Sprite'owy**: Tradycyjny system oparty na teksturach i animacjach (`SpriteBatch`).
+2. **Sprite'owy**: Tradycyjny system oparty na teksturach i animacjach, wspierający spakowane arkusze sprajtów przez **TextureAtlas** i animację stanów (IDLE, WALK, itp.) przy użyciu komponentu `Animation`.
 
 ---
 
@@ -42,7 +42,18 @@ Każda postać definiowana jest przez plik JSON (Prefab), który łączy kompone
         { "type": "SHOOT", "weight": 1.0, "minRange": 0, "maxRange": 400 }
       ]
     },
-    "Renderer": { "mode": "PROCEDURAL", "properties": { ... } }
+    "Renderer": { 
+      "mode": "SPRITE", 
+      "properties": { 
+        "atlasPath": "entities/prefabs/ENEMY_soldier/sprites/soldier.atlas",
+        "regionName": "idle"
+      } 
+    },
+    "Animation": {
+      "config": {
+        "IDLE": { "type": "ATLAS", "path": "...", "region": "idle", "frameDuration": 0.1 }
+      }
+    }
   }
 }
 ```
