@@ -23,7 +23,6 @@ import pl.shooter.engine.events.ReloadEvent;
 import pl.shooter.engine.events.ShootEvent;
 import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.world.GameMap;
-import pl.shooter.events.HitEvent;
 
 import java.util.List;
 
@@ -164,9 +163,6 @@ public class CombatSystem extends GameSystem {
 
                             // Add DamageRequest to victim
                             entityManager.addComponent(candidate, new DamageRequest(attacker.getId(), (int) melee.damage, kbX, kbY));
-
-                            // Publish HitEvent to play hit sound
-                            eventBus.publish(new HitEvent(candidate, attacker.getId(), (int) melee.damage));
                         }
                     }
                 }

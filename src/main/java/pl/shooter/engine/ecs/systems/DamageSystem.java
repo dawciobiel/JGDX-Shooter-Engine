@@ -28,9 +28,9 @@ public class DamageSystem extends GameSystem {
     private final GameplayConfig config;
     private final ConfigService configService;
 
-    public DamageSystem(EntityManager entityManager, EntityFactory factory, GameplayConfig config, ConfigService configService) {
+    public DamageSystem(EntityManager entityManager, EventBus eventBus, EntityFactory factory, GameplayConfig config, ConfigService configService) {
         super(entityManager);
-        this.eventBus = new EventBus();
+        this.eventBus = eventBus;
         this.factory = factory;
         this.config = config;
         this.configService = configService;
@@ -58,6 +58,9 @@ public class DamageSystem extends GameSystem {
                         onEntityDeath(victim, request.attackerId);
                     } else if (!health.isIndestructible) {
                         health.hp -= request.damage;
+
+                        // Publish HitEvent to trigger sound/effects
+                        eventBus.publish(new HitEvent(victim, request.attackerId, request.damage));
 
                         // Apply knockback if victim is alive and has velocity
                         VelocityComponent v = entityManager.getComponent(victim, VelocityComponent.class);
@@ -100,6 +103,9 @@ public class DamageSystem extends GameSystem {
         if (health != null) {
             health.isDead = true;
         }
+
+        // Notify systems about death (e.g., SoundSystem)
+        eventBus.publish(new DeathEvent(victim));
 
         VelocityComponent v = entityManager.getComponent(victim, VelocityComponent.class);
         if (v != null) { v.vx = 0; v.vy = 0; }

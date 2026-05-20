@@ -8,7 +8,6 @@ import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.events.EventBus;
-import pl.shooter.events.HitEvent;
 
 import java.util.List;
 
