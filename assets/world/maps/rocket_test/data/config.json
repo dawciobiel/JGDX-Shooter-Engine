@@ -1,7 +1,7 @@
 {
   "version": 1,
   "data": {
-    "mapId": "v2_rocket_test",
+    "mapId": "rocket_test",
     "displayName": "Rocket Test Range v2",
     "description": "Migration of rocket_test to v2 architecture using Tiled.",
     "render": {

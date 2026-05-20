@@ -24,7 +24,7 @@ public class ConfigValidator {
         spec.define("data.debug.showFps", true);
         spec.define("data.debug.showPaths", true);
         spec.define("data.debug.showProfiler", false);
-        spec.define("data.debug.startMap", "v2_rocket_test");
+        spec.define("data.debug.startMap", "rocket_test");
         
         spec.define("data.performance.targetFps", 60);
         spec.define("data.performance.maxGlobalEntities", 100);
