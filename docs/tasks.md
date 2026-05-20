@@ -1,14 +1,14 @@
 # Lista zadań — Silnik Gry Shooter (Architektura ECS)
 
 ## Etap 12: Mechaniki Zaawansowane i Content (PLANOWANE)
-- [ ] **System zapisu i odczytu stanu gry (Save/Load)** (Uniwersalna architektura serializacji stanu świata i gracza)
+- [x] **System zapisu i odczytu stanu gry (Save/Load)** (Uniwersalna architektura serializacji stanu świata i gracza)
 - [ ] **Bossowie** (Nowe komponenty AI, paski zdrowia bossów, unikalne wzorce ataków)
 - [ ] **System Dialogowy i Fabularny** (Interakcje z NPC, wyświetlanie tekstu, wybory gracza)
 - [ ] **Uzupełnienie brakujących zasobów (Asset Completion)** (Ikony, avatary, tekstury, dźwięki)
 - [x] **Centralna konfiguracja sterowania (Input Mapping)**
 - [ ] **Wsparcie dla kontrolerów i Keymappingu**
-- [ ] **Architektura tekstur**
-- [ ] **Profesjonalny System Logowania**
+- [x] **Architektura tekstur**
+- [x] **Profesjonalny System Logowania**
 
 ## Etap 11: Optymalizacja i Stabilizacja (ZAKOŃCZONE)
 - [x] **Podniesienie wersji LibGDX do 1.14.0**
