@@ -3,9 +3,17 @@
   "type": "ENEMY",
   "components": {
     "Transform": {},
-    "Velocity": { "baseSpeed": 100 },
-    "Health": { "hp": 100, "maxHp": 100, "canBeDestroyed": true },
-    "Collider": { "radius": 16 },
+    "Velocity": {
+      "baseSpeed": 100
+    },
+    "Health": {
+      "hp": 100,
+      "maxHp": 100,
+      "canBeDestroyed": true
+    },
+    "Collider": {
+      "radius": 16
+    },
     "Renderer": {
       "mode": "PROCEDURAL",
       "properties": {
@@ -13,10 +21,18 @@
         "accentColor": "#BF360C",
         "radius": 16,
         "isCircle": true,
-        "useWeaponGraphic": true
+        "useWeaponGraphic": true,
+        "atlasPath": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+        "regionName": "idle"
       }
     },
-    "AI": { "behavior": "CHASE", "detectRange": 400 },
-    "Steering": { "maxLinearSpeed": 100, "maxLinearAcceleration": 500 }
+    "AI": {
+      "behavior": "CHASE",
+      "detectRange": 400
+    },
+    "Steering": {
+      "maxLinearSpeed": 100,
+      "maxLinearAcceleration": 500
+    }
   }
 }

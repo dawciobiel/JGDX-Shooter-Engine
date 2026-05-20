@@ -9,7 +9,9 @@
       "piercing": false,
       "lifetime": 5.0,
       "speed": 1000,
-      "tags": ["bullet"]
+      "tags": [
+        "bullet"
+      ]
     },
     "Velocity": {
       "baseSpeed": 1000
@@ -24,7 +26,9 @@
         "accentColor": "#FFFFFF",
         "radius": 3,
         "isCircle": true,
-        "useWeaponGraphic": false
+        "useWeaponGraphic": false,
+        "atlasPath": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+        "regionName": "idle"
       }
     },
     "Health": {

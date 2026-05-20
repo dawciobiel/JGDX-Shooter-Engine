@@ -39,7 +39,20 @@
           "type": "object",
           "properties": {
             "mode": { "type": "string", "enum": ["PROCEDURAL", "SPRITE"] },
-            "properties": { "type": "object" }
+            "properties": {
+              "type": "object",
+              "properties": {
+                "primaryColor": { "type": "string" },
+                "accentColor": { "type": "string" },
+                "radius": { "type": "number" },
+                "isCircle": { "type": "boolean" },
+                "useWeaponGraphic": { "type": "boolean" },
+                "atlasPath": { "type": "string" },
+                "regionName": { "type": "string" },
+                "width": { "type": "number" },
+                "height": { "type": "number" }
+              }
+            }
           }
         },
         "Collider": { 

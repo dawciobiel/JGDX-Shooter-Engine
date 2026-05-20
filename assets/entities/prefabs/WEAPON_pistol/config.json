@@ -4,7 +4,9 @@
     "Weapon": {
       "id": "pistol_m9",
       "name": "M9 Pistol",
-      "allowedAmmoTags": ["bullet"],
+      "allowedAmmoTags": [
+        "bullet"
+      ],
       "fireModes": {
         "primary": "entities/prefabs/PROJECTILE_bullet/config.json"
       },
@@ -29,7 +31,9 @@
         "accentColor": "#BDBDBD",
         "radius": 8,
         "isCircle": true,
-        "useWeaponGraphic": true
+        "useWeaponGraphic": true,
+        "atlasPath": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+        "regionName": "idle"
       }
     }
   }

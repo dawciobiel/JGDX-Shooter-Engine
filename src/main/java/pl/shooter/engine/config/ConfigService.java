@@ -49,6 +49,10 @@ public class ConfigService {
         this.assetLoader = new AssetLoader(assetService);
     }
 
+    public AssetLoader getAssetLoader() {
+        return assetLoader;
+    }
+
     public void registerBuilders(EngineConfig engineConfig, EntityManager entityManager, PrefabService prefabService) {
         builders.register(new PlayerBuilder()); // For session.toml
         builders.register(new PrefabEntityBuilder("CHARACTER", entityManager, prefabService, engineConfig)); // For character prefabs
@@ -93,7 +97,12 @@ public class ConfigService {
             try {
                 ConfigNode node = loader.load(fullPath);
                 ConfigValidator.getEngineSpec().correct(node.getConfig());
-                engineConfig = mapper.map(node.getConfig(), EngineConfig.class);
+                Object data = node.getConfig().get("data");
+                if (data != null) {
+                    engineConfig = mapper.map(data, EngineConfig.class);
+                } else {
+                    engineConfig = mapper.map(node.getConfig(), EngineConfig.class);
+                }
             } catch (Exception e) {
                 EngineLoggers.ENGINE.error("Failed to load engine config: {}", e.getMessage());
                 engineConfig = new EngineConfig();
@@ -123,7 +132,12 @@ public class ConfigService {
             try {
                 ConfigNode node = loader.load(fullPath);
                 ConfigValidator.getPhysicsSpec().correct(node.getConfig());
-                physicsConfig = mapper.map(node.getConfig(), PhysicsConfig.class);
+                Object data = node.getConfig().get("data");
+                if (data != null) {
+                    physicsConfig = mapper.map(data, PhysicsConfig.class);
+                } else {
+                    physicsConfig = mapper.map(node.getConfig(), PhysicsConfig.class);
+                }
             } catch (Exception e) {
                 EngineLoggers.ENGINE.error("Error loading physics config: {}", e.getMessage());
                 physicsConfig = new PhysicsConfig();
@@ -138,7 +152,12 @@ public class ConfigService {
             try {
                 ConfigNode node = loader.load(fullPath);
                 ConfigValidator.getInputSpec().correct(node.getConfig());
-                userInputConfig = mapper.map(node.getConfig(), InputConfig.class);
+                Object data = node.getConfig().get("data");
+                if (data != null) {
+                    userInputConfig = mapper.map(data, InputConfig.class);
+                } else {
+                    userInputConfig = mapper.map(node.getConfig(), InputConfig.class);
+                }
             } catch (Exception e) {
                 EngineLoggers.ENGINE.error("Error loading user input config: {}", e.getMessage());
             }
@@ -169,6 +188,10 @@ public class ConfigService {
         EngineLoggers.ENGINE.debug("Attempting to load external config: {}", fullPath);
         try {
             ConfigNode node = loader.load(fullPath);
+            Object data = node.getConfig().get("data");
+            if (data != null) {
+                return mapper.map(data, dataClass);
+            }
             return mapper.map(node.getConfig(), dataClass);
         } catch (Exception e) {
             EngineLoggers.ENGINE.error("Error loading external config {}: {}", fullPath, e.getMessage());

@@ -1,6 +1,7 @@
 version = 1
 
 [data]
+rendererMode = "SPRITE"
 [data.paths]
 assetsRoot = "assets"
 entities = "entities"

@@ -4,29 +4,63 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.ecs.components.AnimationComponent;
 
 /**
- * Renders characters using sprite animations.
+ * Renders characters using sprite animations from a TextureAtlas.
  */
 public class SpriteCharacterRenderer implements CharacterRenderer {
-    
-    public SpriteCharacterRenderer(CharacterRendererFactory.SpriteSettings settings) {
-        // Initial setup for sprites could happen here
+    private final CharacterRendererFactory.SpriteSettings settings;
+    private final TextureRegion staticRegion;
+
+    public SpriteCharacterRenderer(CharacterRendererFactory.SpriteSettings settings, AssetService assetService) {
+        if (settings == null) {
+            throw new IllegalArgumentException("SpriteSettings cannot be null");
+        }
+        if (settings.atlasPath == null || settings.atlasPath.isEmpty()) {
+            throw new IllegalStateException("Sprite renderer requires 'atlasPath' in properties.");
+        }
+        if (settings.regionName == null || settings.regionName.isEmpty()) {
+            throw new IllegalStateException("Sprite renderer requires 'regionName' in properties.");
+        }
+        this.settings = settings;
+
+        // Fast-Fail check: resolve path and get region
+        String resolvedPath = assetService.resolvePath(settings.atlasPath, "sprites");
+        if (resolvedPath == null) {
+            throw new IllegalStateException("TextureAtlas file not found: " + settings.atlasPath);
+        }
+        
+        // Retrieve static texture region (throws exception if missing)
+        this.staticRegion = assetService.getAtlasRegion(resolvedPath, settings.regionName);
     }
 
     @Override
     public void render(SpriteBatch batch, ShapeRenderer shapeRenderer, float x, float y, float rotation, AnimationComponent anim, Color tint) {
-        if (batch == null || anim == null) return;
+        if (batch == null) return;
         
-        TextureRegion frame = anim.getCurrentKeyFrame();
+        TextureRegion frame = null;
+        float drawWidth = settings.width;
+        float drawHeight = settings.height;
+
+        if (anim != null) {
+            frame = anim.getCurrentKeyFrame();
+            if (anim.width > 0) drawWidth = anim.width;
+            if (anim.height > 0) drawHeight = anim.height;
+        }
+
+        if (frame == null) {
+            frame = staticRegion;
+        }
+
         if (frame != null) {
             batch.setColor(tint);
             // Draw centered, with rotation (compensating for 90 deg offset in assets)
             batch.draw(frame, 
-                x - anim.width / 2, y - anim.height / 2, 
-                anim.width / 2, anim.height / 2, 
-                anim.width, anim.height, 
+                x - drawWidth / 2, y - drawHeight / 2, 
+                drawWidth / 2, drawHeight / 2, 
+                drawWidth, drawHeight, 
                 1, 1, rotation - 90);
         }
     }

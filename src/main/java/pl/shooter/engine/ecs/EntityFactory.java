@@ -26,7 +26,8 @@ public class EntityFactory {
     private final ConfigMapper mapper;
     private final Random random = new Random();
 
-    public EntityFactory(EntityManager entityManager, AssetService assetService, ConfigService configService, PrefabService prefabService) {
+    public EntityFactory(EntityManager entityManager, AssetService assetService, ConfigService configService,
+            PrefabService prefabService) {
         this.entityManager = entityManager;
         this.assetService = assetService;
         this.configService = configService;
@@ -50,14 +51,15 @@ public class EntityFactory {
         // Add metadata for Save/Load
         entityManager.addComponent(entity, new MetadataComponent(role, prefabPath));
 
-        // Force Inventory and default weapon for enemies to ensure CombatSystem processes them
+        // Force Inventory and default weapon for enemies to ensure CombatSystem
+        // processes them
         if (role == EntityRole.ENEMY) {
             InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
             if (inv == null) {
                 inv = new InventoryComponent();
                 entityManager.addComponent(entity, inv);
             }
-            
+
             if (inv.weapons.isEmpty()) {
                 Entity weaponEntity = configService.get("entities/prefabs/WEAPON_pistol/config.json");
                 if (weaponEntity != null) {
@@ -65,7 +67,6 @@ public class EntityFactory {
                     if (wc != null) {
                         wc.magazineAmmo = wc.magazineSize;
                         wc.lastShotTime = -wc.fireRate;
-                        logger.error("DEBUG: Entity {} initialized with {} ammo", entity.getId(), wc.magazineAmmo);
                         inv.addWeapon(wc, prefabService, mapper);
                         entityManager.addComponent(entity, wc);
                     }
@@ -76,7 +77,6 @@ public class EntityFactory {
                 for (WeaponComponent wc : inv.weapons) {
                     wc.magazineAmmo = wc.magazineSize;
                     wc.lastShotTime = -wc.fireRate;
-                    logger.error("DEBUG: Entity {} initialized existing weapon with {} ammo", entity.getId(), wc.magazineAmmo);
                 }
             }
         }
@@ -88,39 +88,41 @@ public class EntityFactory {
             t.x = x;
             t.y = y;
         }
-        
+
         return entity;
     }
 
-    public Entity createPlayer(float x, float y, String configPath, String characterPrefab, MapConfig.LevelSettings.StartingEquipment equipment) {
+    public Entity createPlayer(float x, float y, String configPath, String characterPrefab,
+            MapConfig.LevelSettings.StartingEquipment equipment) {
         PlayerConfig playerConfig = configService.loadAssetConfig(configPath, PlayerConfig.class);
-        
+
         Entity entity = instantiate(EntityRole.PLAYER, characterPrefab, x, y);
-        if (entity == null) return null;
-        
+        if (entity == null)
+            return null;
+
         InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
         if (inv == null) {
             inv = new InventoryComponent();
             entityManager.addComponent(entity, inv);
         }
-        
+
         PlayerComponent pc = entityManager.getComponent(entity, PlayerComponent.class);
         if (pc == null) {
             pc = new PlayerComponent();
             entityManager.addComponent(entity, pc);
         }
-        
+
         pc.invincible = playerConfig.invincible;
         pc.infiniteAmmo = playerConfig.infiniteAmmo;
-        
+
         entityManager.addComponent(entity, new NameComponent(playerConfig.nickname));
-        
+
         if (equipment != null) {
             if (equipment.ammo != null) {
                 for (Map.Entry<String, Integer> entry : equipment.ammo.entrySet()) {
                     String ammoPath = entry.getKey();
                     int amount = entry.getValue();
-                    
+
                     EntityPrefab ammoPrefab = prefabService.getPrefab(ammoPath, "AMMUNITION");
                     if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
                         AmmoComponent ac = mapper.map(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
@@ -135,7 +137,7 @@ public class EntityFactory {
 
             if (equipment.weapons != null) {
                 for (String weaponPath : equipment.weapons) {
-                    Entity weaponEntity = configService.get(weaponPath); 
+                    Entity weaponEntity = configService.get(weaponPath);
                     if (weaponEntity != null) {
                         WeaponComponent wc = entityManager.getComponent(weaponEntity, WeaponComponent.class);
                         if (wc != null) {
@@ -151,38 +153,50 @@ public class EntityFactory {
         return entity;
     }
 
-    public Entity createEnemy(EntityRole role, String p, float x, float y) { return instantiate(role, p, x, y); }
-    public Entity createNeutral(EntityRole role, String p, float x, float y) { return instantiate(role, p, x, y); }
-    public Entity createObject(EntityRole role, String p, float x, float y) { return instantiate(role, p, x, y); }
-    
+    public Entity createEnemy(EntityRole role, String p, float x, float y) {
+        return instantiate(role, p, x, y);
+    }
+
+    public Entity createNeutral(EntityRole role, String p, float x, float y) {
+        return instantiate(role, p, x, y);
+    }
+
+    public Entity createObject(EntityRole role, String p, float x, float y) {
+        return instantiate(role, p, x, y);
+    }
+
     public Entity createProjectile(String p, Entity o, float x, float y, float a) {
         Entity entity = instantiate(EntityRole.PROJECTILE, p, x, y);
         if (entity != null) {
             TransformComponent tc = entityManager.getComponent(entity, TransformComponent.class);
-            if (tc != null) tc.rotation = a;
-            
+            if (tc != null)
+                tc.rotation = a;
+
             VelocityComponent vc = entityManager.getComponent(entity, VelocityComponent.class);
             if (vc != null) {
                 vc.vx = com.badlogic.gdx.math.MathUtils.cosDeg(a) * vc.baseSpeed;
                 vc.vy = com.badlogic.gdx.math.MathUtils.sinDeg(a) * vc.baseSpeed;
             }
-            
+
             ProjectileComponent pc = entityManager.getComponent(entity, ProjectileComponent.class);
-            if (pc != null) pc.ownerId = o.getId();
+            if (pc != null)
+                pc.ownerId = o.getId();
         }
         return entity;
     }
-    
-    public void createAmmoBox(String p, int q, float x, float y) { instantiate(EntityRole.AMMUNITION, p, x, y); }
-    
+
+    public void createAmmoBox(String p, int q, float x, float y) {
+        instantiate(EntityRole.AMMUNITION, p, x, y);
+    }
+
     public void createExplosion(float x, float y, Color c) {
         // TODO: Implement visual effect
     }
-    
+
     public void createShellEjection(float x, float y, float a) {
         // TODO: Implement visual effect
     }
-    
+
     public void createHealthPickup(float x, float y, float a) {
         // TODO: Implement health pickup
     }

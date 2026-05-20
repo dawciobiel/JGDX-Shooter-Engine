@@ -21,7 +21,7 @@
     },
     "gameplay": {
       "maxPlayers": 1,
-      "characterPrefab": "entities/prefabs/PLAYER_template_procedural/config.json",
+      "characterPrefab": "entities/prefabs/PLAYER_template/config.json",
       "startingEquipment": {
         "weapons": [
           "entities/prefabs/WEAPON_pistol/config.json"

@@ -28,6 +28,7 @@ public class ConfigValidator {
         
         spec.define("data.performance.targetFps", 60);
         spec.define("data.performance.maxGlobalEntities", 100);
+        spec.define("data.rendererMode", "PROCEDURAL");
         return spec;
     }
 

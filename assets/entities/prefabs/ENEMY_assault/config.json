@@ -3,17 +3,27 @@
   "type": "ENEMY",
   "parent": "entities/prefabs/ENEMY_base/config.json",
   "components": {
-    "Name": { "name": "Assault" },
+    "Name": {
+      "name": "Assault"
+    },
     "Inventory": {
-      "startingWeapons": ["entities/prefabs/WEAPON_pistol/config.json"],
-      "startingAmmo": { "9mm_regular": 50 }
+      "startingWeapons": [
+        "entities/prefabs/WEAPON_pistol/config.json"
+      ],
+      "startingAmmo": {
+        "9mm_regular": 50
+      }
     },
     "ActiveWeaponState": {},
     "Weapon": {
       "id": "assault_rifle",
       "name": "Assault Rifle",
-      "allowedAmmoTags": ["bullet"],
-      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet/config.json" },
+      "allowedAmmoTags": [
+        "bullet"
+      ],
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_bullet/config.json"
+      },
       "fireRate": 0.5,
       "spread": 3.0,
       "magazineSize": 30,
@@ -24,8 +34,20 @@
     },
     "Decision": {
       "actions": [
-        { "type": "SHOOT", "weight": 1.0, "minRange": 0, "maxRange": 400, "randomness": 0.1 },
-        { "type": "MELEE", "weight": 1.5, "minRange": 0, "maxRange": 50, "randomness": 0.05 }
+        {
+          "type": "SHOOT",
+          "weight": 1.0,
+          "minRange": 0,
+          "maxRange": 400,
+          "randomness": 0.1
+        },
+        {
+          "type": "MELEE",
+          "weight": 1.5,
+          "minRange": 0,
+          "maxRange": 50,
+          "randomness": 0.05
+        }
       ]
     },
     "Renderer": {
@@ -34,7 +56,9 @@
         "primaryColor": "#FFEB3B",
         "accentColor": "#FBC02D",
         "radius": 16,
-        "isCircle": true
+        "isCircle": true,
+        "atlasPath": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+        "regionName": "idle"
       }
     }
   }

@@ -137,6 +137,8 @@ public class SaveService {
 
     private void fixupTransientReferences() {
         logger.debug("Fixing up transient references and renderers for {} entities", entityManager.getAllEntities().size());
+        pl.shooter.engine.assets.AssetService assetService = configService.getAssetLoader() != null ? configService.getAssetLoader().getAssetService() : null;
+
         for (Entity entity : entityManager.getAllEntities()) {
             pl.shooter.engine.ecs.components.SteeringComponent sc = entityManager.getComponent(entity, pl.shooter.engine.ecs.components.SteeringComponent.class);
             if (sc != null) {
@@ -146,7 +148,29 @@ public class SaveService {
 
             pl.shooter.engine.ecs.components.RendererComponent rc = entityManager.getComponent(entity, pl.shooter.engine.ecs.components.RendererComponent.class);
             if (rc != null) {
-                rc.renderer = pl.shooter.engine.graphics.CharacterRendererFactory.create(rc, configService.getEngineConfig());
+                rc.renderer = pl.shooter.engine.graphics.CharacterRendererFactory.create(rc, configService.getEngineConfig(), assetService);
+            }
+
+            if ("SPRITE".equalsIgnoreCase(configService.getEngineConfig().rendererMode)) {
+                pl.shooter.engine.ecs.components.AnimationComponent anim = entityManager.getComponent(entity, pl.shooter.engine.ecs.components.AnimationComponent.class);
+                if (anim != null && assetService != null) {
+                    for (java.util.Map.Entry<pl.shooter.engine.ecs.components.AnimationComponent.State, pl.shooter.engine.ecs.components.AnimationComponent.AnimationData> entry : anim.config.entrySet()) {
+                        pl.shooter.engine.ecs.components.AnimationComponent.State state = entry.getKey();
+                        pl.shooter.engine.ecs.components.AnimationComponent.AnimationData data = entry.getValue();
+                        if ("ATLAS".equalsIgnoreCase(data.type)) {
+                            String resolvedPath = assetService.resolvePath(data.path, "sprites");
+                            if (resolvedPath != null) {
+                                com.badlogic.gdx.graphics.g2d.TextureAtlas atlas = assetService.getAtlas(resolvedPath);
+                                com.badlogic.gdx.utils.Array<com.badlogic.gdx.graphics.g2d.TextureAtlas.AtlasRegion> regions = atlas.findRegions(data.region);
+                                if (regions != null && regions.size > 0) {
+                                    com.badlogic.gdx.graphics.g2d.Animation<com.badlogic.gdx.graphics.g2d.TextureRegion> animation = 
+                                        new com.badlogic.gdx.graphics.g2d.Animation<>(data.frameDuration, regions);
+                                    anim.addAnimation(state, animation);
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

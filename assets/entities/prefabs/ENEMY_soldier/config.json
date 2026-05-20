@@ -14,21 +14,57 @@
       "baseSpeed": 100
     },
     "Renderer": {
-      "mode": "PROCEDURAL",
+      "mode": "SPRITE",
       "properties": {
         "primaryColor": "#2E7D32",
         "accentColor": "#1B5E20",
         "radius": 16,
         "isCircle": true,
-        "useWeaponGraphic": true
+        "useWeaponGraphic": true,
+        "atlasPath": "entities/prefabs/ENEMY_soldier/sprites/soldier.atlas",
+        "regionName": "idle",
+        "width": 32,
+        "height": 32
       }
+    },
+    "Animation": {
+      "config": {
+        "IDLE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_soldier/sprites/soldier.atlas",
+          "region": "idle",
+          "frameDuration": 0.1
+        },
+        "WALK": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_soldier/sprites/soldier.atlas",
+          "region": "walk",
+          "frameDuration": 0.1
+        },
+        "SHOOT": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_soldier/sprites/soldier.atlas",
+          "region": "shoot",
+          "frameDuration": 0.05
+        },
+        "DIE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_soldier/sprites/soldier.atlas",
+          "region": "die",
+          "frameDuration": 0.1
+        }
+      },
+      "width": 32,
+      "height": 32
     },
     "Inventory": {},
     "ActiveWeaponState": {},
     "Weapon": {
       "id": "pistol_m9",
       "name": "M9 Pistol",
-      "allowedAmmoTags": ["bullet"],
+      "allowedAmmoTags": [
+        "bullet"
+      ],
       "fireModes": {
         "primary": "entities/prefabs/PROJECTILE_bullet/config.json"
       },

@@ -6,6 +6,7 @@ import com.badlogic.gdx.assets.AssetErrorListener;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import pl.shooter.engine.config.models.EngineConfig;
 
 import java.util.ArrayList;
@@ -141,6 +142,38 @@ public class AssetService implements AssetErrorListener {
             manager.load(path, Texture.class);
             manager.finishLoadingAsset(path);
             return manager.get(path, Texture.class);
+        }
+        return null;
+    }
+
+    // --- Atlas Helpers ---
+
+    public void loadAtlas(String path) {
+        if (path == null || path.isEmpty()) return;
+        if (!manager.isLoaded(path)) manager.load(path, TextureAtlas.class);
+    }
+
+    public TextureAtlas getAtlas(String path) {
+        if (path == null) return null;
+        if (manager.isLoaded(path)) return manager.get(path, TextureAtlas.class);
+
+        // Lazy load
+        if (Gdx.files.internal(path).exists()) {
+            manager.load(path, TextureAtlas.class);
+            manager.finishLoadingAsset(path);
+            return manager.get(path, TextureAtlas.class);
+        }
+        throw new IllegalStateException("TextureAtlas not found: " + path);
+    }
+
+    public TextureRegion getAtlasRegion(String atlasPath, String regionName) {
+        TextureAtlas atlas = getAtlas(atlasPath);
+        if (atlas != null) {
+            TextureAtlas.AtlasRegion region = atlas.findRegion(regionName);
+            if (region == null) {
+                throw new IllegalStateException("Region '" + regionName + "' not found in atlas: " + atlasPath);
+            }
+            return region;
         }
         return null;
     }

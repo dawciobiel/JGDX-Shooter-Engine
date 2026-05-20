@@ -29,6 +29,10 @@
             "targetFps": { "type": "integer" },
             "maxGlobalEntities": { "type": "integer" }
           }
+        },
+        "rendererMode": {
+          "type": "string",
+          "enum": ["PROCEDURAL", "SPRITE"]
         }
       }
     }

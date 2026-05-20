@@ -2,6 +2,7 @@ package pl.shooter.engine.graphics;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
+import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.config.JsonService;
 import pl.shooter.engine.config.models.EngineConfig;
 import pl.shooter.engine.ecs.components.RendererComponent;
@@ -14,8 +15,14 @@ public class CharacterRendererFactory {
     private static final Logger logger = EngineLoggers.RENDER;
     private static final ObjectMapper mapper = JsonService.getMapper();
 
-    public static CharacterRenderer create(RendererComponent rendererComp, EngineConfig config) {
-        String mode = (config.debug.forceRendererMode != null) ? config.debug.forceRendererMode : rendererComp.mode;
+    public static CharacterRenderer create(RendererComponent rendererComp, EngineConfig config, AssetService assetService) {
+        String mode = config.rendererMode;
+        if (mode == null || mode.isEmpty()) {
+            mode = rendererComp.mode;
+        }
+        if (config.debug != null && config.debug.forceRendererMode != null) {
+            mode = config.debug.forceRendererMode;
+        }
 
         logger.debug("Creating renderer. Mode: {}", mode);
 
@@ -27,11 +34,14 @@ public class CharacterRendererFactory {
                 ProceduralSettings settings = mapper.treeToValue(rendererComp.properties, ProceduralSettings.class);
                 return new ProceduralCharacterRenderer(settings);
             } else if ("SPRITE".equalsIgnoreCase(mode)) {
-                if (!rendererComp.properties.has("texturePath")) {
-                    throw new IllegalStateException("Sprite renderer requires 'texturePath' in properties.");
+                if (assetService == null) {
+                    throw new IllegalStateException("AssetService is required to initialize Sprite renderer.");
+                }
+                if (!rendererComp.properties.has("atlasPath") || !rendererComp.properties.has("regionName")) {
+                    throw new IllegalStateException("Sprite renderer requires 'atlasPath' and 'regionName' in properties.");
                 }
                 SpriteSettings settings = mapper.treeToValue(rendererComp.properties, SpriteSettings.class);
-                return new SpriteCharacterRenderer(settings);
+                return new SpriteCharacterRenderer(settings, assetService);
             } else {
                 throw new IllegalStateException("Unknown renderer mode: " + mode);
             }
@@ -50,6 +60,9 @@ public class CharacterRendererFactory {
     }
 
     public static class SpriteSettings {
-        public String texturePath;
+        public String atlasPath;
+        public String regionName;
+        public float width = 32f;
+        public float height = 32f;
     }
 }

@@ -280,8 +280,13 @@ public class RenderSystem extends GameSystem {
                 texture = assetService.getTexture(tex.assetPath);
             }
             if (texture != null) {
+                TextureRegion region = new TextureRegion(texture);
                 spriteBatch.setColor(getEntityTint(entity));
-                spriteBatch.draw(texture, t.x - tex.width / 2, t.y - tex.height / 2, tex.width / 2, tex.height / 2, tex.width, tex.height, 1, 1, t.rotation - 90, 0, 0, texture.getWidth(), texture.getHeight(), false, false);
+                spriteBatch.draw(region, 
+                    t.x - tex.width / 2, t.y - tex.height / 2, 
+                    tex.width / 2, tex.height / 2, 
+                    tex.width, tex.height, 
+                    1, 1, t.rotation - 90);
             }
         }
     }

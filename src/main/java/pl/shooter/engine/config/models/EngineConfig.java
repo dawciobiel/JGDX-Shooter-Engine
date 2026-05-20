@@ -22,6 +22,9 @@ public class EngineConfig {
     @JsonProperty("performance")
     public PerformanceConfig performance = new PerformanceConfig();
 
+    @JsonProperty("rendererMode")
+    public String rendererMode = "PROCEDURAL";
+
     public static class PathsConfig {
         @JsonProperty("assetsRoot")
         public String assetsRoot = "assets";

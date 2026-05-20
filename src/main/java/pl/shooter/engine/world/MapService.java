@@ -51,7 +51,7 @@ public class MapService {
                     com.badlogic.gdx.files.FileHandle dataDir = folder.child("data");
                     boolean hasTmx = dataDir.child("map.tmx").exists();
                     boolean hasJson = dataDir.child("map.json").exists();
-                    System.out.println("[MapService] Checking " + folder.name() + ": hasTmx=" + hasTmx + ", hasJson=" + hasJson);
+                    pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Checking {}: hasTmx={}, hasJson={}", folder.name(), hasTmx, hasJson);
                     if (hasTmx || hasJson) {
                         mapIds.add(folder.name());
                     }

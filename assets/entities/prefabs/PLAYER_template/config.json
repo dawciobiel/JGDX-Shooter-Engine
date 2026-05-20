@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0",
+  "type": "CHARACTER",
+  "components": {
+    "Transform": {},
+    "Name": {
+      "name": "Template Player"
+    },
+    "Health": {
+      "canBeDestroyed": true,
+      "hp": 150,
+      "maxHp": 150
+    },
+    "Velocity": {
+      "baseSpeed": 120
+    },
+    "Player": {},
+    "ActiveWeaponState": {},
+    "Collider": {
+      "radius": 18
+    },
+    "Renderer": {
+      "mode": "SPRITE",
+      "properties": {
+        "primaryColor": "#FFFFFF",
+        "accentColor": "#FF0000",
+        "radius": 32,
+        "isCircle": true,
+        "useWeaponGraphic": true,
+        "atlasPath": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+        "regionName": "idle",
+        "width": 64,
+        "height": 64
+      }
+    },
+    "Animation": {
+      "config": {
+        "IDLE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+          "region": "idle",
+          "frameDuration": 0.1
+        },
+        "WALK": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+          "region": "walk",
+          "frameDuration": 0.1
+        },
+        "SHOOT": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+          "region": "shoot",
+          "frameDuration": 0.05
+        },
+        "DIE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+          "region": "die",
+          "frameDuration": 0.1
+        }
+      },
+      "width": 64,
+      "height": 64
+    }
+  }
+}
+

@@ -52,7 +52,7 @@
  <objectgroup id="3" name="entities">
   <object id="5" name="player_start" type="spawn" x="436.287" y="482.271" width="72.9015" height="39.2546">
    <properties>
-    <property name="prefab" value="entities/prefabs/PLAYER_template_procedural/config.json"/>
+    <property name="prefab" value="entities/prefabs/PLAYER_template/config.json"/>
     <property name="role" value="PLAYER"/>
    </properties>
   </object>

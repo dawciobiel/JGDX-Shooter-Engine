@@ -9,6 +9,8 @@ import pl.shooter.engine.config.PrefabService;
 import pl.shooter.engine.ecs.Component;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
+import pl.shooter.engine.assets.AssetService;
+import pl.shooter.engine.ecs.components.AnimationComponent;
 import pl.shooter.engine.ecs.components.RendererComponent;
 import pl.shooter.engine.ecs.components.SteeringComponent;
 import pl.shooter.engine.ecs.components.TransformComponent;
@@ -86,21 +88,65 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
             }
         }
 
-        postProcess(entity);
+        postProcess(entity, assets);
         return entity;
     }
 
 
-    private void postProcess(Entity entity) {
+    private void postProcess(Entity entity, AssetLoader assets) {
+        AssetService assetService = assets != null ? assets.getAssetService() : null;
+
         RendererComponent rc = entityManager.getComponent(entity, RendererComponent.class);
         if (rc != null && rc.renderer == null) {
-            rc.renderer = CharacterRendererFactory.create(rc, engineConfig);
+            rc.renderer = CharacterRendererFactory.create(rc, engineConfig, assetService);
+        }
+
+        if ("SPRITE".equalsIgnoreCase(engineConfig.rendererMode)) {
+            AnimationComponent anim = entityManager.getComponent(entity, AnimationComponent.class);
+            if (anim != null && assetService != null) {
+                initializeAnimations(anim, assetService);
+            }
         }
 
         SteeringComponent sc = entityManager.getComponent(entity, SteeringComponent.class);
         if (sc != null) {
             sc.transform = entityManager.getComponent(entity, TransformComponent.class);
             sc.velocity = entityManager.getComponent(entity, VelocityComponent.class);
+        }
+    }
+
+    private void initializeAnimations(AnimationComponent anim, AssetService assetService) {
+        if (anim == null || anim.config == null || anim.config.isEmpty()) return;
+
+        for (Map.Entry<AnimationComponent.State, AnimationComponent.AnimationData> entry : anim.config.entrySet()) {
+            AnimationComponent.State state = entry.getKey();
+            AnimationComponent.AnimationData data = entry.getValue();
+
+            if ("ATLAS".equalsIgnoreCase(data.type)) {
+                if (data.path == null || data.path.isEmpty()) {
+                    throw new IllegalStateException("Animation state '" + state + "' of type 'ATLAS' is missing 'path' (atlas file path).");
+                }
+                if (data.region == null || data.region.isEmpty()) {
+                    throw new IllegalStateException("Animation state '" + state + "' of type 'ATLAS' is missing 'region' (region name prefix).");
+                }
+
+                String resolvedPath = assetService.resolvePath(data.path, "sprites");
+                if (resolvedPath == null) {
+                    throw new IllegalStateException("Animation atlas file not found for state '" + state + "': " + data.path);
+                }
+
+                com.badlogic.gdx.graphics.g2d.TextureAtlas atlas = assetService.getAtlas(resolvedPath);
+                com.badlogic.gdx.utils.Array<com.badlogic.gdx.graphics.g2d.TextureAtlas.AtlasRegion> regions = atlas.findRegions(data.region);
+                if (regions == null || regions.size == 0) {
+                    throw new IllegalStateException("No regions found with name prefix '" + data.region + "' in atlas: " + resolvedPath);
+                }
+
+                com.badlogic.gdx.graphics.g2d.Animation<com.badlogic.gdx.graphics.g2d.TextureRegion> animation = 
+                    new com.badlogic.gdx.graphics.g2d.Animation<>(data.frameDuration, regions);
+                anim.addAnimation(state, animation);
+            } else {
+                logger.warn("Animation type '{}' is not supported in this sprite implementation (only 'ATLAS' is supported).", data.type);
+            }
         }
     }
 

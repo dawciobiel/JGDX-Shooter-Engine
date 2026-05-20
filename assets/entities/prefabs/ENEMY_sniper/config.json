@@ -3,18 +3,31 @@
   "type": "ENEMY",
   "parent": "entities/prefabs/ENEMY_base/config.json",
   "components": {
-    "Name": { "name": "Sniper" },
-    "AI": { "behavior": "CHASE", "detectRange": 6500 },
+    "Name": {
+      "name": "Sniper"
+    },
+    "AI": {
+      "behavior": "CHASE",
+      "detectRange": 6500
+    },
     "Inventory": {
-      "startingWeapons": ["entities/prefabs/WEAPON_pistol/config.json"],
-      "startingAmmo": { "9mm_regular": 50 }
+      "startingWeapons": [
+        "entities/prefabs/WEAPON_pistol/config.json"
+      ],
+      "startingAmmo": {
+        "9mm_regular": 50
+      }
     },
     "ActiveWeaponState": {},
     "Weapon": {
       "id": "sniper_rifle",
       "name": "Sniper Rifle",
-      "allowedAmmoTags": ["bullet"],
-      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet/config.json" },
+      "allowedAmmoTags": [
+        "bullet"
+      ],
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_bullet/config.json"
+      },
       "fireRate": 2.0,
       "spread": 0.5,
       "magazineSize": 5,
@@ -25,7 +38,13 @@
     },
     "Decision": {
       "actions": [
-        { "type": "SHOOT", "weight": 1.5, "minRange": 10, "maxRange": 1200, "randomness": 0.05 }
+        {
+          "type": "SHOOT",
+          "weight": 1.5,
+          "minRange": 10,
+          "maxRange": 1200,
+          "randomness": 0.05
+        }
       ]
     },
     "Renderer": {
@@ -34,7 +53,9 @@
         "primaryColor": "#2196F3",
         "accentColor": "#0D47A1",
         "radius": 16,
-        "isCircle": true
+        "isCircle": true,
+        "atlasPath": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+        "regionName": "idle"
       }
     }
   }

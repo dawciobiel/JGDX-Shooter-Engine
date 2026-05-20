@@ -12,14 +12,18 @@
         "accentColor": "#DAA520",
         "radius": 8,
         "isCircle": false,
-        "useWeaponGraphic": false
+        "useWeaponGraphic": false,
+        "atlasPath": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+        "regionName": "idle"
       }
     },
     "Ammo": {
       "id": "9mm_regular",
       "name": "Standard 9mm Rounds",
       "category": "9MM",
-      "tags": ["bullet"]
+      "tags": [
+        "bullet"
+      ]
     },
     "AmmoPickup": {
       "ammoId": "9mm_regular",

@@ -31,7 +31,11 @@ public class AssetLoader {
 
             if (val instanceof String path && isAssetKey(key)) {
                 if (strategy == LoadStrategy.EAGER && assetService != null) {
-                    assetService.loadTexture(path);
+                    if (path.endsWith(".atlas")) {
+                        assetService.loadAtlas(path);
+                    } else {
+                        assetService.loadTexture(path);
+                    }
                 }
             } else if (val instanceof Map) {
                 scanAndEnqueue((Map<String, Object>) val, strategy);
@@ -49,11 +53,18 @@ public class AssetLoader {
                key.toLowerCase().contains("sound");
     }
 
+    public AssetService getAssetService() {
+        return assetService;
+    }
+
     @SuppressWarnings("unchecked")
     public <T> T get(String path, Class<T> type) {
         if (assetService == null) return null;
         if (type == Texture.class) {
             return (T) assetService.getTexture(path);
+        }
+        if (type == com.badlogic.gdx.graphics.g2d.TextureAtlas.class) {
+            return (T) assetService.getAtlas(path);
         }
         return null;
     }

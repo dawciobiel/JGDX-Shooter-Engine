@@ -27,7 +27,8 @@ import pl.shooter.engine.world.GameMap;
 import java.util.List;
 
 /**
- * Handles the logic of combat, weapon firing, reloading, and projectile spawning.
+ * Handles the logic of combat, weapon firing, reloading, and projectile
+ * spawning.
  */
 public class CombatSystem extends GameSystem {
     private static final Logger logger = EngineLoggers.COMBAT;
@@ -40,7 +41,8 @@ public class CombatSystem extends GameSystem {
     private final RenderingConfig renderingConfig;
     private float totalTime = 0;
 
-    public CombatSystem(EntityManager entityManager, EventBus eventBus, EntityFactory entityFactory, ConfigService configService, PrefabService prefabService, GameMap map, RenderingConfig renderingConfig) {
+    public CombatSystem(EntityManager entityManager, EventBus eventBus, EntityFactory entityFactory,
+            ConfigService configService, PrefabService prefabService, GameMap map, RenderingConfig renderingConfig) {
         super(entityManager);
         this.eventBus = eventBus;
         this.entityFactory = entityFactory;
@@ -63,7 +65,7 @@ public class CombatSystem extends GameSystem {
         for (Entity entity : entityManager.getEntitiesWithComponents(InventoryComponent.class)) {
             InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
             IntentComponent ic = entityManager.getComponent(entity, IntentComponent.class);
-            
+
             // 1. Update weapon state (cooldowns, reload)
             for (WeaponComponent weapon : inv.weapons) {
                 updateWeaponState(weapon, inv, deltaTime, entity);
@@ -76,10 +78,9 @@ public class CombatSystem extends GameSystem {
                         if (weapon.canShoot(totalTime)) {
                             weapon.triggerShoot(totalTime);
                             eventBus.publish(new ShootEvent(entity, ic.targetX, ic.targetY));
-                            logger.error("!!! PUBLISHING SHOOT EVENT FOR ENTITY: {}", entity.getId());
                         }
                     }
-                } 
+                }
                 if (ic.wantsToMelee) {
                     handleMeleeAttack(entity);
                 }
@@ -97,7 +98,8 @@ public class CombatSystem extends GameSystem {
                         break;
                     }
                 }
-                if (weapon.activeAmmoId != null) break;
+                if (weapon.activeAmmoId != null)
+                    break;
             }
         }
 
@@ -115,7 +117,8 @@ public class CombatSystem extends GameSystem {
 
     private void handleMeleeAttack(Entity attacker) {
         MeleeTraitComponent melee = entityManager.getComponent(attacker, MeleeTraitComponent.class);
-        if (melee == null || (totalTime - melee.lastAttackTime) < melee.cooldown) return;
+        if (melee == null || (totalTime - melee.lastAttackTime) < melee.cooldown)
+            return;
 
         melee.lastAttackTime = totalTime;
         logger.debug("Entity {} performed melee attack", attacker.getId());
@@ -128,7 +131,8 @@ public class CombatSystem extends GameSystem {
             InventoryComponent inv = entityManager.getComponent(shooter, InventoryComponent.class);
             ActiveWeaponState activeState = entityManager.getComponent(shooter, ActiveWeaponState.class);
 
-            if (weapon == null || inv == null || activeState == null || weapon.isReloading) return;
+            if (weapon == null || inv == null || activeState == null || weapon.isReloading)
+                return;
 
             boolean infinite = isInfiniteAmmo(shooter);
             AmmoComponent ammo = null;
@@ -151,20 +155,24 @@ public class CombatSystem extends GameSystem {
                                 break;
                             }
                         }
-                        if (ammo != null) break;
+                        if (ammo != null)
+                            break;
                     }
                 }
-                if (ammo == null) return;
+                if (ammo == null)
+                    return;
             }
 
             eventBus.publish(new BulletFiredEvent(shooter, weapon.shootSound));
-            
-            TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
-            if (shooterTransform == null) return;
 
-            float baseAngle = MathUtils.atan2(event.targetY - shooterTransform.y, event.targetX - shooterTransform.x) * MathUtils.radiansToDegrees;
+            TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
+            if (shooterTransform == null)
+                return;
+
+            float baseAngle = MathUtils.atan2(event.targetY - shooterTransform.y, event.targetX - shooterTransform.x)
+                    * MathUtils.radiansToDegrees;
             if (entityFactory != null) {
-                 entityFactory.createShellEjection(shooterTransform.x, shooterTransform.y, baseAngle);
+                entityFactory.createShellEjection(shooterTransform.x, shooterTransform.y, baseAngle);
             }
 
             String projPath = weapon.fireModes.get("primary");
@@ -176,14 +184,17 @@ public class CombatSystem extends GameSystem {
     }
 
     private boolean isInfiniteAmmo(Entity entity) {
-        if (configService.getEngineConfig().debug.infiniteAmmo) return true;
+        if (configService.getEngineConfig().debug.infiniteAmmo)
+            return true;
         PlayerComponent pc = entityManager.getComponent(entity, PlayerComponent.class);
-        if (pc != null && pc.infiniteAmmo) return true;
+        if (pc != null && pc.infiniteAmmo)
+            return true;
         return entityManager.hasComponent(entity, AIComponent.class);
     }
 
     private void startReload(WeaponComponent weapon, InventoryComponent inv) {
-        if (weapon.isReloading) return;
+        if (weapon.isReloading)
+            return;
         if (weapon.activeAmmoId == null || inv.getAmmoCount(weapon.activeAmmoId) == 0) {
             AmmoComponent found = null;
             if (weapon.allowedAmmoTags != null) {
@@ -194,13 +205,16 @@ public class CombatSystem extends GameSystem {
                             break;
                         }
                     }
-                    if (found != null) break;
+                    if (found != null)
+                        break;
                 }
             }
-            if (found != null) weapon.activeAmmoId = found.id;
-            else return;
+            if (found != null)
+                weapon.activeAmmoId = found.id;
+            else
+                return;
         }
-        
+
         int available = inv.getAmmoCount(weapon.activeAmmoId);
         if (available > 0) {
             weapon.isReloading = true;
