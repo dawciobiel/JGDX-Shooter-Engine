@@ -23,6 +23,7 @@ import pl.shooter.engine.events.ReloadEvent;
 import pl.shooter.engine.events.ShootEvent;
 import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.world.GameMap;
+import pl.shooter.events.HitEvent;
 
 import java.util.List;
 
@@ -122,6 +123,55 @@ public class CombatSystem extends GameSystem {
 
         melee.lastAttackTime = totalTime;
         logger.debug("Entity {} performed melee attack", attacker.getId());
+
+        // Trigger melee attack animation
+        AnimationComponent anim = entityManager.getComponent(attacker, AnimationComponent.class);
+        if (anim != null) {
+            anim.currentState = AnimationComponent.State.ATTACK;
+            anim.stateTime = 0;
+        }
+
+        // Deal damage to valid victims in range
+        boolean attackerIsPlayer = entityManager.hasComponent(attacker, PlayerComponent.class);
+        boolean attackerIsAI = entityManager.hasComponent(attacker, AIComponent.class);
+
+        TransformComponent tAttacker = entityManager.getComponent(attacker, TransformComponent.class);
+        if (tAttacker != null) {
+            float range = melee.range;
+            List<Entity> candidates = entityManager.getEntitiesWithComponents(HealthComponent.class, TransformComponent.class);
+            for (Entity candidate : candidates) {
+                if (candidate.getId() == attacker.getId()) continue;
+
+                boolean candIsPlayer = entityManager.hasComponent(candidate, PlayerComponent.class);
+                boolean candIsAI = entityManager.hasComponent(candidate, AIComponent.class);
+
+                // AI attacks Player; Player attacks AI
+                if ((attackerIsAI && candIsPlayer) || (attackerIsPlayer && candIsAI)) {
+                    TransformComponent tCand = entityManager.getComponent(candidate, TransformComponent.class);
+                    if (tCand != null) {
+                        float dist = Vector2.dst(tAttacker.x, tAttacker.y, tCand.x, tCand.y);
+                        if (dist <= range) {
+                            // Calculate knockback direction
+                            float dx = tCand.x - tAttacker.x;
+                            float dy = tCand.y - tAttacker.y;
+                            float len = (float) Math.sqrt(dx * dx + dy * dy);
+                            float kbX = 0, kbY = 0;
+                            if (len > 0) {
+                                float kbForce = 150f;
+                                kbX = (dx / len) * kbForce;
+                                kbY = (dy / len) * kbForce;
+                            }
+
+                            // Add DamageRequest to victim
+                            entityManager.addComponent(candidate, new DamageRequest(attacker.getId(), (int) melee.damage, kbX, kbY));
+
+                            // Publish HitEvent to play hit sound
+                            eventBus.publish(new HitEvent(candidate, attacker.getId(), (int) melee.damage));
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private void handleShoot(ShootEvent event) {
@@ -161,6 +211,13 @@ public class CombatSystem extends GameSystem {
                 }
                 if (ammo == null)
                     return;
+            }
+
+            // Trigger shoot animation
+            AnimationComponent anim = entityManager.getComponent(shooter, AnimationComponent.class);
+            if (anim != null) {
+                anim.currentState = AnimationComponent.State.SHOOT;
+                anim.stateTime = 0;
             }
 
             eventBus.publish(new BulletFiredEvent(shooter, weapon.shootSound));

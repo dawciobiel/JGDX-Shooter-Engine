@@ -6,6 +6,22 @@
     "Name": {
       "name": "Fast Zombie"
     },
+    "Decision": {
+      "actions": [
+        {
+          "type": "MELEE",
+          "weight": 2.0,
+          "minRange": 0,
+          "maxRange": 45,
+          "randomness": 0.1
+        }
+      ]
+    },
+    "MeleeTrait": {
+      "range": 45.0,
+      "cooldown": 0.8,
+      "damage": 15.0
+    },
     "Health": {
       "canBeDestroyed": true,
       "hp": 30,
@@ -15,18 +31,55 @@
       "baseSpeed": 160
     },
     "Collider": {
-      "radius": 12
+      "radius": 24
     },
     "Renderer": {
-      "mode": "PROCEDURAL",
+      "mode": "SPRITE",
       "properties": {
-        "primaryColor": "#4CAF50",
-        "accentColor": "#1B5E20",
-        "radius": 12,
+        "radius": 24,
         "isCircle": true,
         "useWeaponGraphic": false,
-        "atlasPath": "entities/prefabs/PLAYER_template/sprites/player.atlas",
-        "regionName": "idle"
+        "atlasPath": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+        "regionName": "idle",
+        "width": 64,
+        "height": 64,
+        "rotationOffset": 15.0
+      }
+    },
+    "Animation": {
+      "config": {
+        "IDLE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "region": "idle",
+          "frameDuration": 0.05
+        },
+        "WALK": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "region": "walk",
+          "frameDuration": 0.05
+        },
+        "ATTACK": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "region": "attack",
+          "frameDuration": 0.05
+        },
+        "DIE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "region": "idle",
+          "frameDuration": 0.05
+        }
+      },
+      "width": 64,
+      "height": 64
+    },
+    "Sound": {
+      "soundPaths": {
+        "HIT": "assets/entities/prefabs/ENEMY_zombie_runner/audio/hit.wav",
+        "DEATH": "assets/entities/prefabs/ENEMY_zombie_runner/audio/death.wav"
       }
     }
   }

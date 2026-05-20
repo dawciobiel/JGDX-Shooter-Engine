@@ -64,5 +64,6 @@ public class CharacterRendererFactory {
         public String regionName;
         public float width = 32f;
         public float height = 32f;
+        public float rotationOffset = -90f;
     }
 }

@@ -50,6 +50,14 @@ public class AnimationSystem extends GameSystem {
                 }
             }
 
+            // Priority: Attack overrides Walking/Idle (if animation exists)
+            if (anim.currentState == AnimationComponent.State.ATTACK) {
+                var attackAnim = anim.animations.get(AnimationComponent.State.ATTACK);
+                if (attackAnim != null && !attackAnim.isAnimationFinished(anim.stateTime)) {
+                    nextState = AnimationComponent.State.ATTACK;
+                }
+            }
+
             // Safety check: ensure nextState exists in this entity
             if (anim.animations.get(nextState) == null) {
                 // If IDLE is missing, fallback to first available animation or stay in current

@@ -56,12 +56,12 @@ public class SpriteCharacterRenderer implements CharacterRenderer {
 
         if (frame != null) {
             batch.setColor(tint);
-            // Draw centered, with rotation (compensating for 90 deg offset in assets)
+            // Draw centered, with rotation (compensating for rotation offset in assets)
             batch.draw(frame, 
                 x - drawWidth / 2, y - drawHeight / 2, 
                 drawWidth / 2, drawHeight / 2, 
                 drawWidth, drawHeight, 
-                1, 1, rotation - 90);
+                1, 1, rotation + settings.rotationOffset);
         }
     }
 }
