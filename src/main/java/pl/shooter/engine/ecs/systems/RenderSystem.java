@@ -383,6 +383,14 @@ public class RenderSystem extends GameSystem {
                 TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
                 ColliderComponent c = entityManager.getComponent(entity, ColliderComponent.class);
                 shapeRenderer.circle(t.x, t.y, c.radius);
+                
+                // Draw logical "forward" indicator (0 degrees relative to t.rotation)
+                shapeRenderer.setColor(Color.GREEN);
+                float lineLen = c.radius + 10f;
+                float fx = t.x + (float)Math.cos(Math.toRadians(t.rotation)) * lineLen;
+                float fy = t.y + (float)Math.sin(Math.toRadians(t.rotation)) * lineLen;
+                shapeRenderer.line(t.x, t.y, fx, fy);
+                shapeRenderer.setColor(Color.RED);
             }
         }
         if (showDebugPaths) {

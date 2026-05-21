@@ -31,7 +31,7 @@
         "regionName": "idle",
         "width": 64,
         "height": 64,
-        "rotationOffset": 0.0
+        "rotationOffset": 15.0
       }
     },
     "Animation": {
