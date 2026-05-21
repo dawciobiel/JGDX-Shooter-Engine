@@ -161,8 +161,15 @@ public class CombatSystem extends GameSystem {
                                 kbY = (dy / len) * kbForce;
                             }
 
+                            // Calculate damage with multiplier
+                            float finalDamage = melee.damage;
+                            AttackComponent attackerAttack = entityManager.getComponent(attacker, AttackComponent.class);
+                            if (attackerAttack != null) {
+                                finalDamage *= attackerAttack.damageMultiplier;
+                            }
+
                             // Add DamageRequest to victim
-                            entityManager.addComponent(candidate, new DamageRequest(attacker.getId(), (int) melee.damage, kbX, kbY));
+                            entityManager.addComponent(candidate, new DamageRequest(attacker.getId(), (int) finalDamage, kbX, kbY));
                         }
                     }
                 }

@@ -179,8 +179,15 @@ public class EntityFactory {
             }
 
             ProjectileComponent pc = entityManager.getComponent(entity, ProjectileComponent.class);
-            if (pc != null)
+            if (pc != null) {
                 pc.ownerId = o.getId();
+                
+                // Apply damage multiplier from the owner if available
+                AttackComponent attack = entityManager.getComponent(o, AttackComponent.class);
+                if (attack != null) {
+                    pc.damage *= attack.damageMultiplier;
+                }
+            }
         }
         return entity;
     }

@@ -11,6 +11,9 @@
       "maxHp": 100,
       "canBeDestroyed": true
     },
+    "Attack": {
+      "damageMultiplier": 0.5
+    },
     "Collider": {
       "radius": 32
     },

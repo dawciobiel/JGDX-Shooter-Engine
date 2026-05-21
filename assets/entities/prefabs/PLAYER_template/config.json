@@ -11,6 +11,9 @@
       "hp": 150,
       "maxHp": 150
     },
+    "Attack": {
+      "damageMultiplier": 2.0
+    },
     "Velocity": {
       "baseSpeed": 120
     },
