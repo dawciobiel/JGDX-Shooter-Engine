@@ -31,20 +31,20 @@
       "baseSpeed": 160
     },
     "Collider": {
-      "radius": 24
+      "radius": 48
     },
     "Renderer": {
       "mode": "SPRITE",
       "properties": {
         "primaryColor": "#4CAF50",
         "accentColor": "#388E3C",
-        "radius": 24,
+        "radius": 48,
         "isCircle": true,
         "useWeaponGraphic": false,
         "atlasPath": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
         "regionName": "idle",
-        "width": 64,
-        "height": 64,
+        "width": 128,
+        "height": 128,
         "rotationOffset": 15.0
       }
     },
@@ -75,8 +75,8 @@
           "frameDuration": 0.05
         }
       },
-      "width": 64,
-      "height": 64
+      "width": 128,
+      "height": 128
     },
     "Sound": {
       "soundPaths": {

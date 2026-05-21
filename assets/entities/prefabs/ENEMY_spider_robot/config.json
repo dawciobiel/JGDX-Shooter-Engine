@@ -15,7 +15,7 @@
         "entities/prefabs/WEAPON_pistol/config.json"
       ],
       "startingAmmo": {
-        "9mm_regular": 150
+        "9mm_regular": 450
       }
     },
     "ActiveWeaponState": {},
@@ -31,8 +31,9 @@
       "fireRate": 1.0,
       "spread": 0.5,
       "magazineSize": 5,
-      "magazineAmmo": 50,
+      "magazineAmmo": 150,
       "isAutomatic": false,
+      "autoReload": true,
       "recoil": 0.5,
       "shootSound": "audio/sfx/global/shoot.wav"
     },
@@ -41,16 +42,23 @@
         {
           "type": "SHOOT",
           "weight": 1.5,
-          "minRange": 10,
+          "minRange": 120,
           "maxRange": 900,
           "randomness": 0.05
+        },
+        {
+          "type": "MELEE",
+          "weight": 2.5,
+          "minRange": 0,
+          "maxRange": 125,
+          "randomness": 0.1
         }
       ]
     },
     "MeleeTrait": {
-      "range": 45.0,
-      "cooldown": 0.8,
-      "damage": 15.0
+      "range": 120.0,
+      "cooldown": 1.0,
+      "damage": 30.0
     },
     "Health": {
       "canBeDestroyed": true,
@@ -58,24 +66,28 @@
       "maxHp": 50
     },
     "Velocity": {
-      "baseSpeed": 5
+      "baseSpeed": 80
+    },
+    "Steering": {
+      "maxLinearSpeed": 80,
+      "maxLinearAcceleration": 300
     },
     "Collider": {
-      "radius": 24
+      "radius": 96
     },
     "Renderer": {
       "mode": "SPRITE",
       "properties": {
         "primaryColor": "#607D8B",
         "accentColor": "#455A64",
-        "radius": 24,
+        "radius": 96,
         "isCircle": true,
         "useWeaponGraphic": false,
         "atlasPath": "entities/prefabs/ENEMY_spider_robot/sprites/spider_robot.atlas",
         "regionName": "idle",
-        "width": 64,
-        "height": 64,
-        "rotationOffset": 15.0
+        "width": 256,
+        "height": 256,
+        "rotationOffset": 90.0
       }
     },
     "Animation": {
@@ -105,8 +117,8 @@
           "frameDuration": 0.05
         }
       },
-      "width": 64,
-      "height": 64
+      "width": 256,
+      "height": 256
     },
     "Sound": {
       "soundPaths": {

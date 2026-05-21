@@ -29,6 +29,7 @@
       "magazineSize": 30,
       "magazineAmmo": 30,
       "isAutomatic": true,
+      "autoReload": true,
       "recoil": 0.3,
       "shootSound": "audio/sfx/global/shoot.wav"
     },
@@ -55,13 +56,13 @@
       "properties": {
         "primaryColor": "#FFEB3B",
         "accentColor": "#FBC02D",
-        "radius": 16,
+        "radius": 32,
         "isCircle": true,
         "useWeaponGraphic": true,
         "atlasPath": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
         "regionName": "idle",
-        "width": 32,
-        "height": 32,
+        "width": 64,
+        "height": 64,
         "rotationOffset": 0.0
       }
     }

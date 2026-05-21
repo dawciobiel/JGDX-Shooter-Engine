@@ -1,10 +1,25 @@
 {
   "version": "1.0.0",
   "type": "ENEMY",
-  "parent": "entities/prefabs/ENEMY_base/config.json",
+  "parent": "assets/entities/prefabs/ENEMY_base/config.json",
   "components": {
     "Name": {
       "name": "Rusher"
+    },
+    "Velocity": {
+      "baseSpeed": 220
+    },
+    "Steering": {
+      "maxLinearSpeed": 220,
+      "maxLinearAcceleration": 800
+    },
+    "Collider": {
+      "radius": 28
+    },
+    "MeleeTrait": {
+      "range": 55.0,
+      "cooldown": 0.5,
+      "damage": 10.0
     },
     "Decision": {
       "actions": [
@@ -22,13 +37,13 @@
       "properties": {
         "primaryColor": "#F44336",
         "accentColor": "#B71C1C",
-        "radius": 14,
+        "radius": 28,
         "isCircle": true,
         "useWeaponGraphic": false,
         "atlasPath": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
         "regionName": "idle",
-        "width": 28,
-        "height": 28,
+        "width": 56,
+        "height": 56,
         "rotationOffset": 0.0
       }
     }

@@ -15,7 +15,7 @@
         "entities/prefabs/WEAPON_pistol/config.json"
       ],
       "startingAmmo": {
-        "9mm_regular": 50
+        "9mm_regular": 150
       }
     },
     "ActiveWeaponState": {},
@@ -31,8 +31,9 @@
       "fireRate": 2.0,
       "spread": 0.5,
       "magazineSize": 5,
-      "magazineAmmo": 5,
+      "magazineAmmo": 15,
       "isAutomatic": false,
+      "autoReload": true,
       "recoil": 0.5,
       "shootSound": "audio/sfx/global/shoot.wav"
     },
@@ -52,13 +53,13 @@
       "properties": {
         "primaryColor": "#2196F3",
         "accentColor": "#0D47A1",
-        "radius": 16,
+        "radius": 32,
         "isCircle": true,
         "useWeaponGraphic": true,
         "atlasPath": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
         "regionName": "idle",
-        "width": 32,
-        "height": 32,
+        "width": 64,
+        "height": 64,
         "rotationOffset": 0.0
       }
     }

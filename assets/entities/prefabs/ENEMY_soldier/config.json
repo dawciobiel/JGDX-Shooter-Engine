@@ -18,14 +18,14 @@
       "properties": {
         "primaryColor": "#2E7D32",
         "accentColor": "#1B5E20",
-        "radius": 16,
+        "radius": 32,
         "isCircle": true,
         "useWeaponGraphic": true,
         "atlasPath": "entities/prefabs/ENEMY_soldier/sprites/soldier.atlas",
         "regionName": "idle",
-        "width": 32,
-        "height": 32,
-        "rotationOffset": 0.0
+        "width": 64,
+        "height": 64,
+        "rotationOffset": -90.0
       }
     },
     "Animation": {
@@ -55,8 +55,8 @@
           "frameDuration": 0.1
         }
       },
-      "width": 32,
-      "height": 32
+      "width": 64,
+      "height": 64
     },
     "Inventory": {},
     "ActiveWeaponState": {},
@@ -73,6 +73,7 @@
       "spread": 5.0,
       "magazineSize": 15,
       "isAutomatic": false,
+      "autoReload": true,
       "recoil": 0.5,
       "shootSound": "audio/sfx/global/shoot.wav"
     }
