@@ -1,0 +1,326 @@
+
+soldier.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 629
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 0
+idle
+  rotate: false
+  xy: 2, 420
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 1
+idle
+  rotate: false
+  xy: 2, 420
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 19
+idle
+  rotate: false
+  xy: 317, 629
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 2
+idle
+  rotate: false
+  xy: 317, 629
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 18
+idle
+  rotate: false
+  xy: 2, 211
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 3
+idle
+  rotate: false
+  xy: 2, 211
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 17
+idle
+  rotate: false
+  xy: 317, 420
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 4
+idle
+  rotate: false
+  xy: 317, 420
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 16
+idle
+  rotate: false
+  xy: 632, 629
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 5
+idle
+  rotate: false
+  xy: 632, 629
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 15
+idle
+  rotate: false
+  xy: 2, 2
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 6
+idle
+  rotate: false
+  xy: 2, 2
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 14
+idle
+  rotate: false
+  xy: 317, 211
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 7
+idle
+  rotate: false
+  xy: 317, 211
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 13
+idle
+  rotate: false
+  xy: 632, 420
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 8
+idle
+  rotate: false
+  xy: 632, 420
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 12
+idle
+  rotate: false
+  xy: 317, 2
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 9
+idle
+  rotate: false
+  xy: 317, 2
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 11
+idle
+  rotate: false
+  xy: 632, 211
+  size: 313, 207
+  orig: 313, 207
+  offset: 0, 0
+  index: 10
+walk
+  rotate: false
+  xy: 632, 3
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 0
+
+soldier2.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+attack
+  rotate: false
+  xy: 632, 210
+  size: 312, 206
+  orig: 312, 206
+  offset: 0, 0
+  index: 0
+attack
+  rotate: false
+  xy: 632, 2
+  size: 312, 206
+  orig: 312, 206
+  offset: 0, 0
+  index: 1
+walk
+  rotate: false
+  xy: 2, 626
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 1
+walk
+  rotate: false
+  xy: 2, 626
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 19
+walk
+  rotate: false
+  xy: 2, 418
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 2
+walk
+  rotate: false
+  xy: 2, 418
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 18
+walk
+  rotate: false
+  xy: 317, 626
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 3
+walk
+  rotate: false
+  xy: 317, 626
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 17
+walk
+  rotate: false
+  xy: 2, 210
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 4
+walk
+  rotate: false
+  xy: 2, 210
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 16
+walk
+  rotate: false
+  xy: 317, 418
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 5
+walk
+  rotate: false
+  xy: 317, 418
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 15
+walk
+  rotate: false
+  xy: 632, 626
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 6
+walk
+  rotate: false
+  xy: 632, 626
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 14
+walk
+  rotate: false
+  xy: 2, 2
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 7
+walk
+  rotate: false
+  xy: 2, 2
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 13
+walk
+  rotate: false
+  xy: 317, 210
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 8
+walk
+  rotate: false
+  xy: 317, 210
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 12
+walk
+  rotate: false
+  xy: 632, 418
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 9
+walk
+  rotate: false
+  xy: 632, 418
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 11
+walk
+  rotate: false
+  xy: 317, 2
+  size: 313, 206
+  orig: 313, 206
+  offset: 0, 0
+  index: 10
+
+soldier3.png
+size: 1024, 256
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+attack
+  rotate: false
+  xy: 2, 20
+  size: 312, 206
+  orig: 312, 206
+  offset: 0, 0
+  index: 2
+die
+  rotate: false
+  xy: 316, 2
+  size: 289, 224
+  orig: 289, 224
+  offset: 0, 0
+  index: 0
