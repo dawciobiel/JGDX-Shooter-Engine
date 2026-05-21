@@ -24,7 +24,8 @@
         "atlasPath": "entities/prefabs/ENEMY_soldier/sprites/soldier.atlas",
         "regionName": "idle",
         "width": 32,
-        "height": 32
+        "height": 32,
+        "rotationOffset": -90.0
       }
     },
     "Animation": {

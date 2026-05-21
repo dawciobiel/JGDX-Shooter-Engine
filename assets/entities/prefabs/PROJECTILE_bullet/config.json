@@ -20,7 +20,7 @@
       "radius": 3
     },
     "Renderer": {
-      "mode": "PROCEDURAL",
+      "mode": "SPRITE",
       "properties": {
         "primaryColor": "#FFFF00",
         "accentColor": "#FFFFFF",

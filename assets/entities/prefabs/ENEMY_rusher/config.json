@@ -24,8 +24,12 @@
         "accentColor": "#B71C1C",
         "radius": 14,
         "isCircle": true,
+        "useWeaponGraphic": false,
         "atlasPath": "entities/prefabs/PLAYER_template/sprites/player.atlas",
-        "regionName": "idle"
+        "regionName": "idle",
+        "width": 28,
+        "height": 28,
+        "rotationOffset": -90.0
       }
     }
   }

@@ -24,13 +24,14 @@
       "properties": {
         "primaryColor": "#FFFFFF",
         "accentColor": "#FF0000",
-        "radius": 32,
+        "radius": 18,
         "isCircle": true,
         "useWeaponGraphic": true,
         "atlasPath": "entities/prefabs/PLAYER_template/sprites/player.atlas",
         "regionName": "idle",
         "width": 64,
-        "height": 64
+        "height": 64,
+        "rotationOffset": -90.0
       }
     },
     "Animation": {

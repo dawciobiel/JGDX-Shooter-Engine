@@ -33,7 +33,10 @@
         "isCircle": true,
         "useWeaponGraphic": true,
         "atlasPath": "entities/prefabs/PLAYER_template/sprites/player.atlas",
-        "regionName": "idle"
+        "regionName": "idle",
+        "width": 16,
+        "height": 16,
+        "rotationOffset": -90.0
       }
     }
   }
