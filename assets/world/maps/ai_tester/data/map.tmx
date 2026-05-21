@@ -87,5 +87,11 @@
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
+  <object id="18" name="spider_boss" type="spawn" x="500" y="500" width="256" height="256">
+   <properties>
+    <property name="prefab" value="entities/prefabs/ENEMY_spider_robot/config.json"/>
+    <property name="role" value="ENEMY"/>
+   </properties>
+  </object>
  </objectgroup>
 </map>
