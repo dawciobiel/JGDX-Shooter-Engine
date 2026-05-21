@@ -70,6 +70,11 @@ public class UISystem extends GameSystem {
     public void setRenderingConfig(RenderingConfig config) {
         this.renderingConfig = config;
         this.viewport.setWorldSize(config.getWidth(), config.getHeight());
+        
+        // Dynamic font scaling based on resolution (base 1080p)
+        float scale = config.getHeight() / 720f;
+        this.font.getData().setScale(Math.max(1.1f, scale));
+
         if (config.getUi().useCustomCursor) {
             String resolved = assetService.resolveUIAsset(config.getUi().cursorImagePath);
             if (resolved != null) assetService.loadTexture(resolved);
@@ -161,7 +166,7 @@ public class UISystem extends GameSystem {
 
     private void renderDebugInfo() {
         font.setColor(Color.YELLOW);
-        font.draw(batch, "FPS: " + Gdx.graphics.getFramesPerSecond(), 10, viewport.getWorldHeight() - 10);
+        font.draw(batch, "FPS: " + Gdx.graphics.getFramesPerSecond(), 20, viewport.getWorldHeight() - 20);
         font.setColor(Color.WHITE);
     }
 
@@ -171,8 +176,15 @@ public class UISystem extends GameSystem {
         mouseBuffer.set(mx, my, 0);
         viewport.unproject(mouseBuffer);
         
-        float size = 32f;
+        float size = renderingConfig.getUi().crosshairSize;
+        Color oldColor = batch.getColor().cpy();
+        try {
+            batch.setColor(Color.valueOf(renderingConfig.getUi().crosshairColor));
+        } catch (Exception e) {
+            batch.setColor(Color.WHITE);
+        }
         batch.draw(cachedCrosshair, mouseBuffer.x - size/2, mouseBuffer.y - size/2, size, size);
+        batch.setColor(oldColor);
     }
 
     private void renderCursor() {
@@ -184,13 +196,15 @@ public class UISystem extends GameSystem {
             mouseBuffer.set(mx, my, 0);
             viewport.unproject(mouseBuffer);
             
-            float size = 32f;
+            float size = renderingConfig.getUi().cursorSize;
             batch.draw(cursorTex, mouseBuffer.x - size/2, mouseBuffer.y - size/2, size, size);
         }
     }
 
     private void renderHUDBackgrounds(HealthComponent health) {
-        float hx = 20, hy = viewport.getWorldHeight() - 40, hw = 200, hh = 20;
+        float scale = viewport.getWorldHeight() / 600f;
+        float hx = 20 * scale, hy = viewport.getWorldHeight() - 40 * scale, hw = 200 * scale, hh = 20 * scale;
+        
         shapeRenderer.setColor(Color.BLACK);
         shapeRenderer.rect(hx - 2, hy - 2, hw + 4, hh + 4);
         shapeRenderer.setColor(Color.DARK_GRAY);
@@ -205,27 +219,30 @@ public class UISystem extends GameSystem {
     private void renderHUDText(HealthComponent health, ScoreComponent score, WeaponComponent weapon, InventoryComponent inv) {
         float vh = viewport.getWorldHeight();
         float vw = viewport.getWorldWidth();
+        float scale = vh / 600f;
 
         // 1. HP
         if (health != null) {
             font.setColor(Color.WHITE);
-            font.draw(batch, "HP: " + (int)health.hp, 25, vh - 23);
+            font.draw(batch, "HP: " + (int)health.hp, 25 * scale, vh - 23 * scale);
         }
 
         // 2. Score & Kills (Top Right)
         if (score != null) {
+            float rightOffset = 220 * scale;
             font.setColor(Color.GOLD);
-            font.draw(batch, "SCORE: " + score.score, vw - 180, vh - 20);
+            font.draw(batch, "SCORE: " + score.score, vw - rightOffset, vh - 20 * scale);
             font.setColor(Color.WHITE);
-            font.draw(batch, "KILLS: " + score.kills, vw - 180, vh - 45);
+            font.draw(batch, "KILLS: " + score.kills, vw - rightOffset, vh - 45 * scale);
             font.setColor(Color.RED);
-            font.draw(batch, "WAVE: " + score.wave, vw - 180, vh - 70);
+            font.draw(batch, "WAVE: " + score.wave, vw - rightOffset, vh - 70 * scale);
         }
 
         // 3. Weapon & Ammo (Bottom Right)
         if (weapon != null) {
+            float rightOffset = 220 * scale;
             font.setColor(Color.CYAN);
-            font.draw(batch, weapon.name, vw - 180, 80);
+            font.draw(batch, weapon.name, vw - rightOffset, 80 * scale);
             
             String ammoText;
             if (weapon.magazineSize > 0) {
@@ -235,10 +252,10 @@ public class UISystem extends GameSystem {
                 ammoText = "---";
             }
             font.setColor(Color.WHITE);
-            font.draw(batch, "AMMO: " + ammoText, vw - 180, 55);
+            font.draw(batch, "AMMO: " + ammoText, vw - rightOffset, 55 * scale);
 
             if (cachedWeaponIcon != null) {
-                batch.draw(cachedWeaponIcon, vw - 240, 45, 48, 48);
+                batch.draw(cachedWeaponIcon, vw - rightOffset - 60 * scale, 45 * scale, 48 * scale, 48 * scale);
             }
         }
 

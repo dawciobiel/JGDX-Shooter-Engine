@@ -51,6 +51,10 @@ public class RenderingConfig {
         public String cursorImagePath = "crosshairs/image0000.png";
         public String defaultCrosshair = "crosshairs/image0000.png";
         public String defaultWeaponIconPath = "icons/weapon_default.png";
+        
+        public float crosshairSize = 32f;
+        public float cursorSize = 32f;
+        public String crosshairColor = "#FFFFFF";
 
         public Map<String, String> crosshairMap = new HashMap<>();
     }

@@ -1,8 +1,8 @@
 version = 1
 
 [screen]
-width = 1024
-height = 768
+width = 1920
+height = 1080
 fullscreen = false
 
 [screen.ambientColor]
@@ -17,6 +17,9 @@ useCustomCursor = true
 cursorImagePath = "crosshairs/image0000.png"
 defaultCrosshair = "crosshairs/image0000.png"
 defaultWeaponIconPath = "icons/weapon_default.png"
+crosshairSize = 48.0
+cursorSize = 48.0
+crosshairColor = "#FF0000"
 
 [screen.ui.crosshairMap]
 pistol = "crosshairs/image0000.png"

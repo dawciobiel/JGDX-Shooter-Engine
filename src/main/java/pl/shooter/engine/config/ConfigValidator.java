@@ -28,7 +28,7 @@ public class ConfigValidator {
         
         spec.define("data.performance.targetFps", 60);
         spec.define("data.performance.maxGlobalEntities", 100);
-        spec.define("data.rendererMode", "PROCEDURAL");
+        spec.define("data.rendererMode", "SPRITE");
         return spec;
     }
 
@@ -38,6 +38,13 @@ public class ConfigValidator {
         spec.define("screen.width", 1024);
         spec.define("screen.height", 768);
         spec.define("screen.fullscreen", false);
+        spec.define("screen.ui.useCustomCursor", true);
+        spec.define("screen.ui.cursorImagePath", "crosshairs/image0000.png");
+        spec.define("screen.ui.defaultCrosshair", "crosshairs/image0000.png");
+        spec.define("screen.ui.defaultWeaponIconPath", "icons/weapon_default.png");
+        spec.define("screen.ui.crosshairSize", 32.0);
+        spec.define("screen.ui.cursorSize", 32.0);
+        spec.define("screen.ui.crosshairColor", "#FFFFFF");
         return spec;
     }
 
