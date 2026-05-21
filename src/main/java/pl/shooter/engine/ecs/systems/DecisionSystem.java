@@ -47,14 +47,9 @@ public class DecisionSystem extends GameSystem {
             for (DecisionComponent.AIActionConfig config : dc.actions) {
                 if (distance >= config.minRange && distance <= config.maxRange) {
                     if (config.type.equalsIgnoreCase("SHOOT")) {
-                        for (WeaponComponent weapon : inv.weapons) {
-                            if (weapon.magazineAmmo > 0) {
-                                ic.wantsToShoot = true;
-                                ic.targetX = playerPos.x;
-                                ic.targetY = playerPos.y;
-                                break;
-                            }
-                        }
+                        ic.wantsToShoot = true;
+                        ic.targetX = playerPos.x;
+                        ic.targetY = playerPos.y;
                     } else if (config.type.equalsIgnoreCase("MELEE")) {
                         ic.wantsToMelee = true;
                     }

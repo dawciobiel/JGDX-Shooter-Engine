@@ -61,8 +61,13 @@ public class AISystem extends GameSystem {
                         entityManager.hasComponent(other, ProjectileComponent.class)) continue;
 
                     TransformComponent ot = entityManager.getComponent(other, TransformComponent.class);
+                    ColliderComponent oc = entityManager.getComponent(other, ColliderComponent.class);
+                    ColliderComponent mc = entityManager.getComponent(entity, ColliderComponent.class);
+                    
                     float d = Vector2.dst(t.x, t.y, ot.x, ot.y);
-                    if (d < 30f && d > 0.001f) {
+                    float minClearance = (mc != null && oc != null) ? (mc.radius + oc.radius + 5f) : 60f;
+                    
+                    if (d < minClearance && d > 0.001f) {
                         Vector2 push = new Vector2(t.x - ot.x, t.y - ot.y).nor().scl(100f / d);
                         separationForce.add(push);
                     }
