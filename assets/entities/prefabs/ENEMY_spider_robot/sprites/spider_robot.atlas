@@ -1,0 +1,487 @@
+
+spider_robot.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+attack
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 0
+
+spider_robot2.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+attack
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 1
+
+spider_robot3.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+attack
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 2
+
+spider_robot4.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+attack
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 3
+
+spider_robot5.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+attack
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 4
+
+spider_robot6.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+attack
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 5
+
+spider_robot7.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+attack
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 6
+
+spider_robot8.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+attack
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 7
+
+spider_robot9.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+explode
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 0
+
+spider_robot10.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+explode
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 1
+
+spider_robot11.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+explode
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 2
+
+spider_robot12.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+explode
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 3
+
+spider_robot13.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+explode
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 4
+
+spider_robot14.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+explode
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 5
+
+spider_robot15.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+explode
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 6
+
+spider_robot16.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+hit
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 0
+
+spider_robot17.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+hit
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 1
+
+spider_robot18.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+hit
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 2
+
+spider_robot19.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+hit
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 3
+
+spider_robot20.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 0
+walk
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 0
+
+spider_robot21.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 1
+walk
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 1
+
+spider_robot22.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 2
+walk
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 2
+
+spider_robot23.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 3
+walk
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 3
+
+spider_robot24.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 4
+walk
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 4
+
+spider_robot25.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 5
+walk
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 5
+
+spider_robot26.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 6
+walk
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 6
+
+spider_robot27.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 7
+walk
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 7
+
+spider_robot28.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 8
+walk
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 8
+
+spider_robot29.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 9
+walk
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 9
+
+spider_robot30.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 10
+walk
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 10
+
+spider_robot31.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 11
+walk
+  rotate: false
+  xy: 2, 2
+  size: 750, 750
+  orig: 750, 750
+  offset: 0, 0
+  index: 11

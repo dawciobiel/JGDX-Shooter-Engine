@@ -8,13 +8,13 @@
       "damage": 5,
       "piercing": false,
       "lifetime": 5.0,
-      "speed": 1000,
+      "speed": 300,
       "tags": [
         "bullet"
       ]
     },
     "Velocity": {
-      "baseSpeed": 1000
+      "baseSpeed": 300
     },
     "Collider": {
       "radius": 3
@@ -27,8 +27,11 @@
         "radius": 3,
         "isCircle": true,
         "useWeaponGraphic": false,
-        "atlasPath": "entities/prefabs/PLAYER_template/sprites/player.atlas",
-        "regionName": "idle"
+        "atlasPath": "entities/prefabs/PROJECTILE_bullet/sprites/bullet_yellow.atlas",
+        "regionName": "idle",
+        "width": 18,
+        "height": 8,
+        "rotationOffset": 180.0
       }
     },
     "Health": {

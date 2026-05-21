@@ -1,0 +1,116 @@
+{
+  "version": "1.0.0",
+  "type": "ENEMY",
+  "parent": "assets/entities/prefabs/ENEMY_base/config.json",
+  "components": {
+    "Name": {
+      "name": "Spider robot"
+    },
+    "AI": {
+      "behavior": "CHASE",
+      "detectRange": 1000
+    },
+    "Inventory": {
+      "startingWeapons": [
+        "entities/prefabs/WEAPON_pistol/config.json"
+      ],
+      "startingAmmo": {
+        "9mm_regular": 150
+      }
+    },
+    "ActiveWeaponState": {},
+    "Weapon": {
+      "id": "sniper_rifle",
+      "name": "Sniper Rifle",
+      "allowedAmmoTags": [
+        "bullet"
+      ],
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_bullet/config.json"
+      },
+      "fireRate": 1.0,
+      "spread": 0.5,
+      "magazineSize": 5,
+      "magazineAmmo": 50,
+      "isAutomatic": false,
+      "recoil": 0.5,
+      "shootSound": "audio/sfx/global/shoot.wav"
+    },
+    "Decision": {
+      "actions": [
+        {
+          "type": "SHOOT",
+          "weight": 1.5,
+          "minRange": 10,
+          "maxRange": 900,
+          "randomness": 0.05
+        }
+      ]
+    },
+    "MeleeTrait": {
+      "range": 45.0,
+      "cooldown": 0.8,
+      "damage": 15.0
+    },
+    "Health": {
+      "canBeDestroyed": true,
+      "hp": 50,
+      "maxHp": 50
+    },
+    "Velocity": {
+      "baseSpeed": 5
+    },
+    "Collider": {
+      "radius": 24
+    },
+    "Renderer": {
+      "mode": "SPRITE",
+      "properties": {
+        "radius": 24,
+        "isCircle": true,
+        "useWeaponGraphic": false,
+        "atlasPath": "entities/prefabs/ENEMY_spider_robot/sprites/spider_robot.atlas",
+        "regionName": "idle",
+        "width": 64,
+        "height": 64,
+        "rotationOffset": 15.0
+      }
+    },
+    "Animation": {
+      "config": {
+        "IDLE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_spider_robot/sprites/spider_robot.atlas",
+          "region": "idle",
+          "frameDuration": 0.05
+        },
+        "WALK": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_spider_robot/sprites/spider_robot.atlas",
+          "region": "walk",
+          "frameDuration": 0.05
+        },
+        "ATTACK": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_spider_robot/sprites/spider_robot.atlas",
+          "region": "attack",
+          "frameDuration": 0.05
+        },
+        "DIE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_spider_robot/sprites/spider_robot.atlas",
+          "region": "idle",
+          "frameDuration": 0.05
+        }
+      },
+      "width": 64,
+      "height": 64
+    },
+    "Sound": {
+      "soundPaths": {
+        "HIT": "assets/entities/prefabs/ENEMY_spider_robot/audio/hit.wav",
+        "DEATH": "assets/entities/prefabs/ENEMY_spider_robot/audio/death.wav"
+      }
+    }
+  }
+}

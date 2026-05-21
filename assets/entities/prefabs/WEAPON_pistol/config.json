@@ -10,14 +10,14 @@
       "fireModes": {
         "primary": "entities/prefabs/PROJECTILE_bullet/config.json"
       },
-      "fireRate": 0.3,
+      "fireRate": 1.3,
       "spread": 2.0,
       "magazineSize": 15,
       "isAutomatic": false,
       "autoReload": false,
       "reloadTime": 1.5,
       "recoil": 0.5,
-      "maxRange": 2000,
+      "maxRange": 700,
       "iconPath": "ui/icons/weapon_pistol.png",
       "muzzleFlashParticle": "particles/muzzle_flash_small",
       "shootSound": "audio/sfx/global/shoot.wav",
