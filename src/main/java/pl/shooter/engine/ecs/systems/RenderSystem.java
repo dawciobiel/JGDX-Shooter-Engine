@@ -329,13 +329,21 @@ public class RenderSystem extends GameSystem {
             HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
             if (h.isDead || entityManager.hasComponent(entity, PlayerComponent.class)) continue;
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
-            drawHealthBar(t.x, t.y + 30, h);
+            
+            // Adjust height based on entity size
+            float offset = 40f;
+            ColliderComponent c = entityManager.getComponent(entity, ColliderComponent.class);
+            if (c != null) {
+                offset = c.radius + 15f;
+            }
+            
+            drawHealthBar(t.x, t.y + offset, h);
         }
     }
 
     private void drawHealthBar(float x, float y, HealthComponent health) {
-        float width = 40f;
-        float barHeight = 4f;
+        float width = 80f;
+        float barHeight = 8f;
         shapeRenderer.setColor(Color.RED);
         shapeRenderer.rect(x - width/2, y, width, barHeight);
         shapeRenderer.setColor(Color.GREEN);
