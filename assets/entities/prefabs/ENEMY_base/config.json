@@ -22,11 +22,11 @@
         "radius": 16,
         "isCircle": true,
         "useWeaponGraphic": true,
-        "atlasPath": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+        "atlasPath": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
         "regionName": "idle",
         "width": 32,
         "height": 32,
-        "rotationOffset": -90.0
+        "rotationOffset": 0.0
       }
     },
     "AI": {

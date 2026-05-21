@@ -27,42 +27,49 @@
         "radius": 18,
         "isCircle": true,
         "useWeaponGraphic": true,
-        "atlasPath": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+        "atlasPath": "entities/prefabs/PLAYER_template/sprites/soldier.atlas",
         "regionName": "idle",
         "width": 64,
         "height": 64,
-        "rotationOffset": -90.0
+        "rotationOffset": 0.0
       }
     },
     "Animation": {
       "config": {
         "IDLE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+          "path": "entities/prefabs/PLAYER_template/sprites/soldier.atlas",
           "region": "idle",
           "frameDuration": 0.1
         },
         "WALK": {
           "type": "ATLAS",
-          "path": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+          "path": "entities/prefabs/PLAYER_template/sprites/soldier.atlas",
           "region": "walk",
           "frameDuration": 0.1
         },
-        "SHOOT": {
+        "ATTACK": {
           "type": "ATLAS",
-          "path": "entities/prefabs/PLAYER_template/sprites/player.atlas",
-          "region": "shoot",
+          "path": "entities/prefabs/PLAYER_template/sprites/soldier.atlas",
+          "region": "attack",
           "frameDuration": 0.05
         },
         "DIE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/PLAYER_template/sprites/player.atlas",
+          "path": "entities/prefabs/PLAYER_template/sprites/soldier.atlas",
           "region": "die",
           "frameDuration": 0.1
         }
       },
       "width": 64,
       "height": 64
+    },
+    "Sound": {
+      "soundPaths": {
+        "WALK": "assets/entities/prefabs/PLAYER_template/audio/idle.wav",
+        "HIT": "assets/entities/prefabs/PLAYER_template/audio/hit.wav",
+        "DEATH": "assets/entities/prefabs/PLAYER_template/audio/death.wav"
+      }
     }
   }
 }
