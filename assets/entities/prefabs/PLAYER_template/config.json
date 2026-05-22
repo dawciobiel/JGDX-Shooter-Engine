@@ -12,7 +12,7 @@
       "maxHp": 150
     },
     "Attack": {
-      "damageMultiplier": 2.0
+      "damageMultiplier": 3.0
     },
     "Velocity": {
       "baseSpeed": 120
@@ -45,13 +45,13 @@
           "region": "idle",
           "frameDuration": 0.1
         },
-        "WALK": {
+        "MOVE": {
           "type": "ATLAS",
           "path": "entities/prefabs/PLAYER_template/sprites/soldier.atlas",
           "region": "walk",
           "frameDuration": 0.1
         },
-        "ATTACK": {
+        "MELEE": {
           "type": "ATLAS",
           "path": "entities/prefabs/PLAYER_template/sprites/soldier.atlas",
           "region": "attack",
