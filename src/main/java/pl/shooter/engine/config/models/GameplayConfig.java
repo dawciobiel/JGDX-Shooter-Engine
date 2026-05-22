@@ -13,6 +13,9 @@ import java.util.List;
 public class GameplayConfig {
     @JsonProperty("showUnitNames")
     public boolean showUnitNames = true;
+
+    @JsonProperty("showHealthBars")
+    public boolean showHealthBars = true;
     
     @JsonProperty("multiKillThreshold")
     public int multiKillThreshold = 3;

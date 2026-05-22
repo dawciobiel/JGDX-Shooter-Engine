@@ -22,10 +22,10 @@ PROJECTILE = "projectiles"
 WEAPON = "weapons"
 
 [data.debug]
-startMap = "rocket_test"
-showHitboxes = true
-showFps = true
-showPaths = true
+startMap = "ai_tester"
+showHitboxes = false
+showFps = false
+showPaths = false
 showProfiler = false
 
 [data.performance]

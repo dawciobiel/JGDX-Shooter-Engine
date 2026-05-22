@@ -144,7 +144,9 @@ public class RenderSystem extends GameSystem {
             shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
             renderPrimitiveEntities(primitiveEntities);
             renderHybridEntities(hybridEntities, null, shapeRenderer);
-            renderHealthBars(healthEntities);
+            if (gameplayConfig != null && gameplayConfig.showHealthBars) {
+                renderHealthBars(healthEntities);
+            }
             shapeRenderer.end();
 
             spriteBatch.setProjectionMatrix(camera.combined);

@@ -11,11 +11,32 @@
         "Projectile": {
           "type": "object",
           "properties": {
-            "damage": { "type": "number" },
-            "speed": { "type": "number" },
-            "lifetime": { "type": "number" },
-            "piercing": { "type": "boolean" },
-            "knockbackForce": { "type": "number" }
+            "damage":        { "type": "number" },
+            "speed":         { "type": "number" },
+            "lifetime":      { "type": "number" },
+            "piercing":      { "type": "boolean", "description": "Deprecated: użyj behavior=PIERCING" },
+            "knockbackForce":{ "type": "number" },
+            "behavior": {
+              "type": "string",
+              "enum": ["STANDARD", "PIERCING", "BOUNCING", "EXPLODING", "SPLITTING"],
+              "description": "Strategia pocisku przy kontakcie ze ścianą lub encją."
+            },
+            "maxBounces": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "BOUNCING: maksymalna liczba odbić przed śmiercią pocisku."
+            },
+            "bounceDamping": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "BOUNCING: mnożnik prędkości po każdym odbiciu (0=brak energii, 1=brak strat)."
+            },
+            "fuseTimer": {
+              "type": "number",
+              "minimum": 0.0,
+              "description": "Czas (sekundy) do wymuszonego zniszczenia pocisku. Wartość <= 0 wyłącza zapalnik."
+            }
           },
           "required": ["damage", "speed"]
         }
