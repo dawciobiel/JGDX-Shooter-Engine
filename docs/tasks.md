@@ -16,6 +16,7 @@
 - [x] **Uzupełnienie brakujących zasobów (Asset Completion)** (Dźwięki dla Zombie/Bazy, atlasy dla Spider Robota, skiny żołnierza)
 - [x] **Centralna konfiguracja sterowania (Input Mapping)**
 - [ ] **Wsparcie dla kontrolerów i Keymappingu**
+- [ ] **Weryfikacja kolizji ENEMY** (Diagnoza "przyklejania się" jednostek do narożników ścian; sprawdzenie wpływu poprawek związanych z błędnym ślizganiem się pocisków po ścianach)
 - [x] **Architektura tekstur**
 - [x] **Profesjonalny System Logowania**
 - [x] **Konfigurowalny Celownik** (Wielkość i kolor w rendering.toml)
