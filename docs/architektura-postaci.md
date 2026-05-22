@@ -1,14 +1,16 @@
 # Architektura Postaci (Hybrid Rendering System)
 
-Dokument opisuje system tworzenia i konfiguracji postaci (gracza, przeciwników, NPC) w silniku JGDX-Shooter. System ten opiera się na hybrydowym modelu renderowania oraz modularnym systemie AI.
+Dokument opisuje system tworzenia i konfiguracji postaci (gracza, przeciwników, NPC) w silniku JGDX-Shooter. System ten opiera się na hybrydowym modelu renderowania, modularnym systemie AI oraz ujednoliconych stanach animacji.
 
 ---
 
 ## 1. Koncepcja Hybrydowa
 
-Silnik wspiera dwa tryby wizualizacji postaci:
+Silnik wspiera dwa tryby wizualizacji postaci w jednym pliku konfiguracyjnym:
 1. **Proceduralny**: Rysowanie za pomocą prymitywów geometrycznych (`ShapeRenderer`).
-2. **Sprite'owy**: Tradycyjny system oparty na teksturach i animacjach, wspierający spakowane arkusze sprajtów przez **TextureAtlas** i animację stanów (IDLE, WALK, itp.) przy użyciu komponentu `Animation`.
+2. **Sprite'owy**: Tradycyjny system oparty na teksturach i animacjach (TextureAtlas).
+
+Każda encja definiuje oba zestawy właściwości (m.in. `primaryColor`, `radius` dla trybu proceduralnego oraz `atlasPath`, `regionName` dla trybu sprite'owego), co pozwala na płynne przełączanie trybu w `engine.toml` bez zmiany prefabów.
 
 ---
 
@@ -17,50 +19,48 @@ Silnik wspiera dwa tryby wizualizacji postaci:
 Postacie (ENEMY) wykorzystują system komponentów do definiowania zachowań (Traits):
 
 *   **DecisionComponent**: Przechowuje aktualne intencje jednostki (np. `wantsToShoot`).
-*   **TraitComponents**: (np. `ShootingTrait`, `MeleeTrait`) przechowują dane konfiguracyjne (zasięg, cooldowny).
+*   **TraitComponents**: (np. `ShootingTrait`, `MeleeTrait`, `AttackComponent`) przechowują dane konfiguracyjne (zasięg, cooldowny, mnożniki obrażeń).
 *   **DecisionSystem**: Główny system AI, który analizuje otoczenie i aktualizuje `DecisionComponent`.
-*   **CombatSystem**: Wykonawca akcji walki, który czyta intencje i obsługuje fizyczne oddanie strzału (sprawdzając cooldowny i amunicję).
+*   **CombatSystem**: Wykonawca akcji walki, który czyta intencje, obsługuje auto-przeładowanie oraz mnożniki obrażeń.
 
 ---
 
-## 3. Struktura Pliku Prefaba (`.json`)
+## 3. Stany Animacji
 
-Każda postać definiowana jest przez plik JSON (Prefab), który łączy komponenty wizualne, statystyki i komponenty AI.
+System animacji korzysta z ujednoliconych stanów w kodzie (Java) i konfigu (JSON):
+
+| Kod (Java Enum) | Klucz w JSON | Opis |
+| :--- | :--- | :--- |
+| `IDLE` | `IDLE` | Stan spoczynku. |
+| `MOVE` | `MOVE` | Poruszanie się. |
+| `SHOOT` | `SHOOT` | Strzelanie (broń dystansowa). |
+| `MELEE` | `MELEE` | Atak wręcz. |
+| `HIT` | `HIT` | Reakcja na obrażenia. |
+| `DIE` | `DIE` | Śmierć (looping: false). |
+
+---
+
+## 4. Struktura Pliku Prefaba (`.json`)
 
 ```json
 {
   "version": "1.0.0",
   "type": "ENEMY",
   "components": {
-    "Name": { "name": "Soldier" },
-    "Inventory": { 
-      "startingWeapons": ["entities/prefabs/WEAPON_pistol/config.json"],
-      "startingAmmo": { "9mm_regular": 50 }
-    },
-    "Decision": {
-      "actions": [
-        { "type": "SHOOT", "weight": 1.0, "minRange": 0, "maxRange": 400 }
-      ]
-    },
+    "Name": { "name": "Spider robot" },
+    "Attack": { "damageMultiplier": 1.0 },
     "Renderer": { 
       "mode": "SPRITE", 
       "properties": { 
-        "atlasPath": "entities/prefabs/ENEMY_soldier/sprites/soldier.atlas",
-        "regionName": "idle"
+        "atlasPath": "...", "regionName": "idle",
+        "width": 256, "height": 256, "rotationOffset": 90.0
       } 
     },
     "Animation": {
       "config": {
-        "IDLE": { "type": "ATLAS", "path": "...", "region": "idle", "frameDuration": 0.1 }
+        "MOVE": { "type": "ATLAS", "path": "...", "region": "move", "frameDuration": 0.08, "looping": true }
       }
     }
   }
 }
 ```
-
----
-
-## 4. Przepływ pracy
-1. **Definicja**: Stwórz/edytuj plik JSON w `assets/entities/prefabs/`.
-2. **Rejestracja**: Każdy nowy komponent musi być zarejestrowany w `PrefabService`.
-3. **Logika**: Systemy (np. `DecisionSystem`, `CombatSystem`) automatycznie przetworzą nowe komponenty.

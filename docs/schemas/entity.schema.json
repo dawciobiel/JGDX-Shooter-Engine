@@ -50,41 +50,50 @@
                 "atlasPath": { "type": "string" },
                 "regionName": { "type": "string" },
                 "width": { "type": "number" },
-                "height": { "type": "number" }
-              }
-            }
-          }
-        },
-        "Animation": {
-          "type": "object",
-          "properties": {
-            "config": {
-              "type": "object",
-              "additionalProperties": {
+                "height": { "type": "number" },
+                "rotationOffset": { "type": "number" }
+                }
+                }
+                }
+                },
+                "Animation": {
+                "type": "object",
+                "properties": {
+                "config": {
+                "type": "object",
+                "additionalProperties": {
                 "type": "object",
                 "properties": {
                   "type": { "type": "string", "enum": ["ATLAS"] },
                   "path": { "type": "string" },
                   "region": { "type": "string" },
-                  "frameDuration": { "type": "number" }
+                  "frameDuration": { "type": "number" },
+                  "looping": { "type": "boolean" }
                 },
                 "required": ["type", "path", "region", "frameDuration"]
-              }
-            },
-            "width": { "type": "number" },
-            "height": { "type": "number" }
-          }
-        },
-        "Collider": { 
-          "type": "object",
-          "properties": {
-            "radius": { "type": "number" }
-          }
-        },
-        "Name": { 
-          "type": "object",
-          "properties": {
-            "name": { "type": "string" }
+                }
+                },
+                "width": { "type": "number" },
+                "height": { "type": "number" }
+                }
+                },
+                "Attack": {
+                "type": "object",
+                "properties": {
+                "damageMultiplier": { "type": "number" }
+                }
+                },
+                "Weapon": {
+                "type": "object",
+                "properties": {
+                "id": { "type": "string" },
+                "magazineSize": { "type": "number" },
+                "magazineAmmo": { "type": "number" },
+                "fireRate": { "type": "number" },
+                "maxRange": { "type": "number" },
+                "autoReload": { "type": "boolean" }
+                }
+                },
           }
         },
         "Decision": {
