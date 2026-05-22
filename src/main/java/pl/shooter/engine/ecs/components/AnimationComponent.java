@@ -14,9 +14,9 @@ import java.util.Map;
 public class AnimationComponent implements Component {
     public enum State {
         IDLE,
-        WALK,
+        MOVE,
         SHOOT,
-        ATTACK,
+        MELEE,
         HIT,
         DIE
     }
@@ -29,6 +29,7 @@ public class AnimationComponent implements Component {
         public int cols;    // For SHEET type
         public float frameDuration = 0.1f;
         public String region; // For ATLAS_REGION type if supported
+        public boolean looping = true;
     }
 
     public Map<State, AnimationData> config = new HashMap<>();

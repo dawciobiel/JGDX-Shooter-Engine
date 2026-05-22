@@ -104,6 +104,13 @@ public class DamageSystem extends GameSystem {
             health.isDead = true;
         }
 
+        // Trigger death animation
+        AnimationComponent anim = entityManager.getComponent(victim, AnimationComponent.class);
+        if (anim != null) {
+            anim.currentState = AnimationComponent.State.DIE;
+            anim.stateTime = 0;
+        }
+
         // Notify systems about death (e.g., SoundSystem)
         eventBus.publish(new DeathEvent(victim));
 

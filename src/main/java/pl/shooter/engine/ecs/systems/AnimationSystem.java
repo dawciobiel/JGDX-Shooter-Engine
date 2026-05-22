@@ -11,7 +11,7 @@ import pl.shooter.engine.ecs.components.WeaponComponent;
 import java.util.List;
 
 /**
- * Updates animation timers and manages current animation state (IDLE, WALK, SHOOT).
+ * Updates animation timers and manages current animation state (IDLE, MOVE, SHOOT).
  * Safely handles missing animations.
  */
 public class AnimationSystem extends GameSystem {
@@ -34,27 +34,32 @@ public class AnimationSystem extends GameSystem {
             // 2. State selection
             AnimationComponent.State nextState = AnimationComponent.State.IDLE;
 
-            // Priority: Movement (Walking)
-            if (velocity != null) {
-                float speedSq = velocity.vx * velocity.vx + velocity.vy * velocity.vy;
-                if (speedSq > 0.01f) {
-                    nextState = AnimationComponent.State.WALK;
+            // Priority: Death (if already dying, stay dying)
+            if (anim.currentState == AnimationComponent.State.DIE) {
+                nextState = AnimationComponent.State.DIE;
+            } else {
+                // Priority: Movement
+                if (velocity != null) {
+                    float speedSq = velocity.vx * velocity.vx + velocity.vy * velocity.vy;
+                    if (speedSq > 0.01f) {
+                        nextState = AnimationComponent.State.MOVE;
+                    }
                 }
-            }
-            
-            // Priority: Shooting overrides Walking/Idle (if animation exists)
-            if (anim.currentState == AnimationComponent.State.SHOOT) {
-                var shootAnim = anim.animations.get(AnimationComponent.State.SHOOT);
-                if (shootAnim != null && !shootAnim.isAnimationFinished(anim.stateTime)) {
-                    nextState = AnimationComponent.State.SHOOT;
+                
+                // Priority: Shooting overrides Movement/Idle (if animation exists)
+                if (anim.currentState == AnimationComponent.State.SHOOT) {
+                    var shootAnim = anim.animations.get(AnimationComponent.State.SHOOT);
+                    if (shootAnim != null && !shootAnim.isAnimationFinished(anim.stateTime)) {
+                        nextState = AnimationComponent.State.SHOOT;
+                    }
                 }
-            }
 
-            // Priority: Attack overrides Walking/Idle (if animation exists)
-            if (anim.currentState == AnimationComponent.State.ATTACK) {
-                var attackAnim = anim.animations.get(AnimationComponent.State.ATTACK);
-                if (attackAnim != null && !attackAnim.isAnimationFinished(anim.stateTime)) {
-                    nextState = AnimationComponent.State.ATTACK;
+                // Priority: Melee overrides Movement/Idle (if animation exists)
+                if (anim.currentState == AnimationComponent.State.MELEE) {
+                    var attackAnim = anim.animations.get(AnimationComponent.State.MELEE);
+                    if (attackAnim != null && !attackAnim.isAnimationFinished(anim.stateTime)) {
+                        nextState = AnimationComponent.State.MELEE;
+                    }
                 }
             }
 
@@ -74,6 +79,10 @@ public class AnimationSystem extends GameSystem {
                 anim.currentState = nextState;
                 anim.stateTime = 0;
             }
+
+            // Update looping based on current state config
+            AnimationComponent.AnimationData data = anim.config.get(anim.currentState);
+            anim.looping = (data != null) ? data.looping : true;
         }
     }
 }
