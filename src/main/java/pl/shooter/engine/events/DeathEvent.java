@@ -7,8 +7,10 @@ import pl.shooter.engine.ecs.Entity;
  */
 public class DeathEvent implements Event {
     public final Entity victim;
+    public final int attackerId;
 
-    public DeathEvent(Entity victim) {
+    public DeathEvent(Entity victim, int attackerId) {
         this.victim = victim;
+        this.attackerId = attackerId;
     }
 }

@@ -112,7 +112,7 @@ public class DamageSystem extends GameSystem {
         }
 
         // Notify systems about death (e.g., SoundSystem)
-        eventBus.publish(new DeathEvent(victim));
+        eventBus.publish(new DeathEvent(victim, attackerId));
 
         VelocityComponent v = entityManager.getComponent(victim, VelocityComponent.class);
         if (v != null) { v.vx = 0; v.vy = 0; }

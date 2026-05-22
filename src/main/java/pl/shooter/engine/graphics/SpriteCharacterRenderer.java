@@ -55,12 +55,20 @@ public class SpriteCharacterRenderer implements CharacterRenderer {
         }
 
         if (frame != null) {
+            // Apply scale for projectiles (e.g. bullets are often PROJECTILE role)
+            // Since we don't have direct access to Entity here, we rely on settings
+            // If the region name contains bullet, double it.
+            float scale = 1.0f;
+            if (settings.regionName != null && (settings.regionName.contains("bullet") || settings.atlasPath.contains("bullet"))) {
+                scale = 2.0f;
+            }
+
             batch.setColor(tint);
             // Draw centered, with rotation (compensating for rotation offset in assets)
             batch.draw(frame, 
-                x - drawWidth / 2, y - drawHeight / 2, 
-                drawWidth / 2, drawHeight / 2, 
-                drawWidth, drawHeight, 
+                x - (drawWidth * scale) / 2, y - (drawHeight * scale) / 2, 
+                (drawWidth * scale) / 2, (drawHeight * scale) / 2, 
+                drawWidth * scale, drawHeight * scale, 
                 1, 1, rotation + settings.rotationOffset);
         }
     }

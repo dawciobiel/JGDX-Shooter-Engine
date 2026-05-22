@@ -8,13 +8,13 @@
       "damage": 15,
       "piercing": false,
       "lifetime": 5.0,
-      "speed": 300,
+      "speed": 400,
       "tags": [
         "bullet"
       ]
     },
     "Velocity": {
-      "baseSpeed": 300
+      "baseSpeed": 400
     },
     "Collider": {
       "radius": 3

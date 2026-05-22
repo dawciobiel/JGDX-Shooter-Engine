@@ -8,6 +8,7 @@ import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.events.EventBus;
+import pl.shooter.events.HitNotificationEvent;
 
 import java.util.List;
 
@@ -96,6 +97,11 @@ public class CollisionSystem extends GameSystem {
     private void handleProjectileHit(Entity projectile, Entity victim) {
         ProjectileComponent pc = entityManager.getComponent(projectile, ProjectileComponent.class);
         if (pc == null || victim.getId() == pc.ownerId || pc.hasImpacted) return;
+
+        Entity attacker = entityManager.getEntityById(pc.ownerId);
+        if (attacker != null) {
+            eventBus.publish(new HitNotificationEvent(attacker, victim));
+        }
 
         // Calculate knockback direction and force
         float kbX = 0, kbY = 0;

@@ -2,6 +2,7 @@ package pl.shooter.engine.ecs.systems;
 
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.models.GameplayConfig;
+import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.events.DeathEvent;
@@ -35,12 +36,15 @@ public class MultiKillSystem extends GameSystem {
     }
 
     private void handleDeath(DeathEvent event) {
-        killCount++;
-        killTimer = config.multiKillWindow;
+        Entity attacker = entityManager.getEntityById(event.attackerId);
+        if (attacker != null && entityManager.hasComponent(attacker, pl.shooter.engine.ecs.components.PlayerComponent.class)) {
+            killCount++;
+            killTimer = config.multiKillWindow;
 
-        if (killCount >= config.multiKillThreshold) {
-            String msg = getMultiKillMessage(killCount);
-            eventBus.publish(new MessageEvent(msg, 2.0f));
+            if (killCount >= config.multiKillThreshold) {
+                String msg = getMultiKillMessage(killCount);
+                eventBus.publish(new MessageEvent(msg, 2.0f));
+            }
         }
     }
 
