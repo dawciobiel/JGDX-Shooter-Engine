@@ -63,30 +63,35 @@
     <property name="role" value="PLAYER"/>
    </properties>
   </object>
+
   <object id="8" name="ammo_01" type="spawn" x="1800" y="1200" width="32" height="32">
    <properties>
     <property name="prefab" value="entities/prefabs/AMMUNITION_9mm_regular/config.json"/>
     <property name="role" value="AMMUNITION"/>
    </properties>
   </object>
+
   <object id="15" name="sniper_01" type="spawn" x="1500" y="200" width="32" height="32">
    <properties>
     <property name="prefab" value="entities/prefabs/ENEMY_sniper/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
+
   <object id="16" name="rusher_01" type="spawn" x="1200" y="1000" width="32" height="32">
    <properties>
     <property name="prefab" value="entities/prefabs/ENEMY_rusher/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
+
   <object id="17" name="assault_01" type="spawn" x="1000" y="500" width="32" height="32">
    <properties>
     <property name="prefab" value="entities/prefabs/ENEMY_assault/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
+
   <object id="18" name="spider_boss" type="spawn" x="500" y="500" width="256" height="256">
    <properties>
     <property name="prefab" value="entities/prefabs/ENEMY_spider_robot/config.json"/>

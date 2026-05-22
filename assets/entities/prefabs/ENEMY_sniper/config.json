@@ -8,7 +8,7 @@
     },
     "AI": {
       "behavior": "CHASE",
-      "detectRange": 6500
+      "detectRange": 1500
     },
     "Inventory": {
       "startingWeapons": [

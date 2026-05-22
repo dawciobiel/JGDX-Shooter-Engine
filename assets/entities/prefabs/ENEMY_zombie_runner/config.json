@@ -56,13 +56,13 @@
           "region": "idle",
           "frameDuration": 0.05
         },
-        "WALK": {
+        "MOVE": {
           "type": "ATLAS",
           "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
           "region": "walk",
           "frameDuration": 0.05
         },
-        "ATTACK": {
+        "MELEE": {
           "type": "ATLAS",
           "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
           "region": "attack",

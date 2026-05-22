@@ -126,7 +126,7 @@ public class CombatSystem extends GameSystem {
         // Trigger melee attack animation
         AnimationComponent anim = entityManager.getComponent(attacker, AnimationComponent.class);
         if (anim != null) {
-            anim.currentState = AnimationComponent.State.ATTACK;
+            anim.currentState = AnimationComponent.State.MELEE;
             anim.stateTime = 0;
         }
 

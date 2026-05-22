@@ -8,7 +8,7 @@
     },
     "AI": {
       "behavior": "CHASE",
-      "detectRange": 1000
+      "detectRange": 500
     },
     "Inventory": {
       "startingWeapons": [
@@ -83,7 +83,7 @@
         "radius": 96,
         "isCircle": true,
         "useWeaponGraphic": false,
-        "atlasPath": "entities/prefabs/ENEMY_spider_robot/sprites/spider_robot.atlas",
+        "atlasPath": "entities/prefabs/ENEMY_spider_robot/sprites/ENEMY_spider_robot.atlas",
         "regionName": "idle",
         "width": 256,
         "height": 256,
@@ -94,27 +94,45 @@
       "config": {
         "IDLE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_spider_robot/sprites/spider_robot.atlas",
+          "path": "entities/prefabs/ENEMY_spider_robot/sprites/ENEMY_spider_robot.atlas",
           "region": "idle",
-          "frameDuration": 0.05
+          "frameDuration": 0.15,
+          "looping": true
         },
-        "WALK": {
+        "MOVE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_spider_robot/sprites/spider_robot.atlas",
-          "region": "walk",
-          "frameDuration": 0.05
+          "path": "entities/prefabs/ENEMY_spider_robot/sprites/ENEMY_spider_robot.atlas",
+          "region": "move",
+          "frameDuration": 0.08,
+          "looping": true
         },
-        "ATTACK": {
+        "SHOOT": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_spider_robot/sprites/spider_robot.atlas",
-          "region": "attack",
-          "frameDuration": 0.05
+          "path": "entities/prefabs/ENEMY_spider_robot/sprites/ENEMY_spider_robot.atlas",
+          "region": "shoot",
+          "frameDuration": 0.06,
+          "looping": false
+        },
+        "MELEE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_spider_robot/sprites/ENEMY_spider_robot.atlas",
+          "region": "shoot",
+          "frameDuration": 0.06,
+          "looping": false
+        },
+        "HIT": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_spider_robot/sprites/ENEMY_spider_robot.atlas",
+          "region": "die",
+          "frameDuration": 0.1,
+          "looping": false
         },
         "DIE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_spider_robot/sprites/spider_robot.atlas",
-          "region": "idle",
-          "frameDuration": 0.05
+          "path": "entities/prefabs/ENEMY_spider_robot/sprites/ENEMY_spider_robot.atlas",
+          "region": "die",
+          "frameDuration": 0.15,
+          "looping": false
         }
       },
       "width": 256,

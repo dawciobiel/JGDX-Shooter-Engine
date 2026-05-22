@@ -42,7 +42,7 @@ public class ProceduralCharacterRenderer implements CharacterRenderer {
 
         // Apply visual state feedback
         if (anim != null) {
-            if (anim.currentState == AnimationComponent.State.WALK) {
+            if (anim.currentState == AnimationComponent.State.MOVE) {
                 bob = MathUtils.sin(anim.stateTime * 15f) * 3f;
             } else if (anim.currentState == AnimationComponent.State.SHOOT) {
                 pulse = 1.2f;

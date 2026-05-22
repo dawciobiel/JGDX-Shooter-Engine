@@ -36,7 +36,7 @@
           "region": "idle",
           "frameDuration": 0.1
         },
-        "WALK": {
+        "MOVE": {
           "type": "ATLAS",
           "path": "entities/prefabs/ENEMY_soldier/sprites/soldier.atlas",
           "region": "walk",
