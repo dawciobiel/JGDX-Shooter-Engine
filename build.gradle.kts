@@ -1,6 +1,7 @@
 plugins {
     id("java")
     application
+    id("com.gradleup.shadow") version "9.4.1"
 }
 
 group = "io.github.dawciobiel"
@@ -48,3 +49,4 @@ tasks.named<JavaExec>("run") {
 tasks.test {
     useJUnitPlatform()
 }
+
