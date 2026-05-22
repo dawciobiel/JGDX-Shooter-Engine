@@ -1,14 +1,24 @@
 # Lista zadań — Silnik Gry Shooter (Architektura ECS)
 
-## Etap 12: Mechaniki Zaawansowane i Content (PLANOWANE)
-- [x] **System zapisu i odczytu stanu gry (Save/Load)** (Uniwersalna architektura serializacji stanu świata i gracza)
-- [ ] **Bossowie** (Nowe komponenty AI, paski zdrowia bossów, unikalne wzorce ataków)
+## Etap 13: Standaryzacja Wizualna i Balans (ZAKOŃCZONE)
+- [x] **Upgrade do rozdzielczości 1080p** (Dynamiczne skalowanie HUD i czcionek)
+- [x] **Model Hybrydowy Renderera** (Pełna zgodność wszystkich 11 prefabów z trybem PROCEDURAL i SPRITE)
+- [x] **Refaktoryzacja Stanów Animacji** (Ujednolicenie MOVE, MELEE, SHOOT, DIE w kodzie i konfigach)
+- [x] **System Balansu Obrażeń** (Komponent Attack z mnożnikiem `damageMultiplier`)
+- [x] **Usprawnienia AI dużych jednostek** (Dynamiczna separacja kolizji, auto-przeładowanie broni)
+- [x] **Wizualny wskaźnik orientacji (Debug Forward Line)**
+- [x] **Nowe narzędzie: AtlasBuilder** (Automatyczne pakowanie tekstur przy użyciu libGDX TexturePacker)
+
+## Etap 12: Mechaniki Zaawansowane i Content (W TRAKCIE)
+- [x] **System zapisu i odczytu stanu gry (Save/Load)**
+- [x] **Bossowie** (Implementacja ENEMY_spider_robot z unikalną skalą i wzorcami ataku)
 - [ ] **System Dialogowy i Fabularny** (Interakcje z NPC, wyświetlanie tekstu, wybory gracza)
-- [ ] **Uzupełnienie brakujących zasobów (Asset Completion)** (Ikony, avatary, tekstury, dźwięki)
+- [x] **Uzupełnienie brakujących zasobów (Asset Completion)** (Dźwięki dla Zombie/Bazy, atlasy dla Spider Robota, skiny żołnierza)
 - [x] **Centralna konfiguracja sterowania (Input Mapping)**
 - [ ] **Wsparcie dla kontrolerów i Keymappingu**
 - [x] **Architektura tekstur**
 - [x] **Profesjonalny System Logowania**
+- [x] **Konfigurowalny Celownik** (Wielkość i kolor w rendering.toml)
 
 ## Etap 11: Optymalizacja i Stabilizacja (ZAKOŃCZONE)
 - [x] **Podniesienie wersji LibGDX do 1.14.0**
