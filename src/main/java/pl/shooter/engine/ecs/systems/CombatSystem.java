@@ -63,6 +63,10 @@ public class CombatSystem extends GameSystem {
     public void update(float deltaTime) {
         totalTime += deltaTime;
         for (Entity entity : entityManager.getEntitiesWithComponents(InventoryComponent.class)) {
+            // Skip dead entities
+            HealthComponent health = entityManager.getComponent(entity, HealthComponent.class);
+            if (health != null && health.isDead) continue;
+
             InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
             IntentComponent ic = entityManager.getComponent(entity, IntentComponent.class);
 

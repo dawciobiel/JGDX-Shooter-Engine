@@ -153,6 +153,7 @@ public class DamageSystem extends GameSystem {
             entityManager.removeComponent(victim, ColliderComponent.class);
             entityManager.removeComponent(victim, VelocityComponent.class);
             entityManager.removeComponent(victim, SteeringComponent.class);
+            entityManager.removeComponent(victim, IntentComponent.class);
         }
     }
 }
