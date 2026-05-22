@@ -3,7 +3,7 @@ version = 1
 [screen]
 width = 1920
 height = 1080
-fullscreen = false
+fullscreen = true
 
 [screen.ambientColor]
 r = 1.0
