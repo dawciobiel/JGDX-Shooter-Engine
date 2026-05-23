@@ -143,7 +143,13 @@ public class NavigationGraph implements IndexedGraph<Node> {
             
             if (to != null && side1 != null && side2 != null) {
                 float speedMult = map.getSpeedMultiplier(to.x * tileSize + offset, to.y * tileSize + offset);
-                from.getConnections().add(new NodeConnection(from, to, 1.414f / Math.max(0.1f, speedMult)));
+                
+                // Add a penalty based on clearance to bias against tight corners
+                // Higher clearance = safer move, lower penalty
+                float clearancePenalty = Math.max(0, 1.0f - (to.clearance / (3f * tileSize)));
+                float cost = 1.414f * (1.0f + clearancePenalty);
+                
+                from.getConnections().add(new NodeConnection(from, to, cost / Math.max(0.1f, speedMult)));
             }
         }
     }
