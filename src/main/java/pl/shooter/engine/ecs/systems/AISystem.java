@@ -73,6 +73,7 @@ public class AISystem extends GameSystem {
                     }
                 }
 
+                // Only use Seek if path is unavailable or too short
                 if (ai.currentPath != null && ai.currentPath.getCount() > 1) {
                     com.badlogic.gdx.utils.Array<Vector2> waypoints = new com.badlogic.gdx.utils.Array<>();
                     for (Node node : ai.currentPath) waypoints.add(new Vector2(node.x * 32 + 16, node.y * 32 + 16));
@@ -82,11 +83,12 @@ public class AISystem extends GameSystem {
                     steering.behavior = new com.badlogic.gdx.ai.steer.behaviors.Seek<>(steering, new SimpleLocation(playerTrans.x, playerTrans.y));
                 }
                 
-                v.vx += separationForce.x;
-                v.vy += separationForce.y;
-                
-                // Rotate towards player
-                t.rotation = (float) Math.toDegrees(Math.atan2(playerTrans.y - t.y, playerTrans.x - t.x));
+                // Rotate towards movement direction, not just the player
+                if (v.vx != 0 || v.vy != 0) {
+                    t.rotation = (float) Math.toDegrees(Math.atan2(v.vy, v.vx));
+                } else {
+                    t.rotation = (float) Math.toDegrees(Math.atan2(playerTrans.y - t.y, playerTrans.x - t.x));
+                }
             } else {
                 steering.behavior = null;
                 v.vx = 0;
