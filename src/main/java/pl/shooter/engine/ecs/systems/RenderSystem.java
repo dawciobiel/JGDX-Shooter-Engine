@@ -136,6 +136,8 @@ public class RenderSystem extends GameSystem {
             }
 
             shapeRenderer.setProjectionMatrix(camera.combined);
+            Gdx.gl.glEnable(GL20.GL_BLEND);
+            Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
             shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
             renderBloodDecals(healthEntities);
             shapeRenderer.end();
@@ -247,7 +249,7 @@ public class RenderSystem extends GameSystem {
                 TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
                 float alpha = 0.6f;
                 if (!h.corpseStayPermanent) {
-                    alpha *= (1.0f - (h.deathTimer / h.corpseDuration));
+                    alpha *= (1.0f - (h.deathTimer / h.bloodDecalDuration));
                 }
                 shapeRenderer.setColor(h.bloodColor.r, h.bloodColor.g, h.bloodColor.b, h.bloodColor.a * alpha);
                 shapeRenderer.circle(t.x, t.y, h.bloodSize);
@@ -263,7 +265,12 @@ public class RenderSystem extends GameSystem {
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             ObjectRendererComponent r = entityManager.getComponent(entity, ObjectRendererComponent.class);
             HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
-            float alpha = (h != null && h.isDead) ? (1.0f - (h.deathTimer / h.corpseDuration)) : 1.0f;
+            float alpha = 1.0f;
+            if (h != null && h.isDead) {
+                // Determine duration based on blood presence
+                float duration = h.hasBlood ? h.bloodDecalDuration : h.corpseDuration;
+                alpha = Math.max(0, 1.0f - (h.deathTimer / duration));
+            }
             shapeRenderer.setColor(r.color.r, r.color.g, r.color.b, r.color.a * alpha);
             if (r.isCircle) shapeRenderer.circle(t.x, t.y, r.radius);
             else shapeRenderer.rect(t.x - r.radius, t.y - r.radius, r.radius * 2, r.radius * 2);
@@ -320,7 +327,11 @@ public class RenderSystem extends GameSystem {
 
     private Color getEntityTint(Entity entity) {
         HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
-        float alpha = (h != null && h.isDead) ? Math.max(0, 1.0f - (h.deathTimer / h.corpseDuration)) : 1.0f;
+        float alpha = 1.0f;
+        if (h != null && h.isDead) {
+            float duration = h.hasBlood ? h.bloodDecalDuration : h.corpseDuration;
+            alpha = Math.max(0, 1.0f - (h.deathTimer / duration));
+        }
         ObjectRendererComponent r = entityManager.getComponent(entity, ObjectRendererComponent.class);
         if (r != null) return new Color(r.color.r, r.color.g, r.color.b, r.color.a * alpha);
         return new Color(1, 1, 1, alpha);

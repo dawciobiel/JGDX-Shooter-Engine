@@ -25,7 +25,9 @@
     "Health": {
       "canBeDestroyed": true,
       "hp": 30,
-      "maxHp": 30
+      "maxHp": 30,
+      "corpseDuration": 15.0,
+      "bloodDecalDuration": 60.0
     },
     "Velocity": {
       "baseSpeed": 160

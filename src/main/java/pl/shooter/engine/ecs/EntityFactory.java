@@ -197,7 +197,29 @@ public class EntityFactory {
     }
 
     public void createExplosion(float x, float y, Color c) {
-        // TODO: Implement visual effect
+        Entity particle = entityManager.createEntity();
+        entityManager.addComponent(particle, new TransformComponent(x, y));
+        
+        // Lower values mean slower fading/shrinking, keeping the effect visible longer
+        ParticleComponent pc = new ParticleComponent(2.0f, 1.0f);
+        entityManager.addComponent(particle, pc);
+        
+        ObjectRendererComponent rc = new ObjectRendererComponent(c, 5f, true);
+        entityManager.addComponent(particle, rc);
+    }
+
+    public void createBloodDecal(float x, float y, Color color, float size, float duration) {
+        Entity decal = entityManager.createEntity();
+        entityManager.addComponent(decal, new TransformComponent(x, y));
+        
+        // Decal jako encja z czasem życia
+        HealthComponent h = new HealthComponent(100);
+        h.isDead = true;
+        h.corpseDuration = duration;
+        h.hasBlood = true;
+        h.bloodColor = color;
+        h.bloodSize = size;
+        entityManager.addComponent(decal, h);
     }
 
     public void createShellEjection(float x, float y, float a) {

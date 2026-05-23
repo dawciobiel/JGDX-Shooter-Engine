@@ -48,7 +48,7 @@
 8104,8105,8106,8107,8108,8109,8110,8111,8112,8113,8114,8115,8116,8117,8104,8105,8106,8107,8108,8109,8110,8111,8112,8113,8114,8115,8116,8117,8118,8119,8120,8121,8122,8114,8115,8116,8117,8118,8119,8120,8121,8122,8106,8107,8108,8109,8110,8111,8112,8113,8114,8115,8116,8117,8118,8119,8120,8121,8122,8821
 </data>
  </layer>
- <objectgroup id="2" name="walls">
+ <objectgroup id="2" name="walls" locked="1">
   <object id="1" name="wall" type="collidable" x="0" y="0" width="1920" height="32"/>
   <object id="2" name="wall" type="collidable" x="0" y="32" width="32" height="1248"/>
   <object id="3" name="wall" type="collidable" x="1888" y="32" width="32" height="1248"/>
@@ -81,7 +81,7 @@
     <property name="role" value="AMMUNITION"/>
    </properties>
   </object>
-  <object id="15" name="sniper_01" type="spawn" x="1758.67" y="257.333" width="32" height="32">
+  <object id="15" name="sniper_01" type="spawn" x="1565.34" y="724" width="32" height="32">
    <properties>
     <property name="prefab" value="entities/prefabs/ENEMY_sniper/config.json"/>
     <property name="role" value="ENEMY"/>
@@ -105,13 +105,13 @@
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
-  <object id="25" name="rusher_02" type="spawn" x="802.667" y="200" width="32" height="32">
+  <object id="25" name="rusher_02" type="spawn" x="114.667" y="809.333" width="32" height="32">
    <properties>
     <property name="prefab" value="entities/prefabs/ENEMY_rusher/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
-  <object id="26" name="rusher_03" type="spawn" x="1488" y="982.667" width="32" height="32">
+  <object id="26" name="rusher_03" type="spawn" x="1244" y="990.667" width="32" height="32">
    <properties>
     <property name="prefab" value="entities/prefabs/ENEMY_rusher/config.json"/>
     <property name="role" value="ENEMY"/>

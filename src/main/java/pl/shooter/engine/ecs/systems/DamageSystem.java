@@ -12,6 +12,7 @@ import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ScoreEvent;
+import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.events.HitEvent;
 
 import java.util.List;
@@ -45,6 +46,7 @@ public class DamageSystem extends GameSystem {
             DamageRequest request = entityManager.getComponent(victim, DamageRequest.class);
             
             if (health != null && !health.isDead) {
+                EngineLoggers.ECS.debug("Entity {} taking damage: {}, hp: {}", victim.getId(), request.damage, health.hp);
                 if (!isInvincible(victim)) {
                     // Trigger spark effect for projectiles
                     if (entityManager.hasComponent(victim, ProjectileComponent.class)) {
@@ -62,6 +64,14 @@ public class DamageSystem extends GameSystem {
                         // Publish HitEvent to trigger sound/effects
                         eventBus.publish(new HitEvent(victim, request.attackerId, request.damage));
 
+                        // Spawn blood effect
+                        if (health.hasBlood) {
+                            TransformComponent vt = entityManager.getComponent(victim, TransformComponent.class);
+                            if (vt != null) {
+                                factory.createExplosion(vt.x, vt.y, health.bloodColor);
+                            }
+                        }
+
                         // Apply knockback if victim is alive and has velocity
                         VelocityComponent v = entityManager.getComponent(victim, VelocityComponent.class);
                         if (v != null && health.hp > 0) {
@@ -78,6 +88,23 @@ public class DamageSystem extends GameSystem {
             }
             entityManager.removeComponent(victim, DamageRequest.class);
         }
+
+        // Update corpse timers
+        List<Entity> corpses = entityManager.getEntitiesWithComponents(HealthComponent.class);
+        for (Entity corpse : corpses) {
+            HealthComponent h = entityManager.getComponent(corpse, HealthComponent.class);
+            // Logowanie pomocnicze
+            if (h.isDead) {
+                 EngineLoggers.ECS.debug("Found corpse: {}, deathTimer: {}, duration: {}", corpse.getId(), h.deathTimer, h.corpseDuration);
+            }
+            if (h.isDead && !h.corpseStayPermanent) {
+                h.deathTimer += deltaTime;
+                if (h.deathTimer >= h.corpseDuration) {
+                    // ... (logika)
+                    entityManager.removeEntity(corpse);
+                }
+            }
+        }
     }
 
     private boolean isInvincible(Entity entity) {
@@ -87,9 +114,10 @@ public class DamageSystem extends GameSystem {
         PlayerComponent pc = entityManager.getComponent(entity, PlayerComponent.class);
         return pc != null && pc.invincible;
     }
-
-    private void onEntityDeath(Entity victim, int attackerId) {
-        TransformComponent trans = entityManager.getComponent(victim, TransformComponent.class);
+private void onEntityDeath(Entity victim, int attackerId) {
+    EngineLoggers.ECS.debug("Entity {} death triggered", victim.getId());
+    TransformComponent trans = entityManager.getComponent(victim, TransformComponent.class);
+    // ... (reszta kodu)
         float x = (trans != null) ? trans.x : 0;
         float y = (trans != null) ? trans.y : 0;
 

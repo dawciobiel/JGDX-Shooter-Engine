@@ -135,14 +135,33 @@ public class PrefabService {
         return configService.loadAssetConfig(fullPath, EntityPrefab.class);
     }
 
+    @SuppressWarnings("unchecked")
     private EntityPrefab mergePrefabs(EntityPrefab parent, EntityPrefab child) {
         EntityPrefab merged = new EntityPrefab();
-        merged.parent = parent.parent; 
+        merged.parent = parent.parent;
         merged.components = new HashMap<>(parent.components);
+
+        EngineLoggers.ECS.debug("Parent components: {}", parent.components.keySet());
+        EngineLoggers.ECS.debug("Child components: {}", child.components.keySet());
 
         for (Map.Entry<String, Object> entry : child.components.entrySet()) {
             String componentName = entry.getKey();
-            merged.components.put(componentName, entry.getValue());
+            if (merged.components.containsKey(componentName)) {
+                // ... (reszta logiki łączenia)
+                Map<String, Object> parentComp = (Map<String, Object>) merged.components.get(componentName);
+                Map<String, Object> childComp = (Map<String, Object>) entry.getValue();
+                
+                EngineLoggers.ECS.debug("Merging component {}: parent={}, child={}", componentName, parentComp, childComp);
+                
+                Map<String, Object> mergedComp = new HashMap<>(parentComp);
+                mergedComp.putAll(childComp);
+                merged.components.put(componentName, mergedComp);
+                
+                EngineLoggers.ECS.debug("Merged result: {}", mergedComp);
+            } else {
+                EngineLoggers.ECS.debug("Adding new component from child: {}", componentName);
+                merged.components.put(componentName, entry.getValue());
+            }
         }
 
         return merged;
