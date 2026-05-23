@@ -121,6 +121,14 @@ public class CollisionSystem extends GameSystem {
         // Add DamageRequest to victim with knockback
         entityManager.addComponent(victim, new DamageRequest(pc.ownerId, (int)pc.damage, kbX, kbY));
         
+        // Spawn bullet hole decal only on obstacles
+        if (entityManager.hasComponent(victim, ObstacleComponent.class)) {
+            TransformComponent vt = entityManager.getComponent(victim, TransformComponent.class);
+            if (vt != null) {
+                entityFactory.createBulletHoleDecal(vt.x, vt.y);
+            }
+        }
+        
         // Projectile takes self-damage to die (unless piercing)
         if (pc.behavior != ProjectileComponent.Behavior.PIERCING) {
             pc.hasImpacted = true;
