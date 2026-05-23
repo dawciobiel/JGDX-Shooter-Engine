@@ -73,7 +73,13 @@ Jednostki dynamiczne (Gracz, AI) **nie kolidują fizycznie** ze sobą (przenikaj
 - **`DamageSystem.FATAL_DAMAGE` (-1)**: Specjalna wartość obrażeń wymuszająca natychmiastową śmierć (używana przy uderzeniach pocisków w przeszkody).
 - **`DamageSystem.INDESTRUCTIBLE_HEALTH` (1M)**: Standardowa wartość punktów życia dla obiektów niezniszczalnych.
 
-## 5. Checklist przy dodawaniu nowych interakcji
-1. Czy encja ma `ColliderComponent` z poprawnym promieniem?
-2. Czy encja posiada `HealthComponent` (jeśli ma być niszczalna)?
-3. Czy systemy w `PlayState` są zarejestrowane w kolejności: `CollisionSystem` -> `DamageSystem`?
+---
+
+## 6. Ograniczenia systemu wizualnego (Decals)
+
+System śladów (plamy krwi, ślady po kulach) opiera się na encjach typu `DECAL` z `DecalComponent`.
+
+*   **Ograniczenie kolizji**: Ślady po kulach (`BULLET_HOLE`) są generowane w `CollisionSystem` poprzez wykrywanie kolizji z przeszkodami posiadającymi `ObstacleComponent`.
+*   **Problem z TiledMap**: Obiekty na mapie pochodzące z warstwy Tiled (np. "walls") nie są encjami ECS i nie posiadają `ObstacleComponent`, dlatego pociski trafiające w te obiekty obecnie **nie generują śladów**. 
+*   **Planowane obejście**: W przyszłości wymagana jest integracja `CollisionSystem` z `GameMap` lub automatyczna konwersja obiektów TiledMap na encje `ObstacleComponent` podczas ładowania poziomu.
+*   **Ślady na jednostkach**: Ze względów estetycznych (uniknięcie "pływających" śladów na poruszających się jednostkach), ślady po kulach nie są generowane przy trafieniach w encje typu `ENEMY` lub `PLAYER`.
