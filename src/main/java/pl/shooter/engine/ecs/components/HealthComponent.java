@@ -18,14 +18,13 @@ public class HealthComponent implements Component {
     @JsonProperty public boolean canBeDestroyed = false;
     @JsonIgnore
     public float deathTimer = 0f;
-    @JsonProperty public float corpseDuration = 3.0f;
+    @JsonProperty public float corpseDuration = 4.0f;
     @JsonProperty public boolean corpseStayPermanent = false;
 
     @JsonProperty public boolean hasBlood = true;
     @JsonProperty public Color bloodColor = new Color(0.8f, 0, 0, 1); 
     @JsonProperty public float bloodSize = 25f;
-    @JsonProperty public float bloodDecalDuration = 60.0f;
-
+    @JsonProperty public float bloodDecalDuration = 30.0f;
     public HealthComponent() {} 
 
     public HealthComponent(float hp) {
