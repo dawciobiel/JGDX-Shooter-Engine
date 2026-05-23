@@ -212,14 +212,8 @@ public class EntityFactory {
         Entity decal = entityManager.createEntity();
         entityManager.addComponent(decal, new TransformComponent(x, y));
         
-        // Decal jako encja z czasem życia
-        HealthComponent h = new HealthComponent(100);
-        h.isDead = true;
-        h.corpseDuration = duration;
-        h.hasBlood = true;
-        h.bloodColor = color;
-        h.bloodSize = size;
-        entityManager.addComponent(decal, h);
+        // Decal jako encja z czasem życia obsługiwana przez DecalSystem
+        entityManager.addComponent(decal, new DecalComponent(DecalComponent.Type.BLOOD, duration, color, size));
     }
 
     public void createShellEjection(float x, float y, float a) {

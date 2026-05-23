@@ -139,7 +139,7 @@ public class RenderSystem extends GameSystem {
             Gdx.gl.glEnable(GL20.GL_BLEND);
             Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
             shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-            renderBloodDecals(healthEntities);
+            renderDecals(entityManager.getEntitiesWithComponents(DecalComponent.class, TransformComponent.class));
             shapeRenderer.end();
 
             shapeRenderer.setProjectionMatrix(camera.combined);
@@ -242,18 +242,14 @@ public class RenderSystem extends GameSystem {
         }
     }
 
-    private void renderBloodDecals(List<Entity> healthEntities) {
-        for (Entity entity : healthEntities) {
-            HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
-            if (h.isDead && h.hasBlood) {
-                TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
-                float alpha = 0.6f;
-                if (!h.corpseStayPermanent) {
-                    alpha *= (1.0f - (h.deathTimer / h.bloodDecalDuration));
-                }
-                shapeRenderer.setColor(h.bloodColor.r, h.bloodColor.g, h.bloodColor.b, h.bloodColor.a * alpha);
-                shapeRenderer.circle(t.x, t.y, h.bloodSize);
-            }
+    private void renderDecals(List<Entity> decalEntities) {
+        for (Entity entity : decalEntities) {
+            DecalComponent d = entityManager.getComponent(entity, DecalComponent.class);
+            TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
+            
+            float alpha = 1.0f - (d.timer / d.duration);
+            shapeRenderer.setColor(d.color.r, d.color.g, d.color.b, d.color.a * alpha);
+            shapeRenderer.circle(t.x, t.y, d.size);
         }
     }
 

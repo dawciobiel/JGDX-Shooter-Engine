@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.electronwill.nightconfig.core.Config;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import pl.shooter.engine.config.models.EntityPrefab;
+import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.ecs.Component;
 import pl.shooter.engine.ecs.components.*;
 
