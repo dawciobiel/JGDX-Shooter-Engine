@@ -107,7 +107,9 @@ public class PlayState extends GameState {
         context.engine.addSystem(new TriggerSystem(context.engine.getEntityManager(), context.eventBus));
         context.engine.addSystem(new HitNotificationSystem(context.entityManager, context.eventBus));
         context.engine.addSystem(new DecisionSystem(context.engine.getEntityManager()));
-        context.engine.addSystem(new CollisionSystem(context.engine.getEntityManager(), context.eventBus, context.entityFactory, context.configService));
+        CollisionSystem collisionSystem = new CollisionSystem(context.engine.getEntityManager(), context.eventBus, context.entityFactory, context.configService);
+        collisionSystem.setMap(map);
+        context.engine.addSystem(collisionSystem);
         context.engine.addSystem(new DamageSystem(context.entityManager, context.eventBus, context.entityFactory, context.gameplayConfig, context.configService));
         context.engine.addSystem(new SoundSystem(context.entityManager, context.eventBus, context.audioService, context.assetService));
         context.engine.addSystem(new AmbientSoundSystem(context.entityManager, context.eventBus, context.audioService, context.assetService));

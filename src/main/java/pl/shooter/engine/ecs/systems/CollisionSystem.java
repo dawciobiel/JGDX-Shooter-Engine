@@ -8,6 +8,7 @@ import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.events.EventBus;
+import pl.shooter.engine.world.GameMap;
 import pl.shooter.events.HitNotificationEvent;
 
 import java.util.List;
@@ -20,12 +21,17 @@ public class CollisionSystem extends GameSystem {
     private final EventBus eventBus;
     private final EntityFactory entityFactory;
     private final ConfigService configService;
+    private GameMap map;
 
     public CollisionSystem(EntityManager entityManager, EventBus eventBus, EntityFactory entityFactory, ConfigService configService) {
         super(entityManager);
         this.eventBus = eventBus;
         this.entityFactory = entityFactory;
         this.configService = configService;
+    }
+
+    public void setMap(GameMap map) {
+        this.map = map;
     }
 
     @Override
@@ -36,6 +42,16 @@ public class CollisionSystem extends GameSystem {
             Entity e1 = collidables.get(i);
             if (!entityManager.isValid(e1)) continue;
 
+            // --- Check Map Collisions for Projectiles ---
+            if (entityManager.hasComponent(e1, ProjectileComponent.class)) {
+                TransformComponent t1 = entityManager.getComponent(e1, TransformComponent.class);
+                if (map != null && !map.isWalkable(t1.x, t1.y)) {
+                    entityFactory.createBulletHoleDecal(t1.x, t1.y);
+                    entityManager.addComponent(e1, new DamageRequest(e1.getId(), DamageSystem.FATAL_DAMAGE));
+                    continue;
+                }
+            }
+
             for (int j = i + 1; j < collidables.size(); j++) {
                 Entity e2 = collidables.get(j);
                 if (!entityManager.isValid(e2)) continue;
@@ -45,6 +61,7 @@ public class CollisionSystem extends GameSystem {
             }
         }
     }
+// ... rest of the file
 
     private void handleCollision(Entity e1, Entity e2) {
         // --- Ghost AI: Ignore collisions between two AI units ---

@@ -216,6 +216,14 @@ public class EntityFactory {
         entityManager.addComponent(decal, new DecalComponent(DecalComponent.Type.BLOOD, duration, color, size));
     }
 
+    public void createBulletHoleDecal(float x, float y) {
+        Entity decal = entityManager.createEntity();
+        entityManager.addComponent(decal, new TransformComponent(x, y));
+        
+        // Czarny ślad po pocisku, czas życia 10s
+        entityManager.addComponent(decal, new DecalComponent(DecalComponent.Type.BULLET_HOLE, 10.0f, Color.BLACK, 5f));
+    }
+
     public void createShellEjection(float x, float y, float a) {
         // TODO: Implement visual effect
     }
