@@ -15,7 +15,7 @@
       "damageMultiplier": 7.0
     },
     "Velocity": {
-      "baseSpeed": 120
+      "baseSpeed": 260
     },
     "Player": {},
     "ActiveWeaponState": {},

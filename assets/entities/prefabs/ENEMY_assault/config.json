@@ -11,7 +11,7 @@
         "entities/prefabs/WEAPON_pistol/config.json"
       ],
       "startingAmmo": {
-        "9mm_regular": 50
+        "9mm_regular": 200
       }
     },
     "ActiveWeaponState": {},

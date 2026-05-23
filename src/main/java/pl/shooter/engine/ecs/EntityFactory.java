@@ -79,6 +79,35 @@ public class EntityFactory {
                     wc.lastShotTime = -wc.fireRate;
                 }
             }
+            
+            // Initialize ammo counts and components
+            if (inv.startingAmmo != null) {
+                for (Map.Entry<String, Integer> entry : inv.startingAmmo.entrySet()) {
+                    String ammoId = entry.getKey();
+                    int amount = entry.getValue();
+                    inv.addAmmo(ammoId, amount);
+
+                    // Load AmmoComponent
+                    String ammoPath = "entities/prefabs/AMMUNITION_" + ammoId + "/config.json";
+                    EntityPrefab ammoPrefab = prefabService.getPrefab(ammoPath, "AMMUNITION");
+                    if (ammoPrefab != null && ammoPrefab.components.containsKey("Ammo")) {
+                        try {
+                            AmmoComponent ac = mapper.map(ammoPrefab.components.get("Ammo"), AmmoComponent.class);
+                            ac.configPath = ammoPath;
+                            ac.id = ammoId;
+                            inv.ammo.add(ac);
+                        } catch (Exception e) {
+                            EngineLoggers.ECS.error("Failed to map ammo: {}", e.getMessage());
+                        }
+                    }
+                }
+            }
+        } else if (role == EntityRole.PLAYER) {
+            PlayerComponent pc = entityManager.getComponent(entity, PlayerComponent.class);
+            VelocityComponent vc = entityManager.getComponent(entity, VelocityComponent.class);
+            if (pc != null && vc != null) {
+                pc.speed = vc.baseSpeed;
+            }
         }
 
         TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
