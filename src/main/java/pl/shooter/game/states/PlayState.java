@@ -92,7 +92,9 @@ public class PlayState extends GameState {
         aiSystem.setMap(map);
 
         context.engine.addSystem(new InputSystem(context.entityManager, context.eventBus, renderSystem.getCamera(), inputMapper));
-        context.engine.addSystem(new PathfindingSystem(context.entityManager, map, context.eventBus)); 
+        PathfindingSystem pathfindingSystem = new PathfindingSystem(context.entityManager, map, context.eventBus);
+        context.engine.addSystem(pathfindingSystem);
+        aiSystem.setGraph(pathfindingSystem.getGraph());
         context.engine.addSystem(aiSystem);
         context.engine.addSystem(new SteeringSystem(context.entityManager)); 
         context.engine.addSystem(new CombatSystem(context.entityManager, context.eventBus, context.entityFactory, context.configService, context.prefabService, map, context.renderingConfig));

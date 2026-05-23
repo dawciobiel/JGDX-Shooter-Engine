@@ -20,6 +20,8 @@ public class AIComponent implements Component {
     @JsonIgnore
     public GraphPath<Node> currentPath = new DefaultGraphPath<>();
     @JsonIgnore
+    public boolean pathUpdated = false;
+    @JsonIgnore
     public float pathfindingTimer = 0; 
     @JsonIgnore
     public static final float PATHFINDING_RECALC_INTERVAL = 0.1f; 

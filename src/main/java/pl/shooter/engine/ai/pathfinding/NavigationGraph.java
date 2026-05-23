@@ -40,11 +40,18 @@ public class NavigationGraph implements IndexedGraph<Node> {
         float y2 = n2.y * tileSize + tileSize / 2f;
         
         float dist = (float) Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
-        int steps = (int) (dist / (tileSize / 2f));
+        int steps = (int) (dist / 8f); // Finer sampling
+        float margin = 22f; // Even more aggressive safety margin from wall centers
+
         for (int i = 1; i < steps; i++) {
             float tx = x1 + (x2 - x1) * i / steps;
             float ty = y1 + (y2 - y1) * i / steps;
             if (!map.isWalkable(tx, ty)) return false;
+            // Check cardinal points around the ray for extra safety
+            if (!map.isWalkable(tx + margin, ty + margin)) return false;
+            if (!map.isWalkable(tx - margin, ty + margin)) return false;
+            if (!map.isWalkable(tx + margin, ty - margin)) return false;
+            if (!map.isWalkable(tx - margin, ty + margin)) return false;
         }
         return true;
     }
@@ -69,8 +76,8 @@ public class NavigationGraph implements IndexedGraph<Node> {
 
         int index = 0;
         float offset = tileSize / 2f;
-        // Padding for map walls - AI should avoid standing exactly on a wall boundary
-        float margin = 4f; 
+        // Maximized Padding for map walls - forces paths to the very center of walkable corridors
+        float margin = 15f; 
 
         for (int x = gridCenterX - range; x <= gridCenterX + range; x++) {
             for (int y = gridCenterY - range; y <= gridCenterY + range; y++) {

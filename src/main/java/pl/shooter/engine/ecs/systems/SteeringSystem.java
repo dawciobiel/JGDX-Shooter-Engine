@@ -32,14 +32,13 @@ public class SteeringSystem extends GameSystem {
                 sc.getSteeringOutput().setZero();
                 sc.behavior.calculateSteering(sc.getSteeringOutput());
 
-                // Kinematic update: assign linear acceleration directly to velocity
-                // This makes the movement very responsive
-                float lx = sc.getSteeringOutput().linear.x;
-                float ly = sc.getSteeringOutput().linear.y;
+                // Integrate linear acceleration into velocity
+                float ax = sc.getSteeringOutput().linear.x;
+                float ay = sc.getSteeringOutput().linear.y;
 
-                if (lx != 0 || ly != 0) {
-                    vc.vx = lx;
-                    vc.vy = ly;
+                if (ax != 0 || ay != 0) {
+                    vc.vx += ax * deltaTime;
+                    vc.vy += ay * deltaTime;
 
                     // Cap to max linear speed
                     float speedSq = vc.vx * vc.vx + vc.vy * vc.vy;
@@ -49,9 +48,9 @@ public class SteeringSystem extends GameSystem {
                         vc.vy = (vc.vy / speed) * sc.maxLinearSpeed;
                     }
                 } else {
-                    // Gradual slow down if no steering
-                    vc.vx *= 0.1f;
-                    vc.vy *= 0.1f;
+                    // Gradual slow down if no steering force is applied
+                    vc.vx *= 0.95f;
+                    vc.vy *= 0.95f;
                 }
             }
         }

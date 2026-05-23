@@ -4,6 +4,7 @@ import com.badlogic.gdx.ai.steer.behaviors.FollowPath;
 import com.badlogic.gdx.ai.steer.utils.paths.LinePath;
 import com.badlogic.gdx.math.Vector2;
 import pl.shooter.engine.ai.pathfinding.Node;
+import pl.shooter.engine.ai.pathfinding.NavigationGraph;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
@@ -20,6 +21,7 @@ import java.util.List;
 public class AISystem extends GameSystem {
     private final EventBus eventBus;
     private GameMap map;
+    private NavigationGraph graph;
 
     public AISystem(EntityManager entityManager, EventBus eventBus) {
         super(entityManager);
@@ -27,6 +29,7 @@ public class AISystem extends GameSystem {
     }
 
     public void setMap(GameMap map) { this.map = map; }
+    public void setGraph(NavigationGraph graph) { this.graph = graph; }
 
     @Override
     public void update(float deltaTime) {
@@ -50,12 +53,29 @@ public class AISystem extends GameSystem {
             float dist = Vector2.dst(t.x, t.y, playerTrans.x, playerTrans.y);
             
             if (ai.behavior == AIComponent.Behavior.CHASE && dist < 800f && (playerHealth == null || !playerHealth.isDead)) {
-                // Manual separation: apply slight force away from nearby entities
-                Vector2 separationForce = new Vector2();
+                // 1. Path Following vs Direct Seek
+                if (ai.currentPath != null && ai.currentPath.getCount() > 1) {
+                    if (ai.pathUpdated || steering.behavior == null || !(steering.behavior instanceof FollowPath)) {
+                        com.badlogic.gdx.utils.Array<Vector2> waypoints = new com.badlogic.gdx.utils.Array<>();
+                        for (Node node : ai.currentPath) waypoints.add(new Vector2(node.x * 32 + 16, node.y * 32 + 16));
+                        LinePath<Vector2> path = new LinePath<Vector2>(waypoints, false);
+                        // pathOffset = 25f, predictionTime = 0.2s
+                        steering.behavior = new FollowPath<>(steering, path, 25f, 0.2f);
+                        ai.pathUpdated = false;
+                    }
+                } else {
+                    // Direct seek to player if close
+                    if (steering.behavior == null || !(steering.behavior instanceof com.badlogic.gdx.ai.steer.behaviors.Seek)) {
+                        steering.behavior = new com.badlogic.gdx.ai.steer.behaviors.Seek<>(steering, new SimpleLocation(playerTrans.x, playerTrans.y));
+                    } else {
+                        ((SimpleLocation)((com.badlogic.gdx.ai.steer.behaviors.Seek<Vector2>)steering.behavior).getTarget()).set(playerTrans.x, playerTrans.y);
+                    }
+                }
+
+                // 2. Manual separation: apply force away from nearby entities
                 for (Entity other : allEntities) {
                     if (other.equals(entity)) continue;
                     
-                    // Ignore pickups and projectiles for AI separation (AI can walk over them)
                     if (entityManager.hasComponent(other, AmmoPickupComponent.class) || 
                         entityManager.hasComponent(other, HealthPickupComponent.class) ||
                         entityManager.hasComponent(other, ProjectileComponent.class)) continue;
@@ -68,31 +88,22 @@ public class AISystem extends GameSystem {
                     float minClearance = (mc != null && oc != null) ? (mc.radius + oc.radius + 5f) : 60f;
                     
                     if (d < minClearance && d > 0.001f) {
-                        Vector2 push = new Vector2(t.x - ot.x, t.y - ot.y).nor().scl(100f / d);
-                        separationForce.add(push);
+                        Vector2 push = new Vector2(t.x - ot.x, t.y - ot.y).nor().scl(200f * deltaTime / d);
+                        v.vx += push.x;
+                        v.vy += push.y;
                     }
                 }
-
-                // Only use Seek if path is unavailable or too short
-                if (ai.currentPath != null && ai.currentPath.getCount() > 1) {
-                    com.badlogic.gdx.utils.Array<Vector2> waypoints = new com.badlogic.gdx.utils.Array<>();
-                    for (Node node : ai.currentPath) waypoints.add(new Vector2(node.x * 32 + 16, node.y * 32 + 16));
-                    LinePath<Vector2> path = new LinePath<Vector2>(waypoints, false);
-                    steering.behavior = new FollowPath<>(steering, path, 20f, 50f);
-                } else {
-                    steering.behavior = new com.badlogic.gdx.ai.steer.behaviors.Seek<>(steering, new SimpleLocation(playerTrans.x, playerTrans.y));
-                }
                 
-                // Rotate towards movement direction, not just the player
-                if (v.vx != 0 || v.vy != 0) {
+                // 3. Rotation
+                if (Math.abs(v.vx) > 1f || Math.abs(v.vy) > 1f) {
                     t.rotation = (float) Math.toDegrees(Math.atan2(v.vy, v.vx));
                 } else {
                     t.rotation = (float) Math.toDegrees(Math.atan2(playerTrans.y - t.y, playerTrans.x - t.x));
                 }
             } else {
                 steering.behavior = null;
-                v.vx = 0;
-                v.vy = 0;
+                v.vx *= 0.9f;
+                v.vy *= 0.9f;
             }
         }
     }

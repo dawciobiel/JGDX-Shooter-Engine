@@ -22,7 +22,7 @@ public class PathfindingSystem extends GameSystem {
     private float lastCenterX = -1000;
     private float lastCenterY = -1000;
     private boolean forceRefresh = false;
-    private static final float MAX_NAV_RADIUS = 14f; // Must match MovementSystem MAX_COLLISION_RADIUS
+    private static final float MAX_NAV_RADIUS = 40f; 
 
     public PathfindingSystem(EntityManager entityManager, GameMap map, EventBus eventBus) {
         super(entityManager);
@@ -34,6 +34,10 @@ public class PathfindingSystem extends GameSystem {
                 this.forceRefresh = true;
             });
         }
+    }
+
+    public NavigationGraph getGraph() {
+        return graph;
     }
 
     @Override
@@ -101,6 +105,7 @@ public class PathfindingSystem extends GameSystem {
                         }
                     }
                     ai.currentPath.add(tempPath.get(tempPath.getCount() - 1));
+                    ai.pathUpdated = true;
                 }
             } catch (Exception e) {}
         }
