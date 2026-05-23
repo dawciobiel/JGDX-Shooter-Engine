@@ -33,6 +33,22 @@ public class NavigationGraph implements IndexedGraph<Node> {
         }
     }
 
+    public boolean canSee(Node n1, Node n2) {
+        float x1 = n1.x * tileSize + tileSize / 2f;
+        float y1 = n1.y * tileSize + tileSize / 2f;
+        float x2 = n2.x * tileSize + tileSize / 2f;
+        float y2 = n2.y * tileSize + tileSize / 2f;
+        
+        float dist = (float) Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+        int steps = (int) (dist / (tileSize / 2f));
+        for (int i = 1; i < steps; i++) {
+            float tx = x1 + (x2 - x1) * i / steps;
+            float ty = y1 + (y2 - y1) * i / steps;
+            if (!map.isWalkable(tx, ty)) return false;
+        }
+        return true;
+    }
+
     public void update(float centerX, float centerY, EntityManager entityManager) {
         nodes.clear();
         nodeMap.clear();

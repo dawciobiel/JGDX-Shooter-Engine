@@ -80,21 +80,29 @@ public class MovementSystem extends GameSystem {
                 float radius = getColliderRadius(entity);
 
                 // X axis
-                if (dx != 0) {
-                    if (!isBlockedByWall(t.x + dx, t.y, radius)) {
-                        t.x += dx;
+                boolean blockedX = isBlockedByWall(t.x + dx, t.y, radius);
+                if (!blockedX) {
+                    t.x += dx;
+                } else {
+                    // Try sliding if blocked
+                    if (!isBlockedByWall(t.x, t.y + dy, radius)) {
+                         // Prefer Y slide
                     } else {
-                        v.vx = 0; // absorb into wall
+                         v.vx = 0;
                     }
                 }
 
-                // Y axis (independent of X result)
-                if (dy != 0) {
-                    if (!isBlockedByWall(t.x, t.y + dy, radius)) {
-                        t.y += dy;
-                    } else {
-                        v.vy = 0; // absorb into wall
-                    }
+                // Y axis
+                boolean blockedY = isBlockedByWall(t.x, t.y + dy, radius);
+                if (!blockedY) {
+                    t.y += dy;
+                } else {
+                     // Try sliding if blocked
+                     if (!isBlockedByWall(t.x + dx, t.y, radius)) {
+                         // Prefer X slide
+                     } else {
+                         v.vy = 0;
+                     }
                 }
             }
         }

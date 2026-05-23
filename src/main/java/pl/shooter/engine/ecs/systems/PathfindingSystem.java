@@ -91,9 +91,16 @@ public class PathfindingSystem extends GameSystem {
                 pathFinder.searchNodePath(startNode, endNode, heuristic, tempPath);
                 if (tempPath.getCount() > 1) {
                     ai.currentPath.clear();
-                    for (int i = 0; i < tempPath.getCount(); i++) {
-                        ai.currentPath.add(tempPath.get(i));
+                    // Basic path simplification
+                    int last = 0;
+                    ai.currentPath.add(tempPath.get(0));
+                    for (int i = 2; i < tempPath.getCount(); i++) {
+                        if (!graph.canSee(tempPath.get(last), tempPath.get(i))) {
+                            ai.currentPath.add(tempPath.get(i - 1));
+                            last = i - 1;
+                        }
                     }
+                    ai.currentPath.add(tempPath.get(tempPath.getCount() - 1));
                 }
             } catch (Exception e) {}
         }
