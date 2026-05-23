@@ -2,6 +2,7 @@ package pl.shooter.engine.world;
 
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
+import pl.shooter.engine.logging.EngineLoggers;
 
 /**
  * Adapter to treat TiledMap as a GameMap.
@@ -30,19 +31,27 @@ public class TiledGameMap implements GameMap {
     @Override
     public boolean isWalkable(float x, float y) {
         com.badlogic.gdx.maps.MapLayer layer = tiledMap.getLayers().get("walls");
-        if (layer == null) return true;
+        if (layer == null) {
+             EngineLoggers.ENGINE.debug("Map layer 'walls' not found");
+             return true;
+        }
         
         if (layer instanceof com.badlogic.gdx.maps.tiled.TiledMapTileLayer) {
             com.badlogic.gdx.maps.tiled.TiledMapTileLayer tileLayer = (com.badlogic.gdx.maps.tiled.TiledMapTileLayer) layer;
             int tileX = (int) (x / tiledMap.getProperties().get("tilewidth", Integer.class));
             int tileY = (int) (y / tiledMap.getProperties().get("tileheight", Integer.class));
-            return tileLayer.getCell(tileX, tileY) == null;
+            boolean walkable = tileLayer.getCell(tileX, tileY) == null;
+            if (!walkable) EngineLoggers.ENGINE.debug("Tile at {},{} is not walkable", tileX, tileY);
+            return walkable;
         } else if (layer instanceof com.badlogic.gdx.maps.MapLayer) {
             // Since "walls" is an ObjectGroup in Tiled, we check if x,y is inside any object
             for (com.badlogic.gdx.maps.MapObject object : layer.getObjects()) {
                 if (object instanceof com.badlogic.gdx.maps.objects.RectangleMapObject) {
                     com.badlogic.gdx.math.Rectangle rect = ((com.badlogic.gdx.maps.objects.RectangleMapObject) object).getRectangle();
-                    if (rect.contains(x, y)) return false;
+                    if (rect.contains(x, y)) {
+                        EngineLoggers.ENGINE.debug("Point {},{} in rectangle {}", x, y, rect);
+                        return false;
+                    }
                 }
             }
             return true;

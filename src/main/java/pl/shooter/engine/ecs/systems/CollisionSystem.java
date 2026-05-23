@@ -9,6 +9,7 @@ import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.world.GameMap;
+import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.events.HitNotificationEvent;
 
 import java.util.List;
@@ -33,22 +34,28 @@ public class CollisionSystem extends GameSystem {
     public void setMap(GameMap map) {
         this.map = map;
     }
+@Override
+public void update(float deltaTime) {
+    List<Entity> collidables = entityManager.getEntitiesWithComponents(TransformComponent.class, ColliderComponent.class);
+    EngineLoggers.ECS.debug("Collidables count: {}", collidables.size());
 
-    @Override
-    public void update(float deltaTime) {
-        List<Entity> collidables = entityManager.getEntitiesWithComponents(TransformComponent.class, ColliderComponent.class);
-        
-        for (int i = 0; i < collidables.size(); i++) {
-            Entity e1 = collidables.get(i);
-            if (!entityManager.isValid(e1)) continue;
+    for (int i = 0; i < collidables.size(); i++) {
+        Entity e1 = collidables.get(i);
+        if (!entityManager.isValid(e1)) continue;
 
-            // --- Check Map Collisions for Projectiles ---
-            if (entityManager.hasComponent(e1, ProjectileComponent.class)) {
-                TransformComponent t1 = entityManager.getComponent(e1, TransformComponent.class);
-                if (map != null && !map.isWalkable(t1.x, t1.y)) {
-                    entityFactory.createBulletHoleDecal(t1.x, t1.y);
-                    entityManager.addComponent(e1, new DamageRequest(e1.getId(), DamageSystem.FATAL_DAMAGE));
-                    continue;
+        // --- Check Map Collisions for Projectiles ---
+        if (entityManager.hasComponent(e1, ProjectileComponent.class)) {
+            EngineLoggers.ECS.debug("Checking projectile {} map collision", e1.getId());
+            TransformComponent t1 = entityManager.getComponent(e1, TransformComponent.class);
+            if (map != null) {
+                boolean walkable = map.isWalkable(t1.x, t1.y);
+                if (!walkable) {
+                    EngineLoggers.ECS.debug("Projectile {} hit wall at {}, {}", e1.getId(), t1.x, t1.y);
+                    // ... (reszta logiki)
+                        entityFactory.createBulletHoleDecal(t1.x, t1.y);
+                        entityManager.addComponent(e1, new DamageRequest(e1.getId(), DamageSystem.FATAL_DAMAGE));
+                        continue;
+                    }
                 }
             }
 
