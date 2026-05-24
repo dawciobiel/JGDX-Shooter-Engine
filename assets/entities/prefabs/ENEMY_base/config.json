@@ -45,6 +45,31 @@
     "Steering": {
       "maxLinearSpeed": 100,
       "maxLinearAcceleration": 500
+    },
+    "Animation": {
+      "config": {
+        "IDLE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "region": "idle",
+          "frameDuration": 0.1,
+          "looping": true
+        },
+        "MOVE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "region": "walk",
+          "frameDuration": 0.1,
+          "looping": true
+        },
+        "DIE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "region": "idle",
+          "frameDuration": 0.1,
+          "looping": false
+        }
+      }
     }
   }
 }
