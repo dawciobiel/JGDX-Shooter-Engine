@@ -7,7 +7,7 @@
       "name": "Spider robot"
     },
     "AI": {
-      "behavior": "CHASE",
+      "behavior": "STATIONARY",
       "detectRange": 50
     },
     "Inventory": {

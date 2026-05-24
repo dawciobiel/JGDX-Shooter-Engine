@@ -82,8 +82,8 @@
       "height": 56
     },
     "AI": {
-      "behavior": "CHASE",
-      "detectRange": 100
+      "behavior": "WANDER",
+      "detectRange": 400
     }
   }
 }

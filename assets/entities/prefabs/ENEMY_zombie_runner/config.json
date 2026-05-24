@@ -85,6 +85,10 @@
         "HIT": "assets/entities/prefabs/ENEMY_zombie_runner/audio/hit.wav",
         "DEATH": "assets/entities/prefabs/ENEMY_zombie_runner/audio/death.wav"
       }
+    },
+    "AI": {
+      "behavior": "WANDER",
+      "detectRange": 400
     }
   }
 }

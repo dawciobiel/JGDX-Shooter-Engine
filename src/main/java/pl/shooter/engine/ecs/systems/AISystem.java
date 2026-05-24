@@ -51,8 +51,23 @@ public class AISystem extends GameSystem {
             VelocityComponent v = entityManager.getComponent(entity, VelocityComponent.class);
             
             float dist = Vector2.dst(t.x, t.y, playerTrans.x, playerTrans.y);
+            boolean playerDetected = dist < ai.detectRange;
             
-            if (ai.behavior == AIComponent.Behavior.CHASE && dist < 400f && (playerHealth == null || !playerHealth.isDead)) {
+            if (playerHealth == null || playerHealth.isDead) {
+                steering.behavior = null;
+                v.vx *= 0.9f;
+                v.vy *= 0.9f;
+                continue;
+            }
+
+            // Determine active state: if WANDER unit sees player, it CHASES
+            AIComponent.Behavior activeBehavior = ai.behavior;
+            if (ai.behavior == AIComponent.Behavior.WANDER && playerDetected) {
+                activeBehavior = AIComponent.Behavior.CHASE;
+            }
+
+            if (activeBehavior == AIComponent.Behavior.CHASE && dist < 400f) {
+                steering.maxLinearSpeed = v.baseSpeed;
                 // 1. Path Following vs Direct Seek
                 if (ai.currentPath != null && ai.currentPath.getCount() > 1) {
                     if (ai.pathUpdated || steering.behavior == null || !(steering.behavior instanceof FollowPath)) {
@@ -71,8 +86,28 @@ public class AISystem extends GameSystem {
                         ((SimpleLocation)((com.badlogic.gdx.ai.steer.behaviors.Seek<Vector2>)steering.behavior).getTarget()).set(playerTrans.x, playerTrans.y);
                     }
                 }
+            } else if (activeBehavior == AIComponent.Behavior.WANDER) {
+                steering.maxLinearSpeed = 30f; // Adjusted patrol speed
+                if (steering.behavior == null || !(steering.behavior instanceof com.badlogic.gdx.ai.steer.behaviors.Wander)) {
+                    steering.behavior = new com.badlogic.gdx.ai.steer.behaviors.Wander<>(steering)
+                        .setWanderRadius(40f)
+                        .setWanderOffset(80f)
+                        .setWanderOrientation(0f)
+                        .setWanderRate(0.8f); // More frequent changes to prevent standing still
+                }
+            } else if (activeBehavior == AIComponent.Behavior.STATIONARY) {
+                steering.behavior = null;
+                v.vx *= 0.5f;
+                v.vy *= 0.5f;
+            } else {
+                steering.behavior = null;
+                v.vx *= 0.9f;
+                v.vy *= 0.9f;
+            }
 
-                // 2. Manual separation: apply force away from nearby entities
+            // Common logic for active units (Chasing or Wandering or Stationary in range)
+            if (steering.behavior != null || (ai.behavior == AIComponent.Behavior.STATIONARY && dist < 500f)) {
+                // Manual separation: apply force away from nearby entities
                 for (Entity other : allEntities) {
                     if (other.equals(entity)) continue;
                     
@@ -94,17 +129,14 @@ public class AISystem extends GameSystem {
                     }
                 }
                 
-                // 3. Rotation
+                // Rotation
                 if (Math.abs(v.vx) > 1f || Math.abs(v.vy) > 1f) {
                     t.rotation = (float) Math.toDegrees(Math.atan2(v.vy, v.vx));
                 } else {
                     t.rotation = (float) Math.toDegrees(Math.atan2(playerTrans.y - t.y, playerTrans.x - t.x));
                 }
-            } else {
-                steering.behavior = null;
-                v.vx *= 0.9f;
-                v.vy *= 0.9f;
             }
+
         }
     }
 
