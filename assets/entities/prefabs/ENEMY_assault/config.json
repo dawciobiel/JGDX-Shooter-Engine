@@ -11,7 +11,7 @@
         "entities/prefabs/WEAPON_pistol/config.json"
       ],
       "startingAmmo": {
-        "9mm_regular": 200
+        "9mm_regular": 0
       }
     },
     "ActiveWeaponState": {},
@@ -27,7 +27,7 @@
       "fireRate": 0.5,
       "spread": 3.0,
       "magazineSize": 30,
-      "magazineAmmo": 30,
+      "magazineAmmo": 0,
       "isAutomatic": true,
       "autoReload": true,
       "recoil": 0.3,

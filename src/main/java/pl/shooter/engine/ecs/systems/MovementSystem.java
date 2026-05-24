@@ -233,19 +233,29 @@ public class MovementSystem extends GameSystem {
      */
     private boolean isBlockedByWall(float x, float y, float radius) {
         if (!map.isWalkable(x, y)) return true;
-        if (radius > 0f) {
-            // Check 8 points around the circle for better fidelity, especially for large units
+        if (radius <= 0f) return false;
+
+        // Low precision for small objects (projectiles) - only 4 cardinal points
+        if (radius < 10f) {
             if (!map.isWalkable(x + radius, y)) return true;
             if (!map.isWalkable(x - radius, y)) return true;
             if (!map.isWalkable(x, y + radius)) return true;
             if (!map.isWalkable(x, y - radius)) return true;
-            
-            float diag = radius * 0.7071f; // sin(45)
-            if (!map.isWalkable(x + diag, y + diag)) return true;
-            if (!map.isWalkable(x - diag, y + diag)) return true;
-            if (!map.isWalkable(x + diag, y - diag)) return true;
-            if (!map.isWalkable(x - diag, y - diag)) return true;
+            return false;
         }
+
+        // High precision (8 points) only for large units like Bosses/Player
+        if (!map.isWalkable(x + radius, y)) return true;
+        if (!map.isWalkable(x - radius, y)) return true;
+        if (!map.isWalkable(x, y + radius)) return true;
+        if (!map.isWalkable(x, y - radius)) return true;
+        
+        float diag = radius * 0.7071f;
+        if (!map.isWalkable(x + diag, y + diag)) return true;
+        if (!map.isWalkable(x - diag, y + diag)) return true;
+        if (!map.isWalkable(x + diag, y - diag)) return true;
+        if (!map.isWalkable(x - diag, y - diag)) return true;
+
         return false;
     }
 }

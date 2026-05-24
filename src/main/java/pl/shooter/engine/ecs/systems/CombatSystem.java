@@ -113,7 +113,6 @@ public class CombatSystem extends GameSystem {
                 finishReload(weapon, inv);
             }
         } else if (weapon.magazineAmmo <= 0) {
-            logger.debug("Weapon {} for entity {} is empty. AutoReload: {}", weapon.id, entity.getId(), weapon.autoReload);
             if (weapon.autoReload) {
                 startReload(weapon, inv);
             }
@@ -260,8 +259,6 @@ public class CombatSystem extends GameSystem {
     private void startReload(WeaponComponent weapon, InventoryComponent inv) {
         if (weapon.isReloading)
             return;
-        
-        logger.debug("Attempting to reload weapon: {} for entity. Magazine: {}, Available: {}", weapon.id, weapon.magazineAmmo, (weapon.activeAmmoId != null ? inv.getAmmoCount(weapon.activeAmmoId) : "null"));
 
         if (weapon.activeAmmoId == null || inv.getAmmoCount(weapon.activeAmmoId) == 0) {
             AmmoComponent found = null;
@@ -278,16 +275,13 @@ public class CombatSystem extends GameSystem {
                 }
             }
             if (found != null) {
-                logger.debug("Found alternative ammo: {} for weapon: {}", found.id, weapon.id);
                 weapon.activeAmmoId = found.id;
             } else {
-                logger.debug("No ammo found to reload weapon: {}", weapon.id);
                 return;
             }
         }
 
         int available = inv.getAmmoCount(weapon.activeAmmoId);
-        logger.debug("Starting reload for weapon: {}. Ammo available: {}", weapon.id, available);
         if (available > 0) {
             weapon.isReloading = true;
             weapon.reloadTimer = 0;
@@ -302,9 +296,7 @@ public class CombatSystem extends GameSystem {
         int take = Math.min(available, needed);
         inv.addAmmo(weapon.activeAmmoId, -take);
         weapon.magazineAmmo += take;
-        logger.debug("Finished reload for weapon: {}. Magazine: {}, Reserved: {}", weapon.id, weapon.magazineAmmo, inv.getAmmoCount(weapon.activeAmmoId));
     }
-
     public void handleManualReload(Entity shooter) {
         WeaponComponent weapon = entityManager.getComponent(shooter, WeaponComponent.class);
         InventoryComponent inv = entityManager.getComponent(shooter, InventoryComponent.class);

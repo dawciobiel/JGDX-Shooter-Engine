@@ -72,6 +72,7 @@
       "fireRate": 1.0,
       "spread": 5.0,
       "magazineSize": 15,
+      "magazineAmmo": 0,
       "isAutomatic": false,
       "autoReload": true,
       "recoil": 0.5,

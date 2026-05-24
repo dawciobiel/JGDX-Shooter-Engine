@@ -63,7 +63,6 @@ public class EntityFactory {
                 if (weaponEntity != null) {
                     WeaponComponent wc = entityManager.getComponent(weaponEntity, WeaponComponent.class);
                     if (wc != null) {
-                        wc.magazineAmmo = wc.magazineSize;
                         wc.lastShotTime = -wc.fireRate;
                         wc.autoReload = true; // Force auto-reload for enemies
                         inv.addWeapon(wc, prefabService, mapper);
@@ -72,9 +71,8 @@ public class EntityFactory {
                     entityManager.removeEntity(weaponEntity);
                 }
             } else {
-                // Ensure existing weapons are loaded
+                // Ensure existing weapons are configured
                 for (WeaponComponent wc : inv.weapons) {
-                    wc.magazineAmmo = wc.magazineSize;
                     wc.lastShotTime = -wc.fireRate;
                     wc.autoReload = true; // Force auto-reload for enemies
                 }
