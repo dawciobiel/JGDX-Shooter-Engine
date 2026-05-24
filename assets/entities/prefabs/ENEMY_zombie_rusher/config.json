@@ -4,7 +4,7 @@
   "parent": "assets/entities/prefabs/ENEMY_base/config.json",
   "components": {
     "Name": {
-      "name": "Rusher"
+      "name": "Zombie Rusher"
     },
     "Velocity": {
       "baseSpeed": 220
@@ -33,14 +33,14 @@
       ]
     },
     "Renderer": {
-      "mode": "PROCEDURAL",
+      "mode": "SPRITE",
       "properties": {
         "primaryColor": "#FFA500",
         "accentColor": "#B71C1C",
         "radius": 28,
         "isCircle": true,
         "useWeaponGraphic": false,
-        "atlasPath": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+        "atlasPath": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
         "regionName": "idle",
         "width": 56,
         "height": 56,
@@ -51,28 +51,28 @@
       "config": {
         "IDLE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
           "region": "idle",
           "frameDuration": 0.05,
           "looping": true
         },
         "MOVE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
           "region": "walk",
           "frameDuration": 0.05,
           "looping": true
         },
         "MELEE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
           "region": "attack",
           "frameDuration": 0.05,
           "looping": false
         },
         "DIE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
           "region": "idle",
           "frameDuration": 0.05,
           "looping": false
@@ -80,6 +80,12 @@
       },
       "width": 56,
       "height": 56
+    },
+    "Sound": {
+      "soundPaths": {
+        "HIT": "assets/entities/prefabs/ENEMY_zombie_base/audio/hit.wav",
+        "DEATH": "assets/entities/prefabs/ENEMY_zombie_base/audio/death.wav"
+      }
     },
     "AI": {
       "behavior": "WANDER",

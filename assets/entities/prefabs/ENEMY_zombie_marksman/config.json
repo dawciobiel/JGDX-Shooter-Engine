@@ -4,7 +4,7 @@
   "parent": "entities/prefabs/ENEMY_base/config.json",
   "components": {
     "Name": {
-      "name": "Sniper"
+      "name": "Zombie Marksman"
     },
     "AI": {
       "behavior": "CHASE",
@@ -56,7 +56,7 @@
         "radius": 32,
         "isCircle": true,
         "useWeaponGraphic": true,
-        "atlasPath": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+        "atlasPath": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
         "regionName": "idle",
         "width": 64,
         "height": 64,
@@ -67,28 +67,28 @@
       "config": {
         "IDLE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
           "region": "idle",
           "frameDuration": 0.1,
           "looping": true
         },
         "MOVE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
           "region": "walk",
           "frameDuration": 0.1,
           "looping": true
         },
         "SHOOT": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
           "region": "attack",
           "frameDuration": 0.05,
           "looping": false
         },
         "DIE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
           "region": "idle",
           "frameDuration": 0.1,
           "looping": false

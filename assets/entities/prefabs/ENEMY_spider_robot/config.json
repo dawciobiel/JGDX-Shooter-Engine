@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "type": "ENEMY",
-  "parent": "assets/entities/prefabs/ENEMY_base/config.json",
+  "parent": "entities/prefabs/ENEMY_base/config.json",
   "components": {
     "Name": {
       "name": "Spider robot"

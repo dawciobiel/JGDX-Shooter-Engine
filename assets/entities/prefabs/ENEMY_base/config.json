@@ -25,7 +25,7 @@
         "radius": 32,
         "isCircle": true,
         "useWeaponGraphic": true,
-        "atlasPath": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+        "atlasPath": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
         "regionName": "idle",
         "width": 64,
         "height": 64,
@@ -50,21 +50,21 @@
       "config": {
         "IDLE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
           "region": "idle",
           "frameDuration": 0.1,
           "looping": true
         },
         "MOVE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
           "region": "walk",
           "frameDuration": 0.1,
           "looping": true
         },
         "DIE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_runner/sprites/zombie.atlas",
+          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
           "region": "idle",
           "frameDuration": 0.1,
           "looping": false

@@ -1,5 +1,5 @@
 
-zombie.png
+zombie_base.png
 size: 1024, 1024
 format: RGBA8888
 filter: Nearest, Nearest
@@ -124,7 +124,7 @@ idle
   offset: 0, 0
   index: 15
 
-zombie2.png
+zombie_base2.png
 size: 1024, 1024
 format: RGBA8888
 filter: Nearest, Nearest
@@ -207,7 +207,7 @@ walk
   offset: 0, 0
   index: 16
 
-zombie3.png
+zombie_base3.png
 size: 1024, 1024
 format: RGBA8888
 filter: Nearest, Nearest
@@ -276,7 +276,7 @@ walk
   offset: 0, 0
   index: 9
 
-zombie4.png
+zombie_base4.png
 size: 1024, 1024
 format: RGBA8888
 filter: Nearest, Nearest
