@@ -84,19 +84,19 @@
   </object>
   <object id="15" name="sniper_01" type="spawn" x="1508.34" y="767" width="32" height="32">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_sniper/config.json"/>
+    <property name="prefab" value="entities/prefabs/ENEMY_zombie_marksman/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
   <object id="16" name="rusher_01" type="spawn" x="1007.67" y="964.333" width="32" height="32">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_rusher/config.json"/>
+    <property name="prefab" value="entities/prefabs/ENEMY_zombie_rusher/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
   <object id="17" name="assault_01" type="spawn" x="472" y="116" width="32" height="32" visible="0">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_assault/config.json"/>
+    <property name="prefab" value="entities/prefabs/ENEMY_zombie_marrine/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
@@ -108,19 +108,19 @@
   </object>
   <object id="25" name="rusher_02" type="spawn" x="114.667" y="809.333" width="32" height="32">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_rusher/config.json"/>
+    <property name="prefab" value="entities/prefabs/ENEMY_zombie_rusher/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
   <object id="26" name="rusher_03" type="spawn" x="1315" y="988.667" width="32" height="32">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_rusher/config.json"/>
+    <property name="prefab" value="entities/prefabs/ENEMY_zombie_rusher/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
   <object id="27" name="sniper_02" type="spawn" x="890.667" y="1154.67" width="32" height="32">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_sniper/config.json"/>
+    <property name="prefab" value="entities/prefabs/ENEMY_zombie_marksman/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
