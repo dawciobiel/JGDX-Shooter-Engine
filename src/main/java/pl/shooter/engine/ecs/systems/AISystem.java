@@ -52,7 +52,7 @@ public class AISystem extends GameSystem {
             
             float dist = Vector2.dst(t.x, t.y, playerTrans.x, playerTrans.y);
             
-            if (ai.behavior == AIComponent.Behavior.CHASE && dist < 800f && (playerHealth == null || !playerHealth.isDead)) {
+            if (ai.behavior == AIComponent.Behavior.CHASE && dist < 400f && (playerHealth == null || !playerHealth.isDead)) {
                 // 1. Path Following vs Direct Seek
                 if (ai.currentPath != null && ai.currentPath.getCount() > 1) {
                     if (ai.pathUpdated || steering.behavior == null || !(steering.behavior instanceof FollowPath)) {
