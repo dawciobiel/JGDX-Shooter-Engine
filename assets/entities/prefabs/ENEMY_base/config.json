@@ -40,7 +40,7 @@
     },
     "AI": {
       "behavior": "CHASE",
-      "detectRange": 400
+      "detectRange": 50
     },
     "Steering": {
       "maxLinearSpeed": 100,

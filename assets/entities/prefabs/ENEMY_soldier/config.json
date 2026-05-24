@@ -72,11 +72,15 @@
       "fireRate": 1.0,
       "spread": 5.0,
       "magazineSize": 15,
-      "magazineAmmo": 0,
+      "magazineAmmo": 15,
       "isAutomatic": false,
       "autoReload": true,
       "recoil": 0.5,
       "shootSound": "audio/sfx/global/shoot.wav"
-    }
+    },
+    "AI": {
+      "behavior": "CHASE",
+      "detectRange": 50
+    },
   }
 }

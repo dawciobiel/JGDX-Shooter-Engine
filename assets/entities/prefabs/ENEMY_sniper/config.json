@@ -8,14 +8,14 @@
     },
     "AI": {
       "behavior": "CHASE",
-      "detectRange": 1500
+      "detectRange": 200
     },
     "Inventory": {
       "startingWeapons": [
         "entities/prefabs/WEAPON_pistol/config.json"
       ],
       "startingAmmo": {
-        "9mm_regular": 0
+        "9mm_regular": 150
       }
     },
     "ActiveWeaponState": {},
@@ -31,7 +31,7 @@
       "fireRate": 2.0,
       "spread": 0.5,
       "magazineSize": 5,
-      "magazineAmmo": 0,
+      "magazineAmmo": 15,
       "isAutomatic": false,
       "autoReload": true,
       "recoil": 0.5,

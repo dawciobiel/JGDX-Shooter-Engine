@@ -80,6 +80,10 @@
       },
       "width": 56,
       "height": 56
+    },
+    "AI": {
+      "behavior": "CHASE",
+      "detectRange": 100
     }
   }
 }
