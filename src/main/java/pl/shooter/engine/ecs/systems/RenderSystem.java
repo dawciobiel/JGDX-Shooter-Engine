@@ -328,8 +328,20 @@ public class RenderSystem extends GameSystem {
             float duration = h.hasBlood ? h.bloodDecalDuration : h.corpseDuration;
             alpha = Math.max(0, 1.0f - (h.deathTimer / duration));
         }
+        
         ObjectRendererComponent r = entityManager.getComponent(entity, ObjectRendererComponent.class);
         if (r != null) return new Color(r.color.r, r.color.g, r.color.b, r.color.a * alpha);
+        
+        RendererComponent rc = entityManager.getComponent(entity, RendererComponent.class);
+        if (rc != null && rc.properties != null && rc.properties.has("primaryColor")) {
+            try {
+                Color color = Color.valueOf(rc.properties.get("primaryColor").asText());
+                return new Color(color.r, color.g, color.b, color.a * alpha);
+            } catch (Exception e) {
+                // Silently fallback if color format is invalid
+            }
+        }
+
         return new Color(1, 1, 1, alpha);
     }
 

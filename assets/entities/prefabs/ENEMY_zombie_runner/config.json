@@ -38,7 +38,7 @@
     "Renderer": {
       "mode": "SPRITE",
       "properties": {
-        "primaryColor": "#4CAF50",
+        "primaryColor": "#8B0000",
         "accentColor": "#388E3C",
         "radius": 48,
         "isCircle": true,

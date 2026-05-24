@@ -54,7 +54,7 @@
     "Renderer": {
       "mode": "PROCEDURAL",
       "properties": {
-        "primaryColor": "#FFEB3B",
+        "primaryColor": "#00FF00",
         "accentColor": "#FBC02D",
         "radius": 32,
         "isCircle": true,
