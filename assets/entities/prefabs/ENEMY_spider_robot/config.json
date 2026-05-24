@@ -43,7 +43,7 @@
           "type": "SHOOT",
           "weight": 1.5,
           "minRange": 120,
-          "maxRange": 900,
+          "maxRange": 300,
           "randomness": 0.05
         },
         {
