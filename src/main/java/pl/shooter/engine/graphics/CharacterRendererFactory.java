@@ -24,8 +24,6 @@ public class CharacterRendererFactory {
             mode = config.debug.forceRendererMode;
         }
 
-        logger.debug("Creating renderer. Mode: {}", mode);
-
         try {
             if ("PROCEDURAL".equalsIgnoreCase(mode)) {
                 if (!rendererComp.properties.has("primaryColor") || !rendererComp.properties.has("radius")) {

@@ -37,7 +37,6 @@ public class CollisionSystem extends GameSystem {
 @Override
 public void update(float deltaTime) {
     List<Entity> collidables = entityManager.getEntitiesWithComponents(TransformComponent.class, ColliderComponent.class);
-    EngineLoggers.ECS.debug("Collidables count: {}", collidables.size());
 
     for (int i = 0; i < collidables.size(); i++) {
         Entity e1 = collidables.get(i);
@@ -45,12 +44,10 @@ public void update(float deltaTime) {
 
         // --- Check Map Collisions for Projectiles ---
         if (entityManager.hasComponent(e1, ProjectileComponent.class)) {
-            EngineLoggers.ECS.debug("Checking projectile {} map collision", e1.getId());
             TransformComponent t1 = entityManager.getComponent(e1, TransformComponent.class);
             if (map != null) {
                 boolean walkable = map.isWalkable(t1.x, t1.y);
                 if (!walkable) {
-                    EngineLoggers.ECS.debug("Projectile {} hit wall at {}, {}", e1.getId(), t1.x, t1.y);
                     // ... (reszta logiki)
                         entityFactory.createBulletHoleDecal(t1.x, t1.y);
                         entityManager.addComponent(e1, new DamageRequest(e1.getId(), DamageSystem.FATAL_DAMAGE));

@@ -46,7 +46,6 @@ public class DamageSystem extends GameSystem {
             DamageRequest request = entityManager.getComponent(victim, DamageRequest.class);
             
             if (health != null && !health.isDead) {
-                EngineLoggers.ECS.debug("Entity {} taking damage: {}, hp: {}", victim.getId(), request.damage, health.hp);
                 if (!isInvincible(victim)) {
                     // Trigger spark effect for projectiles
                     if (entityManager.hasComponent(victim, ProjectileComponent.class)) {
@@ -87,36 +86,31 @@ public class DamageSystem extends GameSystem {
                 }
             }
             entityManager.removeComponent(victim, DamageRequest.class);
-        }
-
-        // Update corpse timers
-        List<Entity> corpses = entityManager.getEntitiesWithComponents(HealthComponent.class);
-        for (Entity corpse : corpses) {
-            HealthComponent h = entityManager.getComponent(corpse, HealthComponent.class);
-            // Logowanie pomocnicze
-            if (h.isDead) {
-                 EngineLoggers.ECS.debug("Found corpse: {}, deathTimer: {}, duration: {}", corpse.getId(), h.deathTimer, h.corpseDuration);
             }
+
+            // Update corpse timers
+            List<Entity> corpses = entityManager.getEntitiesWithComponents(HealthComponent.class);
+            for (Entity corpse : corpses) {
+            HealthComponent h = entityManager.getComponent(corpse, HealthComponent.class);
             if (h.isDead && !h.corpseStayPermanent) {
                 h.deathTimer += deltaTime;
                 if (h.deathTimer >= h.corpseDuration) {
-                    // ... (logika)
                     entityManager.removeEntity(corpse);
                 }
             }
-        }
-    }
+            }
+            }
 
-    private boolean isInvincible(Entity entity) {
-        if (configService != null && configService.getEngineConfig().debug.invinciblePlayer) {
+            private boolean isInvincible(Entity entity) {
+            if (configService != null && configService.getEngineConfig().debug.invinciblePlayer) {
             if (entityManager.hasComponent(entity, PlayerComponent.class)) return true;
-        }
-        PlayerComponent pc = entityManager.getComponent(entity, PlayerComponent.class);
-        return pc != null && pc.invincible;
-    }
-private void onEntityDeath(Entity victim, int attackerId) {
-    EngineLoggers.ECS.debug("Entity {} death triggered", victim.getId());
-    TransformComponent trans = entityManager.getComponent(victim, TransformComponent.class);
+            }
+            PlayerComponent pc = entityManager.getComponent(entity, PlayerComponent.class);
+            return pc != null && pc.invincible;
+            }
+
+            private void onEntityDeath(Entity victim, int attackerId) {
+            TransformComponent trans = entityManager.getComponent(victim, TransformComponent.class);
     // ... (reszta kodu)
         float x = (trans != null) ? trans.x : 0;
         float y = (trans != null) ? trans.y : 0;

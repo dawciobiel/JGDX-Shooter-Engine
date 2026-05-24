@@ -109,7 +109,7 @@ public class NavigationGraph implements IndexedGraph<Node> {
 
     private void computeClearance() {
         for (Node node : nodes) {
-            int maxClearance = 6; 
+            int maxClearance = 10; 
             boolean possible = true;
             int c = 1;
             

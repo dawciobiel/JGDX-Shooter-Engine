@@ -40,8 +40,6 @@ public class EntityFactory {
     }
 
     public Entity instantiate(EntityRole role, String prefabPath, float x, float y) {
-        logger.debug("Instantiating: {} (role: {})", prefabPath, role);
-
         Entity entity = configService.get(prefabPath);
         if (entity == null) {
             logger.error("Failed to build entity from prefab path: {}", prefabPath);
@@ -199,7 +197,6 @@ public class EntityFactory {
     public Entity createProjectile(String p, Entity o, float x, float y, float a) {
         Entity entity = instantiate(EntityRole.PROJECTILE, p, x, y);
         if (entity != null) {
-            EngineLoggers.ECS.debug("Projectile {} created at {}, {}", entity.getId(), x, y);
             TransformComponent tc = entityManager.getComponent(entity, TransformComponent.class);
             if (tc != null)
                 tc.rotation = a;
@@ -219,13 +216,6 @@ public class EntityFactory {
                 if (attack != null) {
                     pc.damage *= attack.damageMultiplier;
                 }
-            }
-            
-            ColliderComponent cc = entityManager.getComponent(entity, ColliderComponent.class);
-            if (cc != null) {
-                EngineLoggers.ECS.debug("Projectile {} has collider", entity.getId());
-            } else {
-                EngineLoggers.ECS.debug("Projectile {} MISSING collider!", entity.getId());
             }
         }
         return entity;

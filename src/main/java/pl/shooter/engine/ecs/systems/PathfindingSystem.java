@@ -22,7 +22,6 @@ public class PathfindingSystem extends GameSystem {
     private float lastCenterX = -1000;
     private float lastCenterY = -1000;
     private boolean forceRefresh = false;
-    private static final float MAX_NAV_RADIUS = 40f; 
 
     public PathfindingSystem(EntityManager entityManager, GameMap map, EventBus eventBus) {
         super(entityManager);
@@ -73,8 +72,7 @@ public class PathfindingSystem extends GameSystem {
             if (ai.behavior == AIComponent.Behavior.CHASE) {
                 ai.pathfindingTimer += deltaTime;
                 if (ai.pathfindingTimer >= AIComponent.PATHFINDING_RECALC_INTERVAL) {
-                    float rawRadius = (collider != null) ? collider.radius : 10f;
-                    float navRadius = Math.min(rawRadius, MAX_NAV_RADIUS);
+                    float navRadius = (collider != null) ? collider.radius : 10f;
                     calculatePath(enemyTrans, playerTrans, ai, navRadius);
                     ai.pathfindingTimer = 0;
                 }

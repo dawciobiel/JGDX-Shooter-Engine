@@ -12,7 +12,6 @@ public abstract class GameSystem {
 
     public GameSystem(EntityManager entityManager) {
         this.entityManager = entityManager;
-        logger.debug("EntityManager hash: {}", System.identityHashCode(entityManager));
     }
 
     /**
