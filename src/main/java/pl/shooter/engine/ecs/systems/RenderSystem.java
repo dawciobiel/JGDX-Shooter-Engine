@@ -28,6 +28,7 @@ import pl.shooter.engine.world.GameMap;
 import pl.shooter.engine.world.JsonMap;
 import pl.shooter.engine.world.TiledGameMap;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -99,6 +100,36 @@ public class RenderSystem extends GameSystem {
         }
     }
 
+    private final List<RaycastEffect> raycastEffects = new ArrayList<>();
+
+    public void onRaycast(pl.shooter.engine.events.RaycastEvent event) {
+        raycastEffects.add(new RaycastEffect(event.startX, event.startY, event.endX, event.endY));
+    }
+
+    private void renderRaycasts() {
+        shapeRenderer.setProjectionMatrix(camera.combined);
+        shapeRenderer.begin(com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType.Line);
+        shapeRenderer.setColor(Color.RED);
+        
+        for (int i = raycastEffects.size() - 1; i >= 0; i--) {
+            RaycastEffect effect = raycastEffects.get(i);
+            shapeRenderer.line(effect.startX, effect.startY, effect.endX, effect.endY);
+            effect.timer -= Gdx.graphics.getDeltaTime();
+            if (effect.timer <= 0) {
+                raycastEffects.remove(i);
+            }
+        }
+        shapeRenderer.end();
+    }
+
+    private static class RaycastEffect {
+        float startX, startY, endX, endY;
+        float timer = 0.1f; // Laser flash duration
+        RaycastEffect(float sx, float sy, float ex, float ey) {
+            this.startX = sx; this.startY = sy; this.endX = ex; this.endY = ey;
+        }
+    }
+
     public void setLightSystem(LightSystem lightSystem) { this.lightSystem = lightSystem; }
     public void setShowDebugPaths(boolean show) { this.showDebugPaths = show; }
     public void setShowDebugHitboxes(boolean show) { this.showDebugHitboxes = show; }
@@ -147,6 +178,7 @@ public class RenderSystem extends GameSystem {
             shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
             renderPrimitiveEntities(primitiveEntities);
             renderHybridEntities(hybridEntities, null, shapeRenderer);
+            renderRaycasts();
             if (gameplayConfig != null && gameplayConfig.showHealthBars) {
                 renderHealthBars(healthEntities);
             }

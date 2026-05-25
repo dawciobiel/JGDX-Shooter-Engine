@@ -221,7 +221,53 @@ public class CombatSystem extends GameSystem {
     }
 
     private void fireRaycast(Entity shooter, ShootEvent event, WeaponComponent weapon, InventoryComponent inv, ActiveWeaponState activeState) {
-        // Implementation for RAYCAST (e.g. Laser)
+        TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
+        if (shooterTransform == null) return;
+
+        float startX = shooterTransform.x;
+        float startY = shooterTransform.y;
+        float endX = event.targetX;
+        float endY = event.targetY;
+
+        // Perform raycast
+        Entity hitEntity = performRaycast(startX, startY, endX, endY, shooter);
+        
+        if (hitEntity != null) {
+            float damage = weapon.fireModes.get("damage") != null ? Float.parseFloat(weapon.fireModes.get("damage")) : 10f;
+            entityManager.addComponent(hitEntity, new DamageRequest(shooter.getId(), (int)damage));
+        }
+
+        // Publish event for visual effect
+        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(startX, startY, endX, endY, weapon.shootSound));
+        
+        // Decrement ammo
+        if (!isInfiniteAmmo(shooter)) {
+            weapon.magazineAmmo = Math.max(0, weapon.magazineAmmo - 1);
+        }
+    }
+
+    private Entity performRaycast(float x1, float y1, float x2, float y2, Entity shooter) {
+        float dist = Vector2.dst(x1, y1, x2, y2);
+        int steps = (int) (dist / 8f);
+        
+        for (int i = 1; i <= steps; i++) {
+            float tx = x1 + (x2 - x1) * i / steps;
+            float ty = y1 + (y2 - y1) * i / steps;
+            
+            // Check wall collision
+            if (map != null && !map.isWalkable(tx, ty)) return null;
+
+            // Check entity collision
+            for (Entity entity : entityManager.getEntitiesWithComponents(TransformComponent.class, ColliderComponent.class)) {
+                if (entity.equals(shooter)) continue;
+                TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
+                ColliderComponent c = entityManager.getComponent(entity, ColliderComponent.class);
+                if (Vector2.dst(tx, ty, t.x, t.y) < c.radius) {
+                    return entity;
+                }
+            }
+        }
+        return null;
     }
 
     private void fireContinuous(Entity shooter, ShootEvent event, WeaponComponent weapon, InventoryComponent inv, ActiveWeaponState activeState) {
