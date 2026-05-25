@@ -3,6 +3,7 @@ package pl.shooter.engine.ecs.systems;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.FrameBuffer;
@@ -310,14 +311,23 @@ public class RenderSystem extends GameSystem {
     }
 
     private void renderUnitNames(List<Entity> entities) {
+        float baseHeight = 1080f;
+        float fontScale = (renderingConfig.getHeight() / baseHeight) * 1.5f;
+        nameFont.getData().setScale(fontScale);
+        
+        GlyphLayout layout = new GlyphLayout();
+
         for (Entity entity : entities) {
             HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
             if (h != null && h.isDead) continue;
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             NameComponent n = entityManager.getComponent(entity, NameComponent.class);
-            float offset = 40f;
+            
+            layout.setText(nameFont, n.name);
+            
+            float offset = 40f * (renderingConfig.getHeight() / baseHeight);
             nameFont.setColor(1, 1, 1, 0.9f);
-            nameFont.draw(spriteBatch, n.name, t.x - (n.name.length() * 3), t.y + offset);
+            nameFont.draw(spriteBatch, layout, t.x - layout.width / 2, t.y + offset);
         }
     }
 
