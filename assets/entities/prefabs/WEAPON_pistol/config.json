@@ -25,7 +25,7 @@
       "emptySound": "audio/sfx/global/empty.wav"
     },
     "Renderer": {
-      "mode": "PROCEDURAL",
+      "mode": "SPRITE",
       "properties": {
         "primaryColor": "#757575",
         "accentColor": "#BDBDBD",

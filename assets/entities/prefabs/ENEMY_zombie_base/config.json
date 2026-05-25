@@ -1,0 +1,75 @@
+{
+  "version": "1.0.0",
+  "type": "ENEMY",
+  "components": {
+    "Transform": {},
+    "Velocity": {
+      "baseSpeed": 100
+    },
+    "Health": {
+      "hp": 100,
+      "maxHp": 100,
+      "canBeDestroyed": true
+    },
+    "Attack": {
+      "damageMultiplier": 0.5
+    },
+    "Collider": {
+      "radius": 32
+    },
+    "Renderer": {
+      "mode": "PROCEDURAL",
+      "properties": {
+        "primaryColor": "#FF5722",
+        "accentColor": "#BF360C",
+        "radius": 32,
+        "isCircle": true,
+        "useWeaponGraphic": true,
+        "atlasPath": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
+        "regionName": "idle",
+        "width": 64,
+        "height": 64,
+        "rotationOffset": 0.0
+      }
+    },
+    "Sound": {
+      "soundPaths": {
+        "HIT": "assets/entities/prefabs/ENEMY_zombie_base/audio/hit.wav",
+        "DEATH": "assets/entities/prefabs/ENEMY_zombie_base/audio/death.wav"
+      }
+    },
+    "AI": {
+      "behavior": "CHASE",
+      "detectRange": 50
+    },
+    "Steering": {
+      "maxLinearSpeed": 100,
+      "maxLinearAcceleration": 500
+    },
+    "Animation": {
+      "config": {
+        "IDLE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
+          "region": "idle",
+          "frameDuration": 0.1,
+          "looping": true
+        },
+        "MOVE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
+          "region": "walk",
+          "frameDuration": 0.1,
+          "looping": true
+        },
+        "DIE": {
+          "type": "ATLAS",
+          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
+          "region": "idle",
+          "frameDuration": 0.1,
+          "looping": false
+        }
+      }
+    }
+  }
+}

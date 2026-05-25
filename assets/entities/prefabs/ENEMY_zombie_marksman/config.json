@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "type": "ENEMY",
-  "parent": "entities/prefabs/ENEMY_base/config.json",
+  "parent": "entities/prefabs/ENEMY_zombie_base/config.json",
   "components": {
     "Name": {
       "name": "Zombie Marksman"
@@ -49,7 +49,7 @@
       ]
     },
     "Renderer": {
-      "mode": "PROCEDURAL",
+      "mode": "SPRITE",
       "properties": {
         "primaryColor": "#FFFF00",
         "accentColor": "#0D47A1",

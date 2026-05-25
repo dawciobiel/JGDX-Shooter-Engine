@@ -18,7 +18,7 @@
       "radius": 32
     },
     "Renderer": {
-      "mode": "PROCEDURAL",
+      "mode": "SPRITE",
       "properties": {
         "primaryColor": "#FF5722",
         "accentColor": "#BF360C",
@@ -34,8 +34,8 @@
     },
     "Sound": {
       "soundPaths": {
-        "HIT": "assets/entities/prefabs/ENEMY_base/audio/hit.wav",
-        "DEATH": "assets/entities/prefabs/ENEMY_base/audio/death.wav"
+        "HIT": "assets/entities/prefabs/ENEMY_zombie_base/audio/hit.wav",
+        "DEATH": "assets/entities/prefabs/ENEMY_zombie_base/audio/death.wav"
       }
     },
     "AI": {

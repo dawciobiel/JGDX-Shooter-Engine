@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "type": "ENEMY",
-  "parent": "assets/entities/prefabs/ENEMY_base/config.json",
+  "parent": "entities/prefabs/ENEMY_zombie_base/config.json",
   "components": {
     "Name": {
       "name": "Zombie Rusher"
@@ -80,12 +80,6 @@
       },
       "width": 56,
       "height": 56
-    },
-    "Sound": {
-      "soundPaths": {
-        "HIT": "assets/entities/prefabs/ENEMY_zombie_base/audio/hit.wav",
-        "DEATH": "assets/entities/prefabs/ENEMY_zombie_base/audio/death.wav"
-      }
     },
     "AI": {
       "behavior": "WANDER",
