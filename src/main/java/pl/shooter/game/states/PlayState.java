@@ -145,12 +145,6 @@ public class PlayState extends GameState {
     }
 
     @Override
-    public void resume() {
-        super.resume();
-        Gdx.input.setCursorCatched(true);
-    }
-
-    @Override
     public void update(float deltaTime) {
         if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.PAUSE) && !isGameOver) {
             Gdx.input.setCursorCatched(false);
