@@ -101,6 +101,12 @@ public class PauseState extends GameState {
     @Override
     public void render() {
         stage.draw();
+        
+        // Ensure cursor is visible in pause menu
+        if (Gdx.input.isCursorCatched()) {
+            Gdx.input.setCursorCatched(false);
+        }
+        Gdx.graphics.setSystemCursor(com.badlogic.gdx.graphics.Cursor.SystemCursor.Arrow);
     }
 
     @Override
