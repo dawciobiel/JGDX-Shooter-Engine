@@ -34,7 +34,7 @@ public class InputSystem extends GameSystem {
         this.inputMapper = inputMapper;
         
         // Cursor handling
-        Gdx.input.setCursorCatched(false);
+        Gdx.input.setCursorCatched(true);
     }
 
     @Override
