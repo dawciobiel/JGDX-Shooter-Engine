@@ -9,6 +9,12 @@ import java.util.HashMap;
  * Component defining weapon capabilities and firing modes.
  */
 public class WeaponComponent implements Component {
+    public enum AttackType {
+        PROJECTILE, RAYCAST, CONTINUOUS
+    }
+
+    public AttackType attackType = AttackType.PROJECTILE;
+
     public String id;
     public String name;
     public java.util.List<String> allowedAmmoTags;

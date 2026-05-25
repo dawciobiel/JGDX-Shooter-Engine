@@ -11,10 +11,10 @@
         "Weapon": {
           "type": "object",
           "properties": {
-            "id": { "type": "string" },
-            "name": { "type": "string" },
-            "allowedAmmoTags": { "type": "array", "items": { "type": "string" } },
-            "fireModes": { "type": "object" },
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "attackType": { "type": "string", "enum": ["PROJECTILE", "RAYCAST", "CONTINUOUS"] },
+          "allowedAmmoTags": { "type": "array", "items": { "type": "string" } },            "fireModes": { "type": "object" },
             "fireRate": { "type": "number" },
             "spread": { "type": "number" },
             "magazineSize": { "type": "integer" },
