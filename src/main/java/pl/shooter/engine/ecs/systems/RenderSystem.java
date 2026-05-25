@@ -320,8 +320,17 @@ public class RenderSystem extends GameSystem {
         for (Entity entity : entities) {
             HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
             if (h != null && h.isDead) continue;
+            
+            boolean isPlayer = entityManager.hasComponent(entity, PlayerComponent.class);
+            boolean isProjectile = entityManager.hasComponent(entity, ProjectileComponent.class);
+            
+            if (isPlayer && !gameplayConfig.showPlayerName) continue;
+            if (isProjectile && !gameplayConfig.showProjectileNames) continue;
+            if (!isPlayer && !isProjectile && !gameplayConfig.showUnitNames) continue;
+
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             NameComponent n = entityManager.getComponent(entity, NameComponent.class);
+            if (n == null) continue;
             
             layout.setText(nameFont, n.name);
             
@@ -358,7 +367,14 @@ public class RenderSystem extends GameSystem {
     private void renderHealthBars(List<Entity> healthEntities) {
         for (Entity entity : healthEntities) {
             HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
-            if (h.isDead || entityManager.hasComponent(entity, PlayerComponent.class)) continue;
+            if (h.isDead) continue;
+            
+            boolean isPlayer = entityManager.hasComponent(entity, PlayerComponent.class);
+            boolean isProjectile = entityManager.hasComponent(entity, ProjectileComponent.class);
+
+            if (isProjectile && !gameplayConfig.showProjectileHealthBars) continue;
+            if (!isPlayer && !isProjectile && !gameplayConfig.showHealthBars) continue;
+            
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             
             // Adjust height based on entity size

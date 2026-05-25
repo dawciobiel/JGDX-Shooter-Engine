@@ -2,6 +2,9 @@
   "version": 1,
   "data": {
     "showUnitNames": true,
+    "showPlayerName": true,
+    "showProjectileNames": false,
+    "showProjectileHealthBars": false,
     "showHealthBars": true,
     "multiKillThreshold": 3,
     "multiKillWindow": 3.0,

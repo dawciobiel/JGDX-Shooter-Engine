@@ -14,6 +14,15 @@ public class GameplayConfig {
     @JsonProperty("showUnitNames")
     public boolean showUnitNames = true;
 
+    @JsonProperty("showPlayerName")
+    public boolean showPlayerName = true;
+
+    @JsonProperty("showProjectileNames")
+    public boolean showProjectileNames = false;
+
+    @JsonProperty("showProjectileHealthBars")
+    public boolean showProjectileHealthBars = false;
+
     @JsonProperty("showHealthBars")
     public boolean showHealthBars = true;
     
