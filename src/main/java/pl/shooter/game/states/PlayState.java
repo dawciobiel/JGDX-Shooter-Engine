@@ -51,8 +51,8 @@ public class PlayState extends GameState {
 
     public PlayState(GameStateManager gsm, String mapPath, GameContext context, MapData mapData, boolean shouldSpawnEntities) {
         super(gsm);
-        Gdx.graphics.setSystemCursor(com.badlogic.gdx.graphics.Cursor.SystemCursor.Arrow);
-        Gdx.graphics.setSystemCursor(com.badlogic.gdx.graphics.Cursor.SystemCursor.None);
+        pl.shooter.engine.utils.CursorUtils.showSystemCursor();
+        pl.shooter.engine.utils.CursorUtils.hideSystemCursor();
         this.mapPath = mapPath;
         this.context = context;
         this.mapData = mapData;
@@ -148,7 +148,7 @@ public class PlayState extends GameState {
     @Override
     public void update(float deltaTime) {
         if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.PAUSE) && !isGameOver) {
-            Gdx.graphics.setSystemCursor(com.badlogic.gdx.graphics.Cursor.SystemCursor.Arrow);
+            pl.shooter.engine.utils.CursorUtils.showSystemCursor();
             gsm.push(new PauseState(gsm));
             return;
         }
@@ -179,7 +179,7 @@ public class PlayState extends GameState {
         context.engine.update(deltaTime);
 
         if (isGameOver) {
-            Gdx.graphics.setSystemCursor(com.badlogic.gdx.graphics.Cursor.SystemCursor.Arrow);
+            pl.shooter.engine.utils.CursorUtils.showSystemCursor();
             if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.RESTART)) {
                 gsm.setAbsoluteState(new LoadingState(gsm, mapPath));
                 return;
@@ -200,7 +200,7 @@ public class PlayState extends GameState {
         if (context.engine != null) context.engine.resize(width, height);
     }
     @Override public void dispose() {
-        Gdx.graphics.setSystemCursor(com.badlogic.gdx.graphics.Cursor.SystemCursor.Arrow);
+        pl.shooter.engine.utils.CursorUtils.showSystemCursor();
         if (context.engine != null) context.engine.dispose();
         if (context.assetService != null) context.assetService.dispose();
         if (context.audioService != null) context.audioService.dispose();
