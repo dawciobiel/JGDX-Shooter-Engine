@@ -47,8 +47,8 @@
         },
         "MOVE": {
           "type": "ATLAS",
-          "path": "entities/prefabs/PLAYER_template/sprites/soldier.atlas",
-          "region": "walk",
+          "path": "entities/prefabs/PLAYER_template/sprites/walk_E.atlas",
+          "region": "walk_E",
           "frameDuration": 0.1
         },
         "MELEE": {
