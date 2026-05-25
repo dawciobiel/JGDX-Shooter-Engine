@@ -145,8 +145,15 @@ public class PlayState extends GameState {
     }
 
     @Override
+    public void resume() {
+        super.resume();
+        Gdx.input.setCursorCatched(true);
+    }
+
+    @Override
     public void update(float deltaTime) {
         if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.PAUSE) && !isGameOver) {
+            Gdx.input.setCursorCatched(false);
             gsm.push(new PauseState(gsm));
             return;
         }
@@ -177,6 +184,7 @@ public class PlayState extends GameState {
         context.engine.update(deltaTime);
 
         if (isGameOver) {
+            Gdx.input.setCursorCatched(false);
             if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.RESTART)) {
                 gsm.setAbsoluteState(new LoadingState(gsm, mapPath));
                 return;
