@@ -109,6 +109,7 @@ public class PauseState extends GameState {
 
     @Override
     public void dispose() {
+        Gdx.input.setCursorCatched(true);
         stage.dispose();
         skin.dispose();
     }
