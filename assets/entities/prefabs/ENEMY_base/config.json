@@ -12,30 +12,19 @@
       "canBeDestroyed": true
     },
     "Attack": {
-      "damageMultiplier": 0.5
+      "damageMultiplier": 1.0
     },
     "Collider": {
       "radius": 32
     },
     "Renderer": {
-      "mode": "SPRITE",
+      "mode": "PROCEDURAL",
       "properties": {
-        "primaryColor": "#FF5722",
-        "accentColor": "#BF360C",
+        "primaryColor": "#FFFFFF",
+        "accentColor": "#FF0000",
         "radius": 32,
         "isCircle": true,
-        "useWeaponGraphic": true,
-        "atlasPath": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
-        "regionName": "idle",
-        "width": 64,
-        "height": 64,
-        "rotationOffset": 0.0
-      }
-    },
-    "Sound": {
-      "soundPaths": {
-        "HIT": "assets/entities/prefabs/ENEMY_zombie_base/audio/hit.wav",
-        "DEATH": "assets/entities/prefabs/ENEMY_zombie_base/audio/death.wav"
+        "useWeaponGraphic": false
       }
     },
     "AI": {
@@ -45,31 +34,6 @@
     "Steering": {
       "maxLinearSpeed": 100,
       "maxLinearAcceleration": 500
-    },
-    "Animation": {
-      "config": {
-        "IDLE": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
-          "region": "idle",
-          "frameDuration": 0.1,
-          "looping": true
-        },
-        "MOVE": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
-          "region": "walk",
-          "frameDuration": 0.1,
-          "looping": true
-        },
-        "DIE": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
-          "region": "idle",
-          "frameDuration": 0.1,
-          "looping": false
-        }
-      }
     }
   }
 }
