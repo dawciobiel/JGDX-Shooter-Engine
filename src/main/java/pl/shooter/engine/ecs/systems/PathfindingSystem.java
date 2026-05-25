@@ -69,13 +69,12 @@ public class PathfindingSystem extends GameSystem {
             TransformComponent enemyTrans = entityManager.getComponent(enemy, TransformComponent.class);
             ColliderComponent collider = entityManager.getComponent(enemy, ColliderComponent.class);
 
-            if (ai.behavior == AIComponent.Behavior.CHASE) {
-                ai.pathfindingTimer += deltaTime;
-                if (ai.pathfindingTimer >= AIComponent.PATHFINDING_RECALC_INTERVAL) {
-                    float navRadius = (collider != null) ? collider.radius : 10f;
-                    calculatePath(enemyTrans, playerTrans, ai, navRadius);
-                    ai.pathfindingTimer = 0;
-                }
+            // Calculate path for all AI units (for debug and potential state changes)
+            ai.pathfindingTimer += deltaTime;
+            if (ai.pathfindingTimer >= AIComponent.PATHFINDING_RECALC_INTERVAL) {
+                float navRadius = (collider != null) ? collider.radius : 10f;
+                calculatePath(enemyTrans, playerTrans, ai, navRadius);
+                ai.pathfindingTimer = 0;
             }
         }
     }
