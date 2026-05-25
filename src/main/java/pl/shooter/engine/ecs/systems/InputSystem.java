@@ -50,8 +50,15 @@ public class InputSystem extends GameSystem {
         float viewportHalfWidth = (camera.viewportWidth * camera.zoom) / 2;
         float viewportHalfHeight = (camera.viewportHeight * camera.zoom) / 2;
         
-        float worldMouseX = MathUtils.clamp(mouseBuffer.x, camera.position.x - viewportHalfWidth, camera.position.x + viewportHalfWidth);
-        float worldMouseY = MathUtils.clamp(mouseBuffer.y, camera.position.y - viewportHalfHeight, camera.position.y + viewportHalfHeight);
+        float minX = camera.position.x - viewportHalfWidth;
+        float maxX = camera.position.x + viewportHalfWidth;
+        float minY = camera.position.y - viewportHalfHeight;
+        float maxY = camera.position.y + viewportHalfHeight;
+        
+        float worldMouseX = MathUtils.clamp(mouseBuffer.x, minX, maxX);
+        float worldMouseY = MathUtils.clamp(mouseBuffer.y, minY, maxY);
+        
+        logger.debug("Clamping: X[{} <= {} <= {}] Y[{} <= {} <= {}]", minX, mouseBuffer.x, maxX, minY, mouseBuffer.y, maxY);
 
         for (Entity player : players) {
             HealthComponent health = entityManager.getComponent(player, HealthComponent.class);

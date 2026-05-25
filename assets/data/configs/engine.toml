@@ -25,7 +25,7 @@ WEAPON = "weapons"
 startMap = "ai_tester"
 showHitboxes = false
 showFps = false
-showPaths = true
+showPaths = false
 showProfiler = false
 
 [data.performance]
