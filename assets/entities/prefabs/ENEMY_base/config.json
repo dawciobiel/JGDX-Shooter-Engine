@@ -18,8 +18,8 @@
       "radius": 32
     },
     "AI": {
-      "behavior": "CHASE",
-      "detectRange": 50
+      "behavior": "WANDER",
+      "detectRange": 100
     },
     "Steering": {
       "maxLinearSpeed": 100,
