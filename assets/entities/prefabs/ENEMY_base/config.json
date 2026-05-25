@@ -17,16 +17,6 @@
     "Collider": {
       "radius": 32
     },
-    "Renderer": {
-      "mode": "PROCEDURAL",
-      "properties": {
-        "primaryColor": "#FFFFFF",
-        "accentColor": "#FF0000",
-        "radius": 32,
-        "isCircle": true,
-        "useWeaponGraphic": false
-      }
-    },
     "AI": {
       "behavior": "CHASE",
       "detectRange": 50
