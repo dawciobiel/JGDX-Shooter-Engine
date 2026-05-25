@@ -51,7 +51,8 @@ public class PlayState extends GameState {
 
     public PlayState(GameStateManager gsm, String mapPath, GameContext context, MapData mapData, boolean shouldSpawnEntities) {
         super(gsm);
-        Gdx.input.setCursorCatched(true);
+        Gdx.graphics.setSystemCursor(com.badlogic.gdx.graphics.Cursor.SystemCursor.Arrow);
+        Gdx.graphics.setSystemCursor(com.badlogic.gdx.graphics.Cursor.SystemCursor.None);
         this.mapPath = mapPath;
         this.context = context;
         this.mapData = mapData;
@@ -147,7 +148,7 @@ public class PlayState extends GameState {
     @Override
     public void update(float deltaTime) {
         if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.PAUSE) && !isGameOver) {
-            Gdx.input.setCursorCatched(false);
+            Gdx.graphics.setSystemCursor(com.badlogic.gdx.graphics.Cursor.SystemCursor.Arrow);
             gsm.push(new PauseState(gsm));
             return;
         }
@@ -178,7 +179,7 @@ public class PlayState extends GameState {
         context.engine.update(deltaTime);
 
         if (isGameOver) {
-            Gdx.input.setCursorCatched(false);
+            Gdx.graphics.setSystemCursor(com.badlogic.gdx.graphics.Cursor.SystemCursor.Arrow);
             if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.RESTART)) {
                 gsm.setAbsoluteState(new LoadingState(gsm, mapPath));
                 return;
@@ -199,7 +200,7 @@ public class PlayState extends GameState {
         if (context.engine != null) context.engine.resize(width, height);
     }
     @Override public void dispose() {
-        Gdx.input.setCursorCatched(false);
+        Gdx.graphics.setSystemCursor(com.badlogic.gdx.graphics.Cursor.SystemCursor.Arrow);
         if (context.engine != null) context.engine.dispose();
         if (context.assetService != null) context.assetService.dispose();
         if (context.audioService != null) context.audioService.dispose();
