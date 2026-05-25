@@ -13,9 +13,6 @@
       "maxLinearSpeed": 220,
       "maxLinearAcceleration": 800
     },
-    "Collider": {
-      "radius": 28
-    },
     "MeleeTrait": {
       "range": 55.0,
       "cooldown": 0.5,
@@ -36,50 +33,19 @@
       "mode": "SPRITE",
       "properties": {
         "primaryColor": "#FFA500",
-        "accentColor": "#B71C1C",
-        "radius": 28,
-        "isCircle": true,
-        "useWeaponGraphic": false,
-        "atlasPath": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
-        "regionName": "idle",
-        "width": 56,
-        "height": 56,
-        "rotationOffset": 0.0
+        "accentColor": "#B71C1C"
       }
     },
     "Animation": {
       "config": {
-        "IDLE": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
-          "region": "idle",
-          "frameDuration": 0.05,
-          "looping": true
-        },
-        "MOVE": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
-          "region": "walk",
-          "frameDuration": 0.05,
-          "looping": true
-        },
         "MELEE": {
           "type": "ATLAS",
           "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
           "region": "attack",
           "frameDuration": 0.05,
           "looping": false
-        },
-        "DIE": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
-          "region": "idle",
-          "frameDuration": 0.05,
-          "looping": false
         }
-      },
-      "width": 56,
-      "height": 56
+      }
     },
     "AI": {
       "behavior": "WANDER",

@@ -3,18 +3,21 @@
   "type": "ENEMY",
   "parent": "entities/prefabs/ENEMY_base/config.json",
   "components": {
+    "Collider": {
+      "radius": 28
+    },
     "Renderer": {
       "mode": "SPRITE",
       "properties": {
         "primaryColor": "#FF5722",
         "accentColor": "#BF360C",
-        "radius": 32,
+        "radius": 28,
         "isCircle": true,
         "useWeaponGraphic": true,
         "atlasPath": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
         "regionName": "idle",
-        "width": 64,
-        "height": 64,
+        "width": 56,
+        "height": 56,
         "rotationOffset": 0.0
       }
     },
@@ -47,7 +50,9 @@
           "frameDuration": 0.1,
           "looping": false
         }
-      }
+      },
+      "width": 56,
+      "height": 56
     }
   }
 }

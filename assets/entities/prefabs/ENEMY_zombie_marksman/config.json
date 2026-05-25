@@ -52,50 +52,19 @@
       "mode": "SPRITE",
       "properties": {
         "primaryColor": "#FFFF00",
-        "accentColor": "#0D47A1",
-        "radius": 32,
-        "isCircle": true,
-        "useWeaponGraphic": true,
-        "atlasPath": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
-        "regionName": "idle",
-        "width": 64,
-        "height": 64,
-        "rotationOffset": 0.0
+        "accentColor": "#0D47A1"
       }
     },
     "Animation": {
       "config": {
-        "IDLE": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
-          "region": "idle",
-          "frameDuration": 0.1,
-          "looping": true
-        },
-        "MOVE": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
-          "region": "walk",
-          "frameDuration": 0.1,
-          "looping": true
-        },
         "SHOOT": {
           "type": "ATLAS",
           "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
           "region": "attack",
           "frameDuration": 0.05,
           "looping": false
-        },
-        "DIE": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_zombie_base/sprites/zombie_base.atlas",
-          "region": "idle",
-          "frameDuration": 0.1,
-          "looping": false
         }
-      },
-      "width": 64,
-      "height": 64
+      }
     }
   }
 }
