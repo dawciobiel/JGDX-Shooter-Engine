@@ -47,11 +47,11 @@ public class InputSystem extends GameSystem {
         mouseBuffer.set(Gdx.input.getX(), Gdx.input.getY(), 0);
         camera.unproject(mouseBuffer);
         
-        // Clamp mouse to world bounds (map size)
-        float worldWidth = camera.viewportWidth * camera.zoom;
-        float worldHeight = camera.viewportHeight * camera.zoom;
-        float worldMouseX = MathUtils.clamp(mouseBuffer.x, camera.position.x - worldWidth/2, camera.position.x + worldWidth/2);
-        float worldMouseY = MathUtils.clamp(mouseBuffer.y, camera.position.y - worldHeight/2, camera.position.y + worldHeight/2);
+        float worldMouseX = MathUtils.clamp(mouseBuffer.x, 0, 2000);
+        float worldMouseY = MathUtils.clamp(mouseBuffer.y, 0, 2000);
+        
+        logger.debug("Cursor: World({},{})", worldMouseX, worldMouseY);
+
 
 
         for (Entity player : players) {
