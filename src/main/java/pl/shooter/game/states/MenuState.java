@@ -126,6 +126,12 @@ public class MenuState extends GameState {
     public void render() {
         ScreenUtils.clear(0.1f, 0.1f, 0.15f, 1);
         stage.draw();
+        
+        // Ensure cursor is visible
+        if (Gdx.input.isCursorCatched()) {
+            Gdx.input.setCursorCatched(false);
+        }
+        Gdx.graphics.setSystemCursor(Cursor.SystemCursor.Arrow);
     }
 
     @Override
