@@ -199,7 +199,15 @@ public class CombatSystem extends GameSystem {
     }
 
     private void fireProjectile(Entity shooter, ShootEvent event, WeaponComponent weapon, InventoryComponent inv, ActiveWeaponState activeState) {
-        // ... (existing logic)
+        // Trigger shoot animation
+        AnimationComponent anim = entityManager.getComponent(shooter, AnimationComponent.class);
+        if (anim != null) {
+            anim.currentState = AnimationComponent.State.SHOOT;
+            anim.stateTime = 0;
+        }
+
+        eventBus.publish(new pl.shooter.engine.events.BulletFiredEvent(shooter, weapon.shootSound));
+
         String projPath = weapon.fireModes.get("primary");
         TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
         float baseAngle = MathUtils.atan2(event.targetY - shooterTransform.y, event.targetX - shooterTransform.x)
@@ -208,7 +216,7 @@ public class CombatSystem extends GameSystem {
         
         // Decrement ammo
         if (!isInfiniteAmmo(shooter)) {
-            weapon.magazineAmmo--;
+            weapon.magazineAmmo = Math.max(0, weapon.magazineAmmo - 1);
         }
     }
 
