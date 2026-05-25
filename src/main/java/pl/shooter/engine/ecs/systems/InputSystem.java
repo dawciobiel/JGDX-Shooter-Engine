@@ -47,12 +47,11 @@ public class InputSystem extends GameSystem {
         mouseBuffer.set(Gdx.input.getX(), Gdx.input.getY(), 0);
         camera.unproject(mouseBuffer);
         
-        float worldMouseX = MathUtils.clamp(mouseBuffer.x, 0, 2000);
-        float worldMouseY = MathUtils.clamp(mouseBuffer.y, 0, 2000);
+        float viewportHalfWidth = (camera.viewportWidth * camera.zoom) / 2;
+        float viewportHalfHeight = (camera.viewportHeight * camera.zoom) / 2;
         
-        logger.debug("Cursor: World({},{})", worldMouseX, worldMouseY);
-
-
+        float worldMouseX = MathUtils.clamp(mouseBuffer.x, camera.position.x - viewportHalfWidth, camera.position.x + viewportHalfWidth);
+        float worldMouseY = MathUtils.clamp(mouseBuffer.y, camera.position.y - viewportHalfHeight, camera.position.y + viewportHalfHeight);
 
         for (Entity player : players) {
             HealthComponent health = entityManager.getComponent(player, HealthComponent.class);
