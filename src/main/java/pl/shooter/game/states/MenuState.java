@@ -39,7 +39,7 @@ public class MenuState extends GameState {
         this.mapService = new MapService(null, null, configService, new PrefabService(configService));
         this.renderingConfig = configService.getRenderingConfig();
 
-        Gdx.graphics.setSystemCursor(Cursor.SystemCursor.Arrow);
+        pl.shooter.engine.utils.CursorUtils.showSystemCursor();
         this.stage = new Stage(new FitViewport(renderingConfig.getWidth(), renderingConfig.getHeight()));
         this.skin = createBasicSkin();
         Gdx.input.setInputProcessor(stage);
