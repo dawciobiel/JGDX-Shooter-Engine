@@ -2,8 +2,8 @@
   "type": "WEAPON",
   "components": {
     "Weapon": {
-      "id": "pistol_m9",
-      "name": "M9 Pistol",
+      "id": "projectile_glock",
+      "name": "Glock 17",
       "allowedAmmoTags": [
         "bullet"
       ],

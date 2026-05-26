@@ -9,7 +9,6 @@
         "bullet"
       ],
       "fireModes": {
-        "primary": "entities/prefabs/PROJECTILE_bullet/config.json",
         "damage": "50"
       },
       "fireRate": 1.5,
