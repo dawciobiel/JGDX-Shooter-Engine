@@ -76,12 +76,6 @@
     <property name="role" value="PLAYER"/>
    </properties>
   </object>
-  <object id="8" name="ammo_01" type="spawn" x="1800" y="1200" width="32" height="32">
-   <properties>
-    <property name="prefab" value="entities/prefabs/AMMUNITION_9mm_regular/config.json"/>
-    <property name="role" value="AMMUNITION"/>
-   </properties>
-  </object>
   <object id="15" name="sniper_01" type="spawn" x="1508.34" y="767" width="32" height="32">
    <properties>
     <property name="prefab" value="entities/prefabs/ENEMY_zombie_marksman/config.json"/>
