@@ -1,0 +1,40 @@
+{
+  "type": "WEAPON",
+  "components": {
+    "Weapon": {
+      "id": "railgun_x1",
+      "name": "Railgun",
+      "attackType": "RAYCAST",
+      "allowedAmmoTags": [
+        "bullet"
+      ],
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_bullet/config.json",
+        "damage": "50"
+      },
+      "fireRate": 1.5,
+      "spread": 0.0,
+      "magazineSize": 3,
+      "isAutomatic": false,
+      "autoReload": true,
+      "reloadTime": 2.5,
+      "recoil": 1.0,
+      "shootSound": "audio/sfx/global/shoot.wav"
+    },
+    "Renderer": {
+      "mode": "SPRITE",
+      "properties": {
+        "primaryColor": "#00FFFF",
+        "accentColor": "#FFFFFF",
+        "radius": 8,
+        "isCircle": true,
+        "useWeaponGraphic": true,
+        "atlasPath": "entities/prefabs/WEAPON_raycast_railgun/sprites/railgun.atlas",
+        "regionName": "idle",
+        "width": 32,
+        "height": 16,
+        "rotationOffset": 0.0
+      }
+    }
+  }
+}
