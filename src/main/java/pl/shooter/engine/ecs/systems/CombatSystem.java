@@ -211,8 +211,11 @@ public class CombatSystem extends GameSystem {
         TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
         float baseAngle = MathUtils.atan2(event.targetY - shooterTransform.y, event.targetX - shooterTransform.x)
                 * MathUtils.radiansToDegrees;
+        float muzzleX = (weapon.muzzleOffset != null) ? weapon.muzzleOffset.getOrDefault("x", 0f) : 0f;
+        float muzzleY = (weapon.muzzleOffset != null) ? weapon.muzzleOffset.getOrDefault("y", 0f) : 0f;
+        
         entityFactory.createProjectile(projPath, shooter, shooterTransform.x, shooterTransform.y, baseAngle);
-        entityFactory.createMuzzleFlash(shooter, 15f, 0f);
+        entityFactory.createMuzzleFlash(shooter, muzzleX, muzzleY);
     }
 
     private void fireRaycast(Entity shooter, ShootEvent event, WeaponComponent weapon, InventoryComponent inv, ActiveWeaponState activeState) {

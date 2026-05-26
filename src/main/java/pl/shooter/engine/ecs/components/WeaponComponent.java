@@ -28,6 +28,7 @@ public class WeaponComponent implements Component {
     public float recoil;
     public String iconPath;
     public String muzzleFlashParticle;
+    public Map<String, Float> muzzleOffset;
     public String shootSound;
     public String reloadSound;
     public String emptySound;

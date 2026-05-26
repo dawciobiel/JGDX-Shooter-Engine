@@ -6,19 +6,22 @@
       "name": "Railgun",
       "attackType": "RAYCAST",
       "allowedAmmoTags": [
-        "bullet"
+        "energy"
       ],
       "fireModes": {
-        "damage": "50"
+        "damage": "80",
+        "laserColor": "#00FFFF"
       },
-      "fireRate": 1.5,
+      "fireRate": 1.0,
       "spread": 0.0,
-      "magazineSize": 3,
+      "magazineSize": 4,
       "isAutomatic": false,
       "autoReload": true,
       "reloadTime": 2.5,
       "recoil": 1.0,
-      "maxRange": 520.0,
+      "maxRange": 600.0,
+      "muzzleOffset": { "x": 25.0, "y": 0.0 },
+      "iconPath": "icons/railgun.png",
       "shootSound": "audio/sfx/global/shoot.wav"
     },
     "Renderer": {
