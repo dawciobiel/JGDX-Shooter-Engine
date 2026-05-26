@@ -2,6 +2,7 @@ package pl.shooter.engine.ecs.systems;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
@@ -248,6 +249,8 @@ public class UISystem extends GameSystem {
 
             // Draw panel background
             batch.end();
+            Gdx.gl.glEnable(GL20.GL_BLEND);
+            Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
             shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
             
             Color bgColor = Color.valueOf(renderingConfig.getUi().hudBackgroundColor);
@@ -256,9 +259,13 @@ public class UISystem extends GameSystem {
             // Ammo text panel
             shapeRenderer.rect(panelX, panelY, panelW, panelH);
             // Weapon icon panel
-            shapeRenderer.rect(vw - rightOffset - 70 * scale, 35 * scale, 58 * scale, 58 * scale);
+            float iconPanelX = vw - rightOffset - 75 * scale;
+            float iconPanelY = 35 * scale;
+            float iconPanelSize = 58 * scale;
+            shapeRenderer.rect(iconPanelX, iconPanelY, iconPanelSize, iconPanelSize);
             
             shapeRenderer.end();
+            Gdx.gl.glDisable(GL20.GL_BLEND);
             batch.begin();
 
             font.setColor(Color.CYAN);
@@ -275,7 +282,20 @@ public class UISystem extends GameSystem {
             font.draw(batch, "AMMO: " + ammoText, vw - rightOffset, 55 * scale);
 
             if (cachedWeaponIcon != null) {
-                batch.draw(cachedWeaponIcon, vw - rightOffset - 60 * scale, 45 * scale, 48 * scale, 48 * scale);
+                // Max size based on panel size (58*scale) with some padding
+                float maxIconSize = 50 * scale; 
+                float aspect = (float) cachedWeaponIcon.getWidth() / cachedWeaponIcon.getHeight();
+                
+                float drawHeight = maxIconSize;
+                float drawWidth = maxIconSize * aspect;
+                
+                // If the icon is wider than panel, limit by width instead
+                if (drawWidth > maxIconSize) {
+                    drawWidth = maxIconSize;
+                    drawHeight = maxIconSize / aspect;
+                }
+                
+                batch.draw(cachedWeaponIcon, iconPanelX + (iconPanelSize - drawWidth) / 2, iconPanelY + (iconPanelSize - drawHeight) / 2, drawWidth, drawHeight);
             }
         }
 
