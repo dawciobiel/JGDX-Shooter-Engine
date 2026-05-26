@@ -21,13 +21,18 @@
       "shootSound": "audio/sfx/global/shoot.wav"
     },
     "Renderer": {
-      "mode": "PROCEDURAL",
+      "mode": "SPRITE",
       "properties": {
         "primaryColor": "#00FFFF",
         "accentColor": "#FFFFFF",
         "radius": 8,
         "isCircle": true,
-        "useWeaponGraphic": true
+        "useWeaponGraphic": true,
+        "atlasPath": "entities/prefabs/WEAPON_raycast_railgun/sprites/railgun.atlas",
+        "regionName": "idle",
+        "width": 32,
+        "height": 16,
+        "rotationOffset": 0.0
       }
     }
   }
