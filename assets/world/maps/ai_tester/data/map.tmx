@@ -124,19 +124,5 @@
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
-  <object id="28" name="ammo_9mm" type="spawn" x="800" y="800" width="32" height="32">
-   <properties>
-    <property name="prefab" value="entities/prefabs/AMMUNITION_9mm_regular/config.json"/>
-    <property name="role" value="AMMUNITION"/>
-    <property name="amount" value="2"/>
-   </properties>
-  </object>
-  <object id="29" name="ammo_energy" type="spawn" x="850" y="800" width="32" height="32">
-   <properties>
-    <property name="prefab" value="entities/prefabs/AMMUNITION_energy_cell/config.json"/>
-    <property name="role" value="AMMUNITION"/>
-    <property name="amount" value="2"/>
-   </properties>
-  </object>
  </objectgroup>
 </map>
