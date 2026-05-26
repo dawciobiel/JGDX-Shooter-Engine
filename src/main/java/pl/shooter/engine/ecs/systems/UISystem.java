@@ -241,6 +241,26 @@ public class UISystem extends GameSystem {
         // 3. Weapon & Ammo (Bottom Right)
         if (weapon != null) {
             float rightOffset = 220 * scale;
+            float panelX = vw - rightOffset - 10 * scale;
+            float panelY = 30 * scale;
+            float panelW = 210 * scale;
+            float panelH = 70 * scale;
+
+            // Draw panel background
+            batch.end();
+            shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+            
+            Color bgColor = Color.valueOf(renderingConfig.getUi().hudBackgroundColor);
+            shapeRenderer.setColor(bgColor);
+            
+            // Ammo text panel
+            shapeRenderer.rect(panelX, panelY, panelW, panelH);
+            // Weapon icon panel
+            shapeRenderer.rect(vw - rightOffset - 70 * scale, 35 * scale, 58 * scale, 58 * scale);
+            
+            shapeRenderer.end();
+            batch.begin();
+
             font.setColor(Color.CYAN);
             font.draw(batch, weapon.name, vw - rightOffset, 80 * scale);
             

@@ -55,6 +55,7 @@ public class RenderingConfig {
         public float crosshairSize = 32f;
         public float cursorSize = 32f;
         public String crosshairColor = "#FFFFFF";
+        public String hudBackgroundColor = "#333333AA";
 
         public Map<String, String> crosshairMap = new HashMap<>();
     }
