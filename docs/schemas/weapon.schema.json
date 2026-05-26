@@ -22,6 +22,7 @@
             "autoReload": { "type": "boolean" },
             "reloadTime": { "type": "number" },
             "recoil": { "type": "number" },
+            "maxRange": { "type": "number" },
             "shootSound": { "type": ["string", "null"] },
             "reloadSound": { "type": ["string", "null"] },
             "emptySound": { "type": ["string", "null"] }

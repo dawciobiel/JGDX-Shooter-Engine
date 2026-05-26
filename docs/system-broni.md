@@ -28,7 +28,7 @@ Dostępne schematy:
 Definiuje statystyki, dźwięki i powiązania z amunicją.
 - `id`: Unikalny identyfikator broni.
 - `allowedAmmoCategories`: Lista kategorii amunicji obsługiwanych przez broń (np. `["9MM"]`).
-- `stats`: FireRate, Spread, MagazineSize, Recoil.
+- `stats`: FireRate, Spread, MagazineSize, Recoil, MaxRange.
 - `audio`: Ścieżki do `shootSound`, `reloadSound`, `emptySound`.
 
 ### B. Amunicja (`AmmoPrefab`)
