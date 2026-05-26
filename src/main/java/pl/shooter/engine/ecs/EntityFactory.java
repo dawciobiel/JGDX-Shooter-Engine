@@ -223,6 +223,30 @@ public class EntityFactory {
         instantiate(EntityRole.AMMUNITION, p, x, y);
     }
 
+    public void createMuzzleFlash(Entity shooter, float muzzleOffsetX, float muzzleOffsetY) {
+        TransformComponent shooterT = entityManager.getComponent(shooter, TransformComponent.class);
+        WeaponMountComponent mount = entityManager.getComponent(shooter, WeaponMountComponent.class);
+        if (shooterT == null) return;
+
+        float mountX = (mount != null) ? mount.holdX : 0f;
+        float mountY = (mount != null) ? mount.holdY : 0f;
+
+        // Apply rotation to the offset if needed later, for now simple additive
+        float finalX = shooterT.x + mountX + muzzleOffsetX;
+        float finalY = shooterT.y + mountY + muzzleOffsetY;
+
+        Entity flash = entityManager.createEntity();
+        entityManager.addComponent(flash, new TransformComponent(finalX, finalY));
+        entityManager.addComponent(flash, new AttachedToComponent(shooter.getId(), mountX + muzzleOffsetX, mountY + muzzleOffsetY));
+        
+        // Small, fast-fading particle
+        ParticleComponent pc = new ParticleComponent(0.1f, 0.5f);
+        entityManager.addComponent(flash, pc);
+        
+        ObjectRendererComponent rc = new ObjectRendererComponent(Color.YELLOW, 4f, true);
+        entityManager.addComponent(flash, rc);
+    }
+
     public void createExplosion(float x, float y, Color c) {
         Entity particle = entityManager.createEntity();
         entityManager.addComponent(particle, new TransformComponent(x, y));

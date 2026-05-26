@@ -205,13 +205,14 @@ public class CombatSystem extends GameSystem {
             anim.stateTime = 0;
         }
 
-        eventBus.publish(new pl.shooter.engine.events.BulletFiredEvent(shooter, weapon.shootSound));
+        eventBus.publish(new pl.shooter.engine.events.BulletFiredEvent(shooter, weapon.shootSound, weapon.muzzleFlashParticle));
 
         String projPath = weapon.fireModes.get("primary");
         TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
         float baseAngle = MathUtils.atan2(event.targetY - shooterTransform.y, event.targetX - shooterTransform.x)
                 * MathUtils.radiansToDegrees;
         entityFactory.createProjectile(projPath, shooter, shooterTransform.x, shooterTransform.y, baseAngle);
+        entityFactory.createMuzzleFlash(shooter, 15f, 0f);
     }
 
     private void fireRaycast(Entity shooter, ShootEvent event, WeaponComponent weapon, InventoryComponent inv, ActiveWeaponState activeState) {
