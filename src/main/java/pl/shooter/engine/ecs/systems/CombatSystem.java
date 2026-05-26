@@ -78,11 +78,10 @@ public class CombatSystem extends GameSystem {
             // 2. Process Intentions
             if (ic != null) {
                 if (ic.wantsToShoot) {
-                    for (WeaponComponent weapon : inv.weapons) {
-                        if (weapon.canShoot(totalTime)) {
-                            weapon.triggerShoot(totalTime);
-                            eventBus.publish(new ShootEvent(entity, ic.targetX, ic.targetY));
-                        }
+                    WeaponComponent activeWeapon = inv.getActiveWeapon();
+                    if (activeWeapon != null && activeWeapon.canShoot(totalTime)) {
+                        activeWeapon.triggerShoot(totalTime);
+                        eventBus.publish(new ShootEvent(entity, ic.targetX, ic.targetY));
                     }
                 }
                 if (ic.wantsToMelee) {

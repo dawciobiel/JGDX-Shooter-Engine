@@ -30,6 +30,7 @@ public class SoundSystem extends GameSystem {
         this.assetService = assetService;
 
         eventBus.subscribe(BulletFiredEvent.class, this::handleBulletFired);
+        eventBus.subscribe(pl.shooter.engine.events.RaycastEvent.class, event -> handleBulletFired(new BulletFiredEvent(null, event.soundPath)));
         eventBus.subscribe(HitEvent.class, this::handleHitSound);
         eventBus.subscribe(DeathEvent.class, this::handleDeathSound);
         eventBus.subscribe(EmptyWeaponEvent.class, this::handleEmptyClick);

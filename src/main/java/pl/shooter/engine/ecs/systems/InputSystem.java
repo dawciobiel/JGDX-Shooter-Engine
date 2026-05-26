@@ -32,8 +32,6 @@ public class InputSystem extends GameSystem {
         this.eventBus = eventBus;
         this.camera = camera;
         this.inputMapper = inputMapper;
-        
-        // Cursor handling
     }
 
     @Override
@@ -58,8 +56,6 @@ public class InputSystem extends GameSystem {
         float worldMouseX = MathUtils.clamp(mouseBuffer.x, minX, maxX);
         float worldMouseY = MathUtils.clamp(mouseBuffer.y, minY, maxY);
         
-        logger.debug("Clamping: X[{} <= {} <= {}] Y[{} <= {} <= {}]", minX, mouseBuffer.x, maxX, minY, mouseBuffer.y, maxY);
-
         for (Entity player : players) {
             HealthComponent health = entityManager.getComponent(player, HealthComponent.class);
             if (health != null && health.isDead) continue;
@@ -123,7 +119,6 @@ public class InputSystem extends GameSystem {
         
         // Handle manual reload
         if (inputMapper.isJustPressed(GameAction.RELOAD)) {
-            logger.debug("RELOAD key pressed!");
             eventBus.publish(new pl.shooter.engine.events.ReloadEvent(player));
         }
     }

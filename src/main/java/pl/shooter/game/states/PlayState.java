@@ -68,8 +68,7 @@ public class PlayState extends GameState {
     private void initializeSystems(boolean shouldSpawnEntities) {
 
         TiledGameMap map = new TiledGameMap(mapData.tiledMap);
-        RenderSystem renderSystem = new RenderSystem(context.entityManager, context.assetService, spriteBatch, shapeRenderer, context.renderingConfig);
-        
+        RenderSystem renderSystem = new RenderSystem(context.entityManager, context.assetService, spriteBatch, shapeRenderer, context.renderingConfig, context.eventBus);
         
         renderSystem.init(context.engineConfig, context.gameplayConfig);
         renderSystem.setMap(map);

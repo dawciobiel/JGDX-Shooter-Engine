@@ -59,7 +59,7 @@ public class RenderSystem extends GameSystem {
     private TextureRegion[][] cachedTiles;
     private String lastTilesetPath;
 
-    public RenderSystem(EntityManager entityManager, AssetService assetService, SpriteBatch batch, ShapeRenderer shapeRenderer, RenderingConfig renderingConfig) {
+    public RenderSystem(EntityManager entityManager, AssetService assetService, SpriteBatch batch, ShapeRenderer shapeRenderer, RenderingConfig renderingConfig, pl.shooter.engine.events.EventBus eventBus) {
         super(entityManager);
         this.assetService = assetService;
         this.spriteBatch = batch;
@@ -69,6 +69,7 @@ public class RenderSystem extends GameSystem {
         this.viewport = new FitViewport(renderingConfig.getWidth(), renderingConfig.getHeight(), camera);
         this.nameFont = new BitmapFont();
         this.nameFont.getData().setScale(0.8f);
+        eventBus.subscribe(pl.shooter.engine.events.RaycastEvent.class, this::onRaycast);
     }
 
     public void init(EngineConfig engineConfig, GameplayConfig gameplayConfig) {
@@ -124,7 +125,7 @@ public class RenderSystem extends GameSystem {
 
     private static class RaycastEffect {
         float startX, startY, endX, endY;
-        float timer = 0.1f; // Laser flash duration
+        float timer = 0.25f; // Laser flash duration
         RaycastEffect(float sx, float sy, float ex, float ey) {
             this.startX = sx; this.startY = sy; this.endX = ex; this.endY = ey;
         }
@@ -178,11 +179,12 @@ public class RenderSystem extends GameSystem {
             shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
             renderPrimitiveEntities(primitiveEntities);
             renderHybridEntities(hybridEntities, null, shapeRenderer);
-            renderRaycasts();
             if (gameplayConfig != null && gameplayConfig.showHealthBars) {
                 renderHealthBars(healthEntities);
             }
             shapeRenderer.end();
+
+            renderRaycasts();
 
             spriteBatch.setProjectionMatrix(camera.combined);
             spriteBatch.begin();
