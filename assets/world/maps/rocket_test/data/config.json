@@ -24,9 +24,8 @@
       "characterPrefab": "entities/prefabs/PLAYER_template/config.json",
       "startingEquipment": {
         "weapons": [
-          "entities/prefabs/WEAPON_pistol/config.json"
-        ],
-        "ammo": {
+        "entities/prefabs/WEAPON_projectile_glock/config.json"
+        ],        "ammo": {
           "entities/prefabs/AMMUNITION_9mm_regular/config.json": 500
         }
 
