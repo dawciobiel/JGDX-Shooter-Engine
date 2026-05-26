@@ -212,11 +212,6 @@ public class CombatSystem extends GameSystem {
         float baseAngle = MathUtils.atan2(event.targetY - shooterTransform.y, event.targetX - shooterTransform.x)
                 * MathUtils.radiansToDegrees;
         entityFactory.createProjectile(projPath, shooter, shooterTransform.x, shooterTransform.y, baseAngle);
-        
-        // Decrement ammo
-        if (!isInfiniteAmmo(shooter)) {
-            weapon.magazineAmmo = Math.max(0, weapon.magazineAmmo - 1);
-        }
     }
 
     private void fireRaycast(Entity shooter, ShootEvent event, WeaponComponent weapon, InventoryComponent inv, ActiveWeaponState activeState) {
@@ -237,12 +232,8 @@ public class CombatSystem extends GameSystem {
         }
 
         // Publish event for visual effect
-        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(startX, startY, endX, endY, weapon.shootSound));
-        
-        // Decrement ammo
-        if (!isInfiniteAmmo(shooter)) {
-            weapon.magazineAmmo = Math.max(0, weapon.magazineAmmo - 1);
-        }
+        String color = weapon.fireModes.get("laserColor") != null ? weapon.fireModes.get("laserColor") : "#FF0000";
+        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(startX, startY, endX, endY, weapon.shootSound, color));
     }
 
     private Entity performRaycast(float x1, float y1, float x2, float y2, Entity shooter, float maxRange) {

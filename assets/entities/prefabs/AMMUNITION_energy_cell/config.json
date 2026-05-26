@@ -1,0 +1,31 @@
+{
+  "type": "AMMUNITION",
+  "components": {
+    "Transform": {},
+    "Collider": {
+      "radius": 12
+    },
+    "Renderer": {
+      "mode": "PROCEDURAL",
+      "properties": {
+        "primaryColor": "#00FFFF",
+        "accentColor": "#FFFFFF",
+        "radius": 10,
+        "isCircle": true,
+        "useWeaponGraphic": false
+      }
+    },
+    "Ammo": {
+      "id": "energy_cell",
+      "name": "Energy Cell",
+      "category": "ENERGY",
+      "tags": [
+        "energy"
+      ]
+    },
+    "AmmoPickup": {
+      "ammoId": "energy_cell",
+      "amount": 20
+    }
+  }
+}
