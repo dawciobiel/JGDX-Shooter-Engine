@@ -32,7 +32,7 @@
         "radius": 8,
         "isCircle": true,
         "useWeaponGraphic": true,
-        "atlasPath": "entities/prefabs/WEAPON_pistol/sprites/pistol.atlas",
+        "atlasPath": "entities/prefabs/WEAPON_projectile_glock/sprites/pistol.atlas",
         "regionName": "idle",
         "width": 16,
         "height": 16,

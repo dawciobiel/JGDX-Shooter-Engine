@@ -230,7 +230,7 @@ public class CombatSystem extends GameSystem {
         float endY = event.targetY;
 
         // Perform raycast
-        Entity hitEntity = performRaycast(startX, startY, endX, endY, shooter);
+        Entity hitEntity = performRaycast(startX, startY, endX, endY, shooter, weapon.maxRange);
         
         if (hitEntity != null) {
             float damage = weapon.fireModes.get("damage") != null ? Float.parseFloat(weapon.fireModes.get("damage")) : 10f;
@@ -246,10 +246,20 @@ public class CombatSystem extends GameSystem {
         }
     }
 
-    private Entity performRaycast(float x1, float y1, float x2, float y2, Entity shooter) {
-        float dist = Vector2.dst(x1, y1, x2, y2);
-        int steps = (int) (dist / 8f);
+    private Entity performRaycast(float x1, float y1, float x2, float y2, Entity shooter, float maxRange) {
+        float dx = x2 - x1;
+        float dy = y2 - y1;
+        float dist = (float) Math.sqrt(dx * dx + dy * dy);
         
+        // Cap raycast distance to weapon's maxRange
+        if (dist > maxRange) {
+            float ratio = maxRange / dist;
+            x2 = x1 + dx * ratio;
+            y2 = y1 + dy * ratio;
+            dist = maxRange;
+        }
+
+        int steps = (int) (dist / 4f); // Finer step for raycast
         for (int i = 1; i <= steps; i++) {
             float tx = x1 + (x2 - x1) * i / steps;
             float ty = y1 + (y2 - y1) * i / steps;
@@ -263,7 +273,14 @@ public class CombatSystem extends GameSystem {
                 TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
                 ColliderComponent c = entityManager.getComponent(entity, ColliderComponent.class);
                 if (Vector2.dst(tx, ty, t.x, t.y) < c.radius) {
-                    return entity;
+                    // Only target Enemies if player fires, or Players if enemy fires
+                    boolean isEnemy = entityManager.hasComponent(entity, AIComponent.class);
+                    boolean isPlayer = entityManager.hasComponent(entity, PlayerComponent.class);
+                    boolean shooterIsPlayer = entityManager.hasComponent(shooter, PlayerComponent.class);
+
+                    if ((shooterIsPlayer && isEnemy) || (!shooterIsPlayer && isPlayer)) {
+                        return entity;
+                    }
                 }
             }
         }

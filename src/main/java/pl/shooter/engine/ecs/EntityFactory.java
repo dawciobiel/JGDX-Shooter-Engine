@@ -59,7 +59,7 @@ public class EntityFactory {
             }
 
             if (inv.weapons.isEmpty()) {
-                Entity weaponEntity = configService.get("entities/prefabs/WEAPON_pistol/config.json");
+                Entity weaponEntity = configService.get("entities/prefabs/WEAPON_projectile_glock/config.json");
                 if (weaponEntity != null) {
                     WeaponComponent wc = entityManager.getComponent(weaponEntity, WeaponComponent.class);
                     if (wc != null) {
