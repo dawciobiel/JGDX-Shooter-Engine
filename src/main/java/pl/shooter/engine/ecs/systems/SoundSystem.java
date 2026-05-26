@@ -9,6 +9,7 @@ import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.SoundComponent;
+import pl.shooter.engine.ecs.components.WeaponComponent;
 import pl.shooter.engine.events.*;
 import pl.shooter.events.HitEvent;
 
@@ -30,11 +31,12 @@ public class SoundSystem extends GameSystem {
         this.assetService = assetService;
 
         eventBus.subscribe(BulletFiredEvent.class, this::handleBulletFired);
-        eventBus.subscribe(pl.shooter.engine.events.RaycastEvent.class, event -> handleBulletFired(new BulletFiredEvent(null, event.soundPath)));
+        eventBus.subscribe(pl.shooter.engine.events.RaycastEvent.class, event -> handleBulletFired(new BulletFiredEvent(null, event.soundPath, null)));
         eventBus.subscribe(HitEvent.class, this::handleHitSound);
         eventBus.subscribe(DeathEvent.class, this::handleDeathSound);
         eventBus.subscribe(EmptyWeaponEvent.class, this::handleEmptyClick);
         eventBus.subscribe(PickupEvent.class, this::handlePickupSound);
+        eventBus.subscribe(ReloadEvent.class, this::handleReloadSound);
         eventBus.subscribe(TauntEvent.class, event -> handleTaunt());
     }
 
@@ -106,9 +108,19 @@ public class SoundSystem extends GameSystem {
         }
     }
 
+    private void handleReloadSound(ReloadEvent event) {
+        if (event.shooter == null) return;
+        WeaponComponent weapon = entityManager.getComponent(event.shooter, WeaponComponent.class);
+        if (weapon != null && weapon.reloadSound != null && Gdx.files.internal(weapon.reloadSound).exists()) {
+            audioService.playSound(weapon.reloadSound, 0.5f);
+        }
+    }
+
     private void handleEmptyClick(EmptyWeaponEvent event) {
-        String sound = assetService.resolveAudioPath("empty.wav", "sfx", null);
-        if (sound != null) audioService.playSound(sound, 0.3f);
+        WeaponComponent weapon = entityManager.getComponent(event.entity, WeaponComponent.class);
+        if (weapon != null && weapon.emptySound != null && Gdx.files.internal(weapon.emptySound).exists()) {
+            audioService.playSound(weapon.emptySound, 0.3f);
+        }
     }
 
     private void handlePickupSound(PickupEvent event) {

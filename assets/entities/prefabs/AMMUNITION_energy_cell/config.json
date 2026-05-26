@@ -6,13 +6,13 @@
       "radius": 12
     },
     "Renderer": {
-      "mode": "PROCEDURAL",
+      "mode": "SPRITE",
       "properties": {
-        "primaryColor": "#00FFFF",
-        "accentColor": "#FFFFFF",
-        "radius": 10,
-        "isCircle": true,
-        "useWeaponGraphic": false
+        "atlasPath": "entities/prefabs/AMMUNITION_9mm_regular/sprites/9mm_regular.atlas",
+        "regionName": "idle",
+        "width": 32,
+        "height": 16,
+        "rotationOffset": 0.0
       }
     },
     "Ammo": {

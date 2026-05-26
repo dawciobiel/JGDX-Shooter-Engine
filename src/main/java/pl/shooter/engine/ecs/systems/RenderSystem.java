@@ -104,16 +104,16 @@ public class RenderSystem extends GameSystem {
     private final List<RaycastEffect> raycastEffects = new ArrayList<>();
 
     public void onRaycast(pl.shooter.engine.events.RaycastEvent event) {
-        raycastEffects.add(new RaycastEffect(event.startX, event.startY, event.endX, event.endY));
+        raycastEffects.add(new RaycastEffect(event.startX, event.startY, event.endX, event.endY, event.laserColor));
     }
 
     private void renderRaycasts() {
         shapeRenderer.setProjectionMatrix(camera.combined);
         shapeRenderer.begin(com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType.Line);
-        shapeRenderer.setColor(Color.RED);
-        
+
         for (int i = raycastEffects.size() - 1; i >= 0; i--) {
             RaycastEffect effect = raycastEffects.get(i);
+            shapeRenderer.setColor(Color.valueOf(effect.color));
             shapeRenderer.line(effect.startX, effect.startY, effect.endX, effect.endY);
             effect.timer -= Gdx.graphics.getDeltaTime();
             if (effect.timer <= 0) {
@@ -125,9 +125,11 @@ public class RenderSystem extends GameSystem {
 
     private static class RaycastEffect {
         float startX, startY, endX, endY;
+        String color;
         float timer = 0.25f; // Laser flash duration
-        RaycastEffect(float sx, float sy, float ex, float ey) {
+        RaycastEffect(float sx, float sy, float ex, float ey, String color) {
             this.startX = sx; this.startY = sy; this.endX = ex; this.endY = ey;
+            this.color = color;
         }
     }
 

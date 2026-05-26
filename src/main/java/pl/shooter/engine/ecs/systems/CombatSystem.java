@@ -92,6 +92,18 @@ public class CombatSystem extends GameSystem {
     }
 
     private void updateWeaponState(WeaponComponent weapon, InventoryComponent inv, float deltaTime, Entity entity) {
+        WeaponStateComponent ws = entityManager.getComponent(entity, WeaponStateComponent.class);
+        if (ws == null) {
+            ws = new WeaponStateComponent(weapon.magazineAmmo, inv.getAmmoCount(weapon.activeAmmoId));
+            entityManager.addComponent(entity, ws);
+        }
+
+        // Sync local state
+        ws.magazineAmmo = weapon.magazineAmmo;
+        ws.reserveAmmo = inv.getAmmoCount(weapon.activeAmmoId);
+        ws.isReloading = weapon.isReloading;
+        ws.reloadTimer = weapon.reloadTimer;
+
         // Auto-initialize activeAmmoId if null
         if (weapon.activeAmmoId == null && weapon.allowedAmmoTags != null) {
             for (String tag : weapon.allowedAmmoTags) {
@@ -339,7 +351,10 @@ public class CombatSystem extends GameSystem {
         WeaponComponent weapon = entityManager.getComponent(shooter, WeaponComponent.class);
         InventoryComponent inv = entityManager.getComponent(shooter, InventoryComponent.class);
         if (weapon != null && inv != null) {
-            startReload(weapon, inv);
+            // Check if we have spare ammo, only trigger reload if possible
+            if (weapon.activeAmmoId != null && inv.getAmmoCount(weapon.activeAmmoId) > 0) {
+                startReload(weapon, inv);
+            }
         }
     }
 }

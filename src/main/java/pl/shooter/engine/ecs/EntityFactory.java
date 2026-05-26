@@ -231,13 +231,21 @@ public class EntityFactory {
         float mountX = (mount != null) ? mount.holdX : 0f;
         float mountY = (mount != null) ? mount.holdY : 0f;
 
-        // Apply rotation to the offset if needed later, for now simple additive
-        float finalX = shooterT.x + mountX + muzzleOffsetX;
-        float finalY = shooterT.y + mountY + muzzleOffsetY;
+        // Total offset relative to shooter center
+        float totalOffsetX = mountX + muzzleOffsetX;
+        float totalOffsetY = mountY + muzzleOffsetY;
+
+        // Rotate the offset by the shooter's current rotation
+        double rad = Math.toRadians(shooterT.rotation);
+        float rotatedX = (float) (totalOffsetX * Math.cos(rad) - totalOffsetY * Math.sin(rad));
+        float rotatedY = (float) (totalOffsetX * Math.sin(rad) + totalOffsetY * Math.cos(rad));
+
+        float finalX = shooterT.x + rotatedX;
+        float finalY = shooterT.y + rotatedY;
 
         Entity flash = entityManager.createEntity();
         entityManager.addComponent(flash, new TransformComponent(finalX, finalY));
-        entityManager.addComponent(flash, new AttachedToComponent(shooter.getId(), mountX + muzzleOffsetX, mountY + muzzleOffsetY));
+        entityManager.addComponent(flash, new AttachedToComponent(shooter.getId(), rotatedX, rotatedY));
         
         // Small, fast-fading particle
         ParticleComponent pc = new ParticleComponent(0.1f, 0.5f);

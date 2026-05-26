@@ -145,7 +145,7 @@ public class UISystem extends GameSystem {
 
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
-        renderHUDText(health, score, weapon, inv);
+        renderHUDText(player, health, score, weapon, inv);
         
         // RENDER CROSSHAIR
         if (cachedCrosshair != null) {
@@ -217,7 +217,8 @@ public class UISystem extends GameSystem {
         }
     }
 
-    private void renderHUDText(HealthComponent health, ScoreComponent score, WeaponComponent weapon, InventoryComponent inv) {
+    private void renderHUDText(Entity player, HealthComponent health, ScoreComponent score, WeaponComponent weapon, InventoryComponent inv) {
+        WeaponStateComponent ws = entityManager.getComponent(player, WeaponStateComponent.class);
         float vh = viewport.getWorldHeight();
         float vw = viewport.getWorldWidth();
         float scale = vh / 600f;
@@ -271,25 +272,17 @@ public class UISystem extends GameSystem {
             font.setColor(Color.CYAN);
             font.draw(batch, weapon.name, vw - rightOffset, 80 * scale);
             
-            String ammoText;
-            if (weapon.magazineSize > 0) {
-                int reserve = (inv != null && weapon.activeAmmoId != null) ? inv.getAmmoCount(weapon.activeAmmoId) : 0;
-                ammoText = weapon.magazineAmmo + " / " + reserve;
-            } else {
-                ammoText = "---";
-            }
+            String ammoText = (ws != null) ? ws.magazineAmmo + " / " + ws.reserveAmmo : "---";
             font.setColor(Color.WHITE);
             font.draw(batch, "AMMO: " + ammoText, vw - rightOffset, 55 * scale);
 
             if (cachedWeaponIcon != null) {
-                // Max size based on panel size (58*scale) with some padding
                 float maxIconSize = 50 * scale; 
                 float aspect = (float) cachedWeaponIcon.getWidth() / cachedWeaponIcon.getHeight();
                 
                 float drawHeight = maxIconSize;
                 float drawWidth = maxIconSize * aspect;
                 
-                // If the icon is wider than panel, limit by width instead
                 if (drawWidth > maxIconSize) {
                     drawWidth = maxIconSize;
                     drawHeight = maxIconSize / aspect;

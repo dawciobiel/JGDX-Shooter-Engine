@@ -7,14 +7,12 @@ import pl.shooter.engine.ecs.Entity;
  */
 public class BulletFiredEvent implements Event {
     public final Entity shooter;
-    public final String soundPath; // Added for weapon-specific sound
+    public final String soundPath;
+    public final String muzzleFlashParticle;
 
-    public BulletFiredEvent(Entity shooter) {
-        this(shooter, null);
-    }
-
-    public BulletFiredEvent(Entity shooter, String soundPath) {
+    public BulletFiredEvent(Entity shooter, String soundPath, String muzzleFlashParticle) {
         this.shooter = shooter;
         this.soundPath = soundPath;
+        this.muzzleFlashParticle = muzzleFlashParticle;
     }
 }

@@ -20,10 +20,10 @@
       "maxRange": 700,
       "iconPath": "icons/pistol.png",
       "muzzleFlashParticle": "particles/muzzle_flash_small",
-      "muzzleOffset": { "x": 15.0, "y": 0.0 },
-      "shootSound": "audio/sfx/global/shoot.wav",
-      "reloadSound": "audio/sfx/global/reload.wav",
-      "emptySound": "audio/sfx/global/empty.wav"
+      "muzzleOffset": { "x": 35.0, "y": -10.0 },
+      "shootSound": "assets/entities/prefabs/WEAPON_projectile_glock/audio/shoot.wav",
+      "reloadSound": "assets/entities/prefabs/WEAPON_projectile_glock/audio/reload.wav",
+      "emptySound": "assets/entities/prefabs/WEAPON_projectile_glock/audio/empty_magazine.wav"
     },
     "Renderer": {
       "mode": "SPRITE",
