@@ -90,7 +90,8 @@ public class EntityFactory {
                     int amount = entry.getValue();
 
                     // ammoPath is entities/prefabs/AMMUNITION_9mm_regular/config.json
-                    String ammoId = ammoPath.substring(ammoPath.lastIndexOf('/') + 1).replace(".json", "");
+                    String[] parts = ammoPath.split("/");
+                    String ammoId = parts[parts.length - 2];
                     inv.addAmmo(ammoId, amount);
                 }
             }
@@ -102,6 +103,10 @@ public class EntityFactory {
                         WeaponComponent wc = entityManager.getComponent(weaponEntity, WeaponComponent.class);
                         if (wc != null) {
                             wc.magazineAmmo = wc.magazineSize;
+                            // Subtract magazine ammo from inventory to show true reserve
+                            if (wc.ammoId != null) {
+                                inv.addAmmo(wc.ammoId, -wc.magazineAmmo);
+                            }
                             inv.weapons.add(wc);
                             entityManager.addComponent(entity, wc);
                         }
