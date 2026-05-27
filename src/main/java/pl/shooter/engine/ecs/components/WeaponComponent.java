@@ -17,6 +17,7 @@ public class WeaponComponent implements Component {
 
     public String id;
     public String name;
+    public String ammoId;
     public java.util.List<String> allowedAmmoTags;
     public String activeAmmoId;
     public Map<String, String> fireModes;
@@ -24,6 +25,7 @@ public class WeaponComponent implements Component {
     public float spread;
     public int magazineSize;
     public int magazineAmmo;
+    public int reserveAmmo;
     public boolean isAutomatic;
     public float recoil;
     public String iconPath;
@@ -48,6 +50,8 @@ public class WeaponComponent implements Component {
 
     public void triggerShoot(float currentTime) {
         lastShotTime = currentTime;
-        magazineAmmo--;
+        if (magazineAmmo > 0) {
+            magazineAmmo--;
+        }
     }
 }

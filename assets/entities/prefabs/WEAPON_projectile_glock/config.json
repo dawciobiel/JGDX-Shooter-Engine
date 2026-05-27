@@ -4,15 +4,13 @@
     "Weapon": {
       "id": "projectile_glock",
       "name": "Glock 17",
-      "allowedAmmoTags": [
-        "bullet"
-      ],
+      "ammoId": "AMMUNITION_9mm_regular",
       "fireModes": {
         "primary": "entities/prefabs/PROJECTILE_bullet/config.json"
       },
       "fireRate": 1.3,
       "spread": 2.0,
-      "magazineSize": 15,
+      "magazineSize": 2,
       "isAutomatic": false,
       "autoReload": false,
       "reloadTime": 1.5,

@@ -54,7 +54,6 @@ public class PrefabService {
         registerComponent("Score", ScoreComponent.class);
         registerComponent("Name", NameComponent.class);
         registerComponent("AimProfile", AimProfileComponent.class);
-        registerComponent("Ammo", AmmoComponent.class);
         registerComponent("AmmoPickup", AmmoPickupComponent.class);
         registerComponent("HealthPickup", HealthPickupComponent.class);
         registerComponent("Destructible", DestructibleComponent.class);

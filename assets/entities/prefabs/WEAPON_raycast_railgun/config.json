@@ -5,9 +5,7 @@
       "id": "railgun_x1",
       "name": "Railgun",
       "attackType": "RAYCAST",
-      "allowedAmmoTags": [
-        "energy"
-      ],
+      "ammoId": "AMMUNITION_energy_cell",
       "fireModes": {
         "damage": "80",
         "laserColor": "#00FFFF"

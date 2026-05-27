@@ -119,10 +119,7 @@ public class InputSystem extends GameSystem {
         
         // Handle manual reload
         if (inputMapper.isJustPressed(GameAction.RELOAD)) {
-            // Instead of publishing, let's request reload from combat system
-            // But currently the system is event-driven. 
-            // We should publish a ManualReloadRequest instead.
-            eventBus.publish(new pl.shooter.engine.events.ManualReloadRequest(player));
+            eventBus.publish(new pl.shooter.engine.events.ReloadEvent(player));
         }
     }
 }

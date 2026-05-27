@@ -133,7 +133,7 @@ public class LoadingState extends GameState {
         this.configService.setAssetService(assetService);
         this.configService.registerBuilders(engineConfig, engine.getEntityManager(), prefabService);
         
-        this.entityFactory = new EntityFactory(engine.getEntityManager(), assetService, configService, prefabService);
+        this.entityFactory = new EntityFactory(engine.getEntityManager(), configService, prefabService, assetService);
         this.mapService = new MapService(entityFactory, assetService, configService, prefabService);
         
         String fullMapFolder = "assets/world/maps/" + mapPath;
