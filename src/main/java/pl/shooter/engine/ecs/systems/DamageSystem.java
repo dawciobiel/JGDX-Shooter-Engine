@@ -64,21 +64,16 @@ public class DamageSystem extends GameSystem {
                         eventBus.publish(new HitEvent(victim, request.attackerId, request.damage));
                         
                         // Spawn damage indicator
-                        TransformComponent vt = entityManager.getComponent(victim, TransformComponent.class);
-                        if (vt != null) {
-                            factory.createDamageIndicator(vt.x, vt.y, request.damage);
-                        }
-
-                        if (entityManager.hasComponent(victim, PlayerComponent.class)) {
-                            // Standard damage shake
-                            eventBus.publish(new pl.shooter.engine.events.CameraShakeEvent(20f, 0.4f));
-                        }
-
-                        // Spawn blood effect
-                        if (health.hasBlood) {
-                            TransformComponent vtBlood = entityManager.getComponent(victim, TransformComponent.class);
-                            if (vtBlood != null) {
-                                factory.createExplosion(vtBlood.x, vtBlood.y, health.bloodColor);
+                        TransformComponent vtBlood = entityManager.getComponent(victim, TransformComponent.class);
+                        if (vtBlood != null) {
+                            factory.createExplosion(vtBlood.x, vtBlood.y, health.bloodColor);
+                                
+                            if (config.showDamageNumbers) {
+                                Color dmgColor = Color.WHITE;
+                                if (health.hp <= 0) dmgColor = Color.RED;
+                                else if (request.damage > 50) dmgColor = Color.YELLOW;
+                                
+                                factory.createDamageIndicator(vtBlood.x, vtBlood.y, request.damage, dmgColor);
                             }
                         }
 

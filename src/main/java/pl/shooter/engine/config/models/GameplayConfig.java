@@ -26,6 +26,9 @@ public class GameplayConfig {
     @JsonProperty("showHealthBars")
     public boolean showHealthBars = true;
 
+    @JsonProperty("showDamageNumbers")
+    public boolean showDamageNumbers = true;
+
     @JsonProperty("enableCameraShake")
     public boolean enableCameraShake = true;
     

@@ -6,6 +6,7 @@
     "showProjectileNames": false,
     "showProjectileHealthBars": false,
     "showHealthBars": true,
+    "showDamageNumbers": true,
     "enableCameraShake": true,
     "multiKillThreshold": 3,
     "multiKillWindow": 3.0,

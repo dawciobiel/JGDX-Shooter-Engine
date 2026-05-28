@@ -172,7 +172,7 @@ public class EntityFactory {
         entityManager.addComponent(flash, rc);
     }
 
-    public void createDamageIndicator(float x, float y, int damage) {
+    public void createDamageIndicator(float x, float y, int damage, Color color) {
         Entity indicator = entityManager.createEntity();
         entityManager.addComponent(indicator, new TransformComponent(x, y));
         // Move upward slowly
@@ -180,7 +180,7 @@ public class EntityFactory {
         vc.vx = 0f;
         vc.vy = 50f;
         entityManager.addComponent(indicator, vc);
-        entityManager.addComponent(indicator, new TextComponent(String.valueOf(damage), Color.WHITE, 1.0f, 0.8f));
+        entityManager.addComponent(indicator, new TextComponent(String.valueOf(damage), color, 1.5f, 0.8f));
     }
 
     public void createExplosion(float x, float y, Color c) {
