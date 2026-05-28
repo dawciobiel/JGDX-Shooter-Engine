@@ -63,6 +63,10 @@ public class DamageSystem extends GameSystem {
                         // Publish HitEvent to trigger sound/effects
                         eventBus.publish(new HitEvent(victim, request.attackerId, request.damage));
 
+                        if (entityManager.hasComponent(victim, PlayerComponent.class)) {
+                            eventBus.publish(new pl.shooter.engine.events.CameraShakeEvent(20f, 0.4f));
+                        }
+
                         // Spawn blood effect
                         if (health.hasBlood) {
                             TransformComponent vt = entityManager.getComponent(victim, TransformComponent.class);

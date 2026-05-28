@@ -22,9 +22,9 @@
 - [x] **System zapisu i odczytu stanu gry (Save/Load)**
 - [x] **Bossowie** (Implementacja ENEMY_spider_robot z unikalną skalą i wzorcami ataku)
 - [ ] **System Dialogowy i Fabularny** (Interakcje z NPC, wyświetlanie tekstu, wybory gracza)
-- [ ] **Rozbudowa wizualnego feedbacku (Juiciness)**
-    - Shake kamery (`CameraShakeComponent`) przy wystrzałach i obrażeniach
-    - Wskaźniki obrażeń (`Damage Numbers`) nad celami
+- [x] **Rozbudowa wizualnego feedbacku (Juiciness)**
+    - [x] Shake kamery (`CameraShakeComponent`) przy wystrzałach i obrażeniach
+    - [ ] Wskaźniki obrażeń (`Damage Numbers`) nad celami
     - Efekt `hitFlash` (rozbłyski trafienia) dla renderera
 - [ ] **Zaawansowana AI i "Squad Tactics"**
     - System `Blackboard` dla współdzielenia informacji przez AI (np. pozycja gracza)

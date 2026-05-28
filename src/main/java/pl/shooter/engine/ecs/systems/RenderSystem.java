@@ -70,6 +70,24 @@ public class RenderSystem extends GameSystem {
         this.nameFont = new BitmapFont();
         this.nameFont.getData().setScale(0.8f);
         eventBus.subscribe(pl.shooter.engine.events.RaycastEvent.class, this::onRaycast);
+        eventBus.subscribe(pl.shooter.engine.events.CameraShakeEvent.class, this::onCameraShake);
+    }
+
+    public void onCameraShake(pl.shooter.engine.events.CameraShakeEvent event) {
+        List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class);
+        if (!players.isEmpty()) {
+            Entity player = players.getFirst();
+            CameraShakeComponent shake = entityManager.getComponent(player, CameraShakeComponent.class);
+            if (shake == null) {
+                shake = new CameraShakeComponent(event.intensity, event.duration);
+                entityManager.addComponent(player, shake);
+            } else {
+                // Stack or refresh shake
+                shake.intensity = Math.max(shake.intensity, event.intensity);
+                shake.timer = Math.max(shake.timer, event.duration);
+                shake.duration = Math.max(shake.duration, event.duration);
+            }
+        }
     }
 
     public void init(EngineConfig engineConfig, GameplayConfig gameplayConfig) {
@@ -138,7 +156,7 @@ public class RenderSystem extends GameSystem {
     public void setShowDebugHitboxes(boolean show) { this.showDebugHitboxes = show; }
     @Override
     public void update(float deltaTime) {
-        updateCamera();
+        updateCamera(deltaTime);
         viewport.apply();
 
         List<Entity> texturedEntities = entityManager.getEntitiesWithComponents(TransformComponent.class, TextureComponent.class);
@@ -433,11 +451,28 @@ public class RenderSystem extends GameSystem {
         shapeRenderer.rect(x - width/2, y, width * (health.hp / health.maxHp), barHeight);
     }
 
-    private void updateCamera() {
+    private void updateCamera(float deltaTime) {
         List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class, TransformComponent.class);
         if (!players.isEmpty()) {
-            TransformComponent tc = entityManager.getComponent(players.getFirst(), TransformComponent.class);
+            Entity player = players.getFirst();
+            TransformComponent tc = entityManager.getComponent(player, TransformComponent.class);
             camera.position.lerp(new Vector3(tc.x, tc.y, 0), 0.1f);
+
+            // Apply screenshake
+            CameraShakeComponent shake = entityManager.getComponent(player, CameraShakeComponent.class);
+            if (shake != null && shake.timer > 0) {
+                float currentIntensity = shake.intensity * (shake.timer / shake.duration);
+                camera.position.add(
+                    com.badlogic.gdx.math.MathUtils.random(-1f, 1f) * currentIntensity,
+                    com.badlogic.gdx.math.MathUtils.random(-1f, 1f) * currentIntensity,
+                    0
+                );
+                shake.timer -= deltaTime;
+                if (shake.timer <= 0) {
+                    entityManager.removeComponent(player, CameraShakeComponent.class);
+                }
+            }
+            
             camera.update();
         }
     }

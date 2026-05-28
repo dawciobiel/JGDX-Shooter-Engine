@@ -194,6 +194,10 @@ public class CombatSystem extends GameSystem {
         
         entityFactory.createProjectile(projPath, shooter, shooterTransform.x, shooterTransform.y, baseAngle);
         entityFactory.createMuzzleFlash(shooter, muzzleX, muzzleY);
+
+        if (entityManager.hasComponent(shooter, PlayerComponent.class)) {
+            eventBus.publish(new pl.shooter.engine.events.CameraShakeEvent(5f, 0.15f));
+        }
     }
 
     private void fireRaycast(Entity shooter, ShootEvent event, WeaponComponent weapon, InventoryComponent inv) {
@@ -204,6 +208,10 @@ public class CombatSystem extends GameSystem {
         if (hitEntity != null) {
             float damage = weapon.fireModes.get("damage") != null ? Float.parseFloat(weapon.fireModes.get("damage")) : 10f;
             entityManager.addComponent(hitEntity, new DamageRequest(shooter.getId(), (int)damage));
+        }
+
+        if (entityManager.hasComponent(shooter, PlayerComponent.class)) {
+            eventBus.publish(new pl.shooter.engine.events.CameraShakeEvent(15f, 0.25f));
         }
 
         String color = weapon.fireModes.get("laserColor") != null ? weapon.fireModes.get("laserColor") : "#FF0000";
