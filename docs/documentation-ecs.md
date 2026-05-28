@@ -32,21 +32,21 @@ Klasy POJO przechowujące czyste dane:
 - `TextureComponent`: Ścieżka do grafiki PNG (rozwiązywana przez AssetService).
 - `AnimationComponent`: Zarządzanie klatkami animacji (Sheet/Files).
 - `AIComponent`: Maszyna stanów bota i parametry taktyczne.
-- `WeaponComponent`: Parametry ataku, typy broni, system amunicji i dźwięki.
+- `WeaponComponent`: Parametry ataku, typy broni, system amunicji (magazynek/rezerwa) i dźwięki.
 - `ProjectileComponent`: Cykl życia pocisku i specjalne zachowania (Explosive/Piercing).
 - `SoundComponent`: Mapowanie akcji (HIT, DIE, SHOOT) na pliki audio.
 - `TriggerComponent`: Definiowanie stref akcji z parametrami `isLooping` i `volume`.
 - `ColliderComponent`: Fizyczny promień kolizji.
 - `NameComponent`: Nazwa wyświetlana nad jednostką.
-- `InventoryComponent`: Zarządzanie posiadanym uzbrojeniem.
+- `InventoryComponent`: Zarządzanie posiadanym uzbrojeniem i pulami amunicji.
 
 ### Systemy (`pl.shooter.engine.ecs.systems`)
 Kolejność wywołań w pętli gry (kluczowa dla spójności):
-1. `InputSystem`: Sterowanie graczem.
+1. `InputSystem`: Sterowanie graczem (ustawianie intencji).
 2. `PathfindingSystem`: Wyznaczanie ścieżek A*.
 3. `AISystem`: Decyzje botów.
 4. `SteeringSystem`: Płynny ruch AI.
-5. `CombatSystem`: Logika strzału i przeładowania.
+5. `CombatSystem`: Logika strzału i przeładowania (zarządzanie stanem broni).
 6. `ProjectileSystem`: Fizyka pocisków.
 7. `ParticleUpdateSystem`: Efekty wizualne.
 8. `PushingSystem`: Fizyka przesuwania obiektów.
@@ -60,11 +60,11 @@ Kolejność wywołań w pętli gry (kluczowa dla spójności):
 16. `AmbientSoundSystem`: Zarządzanie muzyką i pętlami tła.
 17. `WaveSystem`: Dynamiczne fale przeciwników.
 18. `RenderSystem`: Renderowanie świata (Scene -> Lights -> Mix).
-19. `UISystem`: HUD, menu i Profiler wydajności.
+19. `UISystem`: HUD (odczyt bezpośredni z komponentów).
 
 ## 4. Usługi (Services)
 
-- **ConfigService**: Zarządza ładowaniem `engine_config.json` oraz lokalnych konfiguracji broni.
+- **ConfigService**: Zarządza ładowaniem `engine_config.toml` oraz lokalnych konfiguracji broni.
 - **AssetService**: Inteligentny resolver ścieżek (Map-First) z asynchronicznym ładowaniem. Wspiera metodę `getProgress()` dla ekranów ładowania.
 - **AudioService**: Zarządza dźwiękami i muzyką. Posiada unikalny ID instancji dla bezpiecznego czyszczenia zasobów.
 - **JsonService**: Udostępnia globalny singleton `ObjectMapper` (Jackson).
@@ -72,14 +72,14 @@ Kolejność wywołań w pętli gry (kluczowa dla spójności):
 
 ## 5. System Zdarzeń (Event Bus)
 Systemy komunikują się asynchronicznie:
-- `ShootEvent`, `HitEvent`, `DeathEvent`, `TriggerEvent`, `PickupEvent`, `BulletFiredEvent`, `EmptyWeaponEvent`, `TerrainChangeEvent`, `ScoreEvent`.
+- `ShootEvent`, `HitEvent`, `DeathEvent`, `TriggerEvent`, `PickupEvent`, `BulletFiredEvent`, `EmptyWeaponEvent`, `TerrainChangeEvent`, `ScoreEvent`, `ReloadEvent`.
 
 ## 6. Dane i Konfiguracja (Data-Driven)
 
 ### Struktura Zasobów:
 - `assets/core/`: Zasoby krytyczne (shadery, bazowe tekstury).
-- `assets/maps/[name]/`: Odizolowane zasoby specyficzne dla poziomu.
-- `assets/configs/engine_config.json`: Centralne ustawienia silnika i ścieżek.
+- `assets/world/maps/[name]/`: Odizolowane zasoby specyficzne dla poziomu.
+- `assets/data/configs/`: Centralne ustawienia silnika i ścieżek.
 
 ### Aliasy Komponentów w JSON:
 Silnik używa uproszczonych nazw w plikach encji:

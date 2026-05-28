@@ -1,46 +1,47 @@
 # Architektura Systemu Broni i Amunicji
 
-Silnik wykorzystuje podejście komponentowe (ECS) do zarządzania uzbrojeniem. Zamiast dziedziczenia, używamy kompozycji komponentów, co pozwala na pełną elastyczność w projektowaniu broni.
+Silnik wykorzystuje podejście komponentowe (ECS) do zarządzania uzbrojeniem. System został uproszczony, aby zapewnić wysoką wydajność i łatwość synchronizacji między systemem walki a interfejsem użytkownika (HUD).
 
 ---
 
 # 1. Główne byty
 
 ## WEAPON
-Encja posiadająca komponent `WeaponComponent` oraz `ActiveWeaponState`.
+Definiowana przez `WeaponComponent` dołączony do encji (zazwyczaj Gracza lub AI).
 Definiuje:
 - szybkostrzelność (`fireRate`)
 - czas przeładowania (`reloadTime`)
 - tryb przeładowania (`autoReload`)
 - rozrzut (`spread`)
+- aktualny stan magazynka (`magazineAmmo`)
+- rezerwę amunicji (`reserveAmmo`)
+- powiązanie z pulą amunicji (`ammoId`)
 
-## AMMUNITION
-Encja posiadająca komponent `AmmoPickupComponent` (dla pickupów) oraz logiczny wpis w `InventoryComponent` gracza/AI.
+## AMMUNITION (Inventory)
+Amunicja jest zarządzana przez `InventoryComponent`. Nie tworzy ona osobnych encji, lecz jest przechowywana jako proste wartości liczbowe w mapie `ammoCounts`. Kluczem jest identyfikator folderu amunicji (np. `AMMUNITION_9mm_regular`).
 
 ## PROJECTILE
-Encja posiadająca `ProjectileComponent` oraz fizykę.
+Fizyczny byt w świecie gry posiadający `ProjectileComponent`, prędkość oraz logikę zadawania obrażeń przy kolizji.
 
 ---
 
-# 2. Model "Weapon → Ammo → Projectile"
+# 2. Model "Direct State"
 
-Relacje łączymy poprzez tagi kompatybilności oraz ścieżki do prefabów.
+W przeciwieństwie do poprzednich wersji, obecna architektura stawia na bezpośredni dostęp do danych:
 
 ## Przykładowy Prefab Broni
 ```json
 {
-  "version": "1.0.0",
   "type": "WEAPON",
   "components": {
     "Weapon": {
-      "id": "pistol_m9",
-      "name": "M9 Pistol",
-      "allowedAmmoTags": ["bullet"],
-      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet/config.json" },
-      "fireRate": 0.3,
+      "id": "projectile_glock",
+      "name": "Glock 17",
+      "ammoId": "AMMUNITION_9mm_regular",
+      "fireRate": 1.3,
       "magazineSize": 15,
-      "autoReload": false,
-      "reloadTime": 1.5
+      "reloadTime": 1.5,
+      "muzzleOffset": { "x": 35.0, "y": -10.0 }
     }
   }
 }
@@ -48,18 +49,16 @@ Relacje łączymy poprzez tagi kompatybilności oraz ścieżki do prefabów.
 
 ---
 
-# 3. Kompatybilność (System Tagów)
+# 3. Mechanizm Przeładowania
 
-Sprawdzenie, czy broń pasuje do amunicji odbywa się przez porównanie tagów:
-```java
-// W CombatSystem
-if (weapon.allowedAmmoTags.contains(ammo.tag)) -> OK
-```
+1. **Inicjalizacja**: Podczas ładowania mapy, `EntityFactory` wczytuje całkowitą ilość amunicji z konfiguracji mapy.
+2. **Magazynek**: Broń jest automatycznie doładowywana do pełna (`magazineAmmo = magazineSize`).
+3. **Rezerwa**: Pozostała amunicja trafia do pola `reserveAmmo` w `WeaponComponent` oraz do inwentarza.
+4. **Przeładowanie**: `CombatSystem` pobiera pociski z `reserveAmmo` i uzupełnia `magazineAmmo`.
 
 ---
 
 # 4. Dodawanie nowej broni
 1. **Pocisk**: Dodaj prefab pocisku w `assets/entities/prefabs/PROJECTILE_.../`.
-2. **Amunicja**: Dodaj prefab amunicji w `assets/entities/prefabs/AMMUNITION_.../` (komponent `AmmoPickup`).
-3. **Broń**: Dodaj prefab broni w `assets/entities/prefabs/WEAPON_.../` (komponent `Weapon`).
-4. **Mapa**: Zarejestruj broń i amunicję w `startingEquipment` w `config.json` mapy.
+2. **Broń**: Dodaj prefab broni w `assets/entities/prefabs/WEAPON_.../`.
+3. **Mapa**: Zarejestruj broń i całkowitą ilość amunicji w `startingEquipment` w `config.json` mapy.

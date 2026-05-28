@@ -27,15 +27,13 @@ Dostępne schematy:
 ### A. Broń (`WeaponPrefab`)
 Definiuje statystyki, dźwięki i powiązania z amunicją.
 - `id`: Unikalny identyfikator broni.
-- `allowedAmmoCategories`: Lista kategorii amunicji obsługiwanych przez broń (np. `["9MM"]`).
+- `ammoId`: Klucz identyfikujący amunicję w ekwipunku (np. `"AMMUNITION_9mm_regular"`).
 - `stats`: FireRate, Spread, MagazineSize, Recoil, MaxRange.
-- `audio`: Ścieżki do `shootSound`, `reloadSound`, `emptySound`.
+- `audio`: Ścieżki do `shootSound`, `reloadSound`, `emptySound` (wymagany przedrostek `assets/`).
+- `visuals`: `muzzleFlashParticle`, `muzzleOffset` (przesunięcie punktu wystrzału).
 
-### B. Amunicja (`AmmoPrefab`)
-Łączy fizyczny pocisk z kategorią amunicji.
-- `id`: Identyfikator amunicji (używany w ekwipunku).
-- `category`: Klucz dopasowania do broni (np. `9MM`).
-- `projectilePrefabPath`: Ścieżka do prefabu pocisku (`projectiles/bullet_9mm`).
+### B. Amunicja (Inventory)
+Amunicja nie jest już osobnym encją w pamięci gracza. Jest przechowywana jako prosty licznik (liczba całkowita) w `InventoryComponent` pod kluczem odpowiadającym folderowi amunicji.
 
 ### C. Pocisk (`ProjectilePrefab`)
 Definiuje właściwości fizyczne pocisku w świecie gry.
@@ -44,23 +42,21 @@ Definiuje właściwości fizyczne pocisku w świecie gry.
 - `texturePath`: Ścieżka do grafiki pocisku.
 
 ## 3. Dodawanie broni do mapy
-Aby broń była dostępna jako startowe wyposażenie na mapie, należy ją zdefiniować w `assets/maps/<mapa>/config.json` w sekcji `startingEquipment`:
+Aby broń była dostępna jako startowe wyposażenie na mapie, należy ją zdefiniować w `assets/world/maps/<mapa>/data/config.json` w sekcji `startingEquipment`:
 
 ```json
 "startingEquipment": {
-  "weapons": ["weapons/pistol", "weapons/shotgun"],
+  "weapons": ["entities/prefabs/WEAPON_projectile_glock/config.json"],
   "ammo": { 
-      "9mm_regular": 100,
-      "shells_regular": 50 
+      "entities/prefabs/AMMUNITION_9mm_regular/config.json": 100
   }
 }
 ```
 
 ## 4. Procedura dodawania nowej broni
-1. **Pocisk**: Stwórz prefab pocisku w `assets/global/prefabs/projectiles/`.
-2. **Amunicja**: Stwórz prefab amunicji w `assets/global/prefabs/weapons/ammo/`. Ustaw odpowiednią kategorię.
-3. **Broń**: Stwórz prefab broni w `assets/global/prefabs/weapons/`. Upewnij się, że `allowedAmmoCategories` zgadza się z kategorią amunicji.
-4. **Zasoby**: Dodaj pliki graficzne (ikona HUD, tekstura pocisku) oraz dźwięki (shoot, reload, empty).
-5. **Konfiguracja mapy**: Dodaj identyfikator broni i amunicji do pliku `config.json` wybranej mapy.
+1. **Pocisk**: Dodaj prefab pocisku w `assets/entities/prefabs/PROJECTILE_.../`.
+2. **Broń**: Dodaj prefab broni w `assets/entities/prefabs/WEAPON_.../`. Ustaw `ammoId` na folder amunicji, z której ma korzystać.
+3. **Zasoby**: Dodaj pliki graficzne (ikona HUD, tekstura pocisku) oraz dźwięki (shoot, reload, empty).
+4. **Konfiguracja mapy**: Dodaj ścieżki do plików `.json` broni i amunicji w konfiguracji mapy.
 
-*Uwaga: Brakujące pliki dźwiękowe lub tekstury nie spowodują awarii silnika (silnik zaloguje błąd), co pozwala na szybką identyfikację brakujących zasobów w konsoli.*
+*Uwaga: Silnik automatycznie oblicza rezerwę amunicji, odejmując pociski w magazynku od całkowitej puli zdefiniowanej w mapie.*
