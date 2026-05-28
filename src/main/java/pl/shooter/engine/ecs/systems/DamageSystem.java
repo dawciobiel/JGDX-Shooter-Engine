@@ -70,8 +70,10 @@ public class DamageSystem extends GameSystem {
                                 
                             if (config.showDamageNumbers) {
                                 Color dmgColor = Color.WHITE;
+                                float damagePercent = (float) request.damage / health.maxHp;
+                                
                                 if (health.hp <= 0) dmgColor = Color.RED;
-                                else if (request.damage > 50) dmgColor = Color.YELLOW;
+                                else if (damagePercent > 0.5f) dmgColor = Color.YELLOW;
                                 
                                 factory.createDamageIndicator(vtBlood.x, vtBlood.y, request.damage, dmgColor);
                             }
