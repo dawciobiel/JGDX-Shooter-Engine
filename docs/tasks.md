@@ -28,6 +28,7 @@
 - [x] **Weryfikacja kolizji ENEMY** (Diagnoza "przyklejania się" jednostek do narożników ścian; sprawdzenie wpływu poprawek związanych z błędnym ślizganiem się pocisków po ścianach)
 - [ ] **Weryfikacja efektów krwi i zwłok** (Testowanie czasu utrzymywania się plam krwi i zwłok; upewnienie się, że zmiany są zgodne z oczekiwaniami)
 - [ ] **Naprawa dziedziczenia w PrefabService** (Diagnoza i naprawa błędnego łączenia konfiguracji rodzic-dziecko w systemie prefabów)
+- [ ] **Konfigurowalny HUD (hud-layout.json)** (Zaprojektować konfigurację HUD za pomocą plików hud-layout.json zamiast sztywnych pozycji w kodzie)
 - [x] **Architektura tekstur**
 - [x] **Profesjonalny System Logowania**
 - [x] **Konfigurowalny Celownik** (Wielkość i kolor w rendering.toml)
