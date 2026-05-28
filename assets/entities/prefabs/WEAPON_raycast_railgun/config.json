@@ -19,6 +19,8 @@
       "recoil": 1.0,
       "maxRange": 600.0,
       "muzzleOffset": { "x": 25.0, "y": 0.0 },
+      "shakeIntensity": 15.0,
+      "shakeDuration": 0.25,
       "iconPath": "icons/railgun.png",
       "shootSound": "assets/audio/sfx/global/weapons/default/shoot.wav",
       "reloadSound": "assets/audio/sfx/global/weapons/default/reload.wav",

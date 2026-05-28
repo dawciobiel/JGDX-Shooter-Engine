@@ -37,6 +37,8 @@ public class WeaponComponent implements Component {
     public float reloadTime = 2.0f;
     public boolean autoReload = false;
     public float maxRange = 400f;
+    public float shakeIntensity = 5.0f;
+    public float shakeDuration = 0.15f;
     
     // Runtime transient data
     @JsonIgnore public boolean isReadyToShoot = true;

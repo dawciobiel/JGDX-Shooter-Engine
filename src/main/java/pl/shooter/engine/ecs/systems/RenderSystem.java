@@ -74,6 +74,8 @@ public class RenderSystem extends GameSystem {
     }
 
     public void onCameraShake(pl.shooter.engine.events.CameraShakeEvent event) {
+        if (gameplayConfig != null && !gameplayConfig.enableCameraShake) return;
+
         List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class);
         if (!players.isEmpty()) {
             Entity player = players.getFirst();

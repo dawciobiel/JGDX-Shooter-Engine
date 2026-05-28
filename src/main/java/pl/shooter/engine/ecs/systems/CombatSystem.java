@@ -196,7 +196,7 @@ public class CombatSystem extends GameSystem {
         entityFactory.createMuzzleFlash(shooter, muzzleX, muzzleY);
 
         if (entityManager.hasComponent(shooter, PlayerComponent.class)) {
-            eventBus.publish(new pl.shooter.engine.events.CameraShakeEvent(5f, 0.15f));
+            eventBus.publish(new pl.shooter.engine.events.CameraShakeEvent(weapon.shakeIntensity, weapon.shakeDuration));
         }
     }
 
@@ -211,7 +211,7 @@ public class CombatSystem extends GameSystem {
         }
 
         if (entityManager.hasComponent(shooter, PlayerComponent.class)) {
-            eventBus.publish(new pl.shooter.engine.events.CameraShakeEvent(15f, 0.25f));
+            eventBus.publish(new pl.shooter.engine.events.CameraShakeEvent(weapon.shakeIntensity, weapon.shakeDuration));
         }
 
         String color = weapon.fireModes.get("laserColor") != null ? weapon.fireModes.get("laserColor") : "#FF0000";

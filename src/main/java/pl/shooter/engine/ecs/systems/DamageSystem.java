@@ -64,6 +64,7 @@ public class DamageSystem extends GameSystem {
                         eventBus.publish(new HitEvent(victim, request.attackerId, request.damage));
 
                         if (entityManager.hasComponent(victim, PlayerComponent.class)) {
+                            // Standard damage shake
                             eventBus.publish(new pl.shooter.engine.events.CameraShakeEvent(20f, 0.4f));
                         }
 

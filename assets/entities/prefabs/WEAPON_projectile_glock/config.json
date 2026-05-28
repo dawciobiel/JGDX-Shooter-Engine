@@ -19,6 +19,8 @@
       "iconPath": "icons/pistol.png",
       "muzzleFlashParticle": "particles/muzzle_flash_small",
       "muzzleOffset": { "x": 35.0, "y": -10.0 },
+      "shakeIntensity": 5.0,
+      "shakeDuration": 0.15,
       "shootSound": "assets/entities/prefabs/WEAPON_projectile_glock/audio/shoot.wav",
       "reloadSound": "assets/entities/prefabs/WEAPON_projectile_glock/audio/reload.wav",
       "emptySound": "assets/entities/prefabs/WEAPON_projectile_glock/audio/empty_magazine.wav"

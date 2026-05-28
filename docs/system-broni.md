@@ -30,7 +30,7 @@ Definiuje statystyki, dźwięki i powiązania z amunicją.
 - `ammoId`: Klucz identyfikujący amunicję w ekwipunku (np. `"AMMUNITION_9mm_regular"`).
 - `stats`: FireRate, Spread, MagazineSize, Recoil, MaxRange.
 - `audio`: Ścieżki do `shootSound`, `reloadSound`, `emptySound` (wymagany przedrostek `assets/`).
-- `visuals`: `muzzleFlashParticle`, `muzzleOffset` (przesunięcie punktu wystrzału).
+- `visuals`: `muzzleFlashParticle`, `muzzleOffset` (przesunięcie punktu wystrzału), `shakeIntensity`, `shakeDuration` (parametry wstrząsu kamery).
 
 ### B. Amunicja (Inventory)
 Amunicja nie jest już osobnym encją w pamięci gracza. Jest przechowywana jako prosty licznik (liczba całkowita) w `InventoryComponent` pod kluczem odpowiadającym folderowi amunicji.

@@ -25,6 +25,9 @@ public class GameplayConfig {
 
     @JsonProperty("showHealthBars")
     public boolean showHealthBars = true;
+
+    @JsonProperty("enableCameraShake")
+    public boolean enableCameraShake = true;
     
     @JsonProperty("multiKillThreshold")
     public int multiKillThreshold = 3;
