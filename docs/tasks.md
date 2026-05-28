@@ -1,5 +1,14 @@
 # Lista zadań — Silnik Gry Shooter (Architektura ECS)
 
+## Etap 14: System Broni i Amunicji 2.0 (ZAKOŃCZONE)
+- [x] **Refaktoryzacja "Direct State"** (Usunięcie encji amunicji na rzecz liczników w WeaponComponent)
+- [x] **Synchronizacja HUD** (Bezpośredni odczyt stanu broni i inwentarza, poprawa czytelności tła)
+- [x] **Dynamiczny Muzzle Flash** (Efekt wylotowy przywiązany do postaci, obsługujący rotację i offsety)
+- [x] **Debouncing Dźwięków** (Blokada spamu reload i empty_magazine, konfigurowalne opóźnienie w engine.toml)
+- [x] **Usprawnienia Railguna** (Wizualizacja promienia, zasięg, dynamiczny kolor wiązki)
+- [x] **Optymalizacja Inwentarza** (Uproszczona mapa ammoCounts, usunięcie AmmoComponent)
+- [x] **Aktualizacja Schematów JSON i Dokumentacji** (Pełna zgodność docs/ z kodem)
+
 ## Etap 13: Standaryzacja Wizualna i Balans (ZAKOŃCZONE)
 - [x] **Upgrade do rozdzielczości 1080p** (Dynamiczne skalowanie HUD i czcionek)
 - [x] **Model Hybrydowy Renderera** (Pełna zgodność wszystkich 11 prefabów z trybem PROCEDURAL i SPRITE)
