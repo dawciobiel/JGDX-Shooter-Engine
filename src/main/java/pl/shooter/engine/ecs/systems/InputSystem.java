@@ -87,6 +87,7 @@ public class InputSystem extends GameSystem {
                 entityManager.addComponent(player, ic);
             }
             ic.wantsToShoot = inputMapper.isPressed(GameAction.SHOOT);
+            ic.wantsToReload = inputMapper.isJustPressed(GameAction.RELOAD);
             ic.targetX = worldMouseX;
             ic.targetY = worldMouseY;
 
@@ -115,11 +116,6 @@ public class InputSystem extends GameSystem {
         WeaponComponent active = inv.getActiveWeapon();
         if (active != null) {
             entityManager.addComponent(player, active);
-        }
-        
-        // Handle manual reload
-        if (inputMapper.isJustPressed(GameAction.RELOAD)) {
-            eventBus.publish(new pl.shooter.engine.events.ReloadEvent(player));
         }
     }
 }

@@ -7,6 +7,7 @@ import pl.shooter.engine.ecs.Component;
  */
 public class IntentComponent implements Component {
     public boolean wantsToShoot = false;
+    public boolean wantsToReload = false;
     public boolean wantsToMelee = false;
     public float targetX = 0f;
     public float targetY = 0f;
