@@ -15,13 +15,9 @@
             "name": { "type": "string" },
             "category": { "type": "string" },
             "tags": { "type": "array", "items": { "type": "string" } },
-            "damageMultiplier": { "type": "number" },
-            "spreadMultiplier": { "type": "number" },
-            "projectilesPerUnit": { "type": "integer" },
-            "projectilePrefabPath": { "type": "string" },
-            "iconPath": { "type": "string" }
+            "iconPath": { "type": ["string", "null"] }
           },
-          "required": ["id", "name", "category", "projectilePrefabPath"]
+          "required": ["id", "name"]
         }
       },
       "required": ["Ammo"]

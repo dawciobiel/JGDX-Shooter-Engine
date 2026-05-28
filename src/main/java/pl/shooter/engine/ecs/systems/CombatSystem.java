@@ -51,11 +51,7 @@ public class CombatSystem extends GameSystem {
         this.map = map;
         this.renderingConfig = renderingConfig;
         eventBus.subscribe(ShootEvent.class, this::handleShoot);
-        eventBus.subscribe(ReloadEvent.class, this::handleReloadEvent);
-    }
-
-    private void handleReloadEvent(ReloadEvent event) {
-        handleManualReload(event.shooter);
+        // ManualReloadRequest is no longer used, we use IntentComponent
     }
 
     @Override
@@ -80,44 +76,46 @@ public class CombatSystem extends GameSystem {
             }
 
             // 2. Process Intentions
-            if (ic != null && ic.wantsToShoot) {
-                if (!weapon.isReloading && weapon.magazineAmmo > 0 && (totalTime - weapon.lastShotTime) >= weapon.fireRate) {
-                    weapon.lastShotTime = totalTime;
-                    weapon.magazineAmmo--;
-                    eventBus.publish(new ShootEvent(entity, ic.targetX, ic.targetY));
-                } else if (weapon.magazineAmmo <= 0 && !weapon.isReloading) {
-                    eventBus.publish(new EmptyWeaponEvent(entity));
-                    if (weapon.autoReload) {
-                        startReload(weapon, inv);
+            if (ic != null) {
+                // Handle Reload Intent
+                if (ic.wantsToReload && !weapon.isReloading) {
+                    startReload(entity, weapon, inv);
+                }
+
+                // Handle Shooting Intent
+                if (ic.wantsToShoot) {
+                    if (!weapon.isReloading && weapon.magazineAmmo > 0 && (totalTime - weapon.lastShotTime) >= weapon.fireRate) {
+                        weapon.triggerShoot(totalTime);
+                        eventBus.publish(new ShootEvent(entity, ic.targetX, ic.targetY));
+                    } else if (weapon.magazineAmmo <= 0 && !weapon.isReloading) {
+                        float minDelay = configService.getEngineConfig().combat.minEmptyClickDelay;
+                        if ((totalTime - weapon.lastShotTime) >= Math.max(weapon.fireRate, minDelay)) {
+                            // Debounced Empty Click
+                            weapon.lastShotTime = totalTime;
+                            eventBus.publish(new EmptyWeaponEvent(entity));
+                            if (weapon.autoReload) {
+                                startReload(entity, weapon, inv);
+                            }
+                        }
                     }
                 }
-            }
-            
-            if (ic != null && ic.wantsToMelee) {
-                handleMeleeAttack(entity);
+                
+                if (ic.wantsToMelee) {
+                    handleMeleeAttack(entity);
+                }
             }
         }
     }
 
-    private void startReload(WeaponComponent weapon, InventoryComponent inv) {
+    private void startReload(Entity shooter, WeaponComponent weapon, InventoryComponent inv) {
         if (weapon.isReloading) return;
         
         int reserve = (weapon.ammoId != null) ? inv.getAmmoCount(weapon.ammoId) : 0;
-        if (reserve > 0) {
+        if (reserve > 0 && weapon.magazineAmmo < weapon.magazineSize) {
             weapon.isReloading = true;
             weapon.reloadTimer = 0;
-            
-            // Find entity for this weapon to publish event
-            Entity shooter = null;
-            for (Entity e : entityManager.getEntitiesWithComponents(WeaponComponent.class)) {
-                if (entityManager.getComponent(e, WeaponComponent.class) == weapon) {
-                    shooter = e;
-                    break;
-                }
-            }
-            if (shooter != null) {
-                eventBus.publish(new ReloadEvent(shooter));
-            }
+            eventBus.publish(new ReloadEvent(shooter));
+            logger.debug("Entity {} started reloading weapon {}", shooter.getId(), weapon.id);
         }
     }
 
@@ -133,14 +131,7 @@ public class CombatSystem extends GameSystem {
         
         inv.addAmmo(weapon.ammoId, -take);
         weapon.magazineAmmo += take;
-    }
-
-    public void handleManualReload(Entity shooter) {
-        WeaponComponent weapon = entityManager.getComponent(shooter, WeaponComponent.class);
-        InventoryComponent inv = entityManager.getComponent(shooter, InventoryComponent.class);
-        if (weapon != null && inv != null) {
-            startReload(weapon, inv);
-        }
+        logger.debug("Weapon {} reload finished. Mag: {}", weapon.id, weapon.magazineAmmo);
     }
 
     private void handleMeleeAttack(Entity attacker) {

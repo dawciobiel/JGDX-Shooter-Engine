@@ -22,6 +22,9 @@ public class EngineConfig {
     @JsonProperty("performance")
     public PerformanceConfig performance = new PerformanceConfig();
 
+    @JsonProperty("combat")
+    public CombatConfig combat = new CombatConfig();
+
     @JsonProperty("rendererMode")
     public String rendererMode = "PROCEDURAL";
 
@@ -87,5 +90,10 @@ public class EngineConfig {
         
         @JsonProperty("maxGlobalEntities")
         public int maxGlobalEntities = 100;
+    }
+
+    public static class CombatConfig {
+        @JsonProperty("minEmptyClickDelay")
+        public float minEmptyClickDelay = 0.250f;
     }
 }

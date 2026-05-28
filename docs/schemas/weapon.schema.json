@@ -14,20 +14,30 @@
           "id": { "type": "string" },
           "name": { "type": "string" },
           "attackType": { "type": "string", "enum": ["PROJECTILE", "RAYCAST", "CONTINUOUS"] },
-          "allowedAmmoTags": { "type": "array", "items": { "type": "string" } },            "fireModes": { "type": "object" },
-            "fireRate": { "type": "number" },
-            "spread": { "type": "number" },
-            "magazineSize": { "type": "integer" },
-            "isAutomatic": { "type": "boolean" },
-            "autoReload": { "type": "boolean" },
-            "reloadTime": { "type": "number" },
-            "recoil": { "type": "number" },
-            "maxRange": { "type": "number" },
-            "shootSound": { "type": ["string", "null"] },
-            "reloadSound": { "type": ["string", "null"] },
-            "emptySound": { "type": ["string", "null"] }
+          "ammoId": { "type": ["string", "null"] },
+          "fireModes": { "type": "object" },
+          "fireRate": { "type": "number" },
+          "spread": { "type": "number" },
+          "magazineSize": { "type": "integer" },
+          "isAutomatic": { "type": "boolean" },
+          "autoReload": { "type": "boolean" },
+          "reloadTime": { "type": "number" },
+          "recoil": { "type": "number" },
+          "maxRange": { "type": "number" },
+          "iconPath": { "type": ["string", "null"] },
+          "muzzleFlashParticle": { "type": ["string", "null"] },
+          "muzzleOffset": {
+            "type": "object",
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" }
+            }
           },
-          "required": ["id", "name"]
+          "shootSound": { "type": ["string", "null"] },
+          "reloadSound": { "type": ["string", "null"] },
+          "emptySound": { "type": ["string", "null"] }
+        },
+        "required": ["id", "name"]
         }
       },
       "required": ["Weapon"]

@@ -30,6 +30,12 @@
             "maxGlobalEntities": { "type": "integer" }
           }
         },
+        "combat": {
+          "type": "object",
+          "properties": {
+            "minEmptyClickDelay": { "type": "number" }
+          }
+        },
         "rendererMode": {
           "type": "string",
           "enum": ["PROCEDURAL", "SPRITE"]

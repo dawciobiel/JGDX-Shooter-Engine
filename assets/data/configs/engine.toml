@@ -31,3 +31,6 @@ showProfiler = false
 [data.performance]
 targetFps = 60
 maxGlobalEntities = 100
+
+[data.combat]
+minEmptyClickDelay = 0.250
