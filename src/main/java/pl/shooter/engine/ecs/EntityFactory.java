@@ -172,6 +172,17 @@ public class EntityFactory {
         entityManager.addComponent(flash, rc);
     }
 
+    public void createDamageIndicator(float x, float y, int damage) {
+        Entity indicator = entityManager.createEntity();
+        entityManager.addComponent(indicator, new TransformComponent(x, y));
+        // Move upward slowly
+        VelocityComponent vc = new VelocityComponent();
+        vc.vx = 0f;
+        vc.vy = 50f;
+        entityManager.addComponent(indicator, vc);
+        entityManager.addComponent(indicator, new TextComponent(String.valueOf(damage), Color.WHITE, 1.0f, 0.8f));
+    }
+
     public void createExplosion(float x, float y, Color c) {
         Entity particle = entityManager.createEntity();
         entityManager.addComponent(particle, new TransformComponent(x, y));

@@ -213,6 +213,7 @@ public class RenderSystem extends GameSystem {
             renderTexturedEntities(texturedEntities);
             renderAnimatedEntities(animatedEntities);
             renderHybridEntities(hybridEntities, spriteBatch, null);
+            renderDamageNumbers(entityManager.getEntitiesWithComponents(TextComponent.class, TransformComponent.class), deltaTime);
             if (gameplayConfig != null && gameplayConfig.showUnitNames) {
                 renderUnitNames(namedEntities);
             }
@@ -451,6 +452,31 @@ public class RenderSystem extends GameSystem {
         shapeRenderer.rect(x - width/2, y, width, barHeight);
         shapeRenderer.setColor(Color.GREEN);
         shapeRenderer.rect(x - width/2, y, width * (health.hp / health.maxHp), barHeight);
+    }
+
+    private void renderDamageNumbers(List<Entity> entities, float deltaTime) {
+        for (Entity entity : entities) {
+            TextComponent tc = entityManager.getComponent(entity, TextComponent.class);
+            TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
+            VelocityComponent v = entityManager.getComponent(entity, VelocityComponent.class);
+            
+            tc.lifetime -= deltaTime;
+            if (tc.lifetime <= 0) {
+                entityManager.removeEntity(entity);
+                continue;
+            }
+
+            if (v != null) {
+                t.x += v.vx * deltaTime;
+                t.y += v.vy * deltaTime;
+            }
+
+            nameFont.setColor(tc.color);
+            nameFont.getData().setScale(tc.size);
+            nameFont.draw(spriteBatch, tc.text, t.x, t.y);
+            nameFont.getData().setScale(0.8f);
+            nameFont.setColor(Color.WHITE);
+        }
     }
 
     private void updateCamera(float deltaTime) {

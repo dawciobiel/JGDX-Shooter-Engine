@@ -62,6 +62,12 @@ public class DamageSystem extends GameSystem {
 
                         // Publish HitEvent to trigger sound/effects
                         eventBus.publish(new HitEvent(victim, request.attackerId, request.damage));
+                        
+                        // Spawn damage indicator
+                        TransformComponent vt = entityManager.getComponent(victim, TransformComponent.class);
+                        if (vt != null) {
+                            factory.createDamageIndicator(vt.x, vt.y, request.damage);
+                        }
 
                         if (entityManager.hasComponent(victim, PlayerComponent.class)) {
                             // Standard damage shake
@@ -70,9 +76,9 @@ public class DamageSystem extends GameSystem {
 
                         // Spawn blood effect
                         if (health.hasBlood) {
-                            TransformComponent vt = entityManager.getComponent(victim, TransformComponent.class);
-                            if (vt != null) {
-                                factory.createExplosion(vt.x, vt.y, health.bloodColor);
+                            TransformComponent vtBlood = entityManager.getComponent(victim, TransformComponent.class);
+                            if (vtBlood != null) {
+                                factory.createExplosion(vtBlood.x, vtBlood.y, health.bloodColor);
                             }
                         }
 

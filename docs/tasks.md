@@ -24,7 +24,7 @@
 - [ ] **System Dialogowy i Fabularny** (Interakcje z NPC, wyświetlanie tekstu, wybory gracza)
 - [x] **Rozbudowa wizualnego feedbacku (Juiciness)**
     - [x] Shake kamery (`CameraShakeComponent`) przy wystrzałach i obrażeniach
-    - [ ] Wskaźniki obrażeń (`Damage Numbers`) nad celami
+    - [x] Wskaźniki obrażeń (`Damage Numbers`) nad celami
     - Efekt `hitFlash` (rozbłyski trafienia) dla renderera
 - [ ] **Zaawansowana AI i "Squad Tactics"**
     - System `Blackboard` dla współdzielenia informacji przez AI (np. pozycja gracza)
