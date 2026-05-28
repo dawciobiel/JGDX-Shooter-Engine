@@ -25,7 +25,7 @@
 - [x] **Rozbudowa wizualnego feedbacku (Juiciness)**
     - [x] Shake kamery (`CameraShakeComponent`) przy wystrzałach i obrażeniach
     - [x] Wskaźniki obrażeń (`Damage Numbers`) nad celami
-    - Efekt `hitFlash` (rozbłyski trafienia) dla renderera
+    - [x] Efekt `hitFlash` (rozbłyski trafienia) dla renderera (wbudowane w renderowanie jednostek)
 - [ ] **Zaawansowana AI i "Squad Tactics"**
     - System `Blackboard` dla współdzielenia informacji przez AI (np. pozycja gracza)
     - Dynamiczne zachowania oparte na HP (ucieczka/szał poniżej 20% HP)
