@@ -106,9 +106,18 @@ public class CombatSystem extends GameSystem {
         if (reserve > 0) {
             weapon.isReloading = true;
             weapon.reloadTimer = 0;
-            // Note: ReloadEvent doesn't play sound here, it's just a state change.
-            // Sound is triggered by input or auto-reload event? 
-            // In simplified version, let's just use the flags.
+            
+            // Find entity for this weapon to publish event
+            Entity shooter = null;
+            for (Entity e : entityManager.getEntitiesWithComponents(WeaponComponent.class)) {
+                if (entityManager.getComponent(e, WeaponComponent.class) == weapon) {
+                    shooter = e;
+                    break;
+                }
+            }
+            if (shooter != null) {
+                eventBus.publish(new ReloadEvent(shooter));
+            }
         }
     }
 

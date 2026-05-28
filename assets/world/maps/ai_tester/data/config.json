@@ -28,8 +28,8 @@
           "entities/prefabs/WEAPON_raycast_railgun/config.json"
         ],
         "ammo": {
-          "entities/prefabs/AMMUNITION_9mm_regular/config.json": 7,
-          "entities/prefabs/AMMUNITION_energy_cell/config.json": 4
+          "entities/prefabs/AMMUNITION_9mm_regular/config.json": 27,
+          "entities/prefabs/AMMUNITION_energy_cell/config.json": 20
         }
       }
     },

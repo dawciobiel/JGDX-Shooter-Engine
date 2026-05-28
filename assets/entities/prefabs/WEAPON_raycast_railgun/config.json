@@ -14,13 +14,15 @@
       "spread": 0.0,
       "magazineSize": 4,
       "isAutomatic": false,
-      "autoReload": true,
+      "autoReload": false,
       "reloadTime": 2.5,
       "recoil": 1.0,
       "maxRange": 600.0,
       "muzzleOffset": { "x": 25.0, "y": 0.0 },
       "iconPath": "icons/railgun.png",
-      "shootSound": "audio/sfx/global/shoot.wav"
+      "shootSound": "assets/audio/sfx/global/weapons/default/shoot.wav",
+      "reloadSound": "assets/audio/sfx/global/weapons/default/reload.wav",
+      "emptySound": "assets/audio/sfx/global/weapons/default/empty_magazine.wav"
     },
     "Renderer": {
       "mode": "SPRITE",

@@ -185,9 +185,8 @@ public class UISystem extends GameSystem {
             font.setColor(Color.CYAN);
             font.draw(batch, weapon.name, vw - rightOffset, 80 * scale);
             
-            // USER ASKED NOT TO IMPLEMENT HUD SYNC YET, BUT WE MUST COMPILE
-            // USING DUMMY DATA FOR NOW TO SATISFY COMPILATION
-            String ammoText = weapon.magazineAmmo + " / ?";
+            int reserve = (inv != null && weapon.ammoId != null) ? inv.getAmmoCount(weapon.ammoId) : 0;
+            String ammoText = weapon.magazineAmmo + " / " + reserve;
             font.setColor(Color.WHITE);
             font.draw(batch, "AMMO: " + ammoText, vw - rightOffset, 55 * scale);
 
