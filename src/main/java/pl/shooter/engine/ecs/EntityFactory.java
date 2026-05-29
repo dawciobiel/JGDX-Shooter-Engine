@@ -161,15 +161,47 @@ public class EntityFactory {
         float rotatedX = (float) (totalOffsetX * Math.cos(rad) - totalOffsetY * Math.sin(rad));
         float rotatedY = (float) (totalOffsetX * Math.sin(rad) + totalOffsetY * Math.cos(rad));
 
+        float worldMuzzleX = shooterT.x + rotatedX;
+        float worldMuzzleY = shooterT.y + rotatedY;
+
+        // 1. Central Muzzle Glow (Attached to gun)
         Entity flash = entityManager.createEntity();
-        entityManager.addComponent(flash, new TransformComponent(shooterT.x + rotatedX, shooterT.y + rotatedY));
+        entityManager.addComponent(flash, new TransformComponent(worldMuzzleX, worldMuzzleY));
         entityManager.addComponent(flash, new AttachedToComponent(shooter.getId(), rotatedX, rotatedY));
         
-        ParticleComponent pc = new ParticleComponent(0.1f, 0.5f);
+        // Fast fade: alpha 1.0 -> 0 in 0.1s => fadeSpeed = 10
+        // Shrink: radius 12 -> 0 in 0.1s => scaleSpeed = 120
+        ParticleComponent pc = new ParticleComponent(10.0f, 120.0f);
         entityManager.addComponent(flash, pc);
         
-        ObjectRendererComponent rc = new ObjectRendererComponent(Color.YELLOW, 4f, true);
+        ObjectRendererComponent rc = new ObjectRendererComponent(new Color(1f, 0.9f, 0.4f, 1f), 12f, true);
         entityManager.addComponent(flash, rc);
+
+        // 2. Randomized Sparks (World space)
+        int sparkCount = com.badlogic.gdx.math.MathUtils.random(2, 7);
+        for (int i = 0; i < sparkCount; i++) {
+            Entity spark = entityManager.createEntity();
+            entityManager.addComponent(spark, new TransformComponent(worldMuzzleX, worldMuzzleY));
+            
+            // Random direction in a 40-degree cone ahead of the gun
+            float sparkAngle = shooterT.rotation + com.badlogic.gdx.math.MathUtils.random(-20f, 20f);
+            float speed = com.badlogic.gdx.math.MathUtils.random(100f, 300f);
+            
+            VelocityComponent vc = new VelocityComponent();
+            vc.vx = (float) Math.cos(Math.toRadians(sparkAngle)) * speed;
+            vc.vy = (float) Math.sin(Math.toRadians(sparkAngle)) * speed;
+            entityManager.addComponent(spark, vc);
+            
+            // Lifetime: 0.1s to 0.5s
+            float lifetime = com.badlogic.gdx.math.MathUtils.random(0.1f, 0.5f);
+            float fadeSpeed = 1.0f / lifetime;
+            
+            ParticleComponent spc = new ParticleComponent(fadeSpeed, 0f);
+            entityManager.addComponent(spark, spc);
+            
+            Color sparkColor = com.badlogic.gdx.math.MathUtils.randomBoolean() ? Color.YELLOW : Color.ORANGE;
+            entityManager.addComponent(spark, new ObjectRendererComponent(sparkColor, 2f, true));
+        }
     }
 
     public void createDamageIndicator(float x, float y, int damage, Color color) {
