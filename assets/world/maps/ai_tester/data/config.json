@@ -25,11 +25,13 @@
       "startingEquipment": {
         "weapons": [
           "entities/prefabs/WEAPON_projectile_glock/config.json",
-          "entities/prefabs/WEAPON_raycast_railgun/config.json"
+          "entities/prefabs/WEAPON_raycast_railgun/config.json",
+          "entities/prefabs/WEAPON_projectile_bazooka/config.json"
         ],
         "ammo": {
-          "entities/prefabs/AMMUNITION_9mm_regular/config.json": 27,
-          "entities/prefabs/AMMUNITION_energy_cell/config.json": 20
+          "entities/prefabs/AMMUNITION_9mm_regular/config.json": 30,
+          "entities/prefabs/AMMUNITION_energy_cell/config.json": 20,
+          "entities/prefabs/AMMUNITION_60mm_warhead/config.json": 20
         }
       }
     },

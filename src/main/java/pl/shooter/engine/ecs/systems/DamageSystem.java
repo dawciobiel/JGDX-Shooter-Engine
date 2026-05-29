@@ -170,9 +170,10 @@ public class DamageSystem extends GameSystem {
                     float roll = MathUtils.random();
                     if (roll < 0.20f) {
                         WeaponComponent weapon = entityManager.getComponent(player, WeaponComponent.class);
-                        String ammoType = "9mm_regular";
+                        String ammoType = "AMMUNITION_9mm_regular";
                         if (weapon != null && weapon.ammoId != null) ammoType = weapon.ammoId;
-                        factory.createAmmoBox("entities/prefabs/AMMUNITION_" + ammoType + "/config.json", 15, x, y);
+                        String prefabName = ammoType.startsWith("AMMUNITION_") ? ammoType : "AMMUNITION_" + ammoType;
+                        factory.createAmmoBox("entities/prefabs/" + prefabName + "/config.json", 15, x, y);
                     } else if (roll < 0.10f) {
                         factory.createHealthPickup(x, y, 20f);
                     }

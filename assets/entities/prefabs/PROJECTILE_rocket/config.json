@@ -1,0 +1,43 @@
+{
+  "type": "PROJECTILE",
+  "components": {
+    "Name": {
+      "name": "Rocket"
+    },
+    "Projectile": {
+      "damage": 100,
+      "piercing": false,
+      "lifetime": 7.0,
+      "speed": 300,
+      "tags": [
+        "bullet"
+      ]
+    },
+    "Velocity": {
+      "baseSpeed": 300
+    },
+    "Collider": {
+      "radius": 12
+    },
+    "Renderer": {
+      "mode": "SPRITE",
+      "properties": {
+        "primaryColor": "#FFFF00",
+        "accentColor": "#FFFFFF",
+        "radius": 12,
+        "isCircle": true,
+        "useWeaponGraphic": false,
+        "atlasPath": "entities/prefabs/PROJECTILE_rocket/sprites/rocket.atlas",
+        "regionName": "idle",
+        "width": 72,
+        "height": 32,
+        "rotationOffset": 180.0
+      }
+    },
+    "Health": {
+      "hp": 1,
+      "maxHp": 1,
+      "canBeDestroyed": true
+    }
+  }
+}

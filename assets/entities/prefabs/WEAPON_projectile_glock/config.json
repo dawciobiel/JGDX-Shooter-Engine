@@ -10,7 +10,7 @@
       },
       "fireRate": 1.3,
       "spread": 2.0,
-      "magazineSize": 2,
+      "magazineSize": 17,
       "isAutomatic": false,
       "autoReload": false,
       "reloadTime": 1.5,
@@ -18,7 +18,10 @@
       "maxRange": 700,
       "iconPath": "icons/pistol.png",
       "muzzleFlashParticle": "particles/muzzle_flash_small",
-      "muzzleOffset": { "x": 35.0, "y": -10.0 },
+      "muzzleOffset": {
+        "x": 35.0,
+        "y": -10.0
+      },
       "shakeIntensity": 5.0,
       "shakeDuration": 0.15,
       "shootSound": "assets/entities/prefabs/WEAPON_projectile_glock/audio/shoot.wav",

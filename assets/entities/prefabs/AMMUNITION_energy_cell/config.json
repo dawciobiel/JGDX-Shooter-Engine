@@ -24,7 +24,7 @@
       ]
     },
     "AmmoPickup": {
-      "ammoId": "energy_cell",
+      "ammoId": "AMMUNITION_energy_cell",
       "amount": 20
     }
   }

@@ -1,0 +1,36 @@
+{
+  "type": "AMMUNITION",
+  "components": {
+    "Transform": {},
+    "Collider": {
+      "radius": 12
+    },
+    "Renderer": {
+      "mode": "SPRITE",
+      "properties": {
+        "primaryColor": "#FFD700",
+        "accentColor": "#DAA520",
+        "radius": 12,
+        "isCircle": false,
+        "useWeaponGraphic": false,
+        "atlasPath": "entities/prefabs/AMMUNITION_60mm_warhead/sprites/60mm_warhead.atlas",
+        "regionName": "idle",
+        "width": 32,
+        "height": 16,
+        "rotationOffset": 0.0
+      }
+    },
+    "Ammo": {
+      "id": "AMMUNITION_60mm_warhead",
+      "name": "60mm warhead Rounds",
+      "category": "60MM",
+      "tags": [
+        "bullet"
+      ]
+    },
+    "AmmoPickup": {
+      "ammoId": "AMMUNITION_60mm_warhead",
+      "amount": 30
+    }
+  }
+}

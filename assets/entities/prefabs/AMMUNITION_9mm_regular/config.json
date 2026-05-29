@@ -29,7 +29,7 @@
       ]
     },
     "AmmoPickup": {
-      "ammoId": "9mm_regular",
+      "ammoId": "AMMUNITION_9mm_regular",
       "amount": 30
     }
   }
