@@ -36,6 +36,7 @@ System animacji korzysta z ujednoliconych stanów w kodzie (Java) i konfigu (JSO
 | `SHOOT` | `SHOOT` | Strzelanie (broń dystansowa). |
 | `MELEE` | `MELEE` | Atak wręcz. |
 | `HIT` | `HIT` | Reakcja na obrażenia. |
+| `TAUNT` | `TAUNT` | Prowokacja / Celebracja po zabójstwie. |
 | `DIE` | `DIE` | Śmierć (looping: false). |
 
 ---

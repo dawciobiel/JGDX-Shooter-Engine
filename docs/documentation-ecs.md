@@ -30,11 +30,11 @@ Klasy POJO przechowujące czyste dane:
 - `ObjectRendererComponent`: Dane o wyglądzie prymitywnym (kolor, rozmiar, alpha) dla obiektów statycznych.
 - `CharacterRendererComponent`: Strategia renderowania postaci (proceduralna lub sprite).
 - `TextureComponent`: Ścieżka do grafiki PNG (rozwiązywana przez AssetService).
-- `AnimationComponent`: Zarządzanie klatkami animacji (Sheet/Files).
+- `AnimationComponent`: Zarządzanie klatkami animacji (Sheet/Files). Obsługuje stany: IDLE, MOVE, SHOOT, MELEE, HIT, TAUNT, DIE.
 - `AIComponent`: Maszyna stanów bota i parametry taktyczne.
 - `WeaponComponent`: Parametry ataku, typy broni, system amunicji (magazynek/rezerwa) i dźwięki.
 - `ProjectileComponent`: Cykl życia pocisku i specjalne zachowania (Explosive/Piercing).
-- `SoundComponent`: Mapowanie akcji (HIT, DIE, SHOOT) na pliki audio.
+- `SoundComponent`: Mapowanie akcji (HIT, DIE, SHOOT, TAUNT) na pliki audio.
 - `TriggerComponent`: Definiowanie stref akcji z parametrami `isLooping` i `volume`.
 - `ColliderComponent`: Fizyczny promień kolizji.
 - `NameComponent`: Nazwa wyświetlana nad jednostką.
@@ -72,7 +72,7 @@ Kolejność wywołań w pętli gry (kluczowa dla spójności):
 
 ## 5. System Zdarzeń (Event Bus)
 Systemy komunikują się asynchronicznie:
-- `ShootEvent`, `HitEvent`, `DeathEvent`, `TriggerEvent`, `PickupEvent`, `BulletFiredEvent`, `EmptyWeaponEvent`, `TerrainChangeEvent`, `ScoreEvent`, `ReloadEvent`.
+- `ShootEvent`, `HitEvent`, `DeathEvent`, `TriggerEvent`, `PickupEvent`, `BulletFiredEvent`, `EmptyWeaponEvent`, `TerrainChangeEvent`, `ScoreEvent`, `ReloadEvent`, `TauntEvent`.
 
 ## 6. Dane i Konfiguracja (Data-Driven)
 

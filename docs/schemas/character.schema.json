@@ -41,7 +41,16 @@
             "maxLinearAcceleration": { "type": "number" }
           }
         },
-        "Player": { "type": "object" }
+        "Player": { "type": "object" },
+        "Sound": {
+          "type": "object",
+          "properties": {
+            "soundPaths": {
+              "type": "object",
+              "additionalProperties": { "type": "string" }
+            }
+          }
+        }
       }
     }
   },

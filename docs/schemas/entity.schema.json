@@ -77,6 +77,15 @@
                 "height": { "type": "number" }
                 }
                 },
+                "Sound": {
+                  "type": "object",
+                  "properties": {
+                    "soundPaths": {
+                      "type": "object",
+                      "additionalProperties": { "type": "string" }
+                    }
+                  }
+                },
                 "Attack": {
                 "type": "object",
                 "properties": {
