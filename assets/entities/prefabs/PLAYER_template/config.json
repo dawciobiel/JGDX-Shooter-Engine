@@ -71,7 +71,8 @@
       "soundPaths": {
         "WALK": "assets/entities/prefabs/PLAYER_template/audio/idle.wav",
         "HIT": "assets/entities/prefabs/PLAYER_template/audio/hit.wav",
-        "DEATH": "assets/entities/prefabs/PLAYER_template/audio/death.wav"
+        "DEATH": "assets/entities/prefabs/PLAYER_template/audio/death.wav",
+        "TAUNT": "assets/audio/sfx/global/characters/taunt/evil laugh3.wav"
       }
     }
   }
