@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -127,7 +128,7 @@ public class UISystem extends GameSystem {
         float scale = vh / 600f;
         
         if (health != null) {
-            float healthPercent = Math.max(0, health.hp / 100f);
+            float healthPercent = MathUtils.clamp(health.hp / health.maxHp, 0f, 1f);
             shapeRenderer.setColor(Color.DARK_GRAY);
             shapeRenderer.rect(20 * scale, vh - 30 * scale, 150 * scale, 15 * scale);
             shapeRenderer.setColor(healthPercent > 0.3f ? Color.GREEN : Color.RED);
