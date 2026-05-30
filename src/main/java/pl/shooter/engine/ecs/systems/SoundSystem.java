@@ -37,7 +37,7 @@ public class SoundSystem extends GameSystem {
         eventBus.subscribe(EmptyWeaponEvent.class, this::handleEmptyClick);
         eventBus.subscribe(PickupEvent.class, this::handlePickupSound);
         eventBus.subscribe(ReloadEvent.class, this::handleReloadSound);
-        eventBus.subscribe(TauntEvent.class, event -> handleTaunt());
+        eventBus.subscribe(TauntEvent.class, this::handleTaunt);
     }
 
     @Override
@@ -63,11 +63,24 @@ public class SoundSystem extends GameSystem {
                 }
             }
         } catch (Exception e) {
-            System.err.println("[SoundSystem] No taunts found in " + resolvedDir);
+            // Silently ignore if directory doesn't exist
         }
     }
 
-    private void handleTaunt() {
+    private void handleTaunt(TauntEvent event) {
+        Entity taunter = event.taunter;
+        if (taunter != null) {
+            SoundComponent sc = entityManager.getComponent(taunter, SoundComponent.class);
+            if (sc != null && sc.soundPaths.containsKey(SoundComponent.Action.TAUNT)) {
+                String resolved = sc.soundPaths.get(SoundComponent.Action.TAUNT);
+                if (resolved != null && Gdx.files.internal(resolved).exists()) {
+                    audioService.playSound(resolved, 0.8f);
+                    return;
+                }
+            }
+        }
+
+        // Fallback to global random taunt
         if (!tauntFiles.isEmpty()) {
             String randomTaunt = tauntFiles.get(MathUtils.random(tauntFiles.size() - 1));
             audioService.playSound(randomTaunt, 0.8f);

@@ -15,7 +15,8 @@ public class SoundComponent implements Component {
         DEATH,
         WALK,
         EMPTY_CLICK,
-        PICKUP // New action for collecting items
+        PICKUP, // New action for collecting items
+        TAUNT
     }
 
     public Map<Action, String> soundPaths = new HashMap<>();

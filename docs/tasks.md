@@ -8,6 +8,7 @@
 - [x] **Usprawnienia Railguna** (Wizualizacja promienia, zasięg, dynamiczny kolor wiązki)
 - [x] **Optymalizacja Inwentarza** (Uproszczona mapa ammoCounts, usunięcie AmmoComponent)
 - [x] **Aktualizacja Schematów JSON i Dokumentacji** (Pełna zgodność docs/ z kodem)
+- [x] **Nowy stan jednostek: TAUNT** (Dodanie animacji i dźwięków "poniżania" przeciwnika po zabójstwie lub przy celebracji)
 
 ## Etap 13: Standaryzacja Wizualna i Balans (ZAKOŃCZONE)
 - [x] **Upgrade do rozdzielczości 1080p** (Dynamiczne skalowanie HUD i czcionek)

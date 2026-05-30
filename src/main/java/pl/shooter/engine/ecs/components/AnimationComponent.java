@@ -18,6 +18,7 @@ public class AnimationComponent implements Component {
         SHOOT,
         MELEE,
         HIT,
+        TAUNT,
         DIE
     }
 

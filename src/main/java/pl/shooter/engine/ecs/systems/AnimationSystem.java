@@ -61,6 +61,14 @@ public class AnimationSystem extends GameSystem {
                         nextState = AnimationComponent.State.MELEE;
                     }
                 }
+
+                // Priority: Taunt overrides Movement/Idle (if animation exists)
+                if (anim.currentState == AnimationComponent.State.TAUNT) {
+                    var tauntAnim = anim.animations.get(AnimationComponent.State.TAUNT);
+                    if (tauntAnim != null && !tauntAnim.isAnimationFinished(anim.stateTime)) {
+                        nextState = AnimationComponent.State.TAUNT;
+                    }
+                }
             }
 
             // Safety check: ensure nextState exists in this entity
