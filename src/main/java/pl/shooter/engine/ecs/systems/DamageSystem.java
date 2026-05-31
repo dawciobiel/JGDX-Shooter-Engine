@@ -59,6 +59,7 @@ public class DamageSystem extends GameSystem {
                         onEntityDeath(victim, request.attackerId);
                     } else if (!health.isIndestructible) {
                         health.hp -= request.damage;
+                        health.hitFlashTimer = 0.15f; // Flash for 150ms
 
                         // Publish HitEvent to trigger sound/effects
                         eventBus.publish(new HitEvent(victim, request.attackerId, request.damage));
@@ -96,18 +97,25 @@ public class DamageSystem extends GameSystem {
             entityManager.removeComponent(victim, DamageRequest.class);
             }
 
-            // Update corpse timers
-            List<Entity> corpses = entityManager.getEntitiesWithComponents(HealthComponent.class);
-            for (Entity corpse : corpses) {
-            HealthComponent h = entityManager.getComponent(corpse, HealthComponent.class);
-            if (h.isDead && !h.corpseStayPermanent) {
-                h.deathTimer += deltaTime;
-                if (h.deathTimer >= h.corpseDuration) {
-                    entityManager.removeEntity(corpse);
+            // Update health-related timers (corpses and hit-flashes)
+            List<Entity> healthEntities = entityManager.getEntitiesWithComponents(HealthComponent.class);
+            for (Entity entity : healthEntities) {
+                HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
+                
+                // 1. hitFlash decrement
+                if (h.hitFlashTimer > 0) {
+                    h.hitFlashTimer -= deltaTime;
+                }
+
+                // 2. corpse removal logic
+                if (h.isDead && !h.corpseStayPermanent) {
+                    h.deathTimer += deltaTime;
+                    if (h.deathTimer >= h.corpseDuration) {
+                        entityManager.removeEntity(entity);
+                    }
                 }
             }
-            }
-            }
+        }
 
             private boolean isInvincible(Entity entity) {
             if (configService != null && configService.getEngineConfig().debug.invinciblePlayer) {

@@ -400,14 +400,22 @@ public class RenderSystem extends GameSystem {
     private Color getEntityTint(Entity entity) {
         HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
         float alpha = 1.0f;
-        if (h != null && h.isDead) {
-            float duration = h.hasBlood ? h.bloodDecalDuration : h.corpseDuration;
-            alpha = Math.max(0, 1.0f - (h.deathTimer / duration));
+        boolean isFlashing = false;
+
+        if (h != null) {
+            if (h.isDead) {
+                float duration = h.hasBlood ? h.bloodDecalDuration : h.corpseDuration;
+                alpha = Math.max(0, 1.0f - (h.deathTimer / duration));
+            } else if (h.hitFlashTimer > 0 && (gameplayConfig == null || gameplayConfig.enableHitFlash)) {
+                isFlashing = true;
+            }
         }
-        
+
+        if (isFlashing) return new Color(2f, 2f, 2f, 1f); // Overbright white
+
         ObjectRendererComponent r = entityManager.getComponent(entity, ObjectRendererComponent.class);
         if (r != null) return new Color(r.color.r, r.color.g, r.color.b, r.color.a * alpha);
-        
+
         RendererComponent rc = entityManager.getComponent(entity, RendererComponent.class);
         if (rc != null && rc.properties != null && rc.properties.has("primaryColor")) {
             try {
@@ -417,7 +425,6 @@ public class RenderSystem extends GameSystem {
                 // Silently fallback if color format is invalid
             }
         }
-
         return new Color(1, 1, 1, alpha);
     }
 

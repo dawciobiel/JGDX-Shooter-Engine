@@ -7,6 +7,7 @@
     "showProjectileHealthBars": false,
     "showHealthBars": true,
     "showDamageNumbers": true,
+    "enableHitFlash": true,
     "enableCameraShake": true,
     "multiKillThreshold": 3,
     "multiKillWindow": 3.0,

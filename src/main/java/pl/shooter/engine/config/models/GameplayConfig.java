@@ -29,6 +29,9 @@ public class GameplayConfig {
     @JsonProperty("showDamageNumbers")
     public boolean showDamageNumbers = true;
 
+    @JsonProperty("enableHitFlash")
+    public boolean enableHitFlash = true;
+
     @JsonProperty("enableCameraShake")
     public boolean enableCameraShake = true;
     

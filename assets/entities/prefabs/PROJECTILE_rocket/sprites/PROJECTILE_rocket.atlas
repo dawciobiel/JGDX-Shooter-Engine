@@ -1,0 +1,13 @@
+
+PROJECTILE_rocket.png
+size: 256, 64
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 2
+  size: 140, 49
+  orig: 141, 50
+  offset: 1, 1
+  index: -1

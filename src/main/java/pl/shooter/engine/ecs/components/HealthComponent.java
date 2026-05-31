@@ -21,6 +21,9 @@ public class HealthComponent implements Component {
     @JsonProperty public float corpseDuration = 4.0f;
     @JsonProperty public boolean corpseStayPermanent = false;
 
+    @JsonIgnore
+    public float hitFlashTimer = 0f;
+
     @JsonProperty public boolean hasBlood = true;
     @JsonProperty public Color bloodColor = new Color(0.8f, 0, 0, 1); 
     @JsonProperty public float bloodSize = 25f;

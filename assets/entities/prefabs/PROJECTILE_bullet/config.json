@@ -37,7 +37,7 @@
     "Health": {
       "hp": 1,
       "maxHp": 1,
-      "canBeDestroyed": true
+      "canBeDestroyed": false
     }
   }
 }
