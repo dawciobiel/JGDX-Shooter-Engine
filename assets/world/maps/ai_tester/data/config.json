@@ -17,7 +17,15 @@
     },
     "audio": {
       "backgroundMusic": null,
-      "ambientSounds": []
+      "ambientSounds": [],
+      "soundscape": {
+        "loops": [
+          { "path": "generic_loop.wav", "volume": 0.25 }
+        ],
+        "randomEvents": [
+          { "path": "generic.wav", "minInterval": 15.0, "maxInterval": 45.0, "volume": 0.4 }
+        ]
+      }
     },
     "gameplay": {
       "maxPlayers": 1,

@@ -24,6 +24,7 @@ public class MapConfig {
         public String characterPrefab; // Path to player character prefab
         public AmbientColor ambientColor = new AmbientColor();
         public StartingEquipment startingEquipment = new StartingEquipment();
+        public Soundscape soundscape = new Soundscape();
         
         @JsonIgnoreProperties(ignoreUnknown = true)
         public static class AmbientColor {
@@ -34,6 +35,24 @@ public class MapConfig {
         public static class StartingEquipment {
             public List<String> weapons;
             public Map<String, Integer> ammo;
+        }
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        public static class Soundscape {
+            public List<AmbientLoop> loops = new java.util.ArrayList<>();
+            public List<RandomAmbientEvent> randomEvents = new java.util.ArrayList<>();
+
+            public static class AmbientLoop {
+                public String path;
+                public float volume = 0.5f;
+            }
+
+            public static class RandomAmbientEvent {
+                public String path;
+                public float minInterval = 10f;
+                public float maxInterval = 30f;
+                public float volume = 0.5f;
+            }
         }
     }
 

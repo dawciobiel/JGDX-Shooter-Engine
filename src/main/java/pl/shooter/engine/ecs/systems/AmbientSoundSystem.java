@@ -1,6 +1,7 @@
 package pl.shooter.engine.ecs.systems;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.math.MathUtils;
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.assets.AudioService;
 import pl.shooter.engine.ecs.EntityManager;
@@ -10,12 +11,15 @@ import pl.shooter.engine.events.TerrainChangeEvent;
 import pl.shooter.engine.events.TriggerEvent;
 import pl.shooter.engine.world.Tile;
 import pl.shooter.engine.logging.EngineLoggers;
+import pl.shooter.engine.world.MapMetadata;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
- * Manages background ambiance based on terrain and trigger zones.
+ * Manages background ambiance based on terrain, trigger zones, and map soundscape.
  * Updated to use resolved paths and handle cleanup.
  */
 public class AmbientSoundSystem extends GameSystem {
@@ -25,6 +29,9 @@ public class AmbientSoundSystem extends GameSystem {
     private String currentMusicPath = null;
     private long currentMusicId = -1;
 
+    private MapMetadata.AudioSettings.Soundscape soundscapeConfig;
+    private final List<Float> randomEventTimers = new ArrayList<>();
+
     public AmbientSoundSystem(EntityManager entityManager, EventBus eventBus, AudioService audioService, AssetService assetService) {
         super(entityManager);
         this.audioService = audioService;
@@ -32,6 +39,41 @@ public class AmbientSoundSystem extends GameSystem {
 
         eventBus.subscribe(TerrainChangeEvent.class, this::handleTerrainChange);
         eventBus.subscribe(TriggerEvent.class, this::handleTrigger);
+    }
+
+    public void setSoundscape(MapMetadata.AudioSettings.Soundscape config) {
+        this.soundscapeConfig = config;
+        this.randomEventTimers.clear();
+        
+        if (config == null) return;
+
+        // 1. Start global loops
+        for (MapMetadata.AudioSettings.Soundscape.AmbientLoop loop : config.loops) {
+            startAmbiance(loop.path, loop.volume, true);
+        }
+
+        // 2. Init random event timers
+        for (MapMetadata.AudioSettings.Soundscape.RandomAmbientEvent event : config.randomEvents) {
+            randomEventTimers.add(MathUtils.random(event.minInterval, event.maxInterval));
+        }
+    }
+
+    @Override
+    public void update(float deltaTime) {
+        if (soundscapeConfig == null) return;
+
+        for (int i = 0; i < soundscapeConfig.randomEvents.size(); i++) {
+            float timer = randomEventTimers.get(i) - deltaTime;
+            if (timer <= 0) {
+                MapMetadata.AudioSettings.Soundscape.RandomAmbientEvent event = soundscapeConfig.randomEvents.get(i);
+                String resolved = assetService.resolvePath(event.path, "audio/ambience");
+                if (resolved != null) {
+                    audioService.playSound(resolved, event.volume);
+                }
+                timer = MathUtils.random(event.minInterval, event.maxInterval);
+            }
+            randomEventTimers.set(i, timer);
+        }
     }
 
     private void handleTerrainChange(TerrainChangeEvent event) {
@@ -149,6 +191,4 @@ public class AmbientSoundSystem extends GameSystem {
         stopAllAmbiance();
         stopMusic();
     }
-
-    @Override public void update(float deltaTime) {}
 }

@@ -31,6 +31,25 @@ public class MapMetadata {
     public static class AudioSettings {
         public String backgroundMusic;
         public List<String> ambientSounds;
+        public Soundscape soundscape = new Soundscape();
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        public static class Soundscape {
+            public List<AmbientLoop> loops = new java.util.ArrayList<>();
+            public List<RandomAmbientEvent> randomEvents = new java.util.ArrayList<>();
+
+            public static class AmbientLoop {
+                public String path;
+                public float volume = 0.5f;
+            }
+
+            public static class RandomAmbientEvent {
+                public String path;
+                public float minInterval = 10f;
+                public float maxInterval = 30f;
+                public float volume = 0.5f;
+            }
+        }
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
