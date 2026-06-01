@@ -40,5 +40,9 @@ public class DialogueInputSystem extends GameSystem {
             pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue advance selected");
             dialogueSystem.advance();
         }
+        else if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue cancelled by user");
+            dialogueSystem.cancelDialogue();
+        }
     }
 }

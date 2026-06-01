@@ -146,6 +146,10 @@ public class DialogueSystem extends GameSystem {
         isPaused = false;
     }
     
+    public void cancelDialogue() {
+        endDialogue();
+    }
+    
     public boolean isDialogueActive() {
         return activeDialogueId != null;
     }

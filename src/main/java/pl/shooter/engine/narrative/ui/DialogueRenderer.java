@@ -1,6 +1,7 @@
 package pl.shooter.engine.narrative.ui;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
@@ -72,6 +73,11 @@ public DialogueRenderer(DialogueSystem dialogueSystem, I18nService i18nService, 
                 font.draw(batch, (i + 1) + ". " + i18nService.get(node.options.get(i).text), style.padding * 2, y);
             }
         }
+        
+        // 4. Draw Input Hint
+        font.setColor(Color.GRAY);
+        font.draw(batch, i18nService.get("DIALOGUE_INPUT_HINT"), style.padding, style.padding);
+
         batch.end();
     }
     
