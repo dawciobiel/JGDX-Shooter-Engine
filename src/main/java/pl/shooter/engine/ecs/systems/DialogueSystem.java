@@ -124,10 +124,22 @@ public class DialogueSystem extends GameSystem {
     }
 
     public void advance() {
-        if (currentNode == null) return;
+        if (currentNode == null) {
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue advance failed: currentNode is null");
+            return;
+        }
+        
+        // Cannot advance via 'advance' command on CHOICE nodes
+        if (currentNode.type == pl.shooter.engine.config.models.dialogue.DialogueNodeType.CHOICE) {
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Cannot advance CHOICE node via Enter.");
+            return;
+        }
+
+        pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Advancing dialogue from node: {}. NextNodeId: {}", currentNode.id, currentNode.nextNodeId);
         if (currentNode.nextNodeId != null) {
             advanceToNode(currentNode.nextNodeId);
         } else if (currentNode.options == null || currentNode.options.isEmpty()) {
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("No next node or options, ending dialogue.");
             endDialogue();
         }
     }
@@ -135,13 +147,16 @@ public class DialogueSystem extends GameSystem {
     private void advanceToNode(String nodeId) {
         Dialogue dialogue = dialogueService.getDialogue(activeDialogueId);
         if (dialogue != null && nodeId != null) {
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Advancing to node: {}", nodeId);
             currentNode = dialogue.nodes.get(nodeId);
             if (currentNode != null) {
                 eventBus.publish(new DialogueEvent(DialogueEvent.Type.NODE_CHANGED, activeDialogueId, currentNode));
             } else {
+                pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Node not found: {}", nodeId);
                 endDialogue();
             }
         } else {
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue or nodeId is null. Ending.");
             endDialogue();
         }
     }
