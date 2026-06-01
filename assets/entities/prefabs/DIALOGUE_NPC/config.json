@@ -10,20 +10,17 @@
     },
     "Dialogue": {
       "dialogueId": "guard_encounter",
-      "autoStart": false,
-      "repeat": true
+      "autoStart": true,
+      "repeat": true,
+      "pauseGame": true
     },
     "Collider": {
       "radius": 32
     },
-    "Renderer": {
-      "mode": "SPRITE",
-      "properties": {
-        "atlasPath": "entities/characters.atlas",
-        "regionName": "guard_idle",
-        "width": 64,
-        "height": 64
-      }
+    "ObjectRenderer": {
+      "color": { "r": 1.0, "g": 1.0, "b": 0.0, "a": 1.0 },
+      "radius": 32,
+      "isCircle": true
     }
   }
 }
