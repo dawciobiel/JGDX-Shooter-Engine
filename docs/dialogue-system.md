@@ -55,10 +55,17 @@ Add the `DialogueComponent` to your entity configuration:
 "Dialogue": {
   "dialogueId": "your_dialogue_id",
   "autoStart": false,
-  "repeat": true
+  "repeat": true,
+  "pauseGame": true
 }
 ```
 And set the `InteractableComponent` type to `DIALOGUE`.
+
+## Gameplay
+During an active dialogue:
+- Use **[1-4]** to select options.
+- Use **[ENTER]** to advance the dialogue.
+- Use **[ESC]** to exit the dialogue prematurely.
 
 ## Styling UI
 The `DialogueRenderer` uses `DialogueUIStyle` for styling. Future updates will support loading these styles from a configuration file.

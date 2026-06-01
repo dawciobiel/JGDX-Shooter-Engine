@@ -139,6 +139,24 @@
             "fireRate": { "type": "number" },
             "maxRange": { "type": "number" }
           }
+        },
+        "Dialogue": {
+          "type": "object",
+          "properties": {
+            "dialogueId": { "type": "string" },
+            "autoStart": { "type": "boolean" },
+            "repeat": { "type": "boolean" },
+            "pauseGame": { "type": "boolean" }
+          },
+          "required": ["dialogueId"]
+        },
+        "Interactable": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string", "enum": ["SWITCH", "DOOR", "PICKUP", "NPC", "MESSAGE", "DIALOGUE"] },
+            "targetId": { "type": "string" },
+            "interactionRadius": { "type": "number" }
+          }
         }
       },
       "additionalProperties": { "type": "object" }
