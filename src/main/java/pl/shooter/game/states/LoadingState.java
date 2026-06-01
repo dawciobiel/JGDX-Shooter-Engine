@@ -172,9 +172,12 @@ public class LoadingState extends GameState {
             pl.shooter.engine.save.SaveService saveService = new pl.shooter.engine.save.SaveService(
                 engine.getEntityManager(), prefabService, mapService, configService
             );
+            pl.shooter.engine.narrative.NarrativeService narrativeService = new pl.shooter.engine.narrative.NarrativeService(configService);
+            narrativeService.initialize("pl", "assets/lang/pl.json", "assets/data/dialogues/test_dialogue.json");
+            
             pl.shooter.engine.context.GameContext context = new pl.shooter.engine.context.GameContext(
                 engine, engine.getEntityManager(), assetService, audioService, configService, 
-                prefabService, entityFactory, mapService, engine.getEventBus(), saveService,
+                prefabService, entityFactory, mapService, engine.getEventBus(), saveService, narrativeService,
                 engineConfig, renderingConfig, gameplayConfig, userInputConfig, defaultInputConfig
             );
             

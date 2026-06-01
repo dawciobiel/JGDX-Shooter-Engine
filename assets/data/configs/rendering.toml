@@ -17,6 +17,7 @@ useCustomCursor = true
 cursorImagePath = "crosshairs/image0000.png"
 defaultCrosshair = "crosshairs/image0000.png"
 defaultWeaponIconPath = "icons/default.png"
+dialogueFontPath = "data/fonts/Noto_Sans/static/NotoSans-Regular.ttf"
 hudBackgroundColor = "#333333AA"
 crosshairSize = 48.0
 cursorSize = 48.0

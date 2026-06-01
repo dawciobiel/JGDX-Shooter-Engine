@@ -40,7 +40,7 @@ asset_todo-file-segregation/
 download/
 
 # AI chats
-# GEMINI.md
+.geminiignore
 GEMINI.md
 tools/dev/gemini-with-log-history.sh
 tools/dev/gemini-with-compressed-log-history.sh

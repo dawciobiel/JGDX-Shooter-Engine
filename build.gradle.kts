@@ -21,6 +21,10 @@ dependencies {
 
     // LibGDX AI
     implementation("com.badlogicgames.gdx:gdx-ai:1.8.2")
+    
+    // LibGDX FreeType for TTF support
+    implementation("com.badlogicgames.gdx:gdx-freetype:1.14.0")
+    implementation("com.badlogicgames.gdx:gdx-freetype-platform:1.14.0:natives-desktop")
 
     // JSON support
     implementation("com.fasterxml.jackson.core:jackson-databind:2.15.2")

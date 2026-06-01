@@ -1,6 +1,7 @@
 package pl.shooter.engine.ecs.systems;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
@@ -10,7 +11,6 @@ import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.events.EventBus;
-import pl.shooter.engine.events.ShootEvent;
 import pl.shooter.engine.input.GameAction;
 import pl.shooter.engine.input.InputMapper;
 import pl.shooter.engine.logging.EngineLoggers;

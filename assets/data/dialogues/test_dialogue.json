@@ -1,0 +1,46 @@
+{
+  "dialogues": {
+    "guard_encounter": {
+      "id": "guard_encounter",
+      "startNodeId": "start",
+      "nodes": {
+        "start": {
+          "id": "start",
+          "speaker": "Guard",
+          "text": "NPC_GUARD_GREET",
+          "type": "CHOICE",
+          "options": [
+            {
+              "text": "PLAYER_REPLY_FRIEND",
+              "nextNodeId": "buy_ammo"
+            },
+            {
+              "text": "PLAYER_REPLY_STAY_AWAY",
+              "nextNodeId": "blocked"
+            }
+          ]
+        },
+        "buy_ammo": {
+          "id": "buy_ammo",
+          "speaker": "Guard",
+          "text": "NPC_GUARD_REPLY_FRIEND",
+          "type": "INPUT",
+          "nextNodeId": "thanks"
+        },
+        "thanks": {
+          "id": "thanks",
+          "speaker": "Guard",
+          "text": "NPC_THANKS",
+          "type": "INFO"
+        },
+        "blocked": {
+          "id": "blocked",
+          "speaker": "Guard",
+          "text": "NPC_GUARD_REPLY_STAY_AWAY",
+          "type": "INFO",
+          "actions": ["start_combat"]
+        }
+      }
+    }
+  }
+}

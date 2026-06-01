@@ -85,7 +85,12 @@ public class PlayState extends GameState {
         );
         renderSystem.setLightSystem(lightSystem);
 
-        UISystem uiSystem = new UISystem(context.entityManager, context.assetService, spriteBatch, shapeRenderer, context.renderingConfig, context.eventBus);
+        DialogueSystem dialogueSystem = new DialogueSystem(context.entityManager, context.eventBus, context.narrativeService.getDialogues());
+        context.engine.addSystem(dialogueSystem);
+        context.engine.setDialogueSystem(dialogueSystem);
+        context.engine.addSystem(new DialogueInputSystem(context.entityManager, dialogueSystem));
+
+        UISystem uiSystem = new UISystem(context.entityManager, context.assetService, spriteBatch, shapeRenderer, context.renderingConfig, context.eventBus, dialogueSystem, context.narrativeService.getI18n());
 
         AISystem aiSystem = new AISystem(context.entityManager, context.eventBus);
         aiSystem.setMap(map);
@@ -149,7 +154,16 @@ public class PlayState extends GameState {
 
     @Override
     public void update(float deltaTime) {
-        if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.PAUSE) && !isGameOver) {
+        // Retrieve dialogue system to check pause state
+        pl.shooter.engine.ecs.systems.DialogueSystem dialogueSystem = null;
+        for (pl.shooter.engine.ecs.GameSystem system : context.engine.getSystems()) {
+            if (system instanceof pl.shooter.engine.ecs.systems.DialogueSystem) {
+                dialogueSystem = (pl.shooter.engine.ecs.systems.DialogueSystem) system;
+                break;
+            }
+        }
+
+        if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.PAUSE) && !isGameOver && (dialogueSystem == null || !dialogueSystem.isPaused())) {
             pl.shooter.engine.utils.CursorUtils.showSystemCursor();
             gsm.push(new PauseState(gsm));
             return;

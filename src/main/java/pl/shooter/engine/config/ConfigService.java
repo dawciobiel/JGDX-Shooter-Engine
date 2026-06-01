@@ -57,6 +57,7 @@ public class ConfigService {
         builders.register(new PlayerBuilder()); // For session.toml
         builders.register(new PrefabEntityBuilder("CHARACTER", entityManager, prefabService, engineConfig)); // For character prefabs
         builders.register(new PrefabEntityBuilder(EntityRole.ENEMY.name(), entityManager, prefabService, engineConfig));
+        builders.register(new PrefabEntityBuilder(EntityRole.NEUTRAL.name(), entityManager, prefabService, engineConfig));
         builders.register(new PrefabEntityBuilder(EntityRole.OBJECT.name(), entityManager, prefabService, engineConfig));
         builders.register(new PrefabEntityBuilder(EntityRole.AMMUNITION.name(), entityManager, prefabService, engineConfig));
         builders.register(new PrefabEntityBuilder(EntityRole.PROJECTILE.name(), entityManager, prefabService, engineConfig));

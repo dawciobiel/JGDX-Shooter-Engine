@@ -315,9 +315,13 @@ public class RenderSystem extends GameSystem {
         for (Entity entity : entities) {
             if (entityManager.hasComponent(entity, TextureComponent.class) || 
                 entityManager.hasComponent(entity, AnimationComponent.class) ||
-                entityManager.hasComponent(entity, RendererComponent.class)) continue;
+                entityManager.hasComponent(entity, RendererComponent.class)) {
+                
+                continue;
+            }
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             ObjectRendererComponent r = entityManager.getComponent(entity, ObjectRendererComponent.class);
+
             HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
             float alpha = 1.0f;
             if (h != null && h.isDead) {
@@ -325,7 +329,9 @@ public class RenderSystem extends GameSystem {
                 float duration = h.hasBlood ? h.bloodDecalDuration : h.corpseDuration;
                 alpha = Math.max(0, 1.0f - (h.deathTimer / duration));
             }
-            shapeRenderer.setColor(r.color.r, r.color.g, r.color.b, r.color.a * alpha);
+            
+            // shapeRenderer.setColor(r.color.r, r.color.g, r.color.b, r.color.a * alpha);
+            shapeRenderer.setColor(Color.YELLOW);
             if (r.isCircle) shapeRenderer.circle(t.x, t.y, r.radius);
             else shapeRenderer.rect(t.x - r.radius, t.y - r.radius, r.radius * 2, r.radius * 2);
         }

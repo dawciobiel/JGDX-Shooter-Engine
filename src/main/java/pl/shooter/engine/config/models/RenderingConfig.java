@@ -51,6 +51,7 @@ public class RenderingConfig {
         public String cursorImagePath = "crosshairs/image0000.png";
         public String defaultCrosshair = "crosshairs/image0000.png";
         public String defaultWeaponIconPath = "icons/weapon_default.png";
+        public String dialogueFontPath = "data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
         
         public float crosshairSize = 32f;
         public float cursorSize = 32f;
