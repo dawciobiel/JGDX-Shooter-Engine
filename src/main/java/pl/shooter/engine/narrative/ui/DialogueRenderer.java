@@ -18,20 +18,26 @@ public class DialogueRenderer {
     private final DialogueSystem dialogueSystem;
     private final I18nService i18nService;
     private final DialogueUIStyle style;
+    private final AssetService assetService;
     private final BitmapFont font;
     private final FreeTypeFontGenerator generator;
+public DialogueRenderer(DialogueSystem dialogueSystem, I18nService i18nService, AssetService assetService, DialogueUIStyle style, pl.shooter.engine.config.models.RenderingConfig renderingConfig) {
+    this.dialogueSystem = dialogueSystem;
+    this.i18nService = i18nService;
+    this.assetService = assetService;
+    this.style = style;
 
-    public DialogueRenderer(DialogueSystem dialogueSystem, I18nService i18nService, AssetService assetService, DialogueUIStyle style) {
-        this.dialogueSystem = dialogueSystem;
-        this.i18nService = i18nService;
-        this.style = style;
-        
-        this.generator = new FreeTypeFontGenerator(Gdx.files.internal(style.fontPath));
-        FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
-        parameter.size = 20;
-        parameter.characters = FreeTypeFontGenerator.DEFAULT_CHARS + "ąęćśżźłńóĄĘĆŚŻŹŁŃÓ";
-        this.font = generator.generateFont(parameter);
-    }
+    // Prefer font path from renderingConfig (map specific), fallback to style (default)
+    String fontPath = (renderingConfig != null && renderingConfig.getUi().dialogueFontPath != null) 
+                      ? "assets/" + renderingConfig.getUi().dialogueFontPath 
+                      : style.fontPath;
+
+    this.generator = new FreeTypeFontGenerator(Gdx.files.internal(fontPath));
+    FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
+    parameter.size = 20;
+    parameter.characters = FreeTypeFontGenerator.DEFAULT_CHARS + "ąęćśżźłńóĄĘĆŚŻŹŁŃÓ";
+    this.font = generator.generateFont(parameter);
+}
 
     public void render(SpriteBatch batch, ShapeRenderer shapeRenderer, Viewport viewport) {
         if (!dialogueSystem.isDialogueActive()) return;

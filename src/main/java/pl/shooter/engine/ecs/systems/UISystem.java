@@ -55,7 +55,7 @@ public class UISystem extends GameSystem {
         this.viewport = new FitViewport(renderingConfig.getWidth(), renderingConfig.getHeight());
         this.font = new BitmapFont();
         
-        this.dialogueRenderer = new DialogueRenderer(dialogueSystem, i18nService, assetService, new DialogueUIStyle());
+        this.dialogueRenderer = new DialogueRenderer(dialogueSystem, i18nService, assetService, new DialogueUIStyle(), renderingConfig);
         
         eventBus.subscribe(pl.shooter.engine.events.MessageEvent.class, event -> {
             this.activeMessage = event.text;
