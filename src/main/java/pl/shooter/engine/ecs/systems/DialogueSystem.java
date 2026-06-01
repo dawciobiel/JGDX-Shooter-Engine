@@ -28,6 +28,7 @@ public class DialogueSystem extends GameSystem {
     private String activeDialogueId;
     private DialogueNode currentNode;
     private boolean isPaused = false;
+    private boolean isWaitingForInput = false;
     private final java.util.Set<String> cooldownEntities = new java.util.HashSet<>();
 
     public DialogueSystem(EntityManager entityManager, EventBus eventBus, DialogueService dialogueService) {
@@ -120,6 +121,7 @@ public class DialogueSystem extends GameSystem {
     public void handleTextInput(String input) {
         if (currentNode == null || currentNode.type != DialogueNodeType.INPUT) return;
         pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue input received: {}", input);
+        isWaitingForInput = false;
         advance();
     }
 
@@ -130,7 +132,7 @@ public class DialogueSystem extends GameSystem {
         }
         
         // Cannot advance via 'advance' command on CHOICE nodes
-        if (currentNode.type == pl.shooter.engine.config.models.dialogue.DialogueNodeType.CHOICE) {
+        if (currentNode.type == DialogueNodeType.CHOICE) {
             pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Cannot advance CHOICE node via Enter.");
             return;
         }
@@ -151,6 +153,9 @@ public class DialogueSystem extends GameSystem {
             currentNode = dialogue.nodes.get(nodeId);
             if (currentNode != null) {
                 eventBus.publish(new DialogueEvent(DialogueEvent.Type.NODE_CHANGED, activeDialogueId, currentNode));
+                if (currentNode.type == DialogueNodeType.INPUT) {
+                    isWaitingForInput = true;
+                }
             } else {
                 pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Node not found: {}", nodeId);
                 endDialogue();
@@ -166,6 +171,7 @@ public class DialogueSystem extends GameSystem {
         activeDialogueId = null;
         currentNode = null;
         isPaused = false;
+        isWaitingForInput = false;
     }
     
     public void cancelDialogue() {
@@ -178,6 +184,10 @@ public class DialogueSystem extends GameSystem {
     
     public boolean isPaused() {
         return isPaused;
+    }
+    
+    public boolean isWaitingForInput() {
+        return isWaitingForInput;
     }
 
     public DialogueNode getCurrentNode() {
