@@ -1,7 +1,9 @@
 package pl.shooter.engine.narrative.ui;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import pl.shooter.engine.assets.AssetService;
@@ -10,25 +12,25 @@ import pl.shooter.engine.ecs.systems.DialogueSystem;
 import pl.shooter.engine.narrative.I18nService;
 
 /**
- * Handles the rendering of the dialogue UI.
- * Decoupled from UISystem.
+ * Handles the rendering of the dialogue UI using FreeType for TTF support.
  */
 public class DialogueRenderer {
     private final DialogueSystem dialogueSystem;
     private final I18nService i18nService;
     private final DialogueUIStyle style;
-    private final AssetService assetService;
+    private final BitmapFont font;
+    private final FreeTypeFontGenerator generator;
 
     public DialogueRenderer(DialogueSystem dialogueSystem, I18nService i18nService, AssetService assetService, DialogueUIStyle style) {
         this.dialogueSystem = dialogueSystem;
         this.i18nService = i18nService;
-        this.assetService = assetService;
         this.style = style;
-    }
-
-    private BitmapFont getFont() {
-        // TODO: Get font from assetService (assuming it's loaded)
-        return new BitmapFont(); 
+        
+        this.generator = new FreeTypeFontGenerator(Gdx.files.internal(style.fontPath));
+        FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
+        parameter.size = 20;
+        parameter.characters = FreeTypeFontGenerator.DEFAULT_CHARS + "ąęćśżźłńóĄĘĆŚŻŹŁŃÓ";
+        this.font = generator.generateFont(parameter);
     }
 
     public void render(SpriteBatch batch, ShapeRenderer shapeRenderer, Viewport viewport) {
@@ -52,7 +54,6 @@ public class DialogueRenderer {
 
         // 2. Draw Text
         batch.begin();
-        BitmapFont font = getFont();
         font.setColor(style.textColor);
         font.draw(batch, i18nService.get(node.text), style.padding, style.panelHeight - style.padding);
 
@@ -66,5 +67,10 @@ public class DialogueRenderer {
             }
         }
         batch.end();
+    }
+    
+    public void dispose() {
+        font.dispose();
+        generator.dispose();
     }
 }

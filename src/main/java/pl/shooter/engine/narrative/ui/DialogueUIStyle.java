@@ -13,5 +13,6 @@ public class DialogueUIStyle {
     public Color highlightColor = Color.YELLOW;
     public float padding = 20f;
     public float panelHeight = 150f;
-    // We could add more here, like font paths, etc.
+    public String fontPath = "assets/data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
+    // We could add more here, like font sizes, etc.
 }

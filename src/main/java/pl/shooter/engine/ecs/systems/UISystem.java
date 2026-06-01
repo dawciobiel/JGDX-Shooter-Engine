@@ -236,5 +236,8 @@ public class UISystem extends GameSystem {
     }
 
     @Override public void resize(int width, int height) { viewport.update(width, height, true); }
-    @Override public void dispose() { font.dispose(); }
+    @Override public void dispose() { 
+        font.dispose(); 
+        dialogueRenderer.dispose();
+    }
 }
