@@ -64,7 +64,7 @@ And set the `InteractableComponent` type to `DIALOGUE`.
 ## Gameplay
 During an active dialogue:
 - Use **[1-4]** to select options.
-- Use **[ENTER]** to advance the dialogue.
+- Use **[SPACE]** to advance the dialogue.
 - Use **[ESC]** to exit the dialogue prematurely.
 
 ## Styling UI

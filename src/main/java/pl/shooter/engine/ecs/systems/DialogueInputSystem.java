@@ -63,8 +63,8 @@ public class DialogueInputSystem extends GameSystem {
             pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue Input: NUM_4 pressed");
             dialogueSystem.selectOption(3);
         }
-        else if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue Input: ENTER pressed, calling advance()");
+        else if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue Input: SPACE pressed, calling advance()");
             dialogueSystem.advance();
         }
         else if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
