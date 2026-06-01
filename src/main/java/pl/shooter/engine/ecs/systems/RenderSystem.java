@@ -317,7 +317,6 @@ public class RenderSystem extends GameSystem {
                 entityManager.hasComponent(entity, AnimationComponent.class) ||
                 entityManager.hasComponent(entity, RendererComponent.class)) {
                 
-                pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Skipping primitive rendering for entity {}: has restricted component", entity);
                 continue;
             }
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
@@ -331,8 +330,6 @@ public class RenderSystem extends GameSystem {
                 alpha = Math.max(0, 1.0f - (h.deathTimer / duration));
             }
             
-            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Rendering primitive entity: {} at ({}, {}), color: ({}, {}, {}, {})", entity, t.x, t.y, r.color.r, r.color.g, r.color.b, r.color.a * alpha);
-
             // shapeRenderer.setColor(r.color.r, r.color.g, r.color.b, r.color.a * alpha);
             shapeRenderer.setColor(Color.YELLOW);
             if (r.isCircle) shapeRenderer.circle(t.x, t.y, r.radius);

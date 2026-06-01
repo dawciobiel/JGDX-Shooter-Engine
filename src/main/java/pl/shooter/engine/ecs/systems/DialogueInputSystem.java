@@ -34,27 +34,21 @@ public class DialogueInputSystem extends GameSystem {
         }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)) {
-            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue option 1 selected");
             dialogueSystem.selectOption(0);
         }
         else if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_2)) {
-            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue option 2 selected");
             dialogueSystem.selectOption(1);
         }
         else if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_3)) {
-            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue option 3 selected");
             dialogueSystem.selectOption(2);
         }
         else if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_4)) {
-            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue option 4 selected");
             dialogueSystem.selectOption(3);
         }
         else if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue advance selected");
             dialogueSystem.advance();
         }
         else if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
-            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue cancelled by user");
             dialogueSystem.cancelDialogue();
         }
     }
