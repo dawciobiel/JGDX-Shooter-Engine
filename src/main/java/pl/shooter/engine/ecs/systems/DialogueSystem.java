@@ -156,9 +156,6 @@ public class DialogueSystem extends GameSystem {
             if (currentNode != null) {
                 pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Transitioned to node: {} of type: {}", currentNode.id, currentNode.type);
                 eventBus.publish(new DialogueEvent(DialogueEvent.Type.NODE_CHANGED, activeDialogueId, currentNode));
-                if (currentNode.type == DialogueNodeType.INPUT) {
-                    isWaitingForInput = true;
-                }
             } else {
                 pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Node not found: {}", nodeId);
                 endDialogue();
@@ -170,6 +167,7 @@ public class DialogueSystem extends GameSystem {
     }
 
     private void endDialogue() {
+        pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("DialogueSystem: Ending dialogue {}", activeDialogueId);
         eventBus.publish(new DialogueEvent(DialogueEvent.Type.ENDED, activeDialogueId, null));
         activeDialogueId = null;
         currentNode = null;
@@ -191,6 +189,10 @@ public class DialogueSystem extends GameSystem {
     
     public boolean isWaitingForInput() {
         return isWaitingForInput;
+    }
+
+    public void setWaitingForInput(boolean waiting) {
+        this.isWaitingForInput = waiting;
     }
 
     public DialogueNode getCurrentNode() {

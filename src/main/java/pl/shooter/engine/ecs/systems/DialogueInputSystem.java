@@ -26,6 +26,7 @@ public class DialogueInputSystem extends GameSystem {
         
         if (node != null && node.type == DialogueNodeType.INPUT) {
             if (!dialogueSystem.isWaitingForInput()) {
+                dialogueSystem.setWaitingForInput(true);
                 Gdx.input.getTextInput(new com.badlogic.gdx.Input.TextInputListener() {
                     @Override
                     public void input(String text) { 
@@ -37,7 +38,7 @@ public class DialogueInputSystem extends GameSystem {
                     }
                 }, "Wprowadź ilość amunicji", "", "Ilość");
             }
-            // Do NOT return here, so that we can still process ESCAPE
+            return;
         }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)) {
@@ -52,7 +53,7 @@ public class DialogueInputSystem extends GameSystem {
         else if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_4)) {
             dialogueSystem.selectOption(3);
         }
-        else if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+        else if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
             dialogueSystem.advance();
         }
         else if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
