@@ -4,6 +4,8 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
+import pl.shooter.engine.config.models.dialogue.DialogueNode;
+import pl.shooter.engine.config.models.dialogue.DialogueNodeType;
 
 /**
  * Handles input specifically for dialogue options while the game is paused.
