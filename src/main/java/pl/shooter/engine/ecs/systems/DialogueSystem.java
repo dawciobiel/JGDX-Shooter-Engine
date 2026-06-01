@@ -94,6 +94,7 @@ public class DialogueSystem extends GameSystem {
     }
 
     public void startDialogue(String dialogueId, boolean pauseGame) {
+        pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("DialogueSystem: Starting dialogue {}", dialogueId);
         Dialogue dialogue = dialogueService.getDialogue(dialogueId);
         if (dialogue != null) {
             // Reset player velocity
@@ -107,6 +108,7 @@ public class DialogueSystem extends GameSystem {
             activeDialogueId = dialogueId;
             currentNode = dialogue.nodes.get(dialogue.startNodeId);
             this.isPaused = pauseGame;
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("DialogueSystem: Transitioned to start node: {}", currentNode.id);
             eventBus.publish(new DialogueEvent(DialogueEvent.Type.STARTED, dialogueId, currentNode));
         }
     }
@@ -120,7 +122,7 @@ public class DialogueSystem extends GameSystem {
 
     public void handleTextInput(String input) {
         if (currentNode == null || currentNode.type != DialogueNodeType.INPUT) return;
-        pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue input received: {}", input);
+        pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue node {} processing input: {}", currentNode.id, input);
         isWaitingForInput = false;
         advance();
     }
@@ -152,6 +154,7 @@ public class DialogueSystem extends GameSystem {
             pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Advancing to node: {}", nodeId);
             currentNode = dialogue.nodes.get(nodeId);
             if (currentNode != null) {
+                pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Transitioned to node: {} of type: {}", currentNode.id, currentNode.type);
                 eventBus.publish(new DialogueEvent(DialogueEvent.Type.NODE_CHANGED, activeDialogueId, currentNode));
                 if (currentNode.type == DialogueNodeType.INPUT) {
                     isWaitingForInput = true;
