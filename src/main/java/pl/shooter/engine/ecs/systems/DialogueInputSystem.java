@@ -36,7 +36,7 @@ public class DialogueInputSystem extends GameSystem {
             pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue option 4 selected");
             dialogueSystem.selectOption(3);
         }
-        else if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
+        else if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
             pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue advance selected");
             dialogueSystem.advance();
         }
