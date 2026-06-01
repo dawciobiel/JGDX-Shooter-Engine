@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Dialogue Structure",
+  "description": "Schema for narrative dialogues in the engine",
+  "type": "object",
+  "properties": {
+    "dialogues": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "nodes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "speaker": { "type": "string" },
+                "text": { "type": "string", "description": "I18n key" },
+                "type": {
+                  "type": "string",
+                  "enum": ["INFO", "CHOICE", "INPUT", "CONFIRMATION"]
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": { "type": "string", "description": "I18n key" },
+                      "nextNodeId": { "type": "string" },
+                      "condition": { "type": "string", "description": "Expression for availability" }
+                    },
+                    "required": ["text", "nextNodeId"]
+                  }
+                },
+                "actions": {
+                  "type": "array",
+                  "items": { "type": "string", "description": "Action/Event ID" }
+                },
+                "nextNodeId": { "type": "string", "description": "Used if type is INFO or CONFIRMATION" }
+              },
+              "required": ["id", "text", "type"]
+            }
+          },
+          "startNodeId": { "type": "string" }
+        },
+        "required": ["id", "nodes", "startNodeId"]
+      }
+    }
+  },
+  "required": ["dialogues"]
+}

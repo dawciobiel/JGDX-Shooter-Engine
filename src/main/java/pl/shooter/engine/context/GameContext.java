@@ -12,7 +12,7 @@ import pl.shooter.engine.config.models.RenderingConfig;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.events.EventBus;
-import pl.shooter.engine.world.MapService;
+import pl.shooter.engine.narrative.NarrativeService;
 import pl.shooter.engine.save.SaveService;
 
 /**
@@ -30,6 +30,7 @@ public class GameContext {
     public MapService mapService;
     public EventBus eventBus;
     public SaveService saveService;
+    public NarrativeService narrativeService;
 
     public EngineConfig engineConfig;
     public RenderingConfig renderingConfig;
@@ -39,8 +40,8 @@ public class GameContext {
 
     public GameContext(Engine engine, EntityManager entityManager, AssetService assetService, AudioService audioService, 
                        ConfigService configService, PrefabService prefabService, EntityFactory entityFactory, 
-                       MapService mapService, EventBus eventBus, SaveService saveService, EngineConfig engineConfig, 
-                       RenderingConfig renderingConfig, GameplayConfig gameplayConfig, 
+                       MapService mapService, EventBus eventBus, SaveService saveService, NarrativeService narrativeService,
+                       EngineConfig engineConfig, RenderingConfig renderingConfig, GameplayConfig gameplayConfig, 
                        InputConfig userInputConfig, InputConfig defaultInputConfig) {
         this.engine = engine;
         this.entityManager = entityManager;
@@ -52,6 +53,7 @@ public class GameContext {
         this.mapService = mapService;
         this.eventBus = eventBus;
         this.saveService = saveService;
+        this.narrativeService = narrativeService;
         this.engineConfig = engineConfig;
         this.renderingConfig = renderingConfig;
         this.gameplayConfig = gameplayConfig;

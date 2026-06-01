@@ -12,7 +12,8 @@ public class InteractableComponent implements Component {
         DOOR,
         PICKUP,
         NPC,
-        MESSAGE
+        MESSAGE,
+        DIALOGUE
     }
 
     public Type type = Type.SWITCH;
