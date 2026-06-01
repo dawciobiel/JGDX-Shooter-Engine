@@ -57,18 +57,17 @@ public class CombatSystem extends GameSystem {
     @Override
     public void update(float deltaTime) {
         totalTime += deltaTime;
-        for (Entity entity : entityManager.getEntitiesWithComponents(InventoryComponent.class)) {
+        for (Entity entity : entityManager.getEntitiesWithComponents(IntentComponent.class)) {
             HealthComponent health = entityManager.getComponent(entity, HealthComponent.class);
             if (health != null && health.isDead) continue;
 
-            InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
-            WeaponComponent weapon = entityManager.getComponent(entity, WeaponComponent.class);
             IntentComponent ic = entityManager.getComponent(entity, IntentComponent.class);
+            WeaponComponent weapon = entityManager.getComponent(entity, WeaponComponent.class);
+            InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
+            MeleeTraitComponent melee = entityManager.getComponent(entity, MeleeTraitComponent.class);
 
-            if (weapon == null) continue;
-
-            // 1. Update weapon state (reload timer)
-            if (weapon.isReloading) {
+            // 1. Update weapon state (reload timer) if exists
+            if (weapon != null && weapon.isReloading) {
                 weapon.reloadTimer += deltaTime;
                 if (weapon.reloadTimer >= weapon.reloadTime) {
                     finishReload(weapon, inv);
@@ -76,33 +75,32 @@ public class CombatSystem extends GameSystem {
             }
 
             // 2. Process Intentions
-            if (ic != null) {
-                // Handle Reload Intent
-                if (ic.wantsToReload && !weapon.isReloading) {
-                    startReload(entity, weapon, inv);
-                }
+            // Handle Reload Intent (Weapon only)
+            if (ic.wantsToReload && weapon != null && !weapon.isReloading && inv != null) {
+                startReload(entity, weapon, inv);
+            }
 
-                // Handle Shooting Intent
-                if (ic.wantsToShoot) {
-                    if (!weapon.isReloading && weapon.magazineAmmo > 0 && (totalTime - weapon.lastShotTime) >= weapon.fireRate) {
-                        weapon.triggerShoot(totalTime);
-                        eventBus.publish(new ShootEvent(entity, ic.targetX, ic.targetY));
-                    } else if (weapon.magazineAmmo <= 0 && !weapon.isReloading) {
-                        float minDelay = configService.getEngineConfig().combat.minEmptyClickDelay;
-                        if ((totalTime - weapon.lastShotTime) >= Math.max(weapon.fireRate, minDelay)) {
-                            // Debounced Empty Click
-                            weapon.lastShotTime = totalTime;
-                            eventBus.publish(new EmptyWeaponEvent(entity));
-                            if (weapon.autoReload) {
-                                startReload(entity, weapon, inv);
-                            }
+            // Handle Shooting Intent (Weapon only)
+            if (ic.wantsToShoot && weapon != null) {
+                if (!weapon.isReloading && weapon.magazineAmmo > 0 && (totalTime - weapon.lastShotTime) >= weapon.fireRate) {
+                    weapon.triggerShoot(totalTime);
+                    eventBus.publish(new ShootEvent(entity, ic.targetX, ic.targetY));
+                } else if (weapon.magazineAmmo <= 0 && !weapon.isReloading && (totalTime - weapon.lastShotTime) >= weapon.fireRate) {
+                    // Debounced Empty Click
+                    float minDelay = configService.getEngineConfig().combat.minEmptyClickDelay;
+                    if ((totalTime - weapon.lastShotTime) >= Math.max(weapon.fireRate, minDelay)) {
+                        weapon.lastShotTime = totalTime;
+                        eventBus.publish(new EmptyWeaponEvent(entity));
+                        if (weapon.autoReload && inv != null) {
+                            startReload(entity, weapon, inv);
                         }
                     }
                 }
-                
-                if (ic.wantsToMelee) {
-                    handleMeleeAttack(entity);
-                }
+            }
+            
+            // Handle Melee Intent
+            if (ic.wantsToMelee && melee != null) {
+                handleMeleeAttack(entity);
             }
         }
     }
@@ -150,13 +148,21 @@ public class CombatSystem extends GameSystem {
         TransformComponent tAttacker = entityManager.getComponent(attacker, TransformComponent.class);
         if (tAttacker != null) {
             float range = melee.range;
+            boolean attackerIsPlayer = entityManager.hasComponent(attacker, PlayerComponent.class);
+
             for (Entity candidate : entityManager.getEntitiesWithComponents(HealthComponent.class, TransformComponent.class)) {
                 if (candidate.equals(attacker)) continue;
                 
-                TransformComponent tCand = entityManager.getComponent(candidate, TransformComponent.class);
-                float dist = Vector2.dst(tAttacker.x, tAttacker.y, tCand.x, tCand.y);
-                if (dist <= range) {
-                    entityManager.addComponent(candidate, new DamageRequest(attacker.getId(), (int)melee.damage));
+                boolean victimIsAI = entityManager.hasComponent(candidate, AIComponent.class);
+                boolean victimIsPlayer = entityManager.hasComponent(candidate, PlayerComponent.class);
+
+                // Only hit if they are on opposing teams
+                if ((attackerIsPlayer && victimIsAI) || (!attackerIsPlayer && victimIsPlayer)) {
+                    TransformComponent tCand = entityManager.getComponent(candidate, TransformComponent.class);
+                    float dist = Vector2.dst(tAttacker.x, tAttacker.y, tCand.x, tCand.y);
+                    if (dist <= range) {
+                        entityManager.addComponent(candidate, new DamageRequest(attacker.getId(), (int)melee.damage));
+                    }
                 }
             }
         }

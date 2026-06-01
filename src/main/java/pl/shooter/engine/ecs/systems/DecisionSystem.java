@@ -21,7 +21,7 @@ public class DecisionSystem extends GameSystem {
 
     @Override
     public void update(float deltaTime) {
-        List<Entity> aiEntities = entityManager.getEntitiesWithComponents(AIComponent.class, TransformComponent.class, DecisionComponent.class, InventoryComponent.class);
+        List<Entity> aiEntities = entityManager.getEntitiesWithComponents(AIComponent.class, TransformComponent.class, DecisionComponent.class);
         List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class, TransformComponent.class);
 
         if (players.isEmpty()) return;
@@ -35,7 +35,6 @@ public class DecisionSystem extends GameSystem {
                 ic = new IntentComponent();
                 entityManager.addComponent(entity, ic);
             }
-            InventoryComponent inv = entityManager.getComponent(entity, InventoryComponent.class);
             TransformComponent enemyPos = entityManager.getComponent(entity, TransformComponent.class);
 
             float distance = Vector2.dst(playerPos.x, playerPos.y, enemyPos.x, enemyPos.y);
