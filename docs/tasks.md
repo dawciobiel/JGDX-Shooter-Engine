@@ -22,7 +22,8 @@
 ## Etap 12: Mechaniki Zaawansowane i Content (W TRAKCIE)
 - [x] **System zapisu i odczytu stanu gry (Save/Load)**
 - [x] **Bossowie** (Implementacja ENEMY_spider_robot z unikalną skalą i wzorcami ataku)
-- [ ] **System Dialogowy i Fabularny** (Interakcje z NPC, wyświetlanie tekstu, wybory gracza)
+- [x] **System Dialogowy i Fabularny** (Interakcje z NPC, wyświetlanie tekstu, wybory gracza)
+    - [ ] **Implementacja wczytywania czcionki z pliku konfiguracyjnego mapy**
 - [x] **Rozbudowa wizualnego feedbacku (Juiciness)**
     - [x] Shake kamery (`CameraShakeComponent`) przy wystrzałach i obrażeniach
     - [x] Wskaźniki obrażeń (`Damage Numbers`) nad celami (skalowane i kolorowane dynamicznie względem HP celu)
