@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "mapId": "dialogue_test",
+  "displayName": "Dialogue Test Map",
+  "description": "A map for testing the Dialogue and Narrative system.",
+  "render": {
+    "ambientColor": {
+      "r": 1.0,
+      "g": 1.0,
+      "b": 1.0,
+      "a": 1.0,
+      "brightness": 1.0
+    },
+    "lightingEnabled": true,
+    "shadowsEnabled": false
+  },
+  "audio": {
+    "backgroundMusic": "global/audio/music/default.mp3",
+    "ambientSounds": []
+  },
+  "gameplay": {
+    "maxPlayers": 1,
+    "startingEquipment": {
+      "weapons": [
+        "WEAPON_projectile_glock"
+      ],
+      "ammo": {
+        "AMMUNITION_9mm_regular": 50
+      }
+    }
+  },
+  "scripts": {
+    "init": null,
+    "onUpdate": null
+  }
+}

@@ -85,7 +85,10 @@ public class PlayState extends GameState {
         );
         renderSystem.setLightSystem(lightSystem);
 
-        UISystem uiSystem = new UISystem(context.entityManager, context.assetService, spriteBatch, shapeRenderer, context.renderingConfig, context.eventBus);
+        DialogueSystem dialogueSystem = new DialogueSystem(context.entityManager, context.eventBus, context.narrativeService.getDialogues());
+        context.engine.addSystem(dialogueSystem);
+
+        UISystem uiSystem = new UISystem(context.entityManager, context.assetService, spriteBatch, shapeRenderer, context.renderingConfig, context.eventBus, dialogueSystem, context.narrativeService.getI18n());
 
         AISystem aiSystem = new AISystem(context.entityManager, context.eventBus);
         aiSystem.setMap(map);

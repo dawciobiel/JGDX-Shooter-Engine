@@ -18,6 +18,8 @@ import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.*;
+import pl.shooter.engine.narrative.ui.DialogueRenderer;
+import pl.shooter.engine.narrative.ui.DialogueUIStyle;
 
 import java.util.List;
 
@@ -34,6 +36,8 @@ public class UISystem extends GameSystem {
     private final BitmapFont font;
     private final GlyphLayout layout = new GlyphLayout();
     
+    private final DialogueRenderer dialogueRenderer;
+    
     private String activeMessage;
     private float messageTimer;
     private Texture cachedWeaponIcon;
@@ -41,7 +45,7 @@ public class UISystem extends GameSystem {
     private Texture cachedCrosshair;
     private String lastCrosshairProfile;
 
-    public UISystem(EntityManager entityManager, AssetService assetService, SpriteBatch batch, ShapeRenderer shapeRenderer, RenderingConfig renderingConfig, pl.shooter.engine.events.EventBus eventBus) {
+    public UISystem(EntityManager entityManager, AssetService assetService, SpriteBatch batch, ShapeRenderer shapeRenderer, RenderingConfig renderingConfig, pl.shooter.engine.events.EventBus eventBus, pl.shooter.engine.ecs.systems.DialogueSystem dialogueSystem, pl.shooter.engine.narrative.I18nService i18nService) {
         super(entityManager);
         this.assetService = assetService;
         this.batch = batch;
@@ -50,6 +54,8 @@ public class UISystem extends GameSystem {
         this.eventBus = eventBus;
         this.viewport = new FitViewport(renderingConfig.getWidth(), renderingConfig.getHeight());
         this.font = new BitmapFont();
+        
+        this.dialogueRenderer = new DialogueRenderer(dialogueSystem, i18nService, assetService, new DialogueUIStyle());
         
         eventBus.subscribe(pl.shooter.engine.events.MessageEvent.class, event -> {
             this.activeMessage = event.text;
@@ -120,6 +126,9 @@ public class UISystem extends GameSystem {
         if (cachedCrosshair != null) {
             renderCrosshair();
         }
+
+        dialogueRenderer.render(batch, shapeRenderer, viewport);
+
         batch.end();
     }
 

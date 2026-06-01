@@ -1,0 +1,65 @@
+package pl.shooter.engine.narrative.ui;
+
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.utils.viewport.Viewport;
+import pl.shooter.engine.assets.AssetService;
+import pl.shooter.engine.config.models.dialogue.DialogueNode;
+import pl.shooter.engine.ecs.systems.DialogueSystem;
+import pl.shooter.engine.narrative.I18nService;
+
+/**
+ * Handles the rendering of the dialogue UI.
+ * Decoupled from UISystem.
+ */
+public class DialogueRenderer {
+    private final DialogueSystem dialogueSystem;
+    private final I18nService i18nService;
+    private final DialogueUIStyle style;
+    private final AssetService assetService;
+
+    public DialogueRenderer(DialogueSystem dialogueSystem, I18nService i18nService, AssetService assetService, DialogueUIStyle style) {
+        this.dialogueSystem = dialogueSystem;
+        this.i18nService = i18nService;
+        this.assetService = assetService;
+        this.style = style;
+    }
+
+    private BitmapFont getFont() {
+        // TODO: Get font from assetService (assuming it's loaded)
+        return new BitmapFont(); 
+    }
+
+    public void render(SpriteBatch batch, ShapeRenderer shapeRenderer, Viewport viewport) {
+        if (!dialogueSystem.isDialogueActive()) return;
+
+        DialogueNode node = dialogueSystem.getCurrentNode();
+        if (node == null) return;
+
+        BitmapFont font = getFont();
+        float vw = viewport.getWorldWidth();
+
+        // 1. Draw Background Panel
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        shapeRenderer.setColor(style.backgroundColor);
+        shapeRenderer.rect(0, 0, vw, style.panelHeight);
+        shapeRenderer.end();
+
+        // 2. Draw Text
+        batch.begin();
+        font.setColor(style.textColor);
+        font.draw(batch, i18nService.get(node.text), style.padding, style.panelHeight - style.padding);
+
+        // 3. Draw Options if type is CHOICE
+        if (node.options != null) {
+            float y = style.panelHeight - style.padding * 2;
+            for (int i = 0; i < node.options.size(); i++) {
+                y -= 20;
+                font.setColor(style.choiceColor);
+                font.draw(batch, (i + 1) + ". " + i18nService.get(node.options.get(i).text), style.padding * 2, y);
+            }
+        }
+        batch.end();
+    }
+}
