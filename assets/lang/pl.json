@@ -4,5 +4,6 @@
   "PLAYER_REPLY_STAY_AWAY": "Nie twój interes. Odsuń się!",
   "NPC_GUARD_REPLY_FRIEND": "Dobrze. Przejdź.",
   "NPC_GUARD_REPLY_STAY_AWAY": "W takim razie nie przejdziesz!",
+  "NPC_THANKS": "Dzięki za amunicję!",
   "DIALOGUE_INPUT_HINT": "[1-4] Wybór  [ENTER] Dalej  [ESC] Wyjście"
   }

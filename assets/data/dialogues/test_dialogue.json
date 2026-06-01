@@ -12,7 +12,7 @@
           "options": [
             {
               "text": "PLAYER_REPLY_FRIEND",
-              "nextNodeId": "passed"
+              "nextNodeId": "buy_ammo"
             },
             {
               "text": "PLAYER_REPLY_STAY_AWAY",
@@ -20,12 +20,18 @@
             }
           ]
         },
-        "passed": {
-          "id": "passed",
+        "buy_ammo": {
+          "id": "buy_ammo",
           "speaker": "Guard",
           "text": "NPC_GUARD_REPLY_FRIEND",
-          "type": "INFO",
-          "actions": ["open_gate"]
+          "type": "INPUT",
+          "nextNodeId": "thanks"
+        },
+        "thanks": {
+          "id": "thanks",
+          "speaker": "Guard",
+          "text": "NPC_THANKS",
+          "type": "INFO"
         },
         "blocked": {
           "id": "blocked",

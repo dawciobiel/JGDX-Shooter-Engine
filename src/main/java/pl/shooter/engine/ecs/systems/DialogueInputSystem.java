@@ -19,6 +19,17 @@ public class DialogueInputSystem extends GameSystem {
     @Override
     public void update(float deltaTime) {
         if (!dialogueSystem.isPaused()) return;
+        
+        DialogueNode node = dialogueSystem.getCurrentNode();
+        if (node != null && node.type == pl.shooter.engine.config.models.dialogue.DialogueNodeType.INPUT) {
+            Gdx.input.getTextInput(new com.badlogic.gdx.Input.TextInputListener() {
+                @Override
+                public void input(String text) { dialogueSystem.handleTextInput(text); }
+                @Override
+                public void canceled() { dialogueSystem.cancelDialogue(); }
+            }, "Wprowadź ilość amunicji", "", "Ilość");
+            return;
+        }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)) {
             pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue option 1 selected");

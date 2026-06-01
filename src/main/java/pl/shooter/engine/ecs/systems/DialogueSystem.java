@@ -14,6 +14,7 @@ import pl.shooter.engine.events.InteractionEvent;
 import pl.shooter.engine.narrative.DialogueService;
 import pl.shooter.engine.config.models.dialogue.Dialogue;
 import pl.shooter.engine.config.models.dialogue.DialogueNode;
+import pl.shooter.engine.config.models.dialogue.DialogueNodeType;
 
 import java.util.List;
 
@@ -114,6 +115,12 @@ public class DialogueSystem extends GameSystem {
         
         String nextNodeId = currentNode.options.get(index).nextNodeId;
         advanceToNode(nextNodeId);
+    }
+
+    public void handleTextInput(String input) {
+        if (currentNode == null || currentNode.type != DialogueNodeType.INPUT) return;
+        pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue input received: {}", input);
+        advance();
     }
 
     public void advance() {
