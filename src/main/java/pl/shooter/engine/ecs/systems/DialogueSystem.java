@@ -29,6 +29,7 @@ public class DialogueSystem extends GameSystem {
     private DialogueNode currentNode;
     private boolean isPaused = false;
     private boolean isWaitingForInput = false;
+    private final StringBuilder currentInputText = new StringBuilder();
     private final java.util.Set<String> cooldownEntities = new java.util.HashSet<>();
 
     public DialogueSystem(EntityManager entityManager, EventBus eventBus, DialogueService dialogueService) {
@@ -124,7 +125,29 @@ public class DialogueSystem extends GameSystem {
         if (currentNode == null || currentNode.type != DialogueNodeType.INPUT) return;
         pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue node {} processing input: {}", currentNode.id, input);
         isWaitingForInput = false;
+        currentInputText.setLength(0);
         advance();
+    }
+
+    public void appendInputChar(char c) {
+        if (currentNode == null || currentNode.type != DialogueNodeType.INPUT) return;
+        currentInputText.append(c);
+    }
+
+    public void backspaceInput() {
+        if (currentNode == null || currentNode.type != DialogueNodeType.INPUT) return;
+        if (currentInputText.length() > 0) {
+            currentInputText.deleteCharAt(currentInputText.length() - 1);
+        }
+    }
+
+    public String getCurrentInputText() {
+        return currentInputText.toString();
+    }
+
+    public void submitInput() {
+        if (currentNode == null || currentNode.type != DialogueNodeType.INPUT) return;
+        handleTextInput(currentInputText.toString());
     }
 
     public void advance() {
@@ -173,6 +196,7 @@ public class DialogueSystem extends GameSystem {
         currentNode = null;
         isPaused = false;
         isWaitingForInput = false;
+        currentInputText.setLength(0);
     }
     
     public void cancelDialogue() {
