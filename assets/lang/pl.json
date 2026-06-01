@@ -2,9 +2,9 @@
   "NPC_GUARD_GREET": "Stój! Kto idzie?",
   "PLAYER_REPLY_FRIEND": "Tu Przyjaciel! Mam wiadomość dla dowódcy!",
   "PLAYER_REPLY_STAY_AWAY": "Nie twój interes. Odsuń się!",
-  "NPC_GUARD_REPLY_FRIEND": "Dobrze. Przejdź.",
+  "NPC_GUARD_REPLY_FRIEND": "Skoro jesteś przyjacielem, masz może trochę amunicji?",
   "NPC_GUARD_REPLY_STAY_AWAY": "W takim razie nie przejdziesz!",
-  "NPC_THANKS": "Dzięki za amunicję!",
+  "NPC_THANKS": "Dzięki, przyjacielu. Możesz przejść.",
   "DIALOGUE_INPUT_HINT": "[1-4] Wybór  [SPACJA] Dalej  [ESC] Wyjście",
   "DIALOGUE_TEXT_INPUT_HINT": "[Pisz] Wpisz tekst  [ENTER] Zatwierdź  [ESC] Wyjście"
 }
