@@ -1,7 +1,7 @@
 {
   "NPC_GUARD_GREET": "Stój! Kto idzie?",
-  "PLAYER_REPLY_FRIEND": "Przyjaciel. Mam wiadomość dla dowódcy.",
-  "PLAYER_REPLY_STAY_AWAY": "Nie twój interes. Odsuń się.",
-  "NPC_GUARD_REPLY_FRIEND": "Dobrze. Przejdź.",
+  "PLAYER_REPLY_FRIEND": "Tu Przyjaciel! Mam wiadomość dla dowódcy!",
+  "PLAYER_REPLY_STAY_AWAY": "Nie twój interes. Odsuń się!",
+  "NPC_GUARD_REPLY_FRIEND": "Dobrze... Przechodź!",
   "NPC_GUARD_REPLY_STAY_AWAY": "W takim razie nie przejdziesz!"
 }
