@@ -126,10 +126,9 @@ public class UISystem extends GameSystem {
         if (cachedCrosshair != null) {
             renderCrosshair();
         }
+        batch.end();
 
         dialogueRenderer.render(batch, shapeRenderer, viewport);
-
-        batch.end();
     }
 
     private void renderHUDBackgrounds(HealthComponent health) {

@@ -37,17 +37,22 @@ public class DialogueRenderer {
         DialogueNode node = dialogueSystem.getCurrentNode();
         if (node == null) return;
 
-        BitmapFont font = getFont();
         float vw = viewport.getWorldWidth();
+        float vh = viewport.getWorldHeight();
 
-        // 1. Draw Background Panel
+        // Draw Dimming Overlay
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        shapeRenderer.setColor(0, 0, 0, 0.2f);
+        shapeRenderer.rect(0, 0, vw, vh);
+        
+        // 1. Draw Background Panel
         shapeRenderer.setColor(style.backgroundColor);
         shapeRenderer.rect(0, 0, vw, style.panelHeight);
         shapeRenderer.end();
 
         // 2. Draw Text
         batch.begin();
+        BitmapFont font = getFont();
         font.setColor(style.textColor);
         font.draw(batch, i18nService.get(node.text), style.padding, style.panelHeight - style.padding);
 

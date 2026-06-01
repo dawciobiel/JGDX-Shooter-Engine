@@ -22,10 +22,10 @@
     "maxPlayers": 1,
     "startingEquipment": {
       "weapons": [
-        "WEAPON_projectile_glock"
+        "entities/prefabs/WEAPON_projectile_glock/config.json"
       ],
       "ammo": {
-        "AMMUNITION_9mm_regular": 50
+        "entities/prefabs/AMMUNITION_9mm_regular/config.json": 50
       }
     }
   },

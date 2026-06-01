@@ -7,6 +7,7 @@ import pl.shooter.engine.ecs.components.DialogueComponent;
 import pl.shooter.engine.ecs.components.InteractableComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
 import pl.shooter.engine.ecs.components.TransformComponent;
+import pl.shooter.engine.ecs.components.VelocityComponent;
 import pl.shooter.engine.events.DialogueEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.InteractionEvent;
@@ -25,6 +26,8 @@ public class DialogueSystem extends GameSystem {
     
     private String activeDialogueId;
     private DialogueNode currentNode;
+    private boolean isPaused = false;
+    private final java.util.Set<String> cooldownEntities = new java.util.HashSet<>();
 
     public DialogueSystem(EntityManager entityManager, EventBus eventBus, DialogueService dialogueService) {
         super(entityManager);
@@ -44,7 +47,7 @@ public class DialogueSystem extends GameSystem {
 
     private void handleInteraction(InteractionEvent event) {
         if (event.type == InteractableComponent.Type.DIALOGUE && event.targetId != null) {
-            startDialogue(event.targetId);
+            startDialogue(event.targetId, true); 
         }
     }
 
@@ -59,18 +62,26 @@ public class DialogueSystem extends GameSystem {
 
             for (Entity dialogueEntity : dialogueEntities) {
                 DialogueComponent dc = entityManager.getComponent(dialogueEntity, DialogueComponent.class);
-                if (dc.completed && !dc.repeat) continue;
-                if (!dc.autoStart) continue;
-
+                String entityId = String.valueOf(dialogueEntity.getId());
+                
                 TransformComponent dt = entityManager.getComponent(dialogueEntity, TransformComponent.class);
-
                 float dx = pt.x - dt.x;
                 float dy = pt.y - dt.y;
                 float distSq = dx * dx + dy * dy;
+                float radiusSq = dc.autoStartRadius * dc.autoStartRadius;
 
-                if (distSq < dc.autoStartRadius * dc.autoStartRadius) {
-                    startDialogue(dc.dialogueId);
-                    // Mark as completed if it's auto-start and not repeating
+                if (distSq > radiusSq) {
+                    cooldownEntities.remove(entityId);
+                    continue;
+                }
+
+                if (cooldownEntities.contains(entityId)) continue;
+                if (dc.completed && !dc.repeat) continue;
+                if (!dc.autoStart) continue;
+
+                if (distSq < radiusSq) {
+                    startDialogue(dc.dialogueId, dc.pauseGame);
+                    cooldownEntities.add(entityId);
                     if (!dc.repeat) {
                         dc.completed = true;
                     }
@@ -80,11 +91,20 @@ public class DialogueSystem extends GameSystem {
         }
     }
 
-    public void startDialogue(String dialogueId) {
+    public void startDialogue(String dialogueId, boolean pauseGame) {
         Dialogue dialogue = dialogueService.getDialogue(dialogueId);
         if (dialogue != null) {
+            // Reset player velocity
+            List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class, VelocityComponent.class);
+            for (Entity player : players) {
+                VelocityComponent vc = entityManager.getComponent(player, VelocityComponent.class);
+                vc.vx = 0;
+                vc.vy = 0;
+            }
+
             activeDialogueId = dialogueId;
             currentNode = dialogue.nodes.get(dialogue.startNodeId);
+            this.isPaused = pauseGame;
             eventBus.publish(new DialogueEvent(DialogueEvent.Type.STARTED, dialogueId, currentNode));
         }
     }
@@ -111,14 +131,6 @@ public class DialogueSystem extends GameSystem {
             currentNode = dialogue.nodes.get(nodeId);
             if (currentNode != null) {
                 eventBus.publish(new DialogueEvent(DialogueEvent.Type.NODE_CHANGED, activeDialogueId, currentNode));
-                
-                // Trigger actions associated with the node
-                if (currentNode.actions != null) {
-                    for (String action : currentNode.actions) {
-                        // Actions can be handled by other systems listening to DialogueEvent or custom events
-                        pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Dialogue Action: {}", action);
-                    }
-                }
             } else {
                 endDialogue();
             }
@@ -131,10 +143,15 @@ public class DialogueSystem extends GameSystem {
         eventBus.publish(new DialogueEvent(DialogueEvent.Type.ENDED, activeDialogueId, null));
         activeDialogueId = null;
         currentNode = null;
+        isPaused = false;
     }
     
     public boolean isDialogueActive() {
         return activeDialogueId != null;
+    }
+    
+    public boolean isPaused() {
+        return isPaused;
     }
 
     public DialogueNode getCurrentNode() {

@@ -11,6 +11,7 @@ public class DialogueComponent implements Component {
     public float autoStartRadius = 60f;
     public boolean repeat = true;
     public boolean completed = false;
+    public boolean pauseGame = true;
 
     public DialogueComponent() {}
 

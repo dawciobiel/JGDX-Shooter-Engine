@@ -87,6 +87,8 @@ public class PlayState extends GameState {
 
         DialogueSystem dialogueSystem = new DialogueSystem(context.entityManager, context.eventBus, context.narrativeService.getDialogues());
         context.engine.addSystem(dialogueSystem);
+        context.engine.setDialogueSystem(dialogueSystem);
+        context.engine.addSystem(new DialogueInputSystem(context.entityManager, dialogueSystem));
 
         UISystem uiSystem = new UISystem(context.entityManager, context.assetService, spriteBatch, shapeRenderer, context.renderingConfig, context.eventBus, dialogueSystem, context.narrativeService.getI18n());
 

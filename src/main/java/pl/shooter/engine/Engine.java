@@ -21,6 +21,7 @@ public class Engine {
     private final EntityManager entityManager;
     private final EventBus eventBus;
     private final List<GameSystem> systems;
+    private pl.shooter.engine.ecs.systems.DialogueSystem dialogueSystem;
     
     // Performance profiling
     private final Map<String, Long> systemExecutionTimes = new LinkedHashMap<>();
@@ -29,6 +30,10 @@ public class Engine {
         this.entityManager = new EntityManager();
         this.eventBus = new EventBus();
         this.systems = new ArrayList<>();
+    }
+
+    public void setDialogueSystem(pl.shooter.engine.ecs.systems.DialogueSystem dialogueSystem) {
+        this.dialogueSystem = dialogueSystem;
     }
 
     /**
@@ -45,7 +50,15 @@ public class Engine {
      * @param deltaTime Time elapsed since the last frame in seconds.
      */
     public void update(float deltaTime) {
+        boolean paused = (dialogueSystem != null && dialogueSystem.isPaused());
+        
         for (GameSystem system : systems) {
+            if (paused && !(system instanceof pl.shooter.engine.ecs.systems.UISystem || 
+                            system instanceof pl.shooter.engine.ecs.systems.RenderSystem || 
+                            system instanceof pl.shooter.engine.ecs.systems.DialogueInputSystem)) {
+                continue;
+            }
+            
             long startTime = System.nanoTime();
             system.update(deltaTime);
             long endTime = System.nanoTime();
