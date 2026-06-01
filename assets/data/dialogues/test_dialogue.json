@@ -24,7 +24,7 @@
           "id": "buy_ammo",
           "speaker": "Guard",
           "text": "NPC_GUARD_REPLY_FRIEND",
-          "type": "INPUT",
+          "type": "INFO",
           "nextNodeId": "thanks"
         },
         "thanks": {
