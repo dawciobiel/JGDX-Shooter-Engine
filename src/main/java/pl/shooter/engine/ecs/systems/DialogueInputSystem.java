@@ -37,7 +37,7 @@ public class DialogueInputSystem extends GameSystem {
                     }
                 }, "Wprowadź ilość amunicji", "", "Ilość");
             }
-            return;
+            // Do NOT return here, so that we can still process ESCAPE
         }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)) {
@@ -52,7 +52,7 @@ public class DialogueInputSystem extends GameSystem {
         else if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_4)) {
             dialogueSystem.selectOption(3);
         }
-        else if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
+        else if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
             dialogueSystem.advance();
         }
         else if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
