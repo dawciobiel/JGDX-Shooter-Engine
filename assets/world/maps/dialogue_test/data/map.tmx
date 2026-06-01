@@ -69,19 +69,19 @@
   </object>
   <object id="32" name="guard_encounter_rusher" type="DIALOGUE_NPC" x="75" y="741" width="99" height="49">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_dialogue_npc/config.json"/>
+    <property name="prefab" value="entities/prefabs/DIALOGUE_example_1/config.json"/>
     <property name="role" value="NEUTRAL"/>
    </properties>
   </object>
   <object id="33" name="guard_encounter_spider" type="DIALOGUE_NPC" x="596.5" y="572.5" width="90" height="106">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_dialogue_npc/config.json"/>
+    <property name="prefab" value="entities/prefabs/DIALOGUE_example_1/config.json"/>
     <property name="role" value="NEUTRAL"/>
    </properties>
   </object>
   <object id="34" name="guard_encounter_sniper" type="DIALOGUE_NPC" x="545.5" y="968.5" width="72" height="100">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_dialogue_npc/config.json"/>
+    <property name="prefab" value="entities/prefabs/DIALOGUE_example_1/config.json"/>
     <property name="role" value="NEUTRAL"/>
    </properties>
   </object>
