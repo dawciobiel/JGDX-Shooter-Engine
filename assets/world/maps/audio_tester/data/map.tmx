@@ -58,29 +58,27 @@
   </object>
   <object id="10" name="sound_1" type="spawn" x="350" y="150" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/triggers/sfx/generic/config.json"/>
+    <property name="prefab" value="entities/prefabs/TRIGGER_sfx_generic/config.json"/>
     <property name="role" value="OBJECT"/>
    </properties>
   </object>
   <object id="11" name="sound_2" type="spawn" x="650" y="150" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/triggers/sfx/generic/config.json"/>
+    <property name="prefab" value="entities/prefabs/TRIGGER_sfx_generic/config.json"/>
     <property name="role" value="OBJECT"/>
    </properties>
   </object>
   <object id="12" name="music_on" type="spawn" x="350" y="400" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/triggers/music/generic/config.json"/>
+    <property name="prefab" value="entities/prefabs/TRIGGER_music_on/config.json"/>
     <property name="role" value="OBJECT"/>
    </properties>
   </object>
   <object id="13" name="music_off" type="spawn" x="650" y="400" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/triggers/music/off/config.json"/>
+    <property name="prefab" value="entities/prefabs/TRIGGER_music_off/config.json"/>
     <property name="role" value="OBJECT"/>
    </properties>
   </object>
  </objectgroup>
-</map>
-tgroup>
 </map>
