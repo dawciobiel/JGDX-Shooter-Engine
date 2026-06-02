@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "type": "OBJECT",
+  "components": {
+    "Transform": {},
+    "Collider": { "radius": 16 },
+    "ObjectRenderer": { "radius": 16 }
+  }
+}

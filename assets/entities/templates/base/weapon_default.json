@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "components": {
+    "Renderer": {
+      "mode": "SPRITE",
+      "properties": {
+        "radius": 8,
+        "isCircle": true,
+        "useWeaponGraphic": true,
+        "width": 16,
+        "height": 16,
+        "rotationOffset": -90.0
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "type": "OBJECT",
+  "templates": [
+    "entities/templates/base/prop_default.json",
+    "entities/templates/stats/destructible_light.json",
+    "entities/templates/visuals/prop_primitive_square.json"
+  ],
+  "components": {
+    "Name": { "name": "Wooden Crate" },
+    "ObjectRenderer": { "color": { "r": 0.5, "g": 0.3, "b": 0.1, "a": 1 } },
+    "Health": { "hp": 20, "maxHp": 20 }
+  }
+}

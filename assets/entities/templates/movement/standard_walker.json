@@ -1,0 +1,11 @@
+{
+  "components": {
+    "Velocity": {
+      "baseSpeed": 100
+    },
+    "Steering": {
+      "maxLinearSpeed": 100,
+      "maxLinearAcceleration": 500
+    }
+  }
+}

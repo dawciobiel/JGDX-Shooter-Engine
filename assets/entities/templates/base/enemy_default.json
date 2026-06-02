@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "type": "ENEMY",
+  "components": {
+    "Transform": {},
+    "Collider": {
+      "radius": 32
+    },
+    "Attack": {
+      "damageMultiplier": 1.0
+    }
+  }
+}

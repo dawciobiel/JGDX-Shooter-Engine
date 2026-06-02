@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "type": "CHARACTER",
+  "templates": [
+    "entities/templates/base/player_default.json",
+    "entities/templates/stats/medium_health.json",
+    "entities/templates/movement/player_standard.json",
+    "entities/templates/visuals/player_soldier.json"
+  ],
+  "components": {
+    "Name": { "name": "Elite Soldier" },
+    "Attack": { "damageMultiplier": 1.5 }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "components": {
+    "Weapon": {
+      "attackType": "MELEE",
+      "fireRate": 0.8,
+      "recoil": 0.0,
+      "maxRange": 40
+    }
+  }
+}

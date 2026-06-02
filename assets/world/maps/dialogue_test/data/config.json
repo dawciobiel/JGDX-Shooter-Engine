@@ -20,12 +20,13 @@
   },
   "gameplay": {
     "maxPlayers": 1,
+    "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
     "startingEquipment": {
       "weapons": [
-        "entities/prefabs/WEAPON_projectile_glock/config.json"
+        "entities/prefabs/WEAPON_glock_test/config.json"
       ],
       "ammo": {
-        "entities/prefabs/AMMUNITION_9mm_regular/config.json": 50
+        "entities/prefabs/PICKUP_9mm_std/config.json": 200
       }
     }
   },

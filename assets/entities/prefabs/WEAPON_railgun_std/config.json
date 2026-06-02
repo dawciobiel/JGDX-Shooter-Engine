@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "templates": [
+    "entities/templates/base/weapon_default.json",
+    "entities/templates/combat/weapon_raycast_base.json"
+  ],
+  "components": {
+    "Weapon": {
+      "id": "railgun_std",
+      "name": "Railgun X1",
+      "fireModes": { 
+        "damage": "80",
+        "laserColor": "#00FFFF"
+      },
+      "shootSound": "assets/audio/sfx/global/weapons/default/shoot.wav"
+    },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "data/textures/entities/weapons/railgun.atlas",
+        "regionName": "idle",
+        "width": 32,
+        "height": 16,
+        "rotationOffset": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "type": "AMMUNITION",
+  "templates": [
+    "entities/templates/base/pickup_default.json",
+    "entities/templates/visuals/pickup_box.json"
+  ],
+  "components": {
+    "Name": { "name": "Energy Cell" },
+    "AmmoPickup": { "ammoId": "energy_cell", "amount": 20 },
+    "Renderer": {
+      "properties": {
+        "primaryColor": "#00FFFF",
+        "atlasPath": "data/textures/entities/pickups/9mm_regular.atlas",
+        "regionName": "idle"
+      }
+    }
+  }
+}

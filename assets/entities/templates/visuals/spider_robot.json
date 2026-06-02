@@ -1,0 +1,29 @@
+{
+  "components": {
+    "Renderer": {
+      "mode": "SPRITE",
+      "properties": {
+        "primaryColor": "#607D8B",
+        "accentColor": "#455A64",
+        "radius": 96,
+        "isCircle": true,
+        "useWeaponGraphic": false,
+        "atlasPath": "data/textures/entities/enemies/spider/ENEMY_spider_robot.atlas",
+        "regionName": "idle",
+        "width": 256,
+        "height": 256,
+        "rotationOffset": 90.0
+      }
+    },
+    "Animation": {
+      "config": {
+        "IDLE": { "type": "ATLAS", "path": "data/textures/entities/enemies/spider/ENEMY_spider_robot.atlas", "region": "idle", "frameDuration": 0.15, "looping": true },
+        "MOVE": { "type": "ATLAS", "path": "data/textures/entities/enemies/spider/ENEMY_spider_robot.atlas", "region": "move", "frameDuration": 0.08, "looping": true },
+        "SHOOT": { "type": "ATLAS", "path": "data/textures/entities/enemies/spider/ENEMY_spider_robot.atlas", "region": "shoot", "frameDuration": 0.06, "looping": false },
+        "DIE": { "type": "ATLAS", "path": "data/textures/entities/enemies/spider/ENEMY_spider_robot.atlas", "region": "die", "frameDuration": 0.15, "looping": false }
+      },
+      "width": 256,
+      "height": 256
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "components": {
+    "Renderer": {
+      "mode": "SPRITE",
+      "properties": {
+        "isCircle": false,
+        "width": 8,
+        "height": 6,
+        "rotationOffset": 180.0
+      }
+    }
+  }
+}

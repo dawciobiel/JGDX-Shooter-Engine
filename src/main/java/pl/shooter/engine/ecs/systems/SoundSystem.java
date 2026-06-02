@@ -15,11 +15,14 @@ import pl.shooter.events.HitEvent;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import pl.shooter.engine.logging.EngineLoggers;
 
 /**
  * Listens to game events and plays specific sounds.
  */
 public class SoundSystem extends GameSystem {
+    private static final Logger logger = EngineLoggers.ECS;
     private final AudioService audioService;
     private final AssetService assetService;
     private final List<String> tauntFiles = new ArrayList<>();

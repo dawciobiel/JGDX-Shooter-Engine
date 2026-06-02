@@ -1,7 +1,0 @@
-{
-  "components": {
-    "Transform": {},
-    "Collider": { "radius": 150 },
-    "Trigger": { "type": "MESSAGE", "value": "Trigger generic value", "oneShot": true }
-  }
-}

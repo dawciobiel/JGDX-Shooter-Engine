@@ -1,0 +1,15 @@
+{
+  "components": {
+    "Weapon": {
+      "attackType": "RAYCAST",
+      "fireRate": 1.0,
+      "spread": 0.0,
+      "magazineSize": 5,
+      "isAutomatic": false,
+      "autoReload": false,
+      "reloadTime": 2.0,
+      "recoil": 1.0,
+      "maxRange": 800.0
+    }
+  }
+}

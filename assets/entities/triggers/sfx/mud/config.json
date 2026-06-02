@@ -1,7 +1,0 @@
-{
-  "components": {
-    "Transform": {},
-    "Collider": { "radius": 100 },
-    "Trigger": { "type": "AMBIENT_PLAY", "value": "audio/ambience/mud_loop.wav" }
-  }
-}

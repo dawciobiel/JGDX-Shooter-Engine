@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "templates": [
+    "entities/templates/base/weapon_default.json",
+    "entities/templates/combat/weapon_projectile_base.json"
+  ],
+  "components": {
+    "Weapon": {
+      "id": "bazooka_std",
+      "name": "M1 Bazooka",
+      "fireModes": { "primary": "entities/prefabs/PROJECTILE_rocket_std/config.json" },
+      "fireRate": 1.5,
+      "magazineSize": 1,
+      "shootSound": "assets/audio/entities/weapons/shoot.wav"
+    },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "data/textures/entities/weapons/bazooka.atlas",
+        "regionName": "idle",
+        "width": 32,
+        "height": 16
+      }
+    }
+  }
+}

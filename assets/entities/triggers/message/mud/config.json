@@ -1,7 +1,0 @@
-{
-  "components": {
-    "Transform": {},
-    "Collider": { "radius": 100 },
-    "Trigger": { "type": "MESSAGE", "value": "You entered on MUD zone", "oneShot": false }
-  }
-}
