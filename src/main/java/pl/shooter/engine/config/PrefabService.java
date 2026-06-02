@@ -9,19 +9,18 @@ import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.ecs.Component;
 import pl.shooter.engine.ecs.components.*;
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Service for managing Entity Prefabs and Component registration.
- * Handles prefab loading, inheritance resolution, and component mapping.
+ * Handles prefab loading, composition via templates, and component mapping.
  */
 public class PrefabService {
     private final ConfigService configService;
     private final ObjectMapper mapper;
     private final Map<String, Class<? extends Component>> componentRegistry = new HashMap<>();
     private final Map<String, EntityPrefab> prefabCache = new HashMap<>();
+    private final ThreadLocal<Set<String>> loadingStack = ThreadLocal.withInitial(HashSet::new);
 
     public PrefabService(ConfigService configService) {
         this.configService = configService;
@@ -87,8 +86,10 @@ public class PrefabService {
     }
 
     /**
-     * Loads a prefab and resolves its inheritance.
-     * @param prefabPath Path relative to assets/shared/entities/ or absolute asset path.
+     * Loads a prefab and resolves its composition/inheritance.
+     * Supports both 'templates' (composition) and 'parent' (inheritance).
+     * @param prefabId Path to the prefab file.
+     * @param role Entity role for path resolution.
      * @return Fully merged EntityPrefab.
      */
     public EntityPrefab getPrefab(String prefabId, String role) {
@@ -96,21 +97,49 @@ public class PrefabService {
             return prefabCache.get(prefabId);
         }
 
-        EntityPrefab prefab = loadPrefabRaw(prefabId, role);
-        if (prefab == null) {
+        if (loadingStack.get().contains(prefabId)) {
+            EngineLoggers.ECS.error("Circular dependency detected while loading prefab: {}", prefabId);
             return null;
         }
 
-        if (prefab.parent != null && !prefab.parent.isEmpty()) {
-            EntityPrefab parentPrefab = getPrefab(prefab.parent, role);
-            if (parentPrefab != null) {
-                prefab = mergePrefabs(parentPrefab, prefab);
-            } else {
+        loadingStack.get().add(prefabId);
+        try {
+            EntityPrefab rawPrefab = loadPrefabRaw(prefabId, role);
+            if (rawPrefab == null) {
+                return null;
             }
-        }
 
-        prefabCache.put(prefabId, prefab);
-        return prefab;
+            EntityPrefab merged = new EntityPrefab();
+            merged.version = rawPrefab.version;
+            merged.type = rawPrefab.type;
+            merged.components = new HashMap<>();
+
+            // 1. Resolve 'parent' (Legacy support)
+            if (rawPrefab.parent != null && !rawPrefab.parent.isEmpty()) {
+                EntityPrefab parent = getPrefab(rawPrefab.parent, role);
+                if (parent != null) {
+                    merged = mergePrefabs(merged, parent);
+                }
+            }
+
+            // 2. Resolve 'templates' (Modern compositional support)
+            if (rawPrefab.templates != null && !rawPrefab.templates.isEmpty()) {
+                for (String templateId : rawPrefab.templates) {
+                    EntityPrefab template = getPrefab(templateId, role);
+                    if (template != null) {
+                        merged = mergePrefabs(merged, template);
+                    }
+                }
+            }
+
+            // 3. Merge current prefab components on top
+            merged = mergePrefabs(merged, rawPrefab);
+
+            prefabCache.put(prefabId, merged);
+            return merged;
+        } finally {
+            loadingStack.get().remove(prefabId);
+        }
     }
 
     private EntityPrefab loadPrefabRaw(String prefabId, String role) {
@@ -123,7 +152,6 @@ public class PrefabService {
         String assetsRoot = config.paths.assetsRoot;
         String entitiesDir = config.paths.entities;
         
-        // Use role mapping if available
         String roleDir = config.entityRoles.getOrDefault(role != null ? role.toUpperCase() : "OBJECT", "");
         
         String fullPath;
@@ -137,34 +165,32 @@ public class PrefabService {
     }
 
     @SuppressWarnings("unchecked")
-    private EntityPrefab mergePrefabs(EntityPrefab parent, EntityPrefab child) {
-        EntityPrefab merged = new EntityPrefab();
-        merged.parent = parent.parent;
-        merged.components = new HashMap<>(parent.components);
+    private EntityPrefab mergePrefabs(EntityPrefab base, EntityPrefab overlay) {
+        if (base.components == null) base.components = new HashMap<>();
+        if (overlay.components == null) return base;
 
-        EngineLoggers.ECS.debug("Parent components: {}", parent.components.keySet());
-        EngineLoggers.ECS.debug("Child components: {}", child.components.keySet());
-
-        for (Map.Entry<String, Object> entry : child.components.entrySet()) {
+        for (Map.Entry<String, Object> entry : overlay.components.entrySet()) {
             String componentName = entry.getKey();
-            if (merged.components.containsKey(componentName)) {
-                // ... (reszta logiki łączenia)
-                Map<String, Object> parentComp = (Map<String, Object>) merged.components.get(componentName);
-                Map<String, Object> childComp = (Map<String, Object>) entry.getValue();
-                
-                EngineLoggers.ECS.debug("Merging component {}: parent={}, child={}", componentName, parentComp, childComp);
-                
-                Map<String, Object> mergedComp = new HashMap<>(parentComp);
-                mergedComp.putAll(childComp);
-                merged.components.put(componentName, mergedComp);
-                
-                EngineLoggers.ECS.debug("Merged result: {}", mergedComp);
+            Object overlayValue = entry.getValue();
+
+            if (base.components.containsKey(componentName)) {
+                Object baseValue = base.components.get(componentName);
+
+                if (baseValue instanceof Map && overlayValue instanceof Map) {
+                    // Deep merge for component properties
+                    Map<String, Object> mergedComp = new HashMap<>((Map<String, Object>) baseValue);
+                    mergedComp.putAll((Map<String, Object>) overlayValue);
+                    base.components.put(componentName, mergedComp);
+                } else {
+                    // Primitive or List: Overwrite
+                    base.components.put(componentName, overlayValue);
+                }
             } else {
-                EngineLoggers.ECS.debug("Adding new component from child: {}", componentName);
-                merged.components.put(componentName, entry.getValue());
+                base.components.put(componentName, overlayValue);
             }
         }
 
-        return merged;
+        if (overlay.type != null) base.type = overlay.type;
+        return base;
     }
 }
