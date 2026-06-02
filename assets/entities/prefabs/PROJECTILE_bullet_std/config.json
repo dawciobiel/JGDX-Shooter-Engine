@@ -9,7 +9,7 @@
     "Name": { "name": "Standard Bullet" },
     "Projectile": { "damage": 15, "speed": 450, "tags": ["bullet"] },
     "Velocity": { "baseSpeed": 450 },
-    "Collider": { "radius": 3 },
+    "Collider": { "radius": 2 },
     "Renderer": {
       "properties": {
         "atlasPath": "data/textures/entities/projectiles/bullet_yellow.atlas",
