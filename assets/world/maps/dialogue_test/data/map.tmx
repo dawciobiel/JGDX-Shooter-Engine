@@ -57,19 +57,19 @@
  <objectgroup id="3" name="entities">
   <object id="7" name="player_start" type="spawn" x="81" y="959" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/prefabs/PLAYER_template/config.json"/>
+    <property name="prefab" value="entities/prefabs/PLAYER_soldier/config.json"/>
     <property name="role" value="PLAYER"/>
    </properties>
   </object>
   <object id="17" name="assault_01" type="spawn" x="472" y="116" width="32" height="32" visible="0">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_zombie_marrine/config.json"/>
+    <property name="prefab" value="entities/prefabs/ENEMY_zombie_shambler/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
   <object id="32" name="guard_encounter_rusher" type="DIALOGUE_NPC" x="60" y="765.5" width="41" height="36">
    <properties>
-    <property name="prefab" value="entities/prefabs/DIALOGUE_example_1/config.json"/>
+    <property name="prefab" value="entities/prefabs/NPC_guard_story/config.json"/>
     <property name="role" value="NEUTRAL"/>
    </properties>
   </object>

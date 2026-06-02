@@ -29,17 +29,17 @@
     },
     "gameplay": {
       "maxPlayers": 1,
-      "characterPrefab": "entities/prefabs/PLAYER_template/config.json",
+      "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
       "startingEquipment": {
         "weapons": [
-          "entities/prefabs/WEAPON_projectile_glock/config.json",
-          "entities/prefabs/WEAPON_raycast_railgun/config.json",
-          "entities/prefabs/WEAPON_projectile_bazooka/config.json"
+          "entities/prefabs/WEAPON_glock_test/config.json",
+          "entities/prefabs/WEAPON_railgun_std/config.json",
+          "entities/prefabs/WEAPON_bazooka_std/config.json"
         ],
         "ammo": {
-          "entities/prefabs/AMMUNITION_9mm_regular/config.json": 30,
-          "entities/prefabs/AMMUNITION_energy_cell/config.json": 20,
-          "entities/prefabs/AMMUNITION_60mm_warhead/config.json": 20
+          "entities/prefabs/PICKUP_9mm_std/config.json": 30,
+          "entities/prefabs/PICKUP_energy_std/config.json": 20,
+          "entities/prefabs/PICKUP_rocket_std/config.json": 5
         }
       }
     },

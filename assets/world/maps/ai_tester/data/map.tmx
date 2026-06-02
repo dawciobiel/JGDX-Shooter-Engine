@@ -72,7 +72,7 @@
  <objectgroup id="3" name="entities">
   <object id="7" name="player_start" type="spawn" x="100" y="100" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/prefabs/PLAYER_template/config.json"/>
+    <property name="prefab" value="entities/prefabs/PLAYER_soldier/config.json"/>
     <property name="role" value="PLAYER"/>
    </properties>
   </object>
@@ -119,4 +119,7 @@
    </properties>
   </object>
  </objectgroup>
+</map>
+
+
 </map>
