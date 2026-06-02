@@ -44,24 +44,12 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
 
     @Override
     public Entity build(ConfigNode node, AssetLoader assets) {
-        // Map the main prefab using the ConfigMapper
-        EntityPrefab config = mapper.map(node.getConfig(), EntityPrefab.class);
-
-        // Resolve inheritance if parent is specified
-        if (config.parent != null && !config.parent.isEmpty()) {
-            EntityPrefab parentPrefab = prefabService.getPrefab(config.parent, role);
-            if (parentPrefab != null) {
-                // Merge parent components that are not present in child
-                if (parentPrefab.components != null) {
-                    if (config.components == null) {
-                        config.components = new java.util.HashMap<>(parentPrefab.components);
-                    } else {
-                        for (Map.Entry<String, Object> entry : parentPrefab.components.entrySet()) {
-                            config.components.putIfAbsent(entry.getKey(), entry.getValue());
-                        }
-                    }
-                }
-            }
+        // Get the fully resolved prefab from PrefabService using the node's path
+        EntityPrefab config = prefabService.getPrefab(node.getPath(), role);
+        
+        if (config == null) {
+            logger.error("Failed to resolve prefab for path: {} and role: {}. Falling back to raw mapping.", node.getPath(), role);
+            config = mapper.map(node.getConfig(), EntityPrefab.class);
         }
 
         if (config.version == null || !config.version.startsWith("1.")) {
@@ -79,6 +67,7 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
                     try {
                         Component component = mapper.map(entry.getValue(), compClass);
                         entityManager.addComponent(entity, component);
+                        logger.debug("Added component {} to entity {}", alias, entity.getId());
                     } catch (Exception e) {
                         logger.error("Error building component: {} for entity role: {}. Reason: {}", alias, role, e.getMessage());
                     }

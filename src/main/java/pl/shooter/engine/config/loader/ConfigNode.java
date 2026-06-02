@@ -15,6 +15,7 @@ import java.util.Map;
  */
 public class ConfigNode {
     private final Config config;
+    private String path;
 
     public ConfigNode(Config config) {
         this.config = config != null ? config : Config.inMemory();
@@ -27,6 +28,14 @@ public class ConfigNode {
                 config.add(entry.getKey(), entry.getValue());
             }
         }
+    }
+
+    public String getPath() {
+        return path;
+    }
+
+    public void setPath(String path) {
+        this.path = path;
     }
 
     public String getString(String key, String defaultValue) {

@@ -26,7 +26,7 @@
         "entities/prefabs/WEAPON_glock_test/config.json"
       ],
       "ammo": {
-        "entities/prefabs/PICKUP_9mm_std/config.json": 50
+        "entities/prefabs/PICKUP_9mm_std/config.json": 200
       }
     }
   },

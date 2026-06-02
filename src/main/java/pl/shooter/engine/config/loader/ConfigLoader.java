@@ -41,7 +41,9 @@ public class ConfigLoader {
                                          .findFirst()
                                          .orElseThrow(() -> new RuntimeException("Unsupported config format: " + ext));
 
-            return parser.parse(handle);
+            ConfigNode node = parser.parse(handle);
+            node.setPath(path);
+            return node;
         } catch (Exception e) {
             throw new RuntimeException("Failed to load config: " + path, e);
         }

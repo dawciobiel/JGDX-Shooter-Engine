@@ -1,7 +1,0 @@
-{
-  "components": {
-    "Transform": {},
-    "Collider": { "radius": 100 },
-    "Trigger": { "type": "MUSIC_PLAY", "value": "audio/ambience/ambience-2.wav" }
-  }
-}
