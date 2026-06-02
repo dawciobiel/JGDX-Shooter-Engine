@@ -12,8 +12,9 @@
     "Collider": { "radius": 3 },
     "Renderer": {
       "properties": {
-        "atlasPath": "entities/prefabs/PROJECTILE_bullet/sprites/bullet_yellow.atlas",
-        "regionName": "idle"
+        "atlasPath": "data/textures/entities/projectiles/bullet_yellow.atlas",
+        "regionName": "idle",
+        "rotationOffset": 180.0
       }
     }
   }

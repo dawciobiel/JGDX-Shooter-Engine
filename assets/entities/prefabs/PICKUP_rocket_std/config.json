@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "type": "AMMUNITION",
+  "templates": [
+    "entities/templates/base/pickup_default.json",
+    "entities/templates/visuals/pickup_box.json"
+  ],
+  "components": {
+    "Name": { "name": "Rocket Box" },
+    "AmmoPickup": { "ammoId": "AMMUNITION_60mm_warhead", "amount": 5 },
+    "Renderer": {
+      "properties": {
+        "primaryColor": "#FF5722",
+        "atlasPath": "data/textures/entities/pickups/60mm_warhead.atlas",
+        "regionName": "idle"
+      }
+    }
+  }
+}

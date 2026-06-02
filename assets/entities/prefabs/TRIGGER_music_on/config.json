@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "type": "OBJECT",
+  "templates": [ "entities/templates/base/trigger_default.json" ],
+  "components": {
+    "Trigger": {
+      "type": "MUSIC_PLAY",
+      "value": "audio/ambience/generic.wav"
+    }
+  }
+}

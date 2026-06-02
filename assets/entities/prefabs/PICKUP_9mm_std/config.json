@@ -10,7 +10,7 @@
     "AmmoPickup": { "ammoId": "9mm_regular", "amount": 30 },
     "Renderer": {
       "properties": {
-        "atlasPath": "entities/prefabs/AMMUNITION_9mm_regular/sprites/9mm_regular.atlas",
+        "atlasPath": "data/textures/entities/pickups/9mm_regular.atlas",
         "regionName": "idle"
       }
     }

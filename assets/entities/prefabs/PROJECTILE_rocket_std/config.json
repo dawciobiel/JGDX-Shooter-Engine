@@ -12,7 +12,7 @@
     "Collider": { "radius": 12 },
     "Renderer": {
       "properties": {
-        "atlasPath": "entities/prefabs/PROJECTILE_rocket/sprites/PROJECTILE_rocket.atlas",
+        "atlasPath": "data/textures/entities/projectiles/PROJECTILE_rocket.atlas",
         "regionName": "idle"
       }
     },

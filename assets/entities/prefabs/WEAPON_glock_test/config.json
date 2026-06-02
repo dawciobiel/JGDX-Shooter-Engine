@@ -9,12 +9,12 @@
     "Weapon": {
       "id": "glock_17",
       "name": "Glock 17",
-      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet/config.json" },
-      "shootSound": "assets/entities/prefabs/WEAPON_projectile_glock/audio/shoot.wav"
+      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json" },
+      "shootSound": "assets/audio/entities/weapons/shoot.wav"
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "entities/prefabs/WEAPON_projectile_glock/sprites/pistol.atlas",
+        "atlasPath": "data/textures/entities/weapons/pistol.atlas",
         "regionName": "idle"
       }
     }
