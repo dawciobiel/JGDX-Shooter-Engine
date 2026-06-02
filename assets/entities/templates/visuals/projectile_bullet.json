@@ -4,8 +4,8 @@
       "mode": "SPRITE",
       "properties": {
         "isCircle": false,
-        "width": 10,
-        "height": 4,
+        "width": 3,
+        "height": 1,
         "rotationOffset": 180.0
       }
     }
