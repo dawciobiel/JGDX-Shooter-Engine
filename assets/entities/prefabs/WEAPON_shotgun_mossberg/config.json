@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "templates": [
+    "entities/templates/base/weapon_default.json",
+    "entities/templates/combat/weapon_projectile_base.json"
+  ],
+  "components": {
+    "Weapon": {
+      "id": "shotgun_mossberg",
+      "name": "Mossberg 500",
+      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json" },
+      "fireRate": 0.8,
+      "magazineSize": 8,
+      "spread": 15.0,
+      "maxRange": 300
+    }
+  }
+}

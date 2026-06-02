@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "templates": [
+    "entities/templates/base/weapon_default.json",
+    "entities/templates/combat/weapon_projectile_base.json"
+  ],
+  "components": {
+    "Weapon": {
+      "id": "sniper_bor",
+      "name": "7.62mm Bor Sniper Rifle",
+      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json" },
+      "fireRate": 1.5,
+      "magazineSize": 5,
+      "spread": 0.1,
+      "recoil": 1.0,
+      "maxRange": 1000
+    },
+    "Name": { "name": "Bor Sniper Rifle" }
+  }
+}

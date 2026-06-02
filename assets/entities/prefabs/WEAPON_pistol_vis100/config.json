@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "templates": [
+    "entities/templates/base/weapon_default.json",
+    "entities/templates/combat/weapon_projectile_base.json"
+  ],
+  "components": {
+    "Weapon": {
+      "id": "pistol_vis100",
+      "name": "VIS 100",
+      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json" },
+      "fireRate": 0.3,
+      "magazineSize": 15,
+      "spread": 2.0
+    }
+  }
+}

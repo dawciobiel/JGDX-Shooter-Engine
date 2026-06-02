@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "templates": [
+    "entities/templates/base/weapon_default.json",
+    "entities/templates/combat/weapon_melee_base.json"
+  ],
+  "components": {
+    "Weapon": {
+      "id": "knife_wz98",
+      "name": "Nóż szturmowy Wz. 98",
+      "fireRate": 0.5
+    }
+  }
+}

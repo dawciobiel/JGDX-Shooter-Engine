@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "type": "CHARACTER",
+  "components": {
+    "Transform": {},
+    "Player": {},
+    "ActiveWeaponState": {},
+    "Collider": {
+      "radius": 18
+    }
+  }
+}

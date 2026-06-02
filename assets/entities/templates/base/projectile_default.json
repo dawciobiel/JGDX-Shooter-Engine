@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "type": "PROJECTILE",
+  "components": {
+    "Transform": {},
+    "Projectile": {
+      "piercing": false,
+      "lifetime": 5.0
+    },
+    "Health": {
+      "hp": 1,
+      "maxHp": 1,
+      "canBeDestroyed": true,
+      "isIndestructible": true
+    }
+  }
+}

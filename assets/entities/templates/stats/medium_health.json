@@ -1,0 +1,9 @@
+{
+  "components": {
+    "Health": {
+      "hp": 100,
+      "maxHp": 100,
+      "canBeDestroyed": true
+    }
+  }
+}

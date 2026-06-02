@@ -1,0 +1,28 @@
+{
+  "components": {
+    "Renderer": {
+      "mode": "SPRITE",
+      "properties": {
+        "primaryColor": "#FFFFFF",
+        "accentColor": "#FF0000",
+        "radius": 18,
+        "isCircle": true,
+        "useWeaponGraphic": true,
+        "atlasPath": "entities/prefabs/PLAYER_template/sprites/soldier.atlas",
+        "regionName": "idle",
+        "width": 64,
+        "height": 64,
+        "rotationOffset": 15.0
+      }
+    },
+    "Animation": {
+      "config": {
+        "IDLE": { "type": "ATLAS", "path": "entities/prefabs/PLAYER_template/sprites/soldier.atlas", "region": "idle", "frameDuration": 0.1 },
+        "MOVE": { "type": "ATLAS", "path": "entities/prefabs/PLAYER_template/sprites/walk_E.atlas", "region": "walk_E", "frameDuration": 0.1 },
+        "DIE": { "type": "ATLAS", "path": "entities/prefabs/PLAYER_template/sprites/soldier.atlas", "region": "die", "frameDuration": 0.1 }
+      },
+      "width": 64,
+      "height": 64
+    }
+  }
+}

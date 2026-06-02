@@ -1,148 +1,16 @@
 {
   "version": "1.0.0",
   "type": "ENEMY",
-  "parent": "entities/prefabs/ENEMY_base/config.json",
+  "templates": [
+    "entities/templates/base/enemy_default.json",
+    "entities/templates/stats/medium_health.json",
+    "entities/templates/movement/standard_walker.json",
+    "entities/templates/visuals/spider_robot.json",
+    "entities/templates/ai/passive_wander.json"
+  ],
   "components": {
-    "Name": {
-      "name": "Spider robot"
-    },
-    "AI": {
-      "behavior": "STATIONARY",
-      "detectRange": 50
-    },
-    "Inventory": {
-      "startingWeapons": [
-        "entities/prefabs/WEAPON_projectile_glock/config.json"
-      ],
-      "startingAmmo": {
-        "9mm_regular": 450
-      }
-    },
-    "ActiveWeaponState": {},
-    "Weapon": {
-      "id": "sniper_rifle",
-      "name": "Sniper Rifle",
-      "allowedAmmoTags": [
-        "bullet"
-      ],
-      "fireModes": {
-        "primary": "entities/prefabs/PROJECTILE_bullet/config.json"
-      },
-      "fireRate": 1.0,
-      "spread": 0.5,
-      "magazineSize": 5,
-      "magazineAmmo": 150,
-      "isAutomatic": false,
-      "autoReload": true,
-      "recoil": 0.5,
-      "shootSound": "audio/sfx/global/shoot.wav"
-    },
-    "Decision": {
-      "actions": [
-        {
-          "type": "SHOOT",
-          "weight": 1.5,
-          "minRange": 120,
-          "maxRange": 300,
-          "randomness": 0.05
-        },
-        {
-          "type": "MELEE",
-          "weight": 2.5,
-          "minRange": 0,
-          "maxRange": 125,
-          "randomness": 0.1
-        }
-      ]
-    },
-    "MeleeTrait": {
-      "range": 120.0,
-      "cooldown": 1.0,
-      "damage": 30.0
-    },
-    "Health": {
-      "canBeDestroyed": true,
-      "hp": 50,
-      "maxHp": 50
-    },
-    "Velocity": {
-      "baseSpeed": 80
-    },
-    "Steering": {
-      "maxLinearSpeed": 80,
-      "maxLinearAcceleration": 300
-    },
-    "Collider": {
-      "radius": 96
-    },
-    "Renderer": {
-      "mode": "SPRITE",
-      "properties": {
-        "primaryColor": "#607D8B",
-        "accentColor": "#455A64",
-        "radius": 96,
-        "isCircle": true,
-        "useWeaponGraphic": false,
-        "atlasPath": "entities/prefabs/ENEMY_spider_robot/sprites/ENEMY_spider_robot.atlas",
-        "regionName": "idle",
-        "width": 256,
-        "height": 256,
-        "rotationOffset": 90.0
-      }
-    },
-    "Animation": {
-      "config": {
-        "IDLE": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_spider_robot/sprites/ENEMY_spider_robot.atlas",
-          "region": "idle",
-          "frameDuration": 0.15,
-          "looping": true
-        },
-        "MOVE": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_spider_robot/sprites/ENEMY_spider_robot.atlas",
-          "region": "move",
-          "frameDuration": 0.08,
-          "looping": true
-        },
-        "SHOOT": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_spider_robot/sprites/ENEMY_spider_robot.atlas",
-          "region": "shoot",
-          "frameDuration": 0.06,
-          "looping": false
-        },
-        "MELEE": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_spider_robot/sprites/ENEMY_spider_robot.atlas",
-          "region": "shoot",
-          "frameDuration": 0.06,
-          "looping": false
-        },
-        "HIT": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_spider_robot/sprites/ENEMY_spider_robot.atlas",
-          "region": "die",
-          "frameDuration": 0.1,
-          "looping": false
-        },
-        "DIE": {
-          "type": "ATLAS",
-          "path": "entities/prefabs/ENEMY_spider_robot/sprites/ENEMY_spider_robot.atlas",
-          "region": "die",
-          "frameDuration": 0.15,
-          "looping": false
-        }
-      },
-      "width": 256,
-      "height": 256
-    },
-    "Sound": {
-      "soundPaths": {
-        "HIT": "assets/entities/prefabs/ENEMY_spider_robot/audio/hit.wav",
-        "DEATH": "assets/entities/prefabs/ENEMY_spider_robot/audio/death.wav"
-      }
-    }
+    "Name": { "name": "Spider Robot" },
+    "Health": { "hp": 300, "maxHp": 300 },
+    "Collider": { "radius": 96 }
   }
 }

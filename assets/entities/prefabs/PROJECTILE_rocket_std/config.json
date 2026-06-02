@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "type": "PROJECTILE",
+  "templates": [
+    "entities/templates/base/projectile_default.json",
+    "entities/templates/visuals/projectile_rocket.json"
+  ],
+  "components": {
+    "Name": { "name": "Standard Rocket" },
+    "Projectile": { "damage": 100, "speed": 300, "tags": ["bullet"] },
+    "Velocity": { "baseSpeed": 300 },
+    "Collider": { "radius": 12 },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "entities/prefabs/PROJECTILE_rocket/sprites/PROJECTILE_rocket.atlas",
+        "regionName": "idle"
+      }
+    },
+    "Health": { "isIndestructible": false }
+  }
+}

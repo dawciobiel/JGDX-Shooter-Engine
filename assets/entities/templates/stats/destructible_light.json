@@ -1,0 +1,6 @@
+{
+  "components": {
+    "Health": { "hp": 50, "maxHp": 50, "canBeDestroyed": true },
+    "Destructible": { "blocksMovement": true }
+  }
+}

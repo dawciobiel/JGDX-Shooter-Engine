@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "type": "NEUTRAL",
+  "templates": [
+    "entities/templates/base/npc_default.json",
+    "entities/templates/visuals/npc_neutral_standard.json"
+  ],
+  "components": {
+    "Name": { "name": "Story Guard" },
+    "Interactable": {
+      "type": "DIALOGUE",
+      "targetId": "guard_encounter",
+      "interactionRadius": 60
+    },
+    "Dialogue": {
+      "dialogueId": "guard_encounter",
+      "autoStart": true,
+      "repeat": true,
+      "pauseGame": true
+    }
+  }
+}

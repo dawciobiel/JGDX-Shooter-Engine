@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "type": "OBJECT",
+  "templates": [
+    "entities/templates/base/prop_default.json",
+    "entities/templates/visuals/prop_primitive_circle.json"
+  ],
+  "components": {
+    "Name": { "name": "Wall Switch" },
+    "ObjectRenderer": { "color": { "r": 1.0, "g": 0.8, "b": 0.0, "a": 1 }, "radius": 10 },
+    "Collider": { "radius": 10 },
+    "Interactable": { "type": "SWITCH", "targetId": "main_gate", "interactionRadius": 60 }
+  }
+}

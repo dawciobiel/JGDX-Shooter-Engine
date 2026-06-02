@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "templates": [
+    "entities/templates/base/weapon_default.json",
+    "entities/templates/combat/weapon_projectile_base.json"
+  ],
+  "components": {
+    "Weapon": {
+      "id": "plasma_gun",
+      "name": "Plasma Gun",
+      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json" },
+      "fireRate": 0.15,
+      "isAutomatic": true,
+      "spread": 0.5
+    },
+    "Renderer": { "properties": { "primaryColor": "#00FF00" } }
+  }
+}

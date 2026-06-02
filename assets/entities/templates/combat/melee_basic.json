@@ -1,0 +1,20 @@
+{
+  "components": {
+    "MeleeTrait": {
+      "range": 50.0,
+      "cooldown": 1.0,
+      "damage": 10.0
+    },
+    "Decision": {
+      "actions": [
+        {
+          "type": "MELEE",
+          "weight": 1.0,
+          "minRange": 0,
+          "maxRange": 55,
+          "randomness": 0.1
+        }
+      ]
+    }
+  }
+}

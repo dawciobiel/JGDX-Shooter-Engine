@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "templates": [
+    "entities/templates/base/weapon_default.json",
+    "entities/templates/combat/weapon_projectile_base.json"
+  ],
+  "components": {
+    "Weapon": {
+      "id": "glock_17",
+      "name": "Glock 17",
+      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet/config.json" },
+      "shootSound": "assets/entities/prefabs/WEAPON_projectile_glock/audio/shoot.wav"
+    },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "entities/prefabs/WEAPON_projectile_glock/sprites/pistol.atlas",
+        "regionName": "idle"
+      }
+    }
+  }
+}

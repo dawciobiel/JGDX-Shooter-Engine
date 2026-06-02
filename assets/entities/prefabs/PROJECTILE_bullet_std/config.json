@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "type": "PROJECTILE",
+  "templates": [
+    "entities/templates/base/projectile_default.json",
+    "entities/templates/visuals/projectile_bullet.json"
+  ],
+  "components": {
+    "Name": { "name": "Standard Bullet" },
+    "Projectile": { "damage": 15, "speed": 450, "tags": ["bullet"] },
+    "Velocity": { "baseSpeed": 450 },
+    "Collider": { "radius": 3 },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "entities/prefabs/PROJECTILE_bullet/sprites/bullet_yellow.atlas",
+        "regionName": "idle"
+      }
+    }
+  }
+}

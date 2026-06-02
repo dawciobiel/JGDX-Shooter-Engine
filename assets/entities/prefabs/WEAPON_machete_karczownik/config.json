@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "templates": [
+    "entities/templates/base/weapon_default.json",
+    "entities/templates/combat/weapon_melee_base.json"
+  ],
+  "components": {
+    "Weapon": {
+      "id": "machete_karczownik",
+      "name": "Maczeta Karczownik",
+      "fireRate": 0.7,
+      "maxRange": 50
+    }
+  }
+}
