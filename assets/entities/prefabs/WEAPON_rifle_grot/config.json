@@ -9,6 +9,7 @@
     "Weapon": {
       "id": "rifle_grot",
       "name": "FB MSBS Grot",
+      "ammoId": "9mm_regular",
       "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json" },
       "fireRate": 0.1,
       "magazineSize": 30,

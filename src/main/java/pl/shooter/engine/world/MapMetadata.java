@@ -6,7 +6,7 @@ import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class MapMetadata {
-    public int version;
+    public String version = "2.0.0";
     public String mapId;
     public String displayName;
     public String description;

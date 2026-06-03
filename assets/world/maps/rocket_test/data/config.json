@@ -1,40 +1,39 @@
 {
-  "version": 1,
-  "data": {
-    "mapId": "rocket_test",
-    "displayName": "Rocket Test Range v2",
-    "description": "Migration of rocket_test to v2 architecture using Tiled.",
-    "render": {
-      "ambientColor": {
-        "r": 1.0,
-        "g": 1.0,
-        "b": 1.0,
-        "a": 1.0,
-        "brightness": 1.0
-      },
-      "lightingEnabled": true,
-      "shadowsEnabled": false
+  "version": "2.0.0",
+  "mapId": "rocket_test",
+  "displayName": "Rocket Test Range v2",
+  "description": "Migration of rocket_test to v2 architecture using Tiled.",
+  "render": {
+    "ambientColor": {
+      "r": 1.0,
+      "g": 1.0,
+      "b": 1.0,
+      "a": 1.0,
+      "brightness": 1.0
     },
-    "audio": {
-      "backgroundMusic": null,
-      "ambientSounds": []
-    },
-    "gameplay": {
-      "maxPlayers": 1,
-      "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
-      "startingEquipment": {
-        "weapons": [
-            "entities/prefabs/WEAPON_glock_test/config.json"
-        ],
-        "ammo": {
-          "entities/prefabs/PICKUP_9mm_std/config.json": 200
-        }
-
+    "lightingEnabled": true,
+    "shadowsEnabled": false
+  },
+  "audio": {
+    "backgroundMusic": null,
+    "ambientSounds": []
+  },
+  "gameplay": {
+    "maxPlayers": 1,
+    "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
+    "startingEquipment": {
+      "weapons": [
+        "entities/prefabs/WEAPON_glock_test/config.json",
+        "entities/prefabs/WEAPON_bazooka_std/config.json"
+      ],
+      "ammo": {
+        "entities/prefabs/PICKUP_9mm_std/config.json": 200,
+        "entities/prefabs/PICKUP_rocket_std/config.json": 10
       }
-    },
-    "scripts": {
-      "init": null,
-      "onUpdate": null
     }
+  },
+  "scripts": {
+    "init": null,
+    "onUpdate": null
   }
 }

@@ -9,6 +9,7 @@
     "Weapon": {
       "id": "sniper_bor",
       "name": "7.62mm Bor Sniper Rifle",
+      "ammoId": "9mm_regular",
       "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json" },
       "fireRate": 1.5,
       "magazineSize": 5,

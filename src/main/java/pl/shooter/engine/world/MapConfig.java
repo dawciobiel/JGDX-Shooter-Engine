@@ -67,9 +67,11 @@ public class MapConfig {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class EntityEntry {
-        public String role;       // e.g. PLAYER, ENEMY
+        public String role;       // e.g. PLAYER, ENEMY, SPAWNER
         public String prefabPath; // e.g. "characters/zombie"
         public float x, y;
+        public float width, height;
+        public java.util.Map<String, Object> properties = new java.util.HashMap<>();
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)

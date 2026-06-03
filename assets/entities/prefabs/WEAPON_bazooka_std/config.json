@@ -9,6 +9,7 @@
     "Weapon": {
       "id": "bazooka_std",
       "name": "M1 Bazooka",
+      "ammoId": "AMMUNITION_60mm_warhead",
       "fireModes": { "primary": "entities/prefabs/PROJECTILE_rocket_std/config.json" },
       "fireRate": 1.5,
       "magazineSize": 1,

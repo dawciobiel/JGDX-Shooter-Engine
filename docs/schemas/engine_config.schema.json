@@ -3,7 +3,7 @@
   "title": "Engine Main Configuration",
   "type": "object",
   "properties": {
-    "version": { "type": "integer" },
+    "version": { "type": "string" },
     "data": {
       "type": "object",
       "properties": {
