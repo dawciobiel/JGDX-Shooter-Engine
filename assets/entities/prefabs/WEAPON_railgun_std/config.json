@@ -9,6 +9,7 @@
     "Weapon": {
       "id": "railgun_std",
       "name": "Railgun X1",
+      "ammoId": "energy_cell",
       "fireModes": { 
         "damage": "80",
         "laserColor": "#00FFFF"

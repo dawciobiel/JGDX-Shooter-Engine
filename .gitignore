@@ -49,3 +49,4 @@ tools/dev/gemini-with-log-history.last-resume.txt
 # Keep Gradle wrapper JAR
 !gradle/wrapper/gradle-wrapper.jar
 typescript
+*.log

@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": "2.0.0",
   "mapId": "dialogue_test",
   "displayName": "Dialogue Test Map",
   "description": "A map for testing the Dialogue and Narrative system.",

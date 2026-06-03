@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": "1.0.0",
   "data": {
     "moveUpKeys": [51, 19],
     "moveDownKeys": [47, 20],

@@ -45,12 +45,21 @@ public class TiledMapLoader implements MapLoader {
                     MapConfig.EntityEntry entry = new MapConfig.EntityEntry();
                     entry.x = rect.getRectangle().x;
                     entry.y = rect.getRectangle().y;
+                    entry.width = rect.getRectangle().width;
+                    entry.height = rect.getRectangle().height;
                     
                     Object roleObj = props.get("role");
                     entry.role = roleObj != null ? roleObj.toString() : null;
                     
                     Object prefabObj = props.get("prefab");
                     entry.prefabPath = prefabObj != null ? prefabObj.toString() : null;
+
+                    // Copy all properties
+                    java.util.Iterator<String> keys = props.getKeys();
+                    while (keys.hasNext()) {
+                        String key = keys.next();
+                        entry.properties.put(key, props.get(key));
+                    }
                     
                     entities.add(entry);
                 }
@@ -66,15 +75,60 @@ public class TiledMapLoader implements MapLoader {
         if (config.entities == null) return;
 
         for (MapConfig.EntityEntry entry : config.entities) {
-            EntityRole role = EntityRole.valueOf(entry.role != null ? entry.role.toUpperCase() : "OBJECT");
+            String roleStr = entry.role != null ? entry.role.toUpperCase() : "OBJECT";
+            EntityRole role;
+            try {
+                role = EntityRole.valueOf(roleStr);
+            } catch (IllegalArgumentException e) {
+                role = EntityRole.OBJECT;
+            }
+
             if (role == EntityRole.PLAYER) {
                 String characterPrefab = entry.prefabPath != null ? entry.prefabPath : config.settings.characterPrefab;
-                Entity player = entityFactory.createPlayer(entry.x, entry.y, "assets/data/configs/session.toml", characterPrefab, config.settings.startingEquipment);
-                if (player != null) {
-                }
+                entityFactory.createPlayer(entry.x, entry.y, "assets/data/configs/session.toml", characterPrefab, config.settings.startingEquipment);
+            } else if (roleStr.equals("SPAWNER")) {
+                createSpawner(entry);
             } else if (entry.prefabPath != null) {
                 entityFactory.instantiate(role, entry.prefabPath, entry.x, entry.y);
             }
         }
+    }
+
+    private void createSpawner(MapConfig.EntityEntry entry) {
+        pl.shooter.engine.ecs.EntityManager em = entityFactory.getEntityManager();
+        pl.shooter.engine.ecs.Entity spawner = em.createEntity();
+        em.addComponent(spawner, new pl.shooter.engine.ecs.components.TransformComponent(entry.x, entry.y));
+        
+        pl.shooter.engine.ecs.components.SpawnerComponent sc = new pl.shooter.engine.ecs.components.SpawnerComponent();
+        
+        // Map properties to SpawnerComponent
+        if (entry.properties.containsKey("type")) {
+            sc.type = pl.shooter.engine.ecs.components.SpawnerComponent.SpawnerType.valueOf(entry.properties.get("type").toString().toUpperCase());
+        }
+        if (entry.properties.containsKey("interval")) {
+            sc.interval = Float.parseFloat(entry.properties.get("interval").toString());
+        }
+        if (entry.properties.containsKey("maxActive")) {
+            sc.maxActive = Integer.parseInt(entry.properties.get("maxActive").toString());
+        }
+        if (entry.properties.containsKey("totalToSpawn")) {
+            sc.totalToSpawn = Integer.parseInt(entry.properties.get("totalToSpawn").toString());
+        }
+        if (entry.properties.containsKey("minWave")) {
+            sc.minWave = Integer.parseInt(entry.properties.get("minWave").toString());
+        }
+        if (entry.properties.containsKey("enemyPool")) {
+            String pool = entry.properties.get("enemyPool").toString();
+            for (String p : pool.split(",")) {
+                sc.entityPool.add(p.trim());
+            }
+        } else if (entry.prefabPath != null) {
+            sc.entityPool.add(entry.prefabPath);
+        }
+
+        sc.width = entry.width;
+        sc.height = entry.height;
+        
+        em.addComponent(spawner, sc);
     }
 }

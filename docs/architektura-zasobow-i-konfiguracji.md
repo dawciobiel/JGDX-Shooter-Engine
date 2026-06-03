@@ -49,12 +49,12 @@ project-root/
 
 ## 2. Standard Plików JSON (Data Versioning)
 
-Wszystkie pliki konfiguracyjne i dane (w tym mapy i prefaby) muszą stosować ujednolicony schemat wersjonowania.
+Wszystkie pliki konfiguracyjne i dane (w tym mapy i prefaby) muszą stosować ujednolicony schemat wersjonowania oparty na formacie **SemVer** (tekstowy).
 
 **Schemat:**
 ```json
 {
-  "version": 1,
+  "version": "1.0.0",
   "data": { 
     "param1": "value",
     "param2": 123
@@ -62,8 +62,8 @@ Wszystkie pliki konfiguracyjne i dane (w tym mapy i prefaby) muszą stosować uj
 }
 ```
 
-*   `version`: Liczba całkowita określająca wersję schematu danych.
-*   `data`: Obiekt zawierający właściwą konfigurację/dane.
+*   `version`: Ciąg znaków (String) określający wersję schematu danych (np. `"1.0.0"`, `"2.1.0"`).
+*   `data`: Obiekt zawierający właściwą konfigurację/dane. W nowszych formatach (v2+) dopuszczalna jest płaska struktura (bez klucza `"data"`), o ile `version` wskazuje na kompatybilność.
 
 ## 3. Hierarchia Konfiguracji
 

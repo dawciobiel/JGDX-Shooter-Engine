@@ -1,39 +1,37 @@
 {
-  "version": 1,
-  "data": {
-    "mapId": "audio_tester",
-    "displayName": "Audio Tester Map",
-    "description": "Audio testing environment for triggers.",
-    "render": {
-      "ambientColor": {
-        "r": 1.0,
-        "g": 1.0,
-        "b": 1.0,
-        "a": 1.0,
-        "brightness": 1.0
-      },
-      "lightingEnabled": true,
-      "shadowsEnabled": false
+  "version": "2.0.0",
+  "mapId": "audio_tester",
+  "displayName": "Audio Tester Map",
+  "description": "Audio testing environment for triggers.",
+  "render": {
+    "ambientColor": {
+      "r": 1.0,
+      "g": 1.0,
+      "b": 1.0,
+      "a": 1.0,
+      "brightness": 1.0
     },
-    "audio": {
-      "backgroundMusic": null,
-      "ambientSounds": []
-    },
-    "gameplay": {
-      "maxPlayers": 1,
-      "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
-      "startingEquipment": {
-        "weapons": [
-          "entities/prefabs/WEAPON_glock_test/config.json"
-        ],
-        "ammo": {
-          "entities/prefabs/PICKUP_9mm_std/config.json": 200
-        }
+    "lightingEnabled": true,
+    "shadowsEnabled": false
+  },
+  "audio": {
+    "backgroundMusic": null,
+    "ambientSounds": []
+  },
+  "gameplay": {
+    "maxPlayers": 1,
+    "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
+    "startingEquipment": {
+      "weapons": [
+        "entities/prefabs/WEAPON_glock_test/config.json"
+      ],
+      "ammo": {
+        "entities/prefabs/PICKUP_9mm_std/config.json": 200
       }
-    },
-    "scripts": {
-      "init": null,
-      "onUpdate": null
     }
+  },
+  "scripts": {
+    "init": null,
+    "onUpdate": null
   }
 }

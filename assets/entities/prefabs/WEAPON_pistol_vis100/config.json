@@ -9,6 +9,7 @@
     "Weapon": {
       "id": "pistol_vis100",
       "name": "VIS 100",
+      "ammoId": "9mm_regular",
       "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json" },
       "fireRate": 0.3,
       "magazineSize": 15,

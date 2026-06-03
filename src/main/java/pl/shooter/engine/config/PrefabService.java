@@ -175,16 +175,7 @@ public class PrefabService {
 
             if (base.components.containsKey(componentName)) {
                 Object baseValue = base.components.get(componentName);
-
-                if (baseValue instanceof Map && overlayValue instanceof Map) {
-                    // Deep merge for component properties
-                    Map<String, Object> mergedComp = new HashMap<>((Map<String, Object>) baseValue);
-                    mergedComp.putAll((Map<String, Object>) overlayValue);
-                    base.components.put(componentName, mergedComp);
-                } else {
-                    // Primitive or List: Overwrite
-                    base.components.put(componentName, overlayValue);
-                }
+                base.components.put(componentName, deepMerge(baseValue, overlayValue));
             } else {
                 base.components.put(componentName, overlayValue);
             }
@@ -192,5 +183,27 @@ public class PrefabService {
 
         if (overlay.type != null) base.type = overlay.type;
         return base;
+    }
+
+    @SuppressWarnings("unchecked")
+    private Object deepMerge(Object base, Object overlay) {
+        if (base instanceof Map && overlay instanceof Map) {
+            Map<String, Object> baseMap = (Map<String, Object>) base;
+            Map<String, Object> overlayMap = (Map<String, Object>) overlay;
+            Map<String, Object> mergedMap = new HashMap<>(baseMap);
+            
+            for (Map.Entry<String, Object> entry : overlayMap.entrySet()) {
+                String key = entry.getKey();
+                Object value = entry.getValue();
+                if (mergedMap.containsKey(key)) {
+                    mergedMap.put(key, deepMerge(mergedMap.get(key), value));
+                } else {
+                    mergedMap.put(key, value);
+                }
+            }
+            return mergedMap;
+        }
+        // For Lists, Primitives, or if types don't match, the overlay wins
+        return overlay;
     }
 }

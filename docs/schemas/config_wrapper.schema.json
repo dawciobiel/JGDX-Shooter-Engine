@@ -4,7 +4,7 @@
   "description": "Schema for TOML/JSON configuration files using the data wrapper pattern",
   "type": "object",
   "properties": {
-    "version": { "type": "integer" },
+    "version": { "type": "string" },
     "data": {
       "type": "object",
       "additionalProperties": true

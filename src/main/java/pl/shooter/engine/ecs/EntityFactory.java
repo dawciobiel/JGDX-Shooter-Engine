@@ -8,6 +8,7 @@ import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.JsonService;
 import pl.shooter.engine.config.PrefabService;
 import pl.shooter.engine.world.MapConfig;
+import pl.shooter.engine.config.models.EntityPrefab;
 import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.ecs.components.ai.DecisionComponent;
@@ -32,6 +33,10 @@ public class EntityFactory {
         this.prefabService = prefabService;
         this.assetService = assetService;
         this.mapper = JsonService.getMapper();
+    }
+
+    public EntityManager getEntityManager() {
+        return entityManager;
     }
 
     public Entity instantiate(EntityRole role, String prefabPath, float x, float y) {
@@ -89,10 +94,9 @@ public class EntityFactory {
                     String ammoPath = entry.getKey();
                     int amount = entry.getValue();
 
-                    // ammoPath is entities/prefabs/AMMUNITION_9mm_regular/config.json
-                    String[] parts = ammoPath.split("/");
-                    String ammoId = parts[parts.length - 2];
+                    String ammoId = resolveAmmoId(ammoPath);
                     inv.addAmmo(ammoId, amount);
+                    logger.debug("Added {} rounds of ammo (ID: {}) to player inventory from {}", amount, ammoId, ammoPath);
                 }
             }
 
@@ -106,6 +110,9 @@ public class EntityFactory {
                             // Subtract magazine ammo from inventory to show true reserve
                             if (wc.ammoId != null) {
                                 inv.addAmmo(wc.ammoId, -wc.magazineAmmo);
+                                logger.debug("Subtracted {} rounds from {} reserve for initial magazine", wc.magazineAmmo, wc.ammoId);
+                            } else {
+                                logger.warn("Weapon {} has no ammoId defined! Reloading will not work.", wc.id);
                             }
                             inv.weapons.add(wc);
                             entityManager.addComponent(entity, wc);
@@ -116,6 +123,32 @@ public class EntityFactory {
             }
         }
         return entity;
+    }
+
+    /**
+     * Resolves the ammoId for a given pickup prefab path.
+     * Tries to load the prefab and read its AmmoPickup component.
+     */
+    private String resolveAmmoId(String ammoPath) {
+        try {
+            EntityPrefab prefab = configService.loadAssetConfig(ammoPath, EntityPrefab.class);
+            if (prefab != null && prefab.components != null) {
+                Object ammoComp = prefab.components.get("AmmoPickup");
+                if (ammoComp instanceof Map) {
+                    Object id = ((Map<?, ?>) ammoComp).get("ammoId");
+                    if (id != null) return id.toString();
+                }
+            }
+        } catch (Exception e) {
+            logger.warn("Failed to resolve ammoId for {}: {}. Falling back to folder name.", ammoPath, e.getMessage());
+        }
+        
+        // Fallback: use the folder name as the ID (legacy behavior)
+        String[] parts = ammoPath.split("/");
+        if (parts.length >= 2) {
+            return parts[parts.length - 2];
+        }
+        return ammoPath;
     }
 
     public Entity createEnemy(EntityRole role, String p, float x, float y) {

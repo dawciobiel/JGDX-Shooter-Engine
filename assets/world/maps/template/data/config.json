@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": "2.0.0",
   "mapId": "template",
   "displayName": "Template Map",
   "description": "A blueprint for creating new maps in the v2 architecture.",
@@ -20,12 +20,13 @@
   },
   "gameplay": {
     "maxPlayers": 1,
+    "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
     "startingEquipment": {
       "weapons": [
-        "weapons/pistol"
+        "entities/prefabs/WEAPON_glock_test/config.json"
       ],
       "ammo": {
-        "9mm_regular": 50
+        "entities/prefabs/PICKUP_9mm_std/config.json": 50
       }
     }
   },
