@@ -60,16 +60,31 @@
     <property name="role" value="PLAYER"/>
    </properties>
   </object>
-  <object id="17" name="assault_01" type="spawn" x="472" y="116" width="32" height="32" visible="0">
+  <object id="17" name="spawner_region_spider" x="1200" y="400" width="256" height="256">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_zombie_shambler/config.json"/>
-    <property name="role" value="ENEMY"/>
+    <property name="enemyPool" value="entities/prefabs/ENEMY_spider_robot/config.json"/>
+    <property name="interval" type="float" value="5"/>
+    <property name="maxActive" type="int" value="3"/>
+    <property name="role" value="SPAWNER"/>
+    <property name="type" value="REGION"/>
    </properties>
   </object>
-  <object id="32" name="guard_encounter_rusher" type="DIALOGUE_NPC" x="318.455" y="830.879" width="33.5" height="34">
+  <object id="32" name="spawner_point_zombie" x="800" y="200" width="32" height="32">
    <properties>
-    <property name="prefab" value="entities/prefabs/NPC_guard_story/config.json"/>
-    <property name="role" value="NEUTRAL"/>
+    <property name="enemyPool" value="entities/prefabs/ENEMY_zombie_runner/config.json"/>
+    <property name="interval" type="float" value="3"/>
+    <property name="maxActive" type="int" value="2"/>
+    <property name="role" value="SPAWNER"/>
+    <property name="type" value="POINT"/>
+   </properties>
+  </object>
+  <object id="33" name="spawner_random" x="100" y="100" width="32" height="32">
+   <properties>
+    <property name="enemyPool" value="entities/prefabs/ENEMY_zombie_marksman_std/config.json"/>
+    <property name="interval" type="float" value="10"/>
+    <property name="maxActive" type="int" value="1"/>
+    <property name="role" value="SPAWNER"/>
+    <property name="type" value="RANDOM_NEAR_PLAYER"/>
    </properties>
   </object>
  </objectgroup>
