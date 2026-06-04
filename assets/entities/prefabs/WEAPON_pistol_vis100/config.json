@@ -10,10 +10,19 @@
       "id": "pistol_vis100",
       "name": "VIS 100",
       "ammoId": "9mm_regular",
-      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json" },
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json"
+      },
       "fireRate": 0.3,
       "magazineSize": 15,
-      "spread": 2.0
+      "spread": 2.0,
+      "iconPath": "pistol_vis100.png"
+    },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "data/textures/entities/weapons/pistol_vis100.atlas",
+        "regionName": "idle"
+      }
     }
   }
 }

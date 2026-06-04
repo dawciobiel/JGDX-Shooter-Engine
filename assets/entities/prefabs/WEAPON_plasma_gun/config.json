@@ -10,11 +10,20 @@
       "id": "plasma_gun",
       "name": "Plasma Gun",
       "ammoId": "energy_cell",
-      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json" },
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json"
+      },
       "fireRate": 0.15,
       "isAutomatic": true,
-      "spread": 0.5
+      "spread": 0.5,
+      "iconPath": "plasma_gun.png"
     },
-    "Renderer": { "properties": { "primaryColor": "#00FF00" } }
+    "Renderer": {
+      "properties": {
+        "atlasPath": "data/textures/entities/weapons/plasma_gun.atlas",
+        "regionName": "idle",
+        "primaryColor": "#00FF00"
+      }
+    }
   }
 }

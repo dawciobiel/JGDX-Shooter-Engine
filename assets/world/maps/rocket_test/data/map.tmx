@@ -74,6 +74,5 @@
     <property name="role" value="AMMUNITION"/>
    </properties>
   </object>
-
  </objectgroup>
 </map>

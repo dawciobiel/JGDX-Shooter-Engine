@@ -25,6 +25,7 @@ public class CharacterRendererFactory {
         }
 
         try {
+            logger.debug("Creating renderer for mode: {}", mode);
             if ("PROCEDURAL".equalsIgnoreCase(mode)) {
                 if (!rendererComp.properties.has("primaryColor") || !rendererComp.properties.has("radius")) {
                     throw new IllegalStateException("Procedural renderer requires 'primaryColor' and 'radius' in properties.");
@@ -36,6 +37,7 @@ public class CharacterRendererFactory {
                     throw new IllegalStateException("AssetService is required to initialize Sprite renderer.");
                 }
                 if (!rendererComp.properties.has("atlasPath") || !rendererComp.properties.has("regionName")) {
+                    logger.error("Sprite renderer missing properties. Properties: {}", rendererComp.properties);
                     throw new IllegalStateException("Sprite renderer requires 'atlasPath' and 'regionName' in properties.");
                 }
                 SpriteSettings settings = mapper.treeToValue(rendererComp.properties, SpriteSettings.class);

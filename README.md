@@ -13,9 +13,12 @@ A professional-grade, modular 2D top-down shooter engine built with **Java 17+**
 
 ## 🛠 Tech Stack
 - **Language**: Java 17+
-- **Framework**: [LibGDX](https://libgdx.com/)
+- **Framework**: [LibGDX](https://libgdx.com/) (Core, LWJGL3 Backend, AI, FreeType)
 - **Build Tool**: Gradle
+- **Configuration**: [night-config](https://github.com/TheElectronWill/night-config) (TOML/JSON)
 - **JSON Parsing**: Jackson Databind
+- **Logging**: SLF4J with Logback
+- **Testing**: JUnit 5
 
 ## 📂 Project Structure
 - `pl.shooter.engine.ecs`: Core ECS logic (Entity, Component, System).

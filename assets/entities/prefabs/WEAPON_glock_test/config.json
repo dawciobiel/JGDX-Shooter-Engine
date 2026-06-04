@@ -10,12 +10,15 @@
       "id": "glock_17",
       "name": "Glock 17",
       "ammoId": "9mm_regular",
-      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json" },
-      "shootSound": "assets/audio/entities/weapons/shoot.wav"
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json"
+      },
+      "shootSound": "assets/audio/entities/weapons/shoot.wav",
+      "iconPath": "glock_17.png"
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/pistol.atlas",
+        "atlasPath": "data/textures/entities/weapons/glock_17.atlas",
         "regionName": "idle"
       }
     }

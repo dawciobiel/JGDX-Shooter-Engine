@@ -10,11 +10,20 @@
       "id": "rifle_grot",
       "name": "FB MSBS Grot",
       "ammoId": "9mm_regular",
-      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json" },
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json"
+      },
       "fireRate": 0.1,
       "magazineSize": 30,
       "isAutomatic": true,
-      "spread": 1.5
+      "spread": 1.5,
+      "iconPath": "rifle_grot.png"
+    },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "data/textures/entities/weapons/rifle_grot.atlas",
+        "regionName": "idle"
+      }
     }
   }
 }

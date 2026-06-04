@@ -12,8 +12,12 @@
     "Collider": { "radius": 12 },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/projectiles/PROJECTILE_rocket.atlas",
-        "regionName": "idle"
+        "atlasPath": "data/textures/entities/projectiles/rocket_std.atlas",
+        "regionName": "idle",
+        "primaryColor": "#FF4500",
+        "radius": 8.0,
+        "width": 35,
+        "height": 12
       }
     },
     "Health": { "isIndestructible": false }

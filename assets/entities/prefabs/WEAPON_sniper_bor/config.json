@@ -10,13 +10,24 @@
       "id": "sniper_bor",
       "name": "7.62mm Bor Sniper Rifle",
       "ammoId": "9mm_regular",
-      "fireModes": { "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json" },
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json"
+      },
       "fireRate": 1.5,
       "magazineSize": 5,
       "spread": 0.1,
       "recoil": 1.0,
-      "maxRange": 1000
+      "maxRange": 1000,
+      "iconPath": "sniper_bor.png"
     },
-    "Name": { "name": "Bor Sniper Rifle" }
+    "Name": {
+      "name": "Bor Sniper Rifle"
+    },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "data/textures/entities/weapons/sniper_bor.atlas",
+        "regionName": "idle"
+      }
+    }
   }
 }

@@ -9,7 +9,15 @@
     "Weapon": {
       "id": "knife_wz98",
       "name": "Nóż szturmowy Wz. 98",
-      "fireRate": 0.5
+      "attackType": "RAYCAST",
+      "fireRate": 0.5,
+      "iconPath": "knife_wz98.png"
+    },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "data/textures/entities/weapons/knife_wz98.atlas",
+        "regionName": "idle"
+      }
     }
   }
 }

@@ -10,15 +10,16 @@
       "id": "railgun_std",
       "name": "Railgun X1",
       "ammoId": "energy_cell",
-      "fireModes": { 
+      "fireModes": {
         "damage": "80",
         "laserColor": "#00FFFF"
       },
-      "shootSound": "assets/audio/sfx/global/weapons/default/shoot.wav"
+      "shootSound": "assets/audio/sfx/global/weapons/default/shoot.wav",
+      "iconPath": "railgun_std.png"
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/railgun.atlas",
+        "atlasPath": "data/textures/entities/weapons/railgun_std.atlas",
         "regionName": "idle",
         "width": 32,
         "height": 16,

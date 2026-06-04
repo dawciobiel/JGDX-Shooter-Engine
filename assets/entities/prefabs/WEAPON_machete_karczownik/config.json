@@ -9,8 +9,16 @@
     "Weapon": {
       "id": "machete_karczownik",
       "name": "Maczeta Karczownik",
+      "attackType": "RAYCAST",
       "fireRate": 0.7,
-      "maxRange": 50
+      "maxRange": 50,
+      "iconPath": "machete_karczownik.png"
+    },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "data/textures/entities/weapons/machete_karczownik.atlas",
+        "regionName": "idle"
+      }
     }
   }
 }

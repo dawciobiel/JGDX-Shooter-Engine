@@ -59,8 +59,13 @@ public class SpriteCharacterRenderer implements CharacterRenderer {
 
             batch.setColor(tint);
             // Draw centered, with rotation (compensating for rotation offset in assets)
+            float drawX = x - (drawWidth * scale) / 2;
+            float drawY = y - (drawHeight * scale) / 2;
+            
+            // logger.debug("Drawing sprite at ({}, {}), size ({}, {}), rotation {}", drawX, drawY, drawWidth * scale, drawHeight * scale, rotation + settings.rotationOffset);
+
             batch.draw(frame, 
-                x - (drawWidth * scale) / 2, y - (drawHeight * scale) / 2, 
+                drawX, drawY, 
                 (drawWidth * scale) / 2, (drawHeight * scale) / 2, 
                 drawWidth * scale, drawHeight * scale, 
                 1, 1, rotation + settings.rotationOffset);

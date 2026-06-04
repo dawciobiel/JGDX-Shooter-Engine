@@ -12,9 +12,13 @@
     "Collider": { "radius": 2 },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/projectiles/bullet_yellow.atlas",
+        "atlasPath": "data/textures/entities/projectiles/bullet_std.atlas",
         "regionName": "idle",
-        "rotationOffset": 180.0
+        "rotationOffset": 0.0,
+        "primaryColor": "#FFFF00",
+        "radius": 2.0,
+        "width": 50,
+        "height": 50
       }
     }
   }
