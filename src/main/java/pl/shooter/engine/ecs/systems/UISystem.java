@@ -53,7 +53,17 @@ public class UISystem extends GameSystem {
         this.renderingConfig = renderingConfig;
         this.eventBus = eventBus;
         this.viewport = new FitViewport(renderingConfig.getWidth(), renderingConfig.getHeight());
-        this.font = new BitmapFont();
+        
+        String fontPath = (renderingConfig != null && renderingConfig.getUi().dialogueFontPath != null) 
+                          ? renderingConfig.getUi().dialogueFontPath 
+                          : "data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
+        
+        com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator generator = new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator(Gdx.files.internal("assets/" + fontPath));
+        com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter parameter = new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter();
+        parameter.size = 18;
+        parameter.characters = com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.DEFAULT_CHARS + "ąĄćĆęĘłŁńŃóÓśŚźŹżŻ";
+        this.font = generator.generateFont(parameter);
+        generator.dispose();
         
         this.dialogueRenderer = new DialogueRenderer(dialogueSystem, i18nService, assetService, new DialogueUIStyle(), renderingConfig);
         
