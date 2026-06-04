@@ -12,6 +12,34 @@
   "components": {
     "Name": { "name": "Spider Robot" },
     "Health": { "hp": 300, "maxHp": 300 },
-    "Collider": { "radius": 96 }
+    "Collider": { "radius": 96 },
+    "Weapon": {
+      "id": "spider_blaster",
+      "name": "Integrated Blaster",
+      "attackType": "PROJECTILE",
+      "fireRate": 1.5,
+      "magazineSize": 999,
+      "magazineAmmo": 999,
+      "autoReload": false,
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json"
+      }
+    },
+    "Decision": {
+      "actions": [
+        {
+          "type": "MELEE",
+          "minRange": 0,
+          "maxRange": 100,
+          "weight": 1.0
+        },
+        {
+          "type": "SHOOT",
+          "minRange": 200,
+          "maxRange": 800,
+          "weight": 1.0
+        }
+      ]
+    }
   }
 }
