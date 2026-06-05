@@ -28,6 +28,11 @@
     - [x] Shake kamery (`CameraShakeComponent`) przy wystrzałach i obrażeniach
     - [x] Wskaźniki obrażeń (`Damage Numbers`) nad celami (skalowane i kolorowane dynamicznie względem HP celu)
     - [x] Efekt `hitFlash` (rozbłyski trafienia) dla renderera (wbudowane w renderowanie jednostek)
+- [ ] **Optymalizacja logiki i feedbacku pocisków**
+    - Rozstrzygnięcie: Czy pocisk jednostki ENEMY powinien ulegać kolizji z innymi jednostkami ENEMY (obecnie blokuje pocisk, ale nie zadaje obrażeń)?
+    - Naprawa wyświetlania `Damage Numbers`: Wskaźniki powinny pojawiać się tylko wtedy, gdy obrażenia zostały faktycznie zadane (obecnie pojawiają się nawet przy "przyjacielskim ogniu" między AI).
+    - *Uwaga*: Czy wprowadzić w silniku flagę `friendlyFire`, która decydowałaby o zachowaniu pocisków i zadawaniu obrażeń sojusznikom?
+    - *Uwaga*: Czy wprowadzić flagę `friendlyAwareShooting` (lub `cleanShotOnly`), która powstrzymywałaby wrogów przed strzałem, jeśli na linii ognia znajdują się sojusznicy lub przeszkody terenowe?
 - [ ] **Zaawansowana AI i "Squad Tactics"**
     - System `Blackboard` dla współdzielenia informacji przez AI (np. pozycja gracza)
     - Dynamiczne zachowania oparte na HP (ucieczka/szał poniżej 20% HP)

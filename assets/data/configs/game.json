@@ -11,6 +11,8 @@
     "enableCameraShake": true,
     "multiKillThreshold": 3,
     "multiKillWindow": 3.0,
-    "difficulty": "NORMAL"
+    "difficulty": "NORMAL",
+    "friendlyFire": false,
+    "cleanShotOnly": true
   }
 }

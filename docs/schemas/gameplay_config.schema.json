@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Gameplay Rules Configuration",
+  "type": "object",
+  "properties": {
+    "version": { "type": "string" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "showUnitNames": { "type": "boolean" },
+        "showPlayerName": { "type": "boolean" },
+        "showProjectileNames": { "type": "boolean" },
+        "showProjectileHealthBars": { "type": "boolean" },
+        "showHealthBars": { "type": "boolean" },
+        "showDamageNumbers": { "type": "boolean" },
+        "enableHitFlash": { "type": "boolean" },
+        "enableCameraShake": { "type": "boolean" },
+        "multiKillThreshold": { "type": "integer" },
+        "multiKillWindow": { "type": "number" },
+        "difficulty": {
+          "type": "string",
+          "enum": ["EASY", "NORMAL", "HARD", "NIGHTMARE"]
+        },
+        "friendlyFire": { 
+          "type": "boolean",
+          "description": "Whether projectiles and melee attacks damage allied units."
+        },
+        "cleanShotOnly": { 
+          "type": "boolean",
+          "description": "If true, AI will only shoot if there is no obstacle or ally in the line of fire."
+        },
+        "spawnInterval": { "type": "number" },
+        "maxEnemiesBase": { "type": "integer" },
+        "killsPerWave": { "type": "integer" },
+        "enemyPool": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "required": ["version", "data"]
+}

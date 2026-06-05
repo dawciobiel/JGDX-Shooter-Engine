@@ -92,3 +92,7 @@ Mechanizm wyszukiwania zasobów binarnych (tekstur, dźwięków) w `AssetService
 1. **Industry Standards**: Zastosowanie folderów `prefabs/` i `materials/` przybliża silnik do standardów rynkowych.
 2. **Modular Content**: Mapy nie przechowują logiki, a jedynie dane o układzie świata.
 3. **Robust Data**: Wersjonowanie pozwala na bezpieczną ewolucję formatów plików.
+
+### 3.1 Główne parametry Gameplayu (game.json)
+*   `friendlyFire` (boolean): Określa, czy pociski i ataki wręcz zadają obrażenia jednostkom z tej samej frakcji (np. AI -> AI).
+*   `cleanShotOnly` (boolean): Jeśli `true`, AI sprawdza linię ognia przed strzałem. Nie odda strzału, jeśli na drodze znajduje się ściana lub sojusznik.

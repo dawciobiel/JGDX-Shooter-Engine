@@ -44,6 +44,12 @@ public class GameplayConfig {
     @JsonProperty("difficulty")
     public Difficulty difficulty = Difficulty.NORMAL;
 
+    @JsonProperty("friendlyFire")
+    public boolean friendlyFire = false;
+
+    @JsonProperty("cleanShotOnly")
+    public boolean cleanShotOnly = true;
+
     // Wave settings
     @JsonProperty("spawnInterval")
     public float spawnInterval = 5.0f;
