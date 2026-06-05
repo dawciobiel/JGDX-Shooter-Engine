@@ -41,6 +41,11 @@
       },
       "width": 56,
       "height": 56
+    },
+    "Health": {
+      "bloodColor": "#8B4513",
+      "hasBlood": true,
+      "bloodSize": 25.0
     }
   }
 }

@@ -330,8 +330,7 @@ public class RenderSystem extends GameSystem {
                 alpha = Math.max(0, 1.0f - (h.deathTimer / duration));
             }
             
-            // shapeRenderer.setColor(r.color.r, r.color.g, r.color.b, r.color.a * alpha);
-            shapeRenderer.setColor(Color.YELLOW);
+            shapeRenderer.setColor(r.color.r, r.color.g, r.color.b, r.color.a * alpha);
             if (r.isCircle) shapeRenderer.circle(t.x, t.y, r.radius);
             else shapeRenderer.rect(t.x - r.radius, t.y - r.radius, r.radius * 2, r.radius * 2);
         }

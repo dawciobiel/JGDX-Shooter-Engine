@@ -258,6 +258,7 @@ public class EntityFactory {
     }
 
     public void createBloodDecal(float x, float y, Color color, float size, float duration) {
+        System.out.println("DEBUG: Creating blood decal at (" + x + "," + y + ") color: " + color + " size: " + size + " duration: " + duration);
         Entity decal = entityManager.createEntity();
         entityManager.addComponent(decal, new TransformComponent(x, y));
         entityManager.addComponent(decal, new DecalComponent(DecalComponent.Type.BLOOD, duration, color, size));
@@ -266,7 +267,7 @@ public class EntityFactory {
     public void createBulletHoleDecal(float x, float y) {
         Entity decal = entityManager.createEntity();
         entityManager.addComponent(decal, new TransformComponent(x, y));
-        entityManager.addComponent(decal, new DecalComponent(DecalComponent.Type.BULLET_HOLE, 10f, new Color(0.2f, 0.2f, 0.2f, 0.8f), 2f));
+        entityManager.addComponent(decal, new DecalComponent(DecalComponent.Type.BULLET_HOLE, 10f, new Color(0.1f, 0.1f, 0.1f, 0.6f), 1.5f));
     }
 
     public void createShellEjection(float x, float y, float a) {

@@ -11,7 +11,8 @@
       "hp": 1,
       "maxHp": 1,
       "canBeDestroyed": true,
-      "isIndestructible": true
+      "isIndestructible": true,
+      "hasBlood": false
     }
   }
 }

@@ -34,21 +34,21 @@ public class CollisionSystem extends GameSystem {
     public void setMap(GameMap map) {
         this.map = map;
     }
-@Override
-public void update(float deltaTime) {
-    List<Entity> collidables = entityManager.getEntitiesWithComponents(TransformComponent.class, ColliderComponent.class);
 
-    for (int i = 0; i < collidables.size(); i++) {
-        Entity e1 = collidables.get(i);
-        if (!entityManager.isValid(e1)) continue;
+    @Override
+    public void update(float deltaTime) {
+        List<Entity> collidables = entityManager.getEntitiesWithComponents(TransformComponent.class, ColliderComponent.class);
 
-        // --- Check Map Collisions for Projectiles ---
-        if (entityManager.hasComponent(e1, ProjectileComponent.class)) {
-            TransformComponent t1 = entityManager.getComponent(e1, TransformComponent.class);
-            if (map != null) {
-                boolean walkable = map.isWalkable(t1.x, t1.y);
-                if (!walkable) {
-                    // ... (reszta logiki)
+        for (int i = 0; i < collidables.size(); i++) {
+            Entity e1 = collidables.get(i);
+            if (!entityManager.isValid(e1)) continue;
+
+            // --- Check Map Collisions for Projectiles ---
+            if (entityManager.hasComponent(e1, ProjectileComponent.class)) {
+                TransformComponent t1 = entityManager.getComponent(e1, TransformComponent.class);
+                if (map != null) {
+                    boolean walkable = map.isWalkable(t1.x, t1.y);
+                    if (!walkable) {
                         entityFactory.createBulletHoleDecal(t1.x, t1.y);
                         entityManager.addComponent(e1, new DamageRequest(e1.getId(), DamageSystem.FATAL_DAMAGE));
                         continue;
@@ -65,7 +65,6 @@ public void update(float deltaTime) {
             }
         }
     }
-// ... rest of the file
 
     private void handleCollision(Entity e1, Entity e2) {
         // --- Ghost AI: Ignore collisions between two AI units ---
@@ -99,18 +98,11 @@ public void update(float deltaTime) {
                 handleProjectileHit(e2, e1);
             }
 
-            // Case B: Pickup (Check both directions)
-            if (entityManager.isValid(e1) && entityManager.isValid(e2)) {
-                if (entityManager.hasComponent(e1, AmmoPickupComponent.class) && entityManager.hasComponent(e2, PlayerComponent.class)) {
-                    handleAmmoPickup(e1, e2);
-                } else if (entityManager.hasComponent(e2, AmmoPickupComponent.class) && entityManager.hasComponent(e1, PlayerComponent.class)) {
-                    handleAmmoPickup(e2, e1);
-                }
-            }
-
-            // Case C: Physical Push/Wall Separation
-            if (entityManager.isValid(e1) && entityManager.isValid(e2)) {
-                resolvePush(e1, e2, t1, c1, t2, c2);
+            // Standard Physical Collision Resolution (Non-projectiles)
+            if (entityManager.isValid(e1) && entityManager.isValid(e2) && 
+                !entityManager.hasComponent(e1, ProjectileComponent.class) && 
+                !entityManager.hasComponent(e2, ProjectileComponent.class)) {
+                resolveOverlap(t1, t2, dist, minDist, e1, e2);
             }
         }
     }
@@ -142,7 +134,6 @@ public void update(float deltaTime) {
         if (projVel != null) {
             float vLen = (float) Math.sqrt(projVel.vx * projVel.vx + projVel.vy * projVel.vy);
             if (vLen > 0) {
-                // Combine projectile knockback force and engine default
                 float engineBase = configService != null ? configService.getPhysicsConfig().baseKnockbackForce : 0;
                 float totalStrength = pc.knockbackForce + engineBase;
 
@@ -178,37 +169,17 @@ public void update(float deltaTime) {
         }
     }
 
-    private void handleAmmoPickup(Entity pickup, Entity player) {
-        AmmoPickupComponent ammo = entityManager.getComponent(pickup, AmmoPickupComponent.class);
-        InventoryComponent inv = entityManager.getComponent(player, InventoryComponent.class);
-        
-        if (inv != null && ammo != null && ammo.ammoId != null) {
-            inv.addAmmo(ammo.ammoId, ammo.amount);
-            entityManager.removeEntity(pickup);
-        }
-    }
+    private void resolveOverlap(TransformComponent t1, TransformComponent t2, float dist, float minDist, Entity e1, Entity e2) {
+        float overlap = minDist - dist;
+        Vector2 diff = new Vector2(t2.x - t1.x, t2.y - t1.y).nor().scl(overlap);
 
-    private void resolvePush(Entity e1, Entity e2, TransformComponent t1, ColliderComponent c1, TransformComponent t2, ColliderComponent c2) {
         boolean e1Static = entityManager.hasComponent(e1, ObstacleComponent.class);
         boolean e2Static = entityManager.hasComponent(e2, ObstacleComponent.class);
 
-        // Do not push if both are dynamic units (player/ai), prevents jittering
-        if (!e1Static && !e2Static) return;
+        if (e1Static && e2Static) return;
 
-        Vector2 diff = new Vector2(t1.x - t2.x, t1.y - t2.y);
-        float dist = diff.len();
-        if (dist < 0.0001f) diff.set(1, 0); 
-        
-        float overlap = (c1.radius + c2.radius) - dist;
-        
-        // Add a small skin width/epsilon to prevent jitter
-        if (overlap < 0.1f) return;
-
-        diff.nor().scl(overlap);
-
-        if (e1Static && e2Static) return; 
         if (e1Static) {
-            t2.x += diff.x; 
+            t2.x += diff.x;
             t2.y += diff.y;
         } else if (e2Static) {
             t1.x -= diff.x;

@@ -24,6 +24,12 @@
       },
       "width": 256,
       "height": 256
+    },
+    "Health": {
+      "bloodColor": "#00008B",
+      "hasBlood": true,
+      "bloodSize": 80.0,
+      "bloodDecalDuration": 45.0
     }
   }
 }

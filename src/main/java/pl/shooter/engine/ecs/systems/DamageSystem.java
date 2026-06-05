@@ -47,7 +47,7 @@ public class DamageSystem extends GameSystem {
             
             if (health != null && !health.isDead) {
                 if (!isInvincible(victim)) {
-                    // Trigger spark effect for projectiles
+                    // Trigger spark effect for projectiles (yellow sparks on hit, regardless of blood)
                     if (entityManager.hasComponent(victim, ProjectileComponent.class)) {
                         TransformComponent t = entityManager.getComponent(victim, TransformComponent.class);
                         if (t != null) factory.createExplosion(t.x, t.y, Color.YELLOW);
@@ -64,10 +64,13 @@ public class DamageSystem extends GameSystem {
                         // Publish HitEvent to trigger sound/effects
                         eventBus.publish(new HitEvent(victim, request.attackerId, request.damage));
                         
-                        // Spawn damage indicator
-                        TransformComponent vtBlood = entityManager.getComponent(victim, TransformComponent.class);
-                        if (vtBlood != null) {
-                            factory.createExplosion(vtBlood.x, vtBlood.y, health.bloodColor);
+                        // Spawn damage indicator and blood if applicable
+                        TransformComponent vtPos = entityManager.getComponent(victim, TransformComponent.class);
+                        if (vtPos != null) {
+                            if (health.hasBlood) {
+                                factory.createExplosion(vtPos.x, vtPos.y, health.bloodColor);
+                                factory.createBloodDecal(vtPos.x, vtPos.y, health.bloodColor, health.bloodSize * 0.5f, health.bloodDecalDuration);
+                            }
                                 
                             if (config.showDamageNumbers) {
                                 Color dmgColor = Color.WHITE;
@@ -76,7 +79,7 @@ public class DamageSystem extends GameSystem {
                                 if (health.hp <= 0) dmgColor = Color.RED;
                                 else if (damagePercent > 0.5f) dmgColor = Color.YELLOW;
                                 
-                                factory.createDamageIndicator(vtBlood.x, vtBlood.y, request.damage, dmgColor);
+                                factory.createDamageIndicator(vtPos.x, vtPos.y, (int)request.damage, dmgColor);
                             }
                         }
 
@@ -95,39 +98,38 @@ public class DamageSystem extends GameSystem {
                 }
             }
             entityManager.removeComponent(victim, DamageRequest.class);
+        }
+
+        // Update health-related timers (corpses and hit-flashes)
+        List<Entity> healthEntities = entityManager.getEntitiesWithComponents(HealthComponent.class);
+        for (Entity entity : healthEntities) {
+            HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
+            
+            // 1. hitFlash decrement
+            if (h.hitFlashTimer > 0) {
+                h.hitFlashTimer -= deltaTime;
             }
 
-            // Update health-related timers (corpses and hit-flashes)
-            List<Entity> healthEntities = entityManager.getEntitiesWithComponents(HealthComponent.class);
-            for (Entity entity : healthEntities) {
-                HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
-                
-                // 1. hitFlash decrement
-                if (h.hitFlashTimer > 0) {
-                    h.hitFlashTimer -= deltaTime;
-                }
-
-                // 2. corpse removal logic
-                if (h.isDead && !h.corpseStayPermanent) {
-                    h.deathTimer += deltaTime;
-                    if (h.deathTimer >= h.corpseDuration) {
-                        entityManager.removeEntity(entity);
-                    }
+            // 2. corpse removal logic
+            if (h.isDead && !h.corpseStayPermanent) {
+                h.deathTimer += deltaTime;
+                if (h.deathTimer >= h.corpseDuration) {
+                    entityManager.removeEntity(entity);
                 }
             }
         }
+    }
 
-            private boolean isInvincible(Entity entity) {
-            if (configService != null && configService.getEngineConfig().debug.invinciblePlayer) {
+    private boolean isInvincible(Entity entity) {
+        if (configService != null && configService.getEngineConfig().debug.invinciblePlayer) {
             if (entityManager.hasComponent(entity, PlayerComponent.class)) return true;
-            }
-            PlayerComponent pc = entityManager.getComponent(entity, PlayerComponent.class);
-            return pc != null && pc.invincible;
-            }
+        }
+        PlayerComponent pc = entityManager.getComponent(entity, PlayerComponent.class);
+        return pc != null && pc.invincible;
+    }
 
-            private void onEntityDeath(Entity victim, int attackerId) {
-            TransformComponent trans = entityManager.getComponent(victim, TransformComponent.class);
-    // ... (reszta kodu)
+    private void onEntityDeath(Entity victim, int attackerId) {
+        TransformComponent trans = entityManager.getComponent(victim, TransformComponent.class);
         float x = (trans != null) ? trans.x : 0;
         float y = (trans != null) ? trans.y : 0;
 
@@ -140,6 +142,9 @@ public class DamageSystem extends GameSystem {
         HealthComponent health = entityManager.getComponent(victim, HealthComponent.class);
         if (health != null) {
             health.isDead = true;
+            if (health.hasBlood && trans != null) {
+                factory.createBloodDecal(trans.x, trans.y, health.bloodColor, health.bloodSize, health.bloodDecalDuration);
+            }
         }
 
         // Trigger death animation
