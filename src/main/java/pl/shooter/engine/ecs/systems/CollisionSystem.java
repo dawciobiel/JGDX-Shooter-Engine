@@ -124,6 +124,18 @@ public void update(float deltaTime) {
             eventBus.publish(new HitNotificationEvent(attacker, victim));
         }
 
+        // --- Team Check for Damage ---
+        boolean attackerIsPlayer = attacker != null && entityManager.hasComponent(attacker, PlayerComponent.class);
+        boolean victimIsPlayer = entityManager.hasComponent(victim, PlayerComponent.class);
+        boolean attackerIsAI = attacker != null && entityManager.hasComponent(attacker, AIComponent.class);
+        boolean victimIsAI = entityManager.hasComponent(victim, AIComponent.class);
+        
+        boolean isFriendly = (attackerIsPlayer && victimIsPlayer) || (attackerIsAI && victimIsAI);
+        boolean friendlyFireEnabled = configService != null && configService.getGameplayConfig().friendlyFire;
+        
+        // Only deal damage if it is not friendly fire or friendly fire is enabled
+        boolean shouldDealDamage = !isFriendly || friendlyFireEnabled;
+
         // Calculate knockback direction and force
         float kbX = 0, kbY = 0;
         VelocityComponent projVel = entityManager.getComponent(projectile, VelocityComponent.class);
@@ -139,8 +151,10 @@ public void update(float deltaTime) {
             }
         }
 
-        // Add DamageRequest to victim with knockback
-        entityManager.addComponent(victim, new DamageRequest(pc.ownerId, (int)pc.damage, kbX, kbY));
+        // Add DamageRequest only if we should deal damage
+        if (shouldDealDamage) {
+            entityManager.addComponent(victim, new DamageRequest(pc.ownerId, (int)pc.damage, kbX, kbY));
+        }
         
         // Spawn bullet hole decal only on obstacles
         if (entityManager.hasComponent(victim, ObstacleComponent.class)) {
