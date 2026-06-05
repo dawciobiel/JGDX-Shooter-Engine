@@ -28,11 +28,10 @@
     - [x] Shake kamery (`CameraShakeComponent`) przy wystrzałach i obrażeniach
     - [x] Wskaźniki obrażeń (`Damage Numbers`) nad celami (skalowane i kolorowane dynamicznie względem HP celu)
     - [x] Efekt `hitFlash` (rozbłyski trafienia) dla renderera (wbudowane w renderowanie jednostek)
-- [ ] **Optymalizacja logiki i feedbacku pocisków**
-    - Rozstrzygnięcie: Czy pocisk jednostki ENEMY powinien ulegać kolizji z innymi jednostkami ENEMY (obecnie blokuje pocisk, ale nie zadaje obrażeń)?
-    - Naprawa wyświetlania `Damage Numbers`: Wskaźniki powinny pojawiać się tylko wtedy, gdy obrażenia zostały faktycznie zadane (obecnie pojawiają się nawet przy "przyjacielskim ogniu" między AI).
-    - *Uwaga*: Czy wprowadzić w silniku flagę `friendlyFire`, która decydowałaby o zachowaniu pocisków i zadawaniu obrażeń sojusznikom?
-    - *Uwaga*: Czy wprowadzić flagę `friendlyAwareShooting` (lub `cleanShotOnly`), która powstrzymywałaby wrogów przed strzałem, jeśli na linii ognia znajdują się sojusznicy lub przeszkody terenowe?
+- [x] **Optymalizacja logiki i feedbacku pocisków**
+    - [x] Implementacja flagi `friendlyFire`: Pociski sojusznicze nie zadają obrażeń, gdy flaga jest wyłączona.
+    - [x] Naprawa wyświetlania `Damage Numbers`: Wskaźniki pojawiają się tylko przy faktycznym zadaniu obrażeń.
+    - [x] Implementacja logiki `cleanShotOnly`: AI sprawdza linię ognia (ściany, sojusznicy) przed oddaniem strzału.
 - [ ] **Zaawansowana AI i "Squad Tactics"**
     - System `Blackboard` dla współdzielenia informacji przez AI (np. pozycja gracza)
     - Dynamiczne zachowania oparte na HP (ucieczka/szał poniżej 20% HP)
@@ -41,6 +40,8 @@
 - [ ] **Wsparcie dla kontrolerów i Keymappingu**
 - [x] **Weryfikacja kolizji ENEMY** (Diagnoza "przyklejania się" jednostek do narożników ścian; sprawdzenie wpływu poprawek związanych z błędnym ślizganiem się pocisków po ścianach)
 - [ ] **Weryfikacja efektów krwi i zwłok** (Testowanie czasu utrzymywania się plam krwi i zwłok; upewnienie się, że zmiany są zgodne z oczekiwaniami)
+    - Weryfikacja: Czy ślady po kulach na ścianach mają poprawny kolor (nie czerwony)?
+    - Weryfikacja: Czy czas trwania plam krwi Spider_robot po zranieniu oraz po zabiciu jest zgodny z konfiguracją (zwiększony czas wyświetlania)?
 - [x] **Naprawa dziedziczenia w PrefabService** (Zastąpione nowym systemem kompozycyjnym/szablonami)
 - [ ] **Konfigurowalny HUD (hud-layout.json)** (Zaprojektować konfigurację HUD za pomocą plików hud-layout.json zamiast sztywnych pozycji w kodzie)
 - [ ] **System teł animowanych (Parallax/Edge backgrounds)** (Generowanie animowanych teł poza krawędziami mapy: deszcz, woda, las, poruszająca się trawa)
