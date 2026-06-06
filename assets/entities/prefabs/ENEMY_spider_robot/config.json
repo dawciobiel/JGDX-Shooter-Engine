@@ -11,7 +11,7 @@
   ],
   "components": {
     "Name": { "name": "Spider Robot" },
-    "Health": { "hp": 300, "maxHp": 300 },
+    "Health": { "hp": 300, "maxHp": 300, "bloodColor": "#4A4A4A" },
     "Collider": { "radius": 96 },
     "Weapon": {
       "id": "spider_blaster",

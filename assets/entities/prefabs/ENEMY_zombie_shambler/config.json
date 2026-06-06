@@ -10,6 +10,7 @@
     "entities/templates/combat/melee_basic.json"
   ],
   "components": {
-    "Name": { "name": "Zombie Shambler" }
+    "Name": { "name": "Zombie Shambler" },
+    "Health": { "bloodColor": "#8B4513" }
   }
 }

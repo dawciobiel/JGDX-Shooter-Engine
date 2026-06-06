@@ -11,7 +11,7 @@
   ],
   "components": {
     "Name": { "name": "Zombie Runner" },
-    "Health": { "hp": 60, "maxHp": 60 },
+    "Health": { "hp": 60, "maxHp": 60, "bloodColor": "#800000" },
     "Renderer": { "properties": { "primaryColor": "#FFEB3B" } }
   }
 }
