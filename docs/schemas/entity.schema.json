@@ -32,7 +32,13 @@
             "hp": { "type": "number" },
             "maxHp": { "type": "number" },
             "canBeDestroyed": { "type": "boolean" },
-            "isIndestructible": { "type": "boolean" }
+            "isIndestructible": { "type": "boolean" },
+            "corpseDuration": { "type": "number" },
+            "corpseStayPermanent": { "type": "boolean" },
+            "hasBlood": { "type": "boolean" },
+            "bloodColor": { "type": "string" },
+            "bloodSize": { "type": "number" },
+            "bloodDecalDuration": { "type": "number" }
           }
         },
         "Renderer": { 

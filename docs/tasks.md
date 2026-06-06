@@ -39,9 +39,9 @@
 - [x] **Centralna konfiguracja sterowania (Input Mapping)**
 - [ ] **Wsparcie dla kontrolerów i Keymappingu**
 - [x] **Weryfikacja kolizji ENEMY** (Diagnoza "przyklejania się" jednostek do narożników ścian; sprawdzenie wpływu poprawek związanych z błędnym ślizganiem się pocisków po ścianach)
-- [ ] **Weryfikacja efektów krwi i zwłok** (Testowanie czasu utrzymywania się plam krwi i zwłok; upewnienie się, że zmiany są zgodne z oczekiwaniami)
-    - Weryfikacja: Czy ślady po kulach na ścianach mają poprawny kolor (nie czerwony)?
-    - Weryfikacja: Czy czas trwania plam krwi Spider_robot po zranieniu oraz po zabiciu jest zgodny z konfiguracją (zwiększony czas wyświetlania)?
+- [x] **Weryfikacja efektów krwi i zwłok** (Testowanie czasu utrzymywania się plam krwi i zwłok; upewnienie się, że zmiany są zgodne z oczekiwaniami)
+    - [x] Weryfikacja: Czy ślady po kulach na ścianach mają poprawny kolor (nie czerwony)?
+    - [x] Weryfikacja: Czy czas trwania plam krwi Spider_robot po zranieniu oraz po zabiciu jest zgodny z konfiguracją (zwiększony czas wyświetlania)?
 - [x] **Naprawa dziedziczenia w PrefabService** (Zastąpione nowym systemem kompozycyjnym/szablonami)
 - [ ] **Konfigurowalny HUD (hud-layout.json)** (Zaprojektować konfigurację HUD za pomocą plików hud-layout.json zamiast sztywnych pozycji w kodzie)
 - [ ] **System teł animowanych (Parallax/Edge backgrounds)** (Generowanie animowanych teł poza krawędziami mapy: deszcz, woda, las, poruszająca się trawa)
