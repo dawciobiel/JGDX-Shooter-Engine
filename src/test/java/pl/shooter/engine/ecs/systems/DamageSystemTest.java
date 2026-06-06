@@ -1,0 +1,145 @@
+package pl.shooter.engine.ecs.systems;
+
+import com.badlogic.gdx.graphics.Color;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import pl.shooter.engine.config.ConfigService;
+import pl.shooter.engine.config.models.EngineConfig;
+import pl.shooter.engine.config.models.GameplayConfig;
+import pl.shooter.engine.ecs.Entity;
+import pl.shooter.engine.ecs.EntityFactory;
+import pl.shooter.engine.ecs.EntityManager;
+import pl.shooter.engine.ecs.components.*;
+import pl.shooter.engine.events.DeathEvent;
+import pl.shooter.engine.events.EventBus;
+import pl.shooter.engine.events.ScoreEvent;
+import pl.shooter.events.HitEvent;
+
+import java.util.Arrays;
+import java.util.Collections;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class DamageSystemTest {
+
+    private EntityManager entityManager;
+    private EventBus eventBus;
+    private EntityFactory entityFactory;
+    private ConfigService configService;
+    private GameplayConfig gameplayConfig;
+    private DamageSystem damageSystem;
+
+    @BeforeEach
+    void setUp() {
+        entityManager = mock(EntityManager.class);
+        eventBus = mock(EventBus.class);
+        entityFactory = mock(EntityFactory.class);
+        configService = mock(ConfigService.class);
+        gameplayConfig = new GameplayConfig();
+        EngineConfig engineConfig = new EngineConfig();
+        
+        when(configService.getGameplayConfig()).thenReturn(gameplayConfig);
+        when(configService.getEngineConfig()).thenReturn(engineConfig);
+        
+        damageSystem = new DamageSystem(entityManager, eventBus, entityFactory, gameplayConfig, configService);
+    }
+
+    @Test
+    void testDamageProcessing() {
+        Entity victim = new Entity(1);
+        HealthComponent health = new HealthComponent(100f);
+        DamageRequest request = new DamageRequest(99, 30);
+        
+        when(entityManager.getEntitiesWithComponents(DamageRequest.class))
+                .thenReturn(Collections.singletonList(victim));
+        when(entityManager.getComponent(victim, HealthComponent.class)).thenReturn(health);
+        when(entityManager.getComponent(victim, DamageRequest.class)).thenReturn(request);
+        
+        damageSystem.update(0.016f);
+        
+        assertEquals(70f, health.hp);
+        assertTrue(health.hitFlashTimer > 0);
+        verify(eventBus).publish(any(HitEvent.class));
+        verify(entityManager).removeComponent(victim, DamageRequest.class);
+    }
+
+    @Test
+    void testEntityDeath() {
+        Entity victim = new Entity(1);
+        HealthComponent health = new HealthComponent(20f);
+        DamageRequest request = new DamageRequest(99, 30); // More damage than HP
+        
+        TransformComponent t = new TransformComponent(100, 100);
+        AnimationComponent anim = new AnimationComponent();
+        
+        when(entityManager.getEntitiesWithComponents(DamageRequest.class))
+                .thenReturn(Collections.singletonList(victim));
+        when(entityManager.getComponent(victim, HealthComponent.class)).thenReturn(health);
+        when(entityManager.getComponent(victim, DamageRequest.class)).thenReturn(request);
+        when(entityManager.getComponent(victim, TransformComponent.class)).thenReturn(t);
+        when(entityManager.getComponent(victim, AnimationComponent.class)).thenReturn(anim);
+        
+        damageSystem.update(0.016f);
+        
+        assertTrue(health.hp <= 0);
+        assertTrue(health.isDead);
+        assertEquals(AnimationComponent.State.DIE, anim.currentState);
+        verify(eventBus).publish(any(DeathEvent.class));
+        
+        // Check component removal
+        verify(entityManager).removeComponent(victim, AIComponent.class);
+        verify(entityManager).removeComponent(victim, ColliderComponent.class);
+    }
+
+    @Test
+    void testInvinciblePlayer() {
+        Entity player = new Entity(1);
+        HealthComponent health = new HealthComponent(100f);
+        DamageRequest request = new DamageRequest(99, 30);
+        
+        PlayerComponent pc = new PlayerComponent();
+        pc.invincible = true;
+
+        when(entityManager.getEntitiesWithComponents(DamageRequest.class))
+                .thenReturn(Collections.singletonList(player));
+        when(entityManager.getComponent(player, HealthComponent.class)).thenReturn(health);
+        when(entityManager.getComponent(player, DamageRequest.class)).thenReturn(request);
+        when(entityManager.hasComponent(player, PlayerComponent.class)).thenReturn(true);
+        when(entityManager.getComponent(player, PlayerComponent.class)).thenReturn(pc);
+
+        damageSystem.update(0.016f);
+        
+        assertEquals(100f, health.hp, "Invincible player should not take damage");
+    }
+
+    @Test
+    void testScoringOnDeath() {
+        Entity victim = new Entity(1);
+        Entity attacker = new Entity(99);
+        HealthComponent victimHealth = new HealthComponent(10f);
+        DamageRequest request = new DamageRequest(99, 20);
+        
+        when(entityManager.getEntitiesWithComponents(DamageRequest.class))
+                .thenReturn(Collections.singletonList(victim));
+        when(entityManager.getComponent(victim, HealthComponent.class)).thenReturn(victimHealth);
+        when(entityManager.getComponent(victim, DamageRequest.class)).thenReturn(request);
+        
+        // Attacker is player
+        when(entityManager.getEntityById(99)).thenReturn(attacker);
+        when(entityManager.hasComponent(attacker, PlayerComponent.class)).thenReturn(true);
+        
+        // Player entity for score update
+        Entity player = attacker;
+        ScoreComponent score = new ScoreComponent();
+        when(entityManager.getEntitiesWithComponents(PlayerComponent.class, ScoreComponent.class))
+                .thenReturn(Collections.singletonList(player));
+        when(entityManager.getComponent(player, ScoreComponent.class)).thenReturn(score);
+        
+        damageSystem.update(0.016f);
+        
+        assertEquals(100, score.score);
+        assertEquals(1, score.kills);
+        verify(eventBus).publish(any(ScoreEvent.class));
+    }
+}
