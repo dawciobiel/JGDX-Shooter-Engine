@@ -18,7 +18,7 @@ public class HealthComponent implements Component {
     @JsonProperty public boolean canBeDestroyed = false;
     @JsonIgnore
     public float deathTimer = 0f;
-    @JsonProperty public float corpseDuration = 4.0f;
+    @JsonProperty public float corpseDuration = 10.0f;
     @JsonProperty public boolean corpseStayPermanent = false;
 
     @JsonIgnore

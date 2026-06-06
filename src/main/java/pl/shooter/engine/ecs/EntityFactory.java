@@ -251,17 +251,26 @@ public class EntityFactory {
     public void createExplosion(float x, float y, Color c) {
         Entity particle = entityManager.createEntity();
         entityManager.addComponent(particle, new TransformComponent(x, y));
-        ParticleComponent pc = new ParticleComponent(2.0f, 1.0f);
+        ParticleComponent pc = new ParticleComponent(1.5f, 0.5f); // Slower fade
         entityManager.addComponent(particle, pc);
-        ObjectRendererComponent rc = new ObjectRendererComponent(c, 5f, true);
+        ObjectRendererComponent rc = new ObjectRendererComponent(new Color(c), 8f, true); // Larger
         entityManager.addComponent(particle, rc);
     }
 
+    public void createSpark(float x, float y) {
+        Entity spark = entityManager.createEntity();
+        entityManager.addComponent(spark, new TransformComponent(x, y));
+        ParticleComponent pc = new ParticleComponent(10.0f, 20.0f); // Very fast fade and shrink
+        entityManager.addComponent(spark, pc);
+        ObjectRendererComponent rc = new ObjectRendererComponent(new Color(1f, 1f, 0.8f, 0.5f), 3f, true);
+        entityManager.addComponent(spark, rc);
+    }
+
     public void createBloodDecal(float x, float y, Color color, float size, float duration) {
-        System.out.println("DEBUG: Creating blood decal at (" + x + "," + y + ") color: " + color + " size: " + size + " duration: " + duration);
         Entity decal = entityManager.createEntity();
         entityManager.addComponent(decal, new TransformComponent(x, y));
-        entityManager.addComponent(decal, new DecalComponent(DecalComponent.Type.BLOOD, duration, color, size));
+        // Use a NEW color instance to prevent mutating shared template colors
+        entityManager.addComponent(decal, new DecalComponent(DecalComponent.Type.BLOOD, duration, new Color(color), size));
     }
 
     public void createBulletHoleDecal(float x, float y) {

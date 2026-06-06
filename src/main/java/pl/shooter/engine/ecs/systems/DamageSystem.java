@@ -47,10 +47,10 @@ public class DamageSystem extends GameSystem {
             
             if (health != null && !health.isDead) {
                 if (!isInvincible(victim)) {
-                    // Trigger spark effect for projectiles (yellow sparks on hit, regardless of blood)
+                    // Trigger spark effect for projectiles (subtle sparks on hit, regardless of blood)
                     if (entityManager.hasComponent(victim, ProjectileComponent.class)) {
                         TransformComponent t = entityManager.getComponent(victim, TransformComponent.class);
-                        if (t != null) factory.createExplosion(t.x, t.y, Color.YELLOW);
+                        if (t != null) factory.createSpark(t.x, t.y);
                     }
 
                     // Handle instant kill (damage < 0) or regular damage

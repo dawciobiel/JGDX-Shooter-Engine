@@ -409,7 +409,7 @@ public class RenderSystem extends GameSystem {
 
         if (h != null) {
             if (h.isDead) {
-                float duration = h.hasBlood ? h.bloodDecalDuration : h.corpseDuration;
+                float duration = h.corpseDuration;
                 alpha = Math.max(0, 1.0f - (h.deathTimer / duration));
             } else if (h.hitFlashTimer > 0 && (gameplayConfig == null || gameplayConfig.enableHitFlash)) {
                 isFlashing = true;

@@ -26,10 +26,7 @@ public class DecalSystem extends GameSystem {
             DecalComponent d = entityManager.getComponent(entity, DecalComponent.class);
             d.timer += deltaTime;
 
-            // System.out.println("DEBUG: Decal " + entity.getId() + " type: " + d.type + " timer: " + d.timer + " / " + d.duration);
-
             if (d.timer >= d.duration) {
-                System.out.println("DEBUG: Removing decal " + entity.getId() + " because timer (" + d.timer + ") reached duration (" + d.duration + ")");
                 toRemove.add(entity);
             }
         }
