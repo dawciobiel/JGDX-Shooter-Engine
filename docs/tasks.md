@@ -1,5 +1,27 @@
 # Lista zadań — Silnik Gry Shooter (Architektura ECS)
 
+## Etap 15: Quality Assurance i System Testowy (W TRAKCIE)
+- [ ] **Testy jednostkowe (JUnit 5 / Mockito)**
+    - **Logika fizyki i kolizji**:
+        - [ ] Boundary checks i walkability dla ruchu opartego na kafelkach/siatce.
+        - [ ] Detekcja kolizji: jednostki vs teren, jednostki vs jednostki.
+        - [ ] Poprawność i optymalność algorytmu A* (przypadki brzegowe).
+        - [ ] Logika Z-ordering i warstwowości renderowania.
+    - **Logika gry**:
+        - [ ] Cykl życia jednostek: spawning/despawning (spójność stanu).
+        - [ ] Obliczenia obrażeń i zdrowia (mnożniki, pancerz).
+        - [ ] Walidacja akcji: koszty zasobów, cooldowny, efekty trafień.
+        - [ ] Maszyna stanów: poprawne przejścia (np. IDLE → MOVE → SHOOT).
+    - **Renderowanie (Mocki)**:
+        - [ ] Obliczenia współrzędnych tekstur dla kafelków.
+        - [ ] Logika przycinania (culling) dla viewportu i granic kamery.
+- [ ] **Testy integracyjne (Scenariusze kompleksowe)**
+    - [ ] Sekwencja bojowa: od spawnu, przez ruch i atak, aż po śmierć jednostki.
+    - [ ] Interakcje wielu jednostek: unikanie przeszkód, rozwiązywanie nakładających się kolizji.
+    - [ ] Spójność pętli gry: Physics tick → Collision → Rendering update.
+- [ ] **Testy regresyjne i stabilności**
+    - [ ] Implementacja Snapshot testing (AssertJ lub autorskie rozwiązanie) dla stanów świata.
+
 ## Etap 14: System Broni i Amunicji 2.0 (ZAKOŃCZONE)
 - [x] **Refaktoryzacja "Direct State"** (Usunięcie encji amunicji na rzecz liczników w WeaponComponent)
 - [x] **Synchronizacja HUD** (Bezpośredni odczyt stanu broni i inwentarza, poprawa czytelności tła)
@@ -43,6 +65,13 @@
     - [x] Weryfikacja: Czy ślady po kulach na ścianach mają poprawny kolor (nie czerwony)?
     - [x] Weryfikacja: Czy czas trwania plam krwi Spider_robot po zranieniu oraz po zabiciu jest zgodny z konfiguracją (zwiększony czas wyświetlania)?
 - [x] **Naprawa dziedziczenia w PrefabService** (Zastąpione nowym systemem kompozycyjnym/szablonami)
+- [ ] **Usprawnienia fizyki i kolizji jednostek**
+    - Problem: Jednostki (ENEMY/PLAYER) mogą wypychać się nawzajem poza granice mapy (w ściany). Należy poprawić `resolveOverlap` lub dodać dodatkową weryfikację granic po przesunięciu.
+- [ ] **Optymalizacja interakcji pocisków**
+    - Problem: Po zestrzeleniu rakiety przez inny pocisk, w miejscu trafienia przez chwilę widoczna jest nieruchoma tekstura rakiety. Należy upewnić się, że oba pociski są natychmiastowo i całkowicie usuwane.
+- [ ] **Urozmaicenie typów pocisków**
+    - Cel: Stworzenie unikalnych prefabrykatów pocisków dla różnych broni.
+    - Parametry do zróżnicowania: rozmiar grafiki/kolizji, kolorystyka (rozbłyski i ślady), prędkość lotu oraz siła rażenia (damage).
 - [ ] **Konfigurowalny HUD (hud-layout.json)** (Zaprojektować konfigurację HUD za pomocą plików hud-layout.json zamiast sztywnych pozycji w kodzie)
 - [ ] **System teł animowanych (Parallax/Edge backgrounds)** (Generowanie animowanych teł poza krawędziami mapy: deszcz, woda, las, poruszająca się trawa)
 - [x] **System dźwięków otoczenia (Ambient Soundscape)** (Zapętlone i losowe dźwięki tła mapy: szum deszczu, burza, odgłosy natury)
