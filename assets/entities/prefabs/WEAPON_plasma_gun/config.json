@@ -11,7 +11,7 @@
       "name": "Plasma Gun",
       "ammoId": "energy_cell",
       "fireModes": {
-        "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json"
+        "primary": "entities/prefabs/PROJECTILE_plasma_bolt_violet/config.json"
       },
       "fireRate": 0.15,
       "isAutomatic": true,

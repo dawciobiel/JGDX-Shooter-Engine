@@ -1,0 +1,13 @@
+
+plasma_violet.png
+size: 512, 256
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+idle
+  rotate: false
+  xy: 2, 2
+  size: 323, 242
+  orig: 323, 242
+  offset: 0, 0
+  index: -1

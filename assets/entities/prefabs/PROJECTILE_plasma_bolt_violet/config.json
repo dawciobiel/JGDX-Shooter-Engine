@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "type": "PROJECTILE",
+  "templates": [
+    "entities/templates/base/projectile_default.json",
+    "entities/templates/visuals/projectile_bullet.json"
+  ],
+  "components": {
+    "Name": { "name": "Violet Plasma Bolt" },
+    "Projectile": { "damage": 25, "speed": 550, "tags": ["energy", "plasma"] },
+    "Velocity": { "baseSpeed": 550 },
+    "Collider": { "radius": 4 },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "entities/prefabs/PROJECTILE_plasma_bolt_violet/plasma_violet.atlas",
+        "regionName": "idle",
+        "rotationOffset": 0.0,
+        "primaryColor": "#9400D3",
+        "radius": 4.0,
+        "width": 64,
+        "height": 48
+      }
+    }
+  }
+}
