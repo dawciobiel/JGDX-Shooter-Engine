@@ -1,26 +1,27 @@
 # Lista zadań — Silnik Gry Shooter (Architektura ECS)
 
-## Etap 15: Quality Assurance i System Testowy (W TRAKCIE)
-- [ ] **Testy jednostkowe (JUnit 5 / Mockito)**
+## Etap 15: Quality Assurance i System Testowy (ZAKOŃCZONE)
+- [x] **Testy jednostkowe (JUnit 5 / Mockito)**
     - **Logika fizyki i kolizji**:
-        - [ ] Boundary checks i walkability dla ruchu opartego na kafelkach/siatce.
-        - [ ] Detekcja kolizji: jednostki vs teren, jednostki vs jednostki.
-        - [ ] Poprawność i optymalność algorytmu A* (przypadki brzegowe).
-        - [ ] Logika Z-ordering i warstwowości renderowania.
+        - [x] Boundary checks i walkability dla ruchu opartego na kafelkach/siatce.
+        - [x] Detekcja kolizji: jednostki vs teren, jednostek vs jednostek.
+        - [x] Poprawność i optymalność algorytmu A* (przypadki brzegowe).
+        - [x] Logika Z-ordering i warstwowości renderowania.
     - **Logika gry**:
-        - [ ] Cykl życia jednostek: spawning/despawning (spójność stanu).
-        - [ ] Obliczenia obrażeń i zdrowia (mnożniki, pancerz).
-        - [ ] Walidacja akcji: koszty zasobów, cooldowny, efekty trafień.
-        - [ ] Maszyna stanów: poprawne przejścia (np. IDLE → MOVE → SHOOT).
+        - [x] Cykl życia jednostek: spawning/despawning (spójność stanu).
+        - [x] Obliczenia obrażeń i zdrowia (mnożniki, pancerz).
+        - [x] Walidacja akcji: koszty zasobów, cooldowny, efekty trafień.
+        - [x] Maszyna stanów: poprawne przejścia (np. IDLE → MOVE → SHOOT).
     - **Renderowanie (Mocki)**:
-        - [ ] Obliczenia współrzędnych tekstur dla kafelków.
-        - [ ] Logika przycinania (culling) dla viewportu i granic kamery.
-- [ ] **Testy integracyjne (Scenariusze kompleksowe)**
-    - [ ] Sekwencja bojowa: od spawnu, przez ruch i atak, aż po śmierć jednostki.
-    - [ ] Interakcje wielu jednostek: unikanie przeszkód, rozwiązywanie nakładających się kolizji.
-    - [ ] Spójność pętli gry: Physics tick → Collision → Rendering update.
-- [ ] **Testy regresyjne i stabilności**
-    - [ ] Implementacja Snapshot testing (AssertJ lub autorskie rozwiązanie) dla stanów świata.
+        - [x] Obliczenia współrzędnych tekstur dla kafelków.
+        - [x] Logika przycinania (culling) dla viewportu i granic kamery.
+- [x] **Testy integracyjne (Scenariusze kompleksowe)**
+    - [x] Sekwencja bojowa: od spawnu, przez ruch i atak, aż po śmierć jednostki.
+    - [x] Interakcje wielu jednostek: unikanie przeszkód, rozwiązywanie nakładających się kolizji.
+    - [x] Spójność pętli gry: Physics tick → Collision → Rendering update.
+- [x] **Testy regresyjne i stabilności**
+    - [x] Implementacja Snapshot testing (AssertJ lub autorskie rozwiązanie) dla stanów świata.
+- [x] **Dokumentacja techniczna systemu testowego** (docs/testing-guide.md)
 
 ## Etap 14: System Broni i Amunicji 2.0 (ZAKOŃCZONE)
 - [x] **Refaktoryzacja "Direct State"** (Usunięcie encji amunicji na rzecz liczników w WeaponComponent)
