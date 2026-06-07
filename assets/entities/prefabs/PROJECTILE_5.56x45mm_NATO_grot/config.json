@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "type": "PROJECTILE",
+  "templates": [
+    "entities/prefabs/PROJECTILE_bullet_std/config.json"
+  ],
+  "components": {
+    "Name": { "name": "5.56x45mm NATO" },
+    "Projectile": { "damage": 35, "speed": 750 },
+    "Velocity": { "baseSpeed": 750 },
+    "Renderer": {
+      "properties": {
+        "width": 40,
+        "height": 20,
+        "primaryColor": "#FFD700"
+      }
+    }
+  }
+}

@@ -10,9 +10,7 @@
       "id": "glock_17",
       "name": "Glock 17",
       "ammoId": "9mm_regular",
-      "fireModes": {
-        "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json"
-      },
+      "fireModes": { "primary": "entities/prefabs/PROJECTILE_9x19mm_Para_std/config.json" },
       "shootSound": "assets/audio/entities/weapons/shoot.wav",
       "iconPath": "glock_17.png"
     },

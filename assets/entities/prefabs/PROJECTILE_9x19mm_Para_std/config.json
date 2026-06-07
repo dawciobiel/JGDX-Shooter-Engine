@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "type": "PROJECTILE",
+  "templates": [
+    "entities/prefabs/PROJECTILE_bullet_std/config.json"
+  ],
+  "components": {
+    "Name": { "name": "9x19mm Parabellum" },
+    "Projectile": { "damage": 20, "speed": 400 },
+    "Velocity": { "baseSpeed": 400 },
+    "Renderer": {
+      "properties": {
+        "width": 30,
+        "height": 30,
+        "primaryColor": "#C0C0C0"
+      }
+    }
+  }
+}

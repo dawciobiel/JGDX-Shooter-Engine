@@ -11,7 +11,7 @@
       "name": "Mossberg 500",
       "ammoId": "9mm_regular",
       "fireModes": {
-        "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json"
+        "primary": "entities/prefabs/PROJECTILE_12gauge_buckshot/config.json"
       },
       "fireRate": 0.8,
       "magazineSize": 8,

@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "type": "PROJECTILE",
+  "templates": [
+    "entities/prefabs/PROJECTILE_bullet_std/config.json"
+  ],
+  "components": {
+    "Name": { "name": "7.62x51mm NATO" },
+    "Projectile": { "damage": 65, "speed": 950 },
+    "Velocity": { "baseSpeed": 950 },
+    "Renderer": {
+      "properties": {
+        "width": 60,
+        "height": 15,
+        "primaryColor": "#DAA520"
+      }
+    }
+  }
+}

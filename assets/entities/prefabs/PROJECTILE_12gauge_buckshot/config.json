@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "type": "PROJECTILE",
+  "templates": [
+    "entities/prefabs/PROJECTILE_bullet_std/config.json"
+  ],
+  "components": {
+    "Name": { "name": "12 Gauge Buckshot" },
+    "Projectile": { "damage": 12, "speed": 350 },
+    "Velocity": { "baseSpeed": 350 },
+    "Renderer": {
+      "properties": {
+        "width": 15,
+        "height": 15,
+        "primaryColor": "#708090"
+      }
+    }
+  }
+}

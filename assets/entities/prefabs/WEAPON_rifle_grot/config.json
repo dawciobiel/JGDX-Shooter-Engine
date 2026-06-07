@@ -11,7 +11,7 @@
       "name": "FB MSBS Grot",
       "ammoId": "9mm_regular",
       "fireModes": {
-        "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json"
+        "primary": "entities/prefabs/PROJECTILE_5.56x45mm_NATO_grot/config.json"
       },
       "fireRate": 0.1,
       "magazineSize": 30,
