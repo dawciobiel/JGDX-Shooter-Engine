@@ -51,6 +51,7 @@
     - [x] Shake kamery (`CameraShakeComponent`) przy wystrzałach i obrażeniach
     - [x] Wskaźniki obrażeń (`Damage Numbers`) nad celami (skalowane i kolorowane dynamicznie względem HP celu)
     - [x] Efekt `hitFlash` (rozbłyski trafienia) dla renderera (wbudowane w renderowanie jednostek)
+- [x] **Naprawa renderowania polskich znaków na HUD** (Użycie czcionki FreeType (Noto Sans) z obsługą polskich znaków diakrytycznych w nazwach broni)
 - [x] **Optymalizacja logiki i feedbacku pocisków**
     - [x] Implementacja flagi `friendlyFire`: Pociski sojusznicze nie zadają obrażeń, gdy flaga jest wyłączona.
     - [x] Naprawa wyświetlania `Damage Numbers`: Wskaźniki pojawiają się tylko przy faktycznym zadaniu obrażeń.
