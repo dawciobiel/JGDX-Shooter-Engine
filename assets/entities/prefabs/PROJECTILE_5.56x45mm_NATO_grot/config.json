@@ -5,9 +5,16 @@
     "entities/prefabs/PROJECTILE_bullet_std/config.json"
   ],
   "components": {
-    "Name": { "name": "5.56x45mm NATO" },
-    "Projectile": { "damage": 35, "speed": 750 },
-    "Velocity": { "baseSpeed": 750 },
+    "Name": {
+      "name": "5.56x45mm NATO"
+    },
+    "Projectile": {
+      "damage": 35,
+      "speed": 750
+    },
+    "Velocity": {
+      "baseSpeed": 750
+    },
     "Renderer": {
       "properties": {
         "width": 80,

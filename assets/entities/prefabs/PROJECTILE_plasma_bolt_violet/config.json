@@ -6,10 +6,23 @@
     "entities/templates/visuals/projectile_bullet.json"
   ],
   "components": {
-    "Name": { "name": "Violet Plasma Bolt" },
-    "Projectile": { "damage": 25, "speed": 550, "tags": ["energy", "plasma"] },
-    "Velocity": { "baseSpeed": 550 },
-    "Collider": { "radius": 4 },
+    "Name": {
+      "name": "Violet Plasma Bolt"
+    },
+    "Projectile": {
+      "damage": 25,
+      "speed": 550,
+      "tags": [
+        "energy",
+        "plasma"
+      ]
+    },
+    "Velocity": {
+      "baseSpeed": 550
+    },
+    "Collider": {
+      "radius": 4
+    },
     "Renderer": {
       "properties": {
         "atlasPath": "entities/prefabs/PROJECTILE_plasma_bolt_violet/plasma_violet.atlas",

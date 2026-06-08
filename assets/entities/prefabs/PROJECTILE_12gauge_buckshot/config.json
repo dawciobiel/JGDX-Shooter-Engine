@@ -5,9 +5,16 @@
     "entities/prefabs/PROJECTILE_bullet_std/config.json"
   ],
   "components": {
-    "Name": { "name": "12 Gauge Buckshot" },
-    "Projectile": { "damage": 12, "speed": 350 },
-    "Velocity": { "baseSpeed": 350 },
+    "Name": {
+      "name": "12 Gauge Buckshot"
+    },
+    "Projectile": {
+      "damage": 12,
+      "speed": 350
+    },
+    "Velocity": {
+      "baseSpeed": 350
+    },
     "Renderer": {
       "properties": {
         "width": 60,

@@ -6,10 +6,22 @@
     "entities/templates/visuals/projectile_rocket.json"
   ],
   "components": {
-    "Name": { "name": "Standard Rocket" },
-    "Projectile": { "damage": 100, "speed": 300, "tags": ["bullet"] },
-    "Velocity": { "baseSpeed": 300 },
-    "Collider": { "radius": 12 },
+    "Name": {
+      "name": "Standard Rocket"
+    },
+    "Projectile": {
+      "damage": 100,
+      "speed": 300,
+      "tags": [
+        "bullet"
+      ]
+    },
+    "Velocity": {
+      "baseSpeed": 300
+    },
+    "Collider": {
+      "radius": 12
+    },
     "Renderer": {
       "properties": {
         "atlasPath": "data/textures/entities/projectiles/rocket_std.atlas",
@@ -20,6 +32,8 @@
         "height": 12
       }
     },
-    "Health": { "isIndestructible": false }
+    "Health": {
+      "isIndestructible": false
+    }
   }
 }

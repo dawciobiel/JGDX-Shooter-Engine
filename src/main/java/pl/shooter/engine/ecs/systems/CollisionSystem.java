@@ -160,12 +160,6 @@ public class CollisionSystem extends GameSystem {
             pc.hasImpacted = true;
             pc.damage = 0;
             entityManager.addComponent(projectile, new DamageRequest(victim.getId(), DamageSystem.FATAL_DAMAGE));
-
-            VelocityComponent v = entityManager.getComponent(projectile, VelocityComponent.class);
-            if (v != null) {
-                v.vx = 0;
-                v.vy = 0;
-            }
         }
     }
 

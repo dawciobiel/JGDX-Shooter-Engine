@@ -5,9 +5,16 @@
     "entities/prefabs/PROJECTILE_bullet_std/config.json"
   ],
   "components": {
-    "Name": { "name": "9x19mm Parabellum" },
-    "Projectile": { "damage": 20, "speed": 400 },
-    "Velocity": { "baseSpeed": 400 },
+    "Name": {
+      "name": "9x19mm Parabellum"
+    },
+    "Projectile": {
+      "damage": 20,
+      "speed": 400
+    },
+    "Velocity": {
+      "baseSpeed": 400
+    },
     "Renderer": {
       "properties": {
         "width": 60,

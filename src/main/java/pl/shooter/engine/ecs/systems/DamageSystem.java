@@ -55,6 +55,11 @@ public class DamageSystem extends GameSystem {
 
                     // Handle instant kill (damage < 0) or regular damage
                     if (request.damage < 0) {
+                        // For projectiles, kill them visually immediately
+                        if (entityManager.hasComponent(victim, ProjectileComponent.class)) {
+                            entityManager.removeComponent(victim, RendererComponent.class);
+                            entityManager.removeComponent(victim, AnimationComponent.class);
+                        }
                         health.hp = 0;
                         onEntityDeath(victim, request.attackerId);
                     } else if (!health.isIndestructible) {
@@ -171,9 +176,8 @@ public class DamageSystem extends GameSystem {
         if (v != null) { v.vx = 0; v.vy = 0; }
         
         if (isDestructible) {
-            if (!entityManager.hasComponent(victim, ProjectileComponent.class)) {
-                factory.createExplosion(x, y, new Color(0.4f, 0.2f, 0.1f, 1f));
-            }
+            // Trigger explosion for all destructible deaths to mask immediate removal
+            factory.createExplosion(x, y, isVictimPlayer ? Color.RED : new Color(0.4f, 0.2f, 0.1f, 1f));
             entityManager.removeEntity(victim);
             return;
         }

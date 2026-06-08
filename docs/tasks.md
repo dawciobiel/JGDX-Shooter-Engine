@@ -68,11 +68,12 @@
 - [x] **Naprawa dziedziczenia w PrefabService** (Zastąpione nowym systemem kompozycyjnym/szablonami)
 - [ ] **Usprawnienia fizyki i kolizji jednostek**
     - Problem: Jednostki (ENEMY/PLAYER) mogą wypychać się nawzajem poza granice mapy (w ściany). Należy poprawić `resolveOverlap` lub dodać dodatkową weryfikację granic po przesunięciu.
-- [ ] **Optymalizacja interakcji pocisków**
-    - Problem: Po zestrzeleniu rakiety przez inny pocisk, w miejscu trafienia przez chwilę widoczna jest nieruchoma tekstura rakiety. Należy upewnić się, że oba pociski są natychmiastowo i całkowicie usuwane.
-- [ ] **Urozmaicenie typów pocisków**
-    - Cel: Stworzenie unikalnych prefabrykatów pocisków dla różnych broni.
-    - Parametry do zróżnicowania: rozmiar grafiki/kolizji, kolorystyka (rozbłyski i ślady), prędkość lotu oraz siła rażenia (damage).
+- [x] **Optymalizacja interakcji pocisków**
+    - [x] Problem: Po zestrzeleniu rakiety przez inny pocisk, w miejscu trafienia przez chwilę widoczna była nieruchoma tekstura rakiety.
+    - [x] Rozwiązanie: Natychmiastowe usuwanie komponentów renderowania przy `FATAL_DAMAGE` oraz poprawa logiki `isDestructible`.
+- [x] **Urozmaicenie typów pocisków**
+    - [x] Cel: Stworzenie unikalnych prefabrykatów pocisków dla różnych broni.
+    - [x] Parametry do zróżnicowania: rozmiar grafiki/kolizji, kolorystyka (rozbłyski i ślady), prędkość lotu oraz siła rażenia (damage).
 - [ ] **Konfigurowalny HUD (hud-layout.json)** (Zaprojektować konfigurację HUD za pomocą plików hud-layout.json zamiast sztywnych pozycji w kodzie)
 - [ ] **System teł animowanych (Parallax/Edge backgrounds)** (Generowanie animowanych teł poza krawędziami mapy: deszcz, woda, las, poruszająca się trawa)
 - [x] **System dźwięków otoczenia (Ambient Soundscape)** (Zapętlone i losowe dźwięki tła mapy: szum deszczu, burza, odgłosy natury)
