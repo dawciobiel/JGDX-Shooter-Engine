@@ -26,6 +26,9 @@ class MovementSystemTest {
         map = mock(GameMap.class);
         configService = mock(ConfigService.class);
         movementSystem = new MovementSystem(entityManager, map, configService);
+        
+        // Use real default implementation of isAreaWalkable (which calls isWalkable)
+        when(map.isAreaWalkable(anyFloat(), anyFloat(), anyFloat())).thenCallRealMethod();
     }
 
     @Test

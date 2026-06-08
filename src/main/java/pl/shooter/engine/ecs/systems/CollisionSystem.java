@@ -172,17 +172,53 @@ public class CollisionSystem extends GameSystem {
 
         if (e1Static && e2Static) return;
 
+        float r1 = getColliderRadius(e1);
+        float r2 = getColliderRadius(e2);
+
         if (e1Static) {
-            t2.x += diff.x;
-            t2.y += diff.y;
+            // Push e2 away from static e1
+            if (map == null || map.isAreaWalkable(t2.x + diff.x, t2.y + diff.y, r2)) {
+                t2.x += diff.x;
+                t2.y += diff.y;
+            }
         } else if (e2Static) {
-            t1.x -= diff.x;
-            t1.y -= diff.y;
+            // Push e1 away from static e2
+            if (map == null || map.isAreaWalkable(t1.x - diff.x, t1.y - diff.y, r1)) {
+                t1.x -= diff.x;
+                t1.y -= diff.y;
+            }
         } else {
-            t1.x -= diff.x * 0.5f;
-            t1.y -= diff.y * 0.5f;
-            t2.x += diff.x * 0.5f;
-            t2.y += diff.y * 0.5f;
+            // Both are dynamic. Try to push both by 50%
+            float pushX = diff.x * 0.5f;
+            float pushY = diff.y * 0.5f;
+
+            boolean e1CanMove = (map == null || map.isAreaWalkable(t1.x - pushX, t1.y - pushY, r1));
+            boolean e2CanMove = (map == null || map.isAreaWalkable(t2.x + pushX, t2.y + pushY, r2));
+
+            if (e1CanMove && e2CanMove) {
+                t1.x -= pushX;
+                t1.y -= pushY;
+                t2.x += pushX;
+                t2.y += pushY;
+            } else if (e1CanMove) {
+                // e2 is blocked, try to push e1 by 100%
+                if (map == null || map.isAreaWalkable(t1.x - diff.x, t1.y - diff.y, r1)) {
+                    t1.x -= diff.x;
+                    t1.y -= diff.y;
+                }
+            } else if (e2CanMove) {
+                // e1 is blocked, try to push e2 by 100%
+                if (map == null || map.isAreaWalkable(t2.x + diff.x, t2.y + diff.y, r2)) {
+                    t2.x += diff.x;
+                    t2.y += diff.y;
+                }
+            }
+            // If both blocked, do nothing (they stay overlapped)
         }
+    }
+
+    private float getColliderRadius(Entity entity) {
+        ColliderComponent collider = entityManager.getComponent(entity, ColliderComponent.class);
+        return (collider != null) ? collider.radius : 0f;
     }
 }

@@ -51,6 +51,7 @@ class CombatIntegrationTest {
         when(configService.getPhysicsConfig()).thenReturn(physicsConfig);
         when(configService.getEngineConfig()).thenReturn(engineConfig);
         when(map.isWalkable(anyFloat(), anyFloat())).thenReturn(true);
+        when(map.isAreaWalkable(anyFloat(), anyFloat(), anyFloat())).thenCallRealMethod();
 
         damageSystem = new DamageSystem(entityManager, eventBus, entityFactory, gameplayConfig, configService);
         collisionSystem = new CollisionSystem(entityManager, eventBus, entityFactory, configService);

@@ -20,6 +20,8 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+import static org.mockito.AdditionalMatchers.lt;
+import static org.mockito.AdditionalMatchers.gt;
 
 class CollisionSystemTest {
 
@@ -168,5 +170,41 @@ class CollisionSystemTest {
         verify(entityFactory).createBulletHoleDecal(100, 100);
         // Verify projectile killed
         verify(entityManager).addComponent(eq(projectile), argThat(dr -> ((DamageRequest)dr).damage == DamageSystem.FATAL_DAMAGE));
+    }
+
+    @Test
+    void testResolveOverlapWithWallBlockingOneEntity() {
+        Entity e1 = new Entity(1);
+        Entity e2 = new Entity(2);
+
+        TransformComponent t1 = new TransformComponent(100, 100); // Near wall at 90
+        ColliderComponent c1 = new ColliderComponent(20);
+        TransformComponent t2 = new TransformComponent(110, 100);
+        ColliderComponent c2 = new ColliderComponent(20);
+
+        when(entityManager.getEntitiesWithComponents(TransformComponent.class, ColliderComponent.class))
+                .thenReturn(Arrays.asList(e1, e2));
+        when(entityManager.isValid(any())).thenReturn(true);
+        
+        when(entityManager.getComponent(e1, TransformComponent.class)).thenReturn(t1);
+        when(entityManager.getComponent(e1, ColliderComponent.class)).thenReturn(c1);
+        when(entityManager.getComponent(e2, TransformComponent.class)).thenReturn(t2);
+        when(entityManager.getComponent(e2, ColliderComponent.class)).thenReturn(c2);
+
+        GameMap mapMock = mock(GameMap.class);
+        // e1 is blocked if moved left (100 - push)
+        when(mapMock.isAreaWalkable(lt(100f), eq(100f), eq(20f))).thenReturn(false);
+        // e2 is free to move right
+        when(mapMock.isAreaWalkable(gt(110f), eq(100f), eq(20f))).thenReturn(true);
+        
+        collisionSystem.setMap(mapMock);
+
+        collisionSystem.update(0.016f);
+
+        // Overlap is 30. e1 is blocked, so e2 should be pushed by full 30 units.
+        // t1 stays at 100
+        // t2 should be at 110 + 30 = 140
+        assertEquals(100f, t1.x, 0.01f, "e1 should not be pushed into the wall");
+        assertEquals(140f, t2.x, 0.01f, "e2 should take the full push");
     }
 }

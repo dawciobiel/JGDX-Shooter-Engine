@@ -79,12 +79,12 @@ public class MovementSystem extends GameSystem {
                 float radius = getColliderRadius(entity);
 
                 // X axis
-                boolean blockedX = isBlockedByWall(t.x + dx, t.y, radius);
+                boolean blockedX = !map.isAreaWalkable(t.x + dx, t.y, radius);
                 if (!blockedX) {
                     t.x += dx;
                 } else {
                     // Try sliding if blocked
-                    if (!isBlockedByWall(t.x, t.y + dy, radius)) {
+                    if (map.isAreaWalkable(t.x, t.y + dy, radius)) {
                          // Prefer Y slide
                     } else {
                          v.vx = 0;
@@ -92,12 +92,12 @@ public class MovementSystem extends GameSystem {
                 }
 
                 // Y axis
-                boolean blockedY = isBlockedByWall(t.x, t.y + dy, radius);
+                boolean blockedY = !map.isAreaWalkable(t.x, t.y + dy, radius);
                 if (!blockedY) {
                     t.y += dy;
                 } else {
                      // Try sliding if blocked
-                     if (!isBlockedByWall(t.x + dx, t.y, radius)) {
+                     if (map.isAreaWalkable(t.x + dx, t.y, radius)) {
                          // Prefer X slide
                      } else {
                          v.vy = 0;
@@ -154,10 +154,10 @@ public class MovementSystem extends GameSystem {
             float nextX = t.x + stepDx;
             float nextY = t.y + stepDy;
 
-            boolean blockedX  = isBlockedByWall(nextX,  t.y,   radius);
-            boolean blockedY  = isBlockedByWall(t.x,    nextY, radius);
+            boolean blockedX  = !map.isAreaWalkable(nextX,  t.y,   radius);
+            boolean blockedY  = !map.isAreaWalkable(t.x,    nextY, radius);
             // Corner case: diagonal move blocked even when individual axes are not
-            boolean blockedXY = !blockedX && !blockedY && isBlockedByWall(nextX, nextY, radius);
+            boolean blockedXY = !blockedX && !blockedY && !map.isAreaWalkable(nextX, nextY, radius);
 
             if (!blockedX && !blockedY && !blockedXY) {
                 // Free to move this sub-step
@@ -219,43 +219,5 @@ public class MovementSystem extends GameSystem {
     private float getColliderRadius(Entity entity) {
         ColliderComponent collider = entityManager.getComponent(entity, ColliderComponent.class);
         return (collider != null) ? collider.radius : 0f;
-    }
-
-    /**
-     * Returns {@code true} if the circular area at ({@code x}, {@code y}) with the given
-     * {@code radius} overlaps a non-walkable tile.
-     *
-     * <p>Four cardinal probe points on the collider boundary are checked. This is sufficient
-     * for axis-aligned walls (typical tiled/JSON maps) and avoids the cost of a full circle
-     * sweep.</p>
-     *
-     * <p>When {@code radius} is {@code 0} (entity has no collider) only the centre is tested.</p>
-     */
-    private boolean isBlockedByWall(float x, float y, float radius) {
-        if (!map.isWalkable(x, y)) return true;
-        if (radius <= 0f) return false;
-
-        // Low precision for small objects (projectiles) - only 4 cardinal points
-        if (radius < 10f) {
-            if (!map.isWalkable(x + radius, y)) return true;
-            if (!map.isWalkable(x - radius, y)) return true;
-            if (!map.isWalkable(x, y + radius)) return true;
-            if (!map.isWalkable(x, y - radius)) return true;
-            return false;
-        }
-
-        // High precision (8 points) only for large units like Bosses/Player
-        if (!map.isWalkable(x + radius, y)) return true;
-        if (!map.isWalkable(x - radius, y)) return true;
-        if (!map.isWalkable(x, y + radius)) return true;
-        if (!map.isWalkable(x, y - radius)) return true;
-        
-        float diag = radius * 0.7071f;
-        if (!map.isWalkable(x + diag, y + diag)) return true;
-        if (!map.isWalkable(x - diag, y + diag)) return true;
-        if (!map.isWalkable(x + diag, y - diag)) return true;
-        if (!map.isWalkable(x - diag, y - diag)) return true;
-
-        return false;
     }
 }
