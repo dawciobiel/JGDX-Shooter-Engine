@@ -10,8 +10,8 @@
     "Velocity": { "baseSpeed": 950 },
     "Renderer": {
       "properties": {
-        "width": 60,
-        "height": 15,
+        "width": 90,
+        "height": 45,
         "primaryColor": "#DAA520"
       }
     }

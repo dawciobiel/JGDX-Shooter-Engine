@@ -10,8 +10,8 @@
     "Velocity": { "baseSpeed": 400 },
     "Renderer": {
       "properties": {
-        "width": 30,
-        "height": 30,
+        "width": 60,
+        "height": 45,
         "primaryColor": "#C0C0C0"
       }
     }
