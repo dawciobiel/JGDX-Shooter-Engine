@@ -1,0 +1,31 @@
+# 
+# Spider Robot Behavior Tree
+# 
+
+# Custom nodes imports
+import canSeePlayer:"pl.shooter.engine.ai.btree.conditions.CanSeePlayer"
+import isWithinRange:"pl.shooter.engine.ai.btree.conditions.IsWithinRange"
+import chasePlayer:"pl.shooter.engine.ai.btree.actions.ChasePlayer"
+import shoot:"pl.shooter.engine.ai.btree.actions.ShootAction"
+import melee:"pl.shooter.engine.ai.btree.actions.MeleeAction"
+import wander:"pl.shooter.engine.ai.btree.actions.WanderAction"
+
+root
+  selector
+    # If we see player, decide what attack to use
+    sequence
+      canSeePlayer
+      selector
+        # 1. Close range -> MELEE
+        sequence
+          isWithinRange max:120
+          melee
+          
+        # 2. Medium/Far range -> SHOOT & CHASE
+        sequence
+          isWithinRange min:120 max:800
+          shoot
+          chasePlayer
+          
+    # Otherwise just wander around
+    wander

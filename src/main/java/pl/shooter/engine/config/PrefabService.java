@@ -60,6 +60,7 @@ public class PrefabService {
         registerComponent("Dialogue", DialogueComponent.class);
 
         registerComponent("Metadata", MetadataComponent.class);
+        registerComponent("BehaviorTree", pl.shooter.engine.ecs.components.ai.BehaviorTreeComponent.class);
         registerComponent("ActiveWeaponState", ActiveWeaponState.class);
         registerComponent("ShootingTrait", pl.shooter.engine.ecs.components.ai.ShootingTraitComponent.class);
         registerComponent("MeleeTrait", pl.shooter.engine.ecs.components.ai.MeleeTraitComponent.class);

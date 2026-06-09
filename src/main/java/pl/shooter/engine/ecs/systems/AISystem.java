@@ -45,6 +45,11 @@ public class AISystem extends GameSystem {
         HealthComponent playerHealth = entityManager.getComponent(player, HealthComponent.class);
 
         for (Entity entity : aiEntities) {
+            // If the entity has a Behavior Tree, skip the legacy AISystem logic for it
+            if (entityManager.hasComponent(entity, pl.shooter.engine.ecs.components.ai.BehaviorTreeComponent.class)) {
+                continue;
+            }
+
             AIComponent ai = entityManager.getComponent(entity, AIComponent.class);
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             SteeringComponent steering = entityManager.getComponent(entity, SteeringComponent.class);

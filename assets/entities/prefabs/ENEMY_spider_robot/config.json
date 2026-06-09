@@ -12,6 +12,9 @@
   "components": {
     "Name": { "name": "Spider Robot" },
     "Health": { "hp": 300, "maxHp": 300, "bloodColor": "#4A4A4A" },
+    "BehaviorTree": {
+      "treePath": "entities/ai/spider_robot.tree"
+    },
     "Collider": { "radius": 96 },
     "Weapon": {
       "id": "spider_blaster",

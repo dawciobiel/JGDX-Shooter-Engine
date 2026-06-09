@@ -67,8 +67,9 @@
     - [x] Weryfikacja: Czy ślady po kulach na ścianach mają poprawny kolor (nie czerwony)?
     - [x] Weryfikacja: Czy czas trwania plam krwi Spider_robot po zranieniu oraz po zabiciu jest zgodny z konfiguracją (zwiększony czas wyświetlania)?
 - [x] **Naprawa dziedziczenia w PrefabService** (Zastąpione nowym systemem kompozycyjnym/szablonami)
-- [ ] **Usprawnienia fizyki i kolizji jednostek**
-    - Problem: Jednostki (ENEMY/PLAYER) mogą wypychać się nawzajem poza granice mapy (w ściany). Należy poprawić `resolveOverlap` lub dodać dodatkową weryfikację granic po przesunięciu.
+- [x] **Usprawnienia fizyki i kolizji jednostek**
+    - [x] Problem: Jednostki (ENEMY/PLAYER) mogły wypychać się nawzajem poza granice mapy (w ściany).
+    - [x] Rozwiązanie: Rozszerzenie interfejsu `GameMap` o `isAreaWalkable` i uwzględnienie weryfikacji granic w `resolveOverlap`.
 - [x] **Optymalizacja interakcji pocisków**
     - [x] Problem: Po zestrzeleniu rakiety przez inny pocisk, w miejscu trafienia przez chwilę widoczna była nieruchoma tekstura rakiety.
     - [x] Rozwiązanie: Natychmiastowe usuwanie komponentów renderowania przy `FATAL_DAMAGE` oraz poprawa logiki `isDestructible`.
