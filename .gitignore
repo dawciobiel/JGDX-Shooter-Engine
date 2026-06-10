@@ -42,7 +42,6 @@ download/
 
 # AI chats
 .geminiignore
-GEMINI.md
 tools/dev/gemini-with-log-history.sh
 tools/dev/gemini-with-compressed-log-history.sh
 tools/dev/gemini-with-log-history.last-resume.txt
