@@ -20,9 +20,10 @@ public class ConfigValidator {
         spec.define("data.paths.fonts", "fonts");
         spec.define("data.paths.configs", "data/configs");
         
-        spec.define("data.debug.showHitboxes", true);
-        spec.define("data.debug.showFps", true);
-        spec.define("data.debug.showPaths", true);
+        spec.define("data.debug.showHitboxes", false);
+        spec.define("data.debug.showFps", false);
+        spec.define("data.debug.showPaths", false);
+        spec.define("data.debug.showEnemySight", false);
         spec.define("data.debug.showProfiler", false);
         spec.define("data.debug.startMap", "rocket_test");
         

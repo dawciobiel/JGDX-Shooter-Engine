@@ -55,6 +55,7 @@ public class RenderSystem extends GameSystem {
     private LightSystem lightSystem;
     private boolean showDebugPaths = false;
     private boolean showDebugHitboxes = false;
+    private boolean showEnemySight = false;
 
     private TextureRegion[][] cachedTiles;
     private String lastTilesetPath;
@@ -156,6 +157,11 @@ public class RenderSystem extends GameSystem {
     public void setLightSystem(LightSystem lightSystem) { this.lightSystem = lightSystem; }
     public void setShowDebugPaths(boolean show) { this.showDebugPaths = show; }
     public void setShowDebugHitboxes(boolean show) { this.showDebugHitboxes = show; }
+    public void setShowEnemySight(boolean show) { 
+        this.showEnemySight = show; 
+        pl.shooter.engine.logging.EngineLoggers.RENDER.debug("RenderSystem: showEnemySight set to {}", show);
+    }
+
     @Override
     public void update(float deltaTime) {
         updateCamera(deltaTime);
@@ -218,7 +224,7 @@ public class RenderSystem extends GameSystem {
                 renderUnitNames(namedEntities);
             }
             spriteBatch.end();
-            
+
             sceneFbo.end();
         }
 
@@ -229,7 +235,8 @@ public class RenderSystem extends GameSystem {
 
         renderFinalPass();
         
-        if (showDebugPaths || showDebugHitboxes) {
+        // Final debug overlay - outside FBO and lighting
+        if (showDebugPaths || showDebugHitboxes || showEnemySight) {
             renderDebugInfo();
         }
     }
@@ -540,6 +547,8 @@ public class RenderSystem extends GameSystem {
     }
 
     private void renderDebugInfo() {
+        pl.shooter.engine.logging.EngineLoggers.RENDER.debug("Executing renderDebugInfo: Paths={}, Hitboxes={}, Sight={}", showDebugPaths, showDebugHitboxes, showEnemySight);
+        Gdx.gl.glLineWidth(3.0f);
         shapeRenderer.setProjectionMatrix(camera.combined);
         shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
         if (showDebugHitboxes) {
@@ -577,7 +586,29 @@ public class RenderSystem extends GameSystem {
                 }
             }
         }
+        if (showEnemySight) {
+            List<Entity> enemies = entityManager.getEntitiesWithComponents(AIComponent.class, TransformComponent.class);
+            List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class, TransformComponent.class);
+            
+            if (!players.isEmpty()) {
+                Entity player = players.get(0);
+                TransformComponent pt = entityManager.getComponent(player, TransformComponent.class);
+                
+                for (Entity enemy : enemies) {
+                    TransformComponent et = entityManager.getComponent(enemy, TransformComponent.class);
+                    AIComponent ai = entityManager.getComponent(enemy, AIComponent.class);
+                    
+                    float dist = com.badlogic.gdx.math.Vector2.dst(et.x, et.y, pt.x, pt.y);
+                    if (dist <= ai.detectRange) {
+                        pl.shooter.engine.logging.EngineLoggers.RENDER.debug("Drawing SIGHT LINE from entity {} to player. Start: ({}, {}), End: ({}, {})", enemy.getId(), et.x, et.y, pt.x, pt.y);
+                        shapeRenderer.setColor(Color.YELLOW);
+                        shapeRenderer.line(et.x, et.y, pt.x, pt.y);
+                    }
+                }
+            }
+        }
         shapeRenderer.end();
+        Gdx.gl.glLineWidth(1.0f);
     }
 
     @Override

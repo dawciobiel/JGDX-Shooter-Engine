@@ -20,7 +20,9 @@
           "properties": {
             "startMap": { "type": "string" },
             "showHitboxes": { "type": "boolean" },
-            "showFps": { "type": "boolean" }
+            "showFps": { "type": "boolean" },
+            "showPaths": { "type": "boolean" },
+            "showEnemySight": { "type": "boolean" }
           }
         },
         "performance": {

@@ -28,7 +28,7 @@ public class CharacterRendererFactory {
             logger.debug("Creating renderer for mode: {}", mode);
             if ("PROCEDURAL".equalsIgnoreCase(mode)) {
                 if (!rendererComp.properties.has("primaryColor") || !rendererComp.properties.has("radius")) {
-                    throw new IllegalStateException("Procedural renderer requires 'primaryColor' and 'radius' in properties.");
+                    logger.warn("Procedural renderer properties missing 'primaryColor' or 'radius'. Using defaults for entity.");
                 }
                 ProceduralSettings settings = mapper.treeToValue(rendererComp.properties, ProceduralSettings.class);
                 return new ProceduralCharacterRenderer(settings);

@@ -18,9 +18,9 @@ public class ProceduralCharacterRenderer implements CharacterRenderer {
 
     public ProceduralCharacterRenderer(CharacterRendererFactory.ProceduralSettings config) {
         if (config != null) {
-            this.primaryColor = Color.valueOf(config.primaryColor);
-            this.accentColor = Color.valueOf(config.accentColor);
-            this.baseRadius = config.radius;
+            this.primaryColor = config.primaryColor != null ? Color.valueOf(config.primaryColor) : Color.WHITE;
+            this.accentColor = config.accentColor != null ? Color.valueOf(config.accentColor) : Color.RED;
+            this.baseRadius = config.radius > 0 ? config.radius : 16f;
             this.isCircle = config.isCircle;
             this.useWeaponGraphic = config.useWeaponGraphic;
         } else {

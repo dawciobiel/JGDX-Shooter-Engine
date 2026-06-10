@@ -67,7 +67,10 @@ public class EngineConfig {
         
         @JsonProperty("showPaths")
         public boolean showPaths = true;
-        
+
+        @JsonProperty("showEnemySight")
+        public boolean showEnemySight = false;
+
         @JsonProperty("showProfiler")
         public boolean showProfiler = false;
         

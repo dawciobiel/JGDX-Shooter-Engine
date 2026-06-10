@@ -74,6 +74,7 @@ public class PlayState extends GameState {
         renderSystem.setMap(map);
         renderSystem.setShowDebugPaths(context.engineConfig.debug.showPaths);
         renderSystem.setShowDebugHitboxes(context.engineConfig.debug.showHitboxes);
+        renderSystem.setShowEnemySight(context.engineConfig.debug.showEnemySight);
 
         LightSystem lightSystem = new LightSystem(context.entityManager, spriteBatch);
         lightSystem.setAmbientColor(
