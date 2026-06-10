@@ -55,4 +55,9 @@ public class SpawnerComponent implements Component {
 
     /** IDs of entities currently spawned by this spawner and still active */
     public List<Integer> activeSpawnedEntities = new ArrayList<>();
+
+    // Dynamic spawning logic
+    public float originalInterval = 5.0f;
+    public float alertInterval = 1.0f;
+    public float alertRange = 600.0f;
 }

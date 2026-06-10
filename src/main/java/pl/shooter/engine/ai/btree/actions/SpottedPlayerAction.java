@@ -6,6 +6,7 @@ import com.badlogic.gdx.math.Vector2;
 import pl.shooter.engine.ai.btree.AIBlackboard;
 import pl.shooter.engine.ai.btree.GlobalBlackboard;
 import pl.shooter.engine.ecs.components.TransformComponent;
+import pl.shooter.engine.logging.EngineLoggers;
 
 /**
  * Action that shares the player's current position with all other AI units via the global blackboard.
@@ -21,8 +22,11 @@ public class SpottedPlayerAction extends LeafTask<AIBlackboard> {
         if (targetTrans == null) return Status.FAILED;
 
         // Share knowledge!
-        blackboard.global.put(GlobalBlackboard.PLAYER_LAST_POS, new Vector2(targetTrans.x, targetTrans.y));
+        Vector2 pos = new Vector2(targetTrans.x, targetTrans.y);
+        blackboard.global.put(GlobalBlackboard.PLAYER_LAST_POS, pos);
         blackboard.global.put(GlobalBlackboard.PLAYER_SPOTTED_TIME, 0f); // Could use a global timer if available
+        
+        EngineLoggers.ENGINE.debug("Entity {} spotted player at {} and shared position to GlobalBlackboard", blackboard.entity.getId(), pos);
 
         return Status.SUCCEEDED;
     }

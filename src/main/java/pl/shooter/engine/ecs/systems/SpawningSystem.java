@@ -1,10 +1,13 @@
 package pl.shooter.engine.ecs.systems;
 
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
+import pl.shooter.engine.ai.btree.GlobalBlackboard;
 import pl.shooter.engine.ecs.*;
 import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.EventBus;
+import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.world.GameMap;
 import java.util.List;
 
@@ -16,12 +19,14 @@ public class SpawningSystem extends GameSystem {
     private final EntityFactory entityFactory;
     private final GameMap map;
     private final EventBus eventBus;
+    private final GlobalBlackboard globalBlackboard;
 
-    public SpawningSystem(EntityManager entityManager, EntityFactory entityFactory, GameMap map, EventBus eventBus) {
+    public SpawningSystem(EntityManager entityManager, EntityFactory entityFactory, GameMap map, EventBus eventBus, GlobalBlackboard globalBlackboard) {
         super(entityManager);
         this.entityFactory = entityFactory;
         this.map = map;
         this.eventBus = eventBus;
+        this.globalBlackboard = globalBlackboard;
         
         // Subscribe to death events to keep track of active spawned entities
         this.eventBus.subscribe(DeathEvent.class, this::onEntityDeath);
@@ -61,8 +66,24 @@ public class SpawningSystem extends GameSystem {
                 spawner.activeSpawnedEntities.removeIf(id -> entityManager.getEntityById(id) == null);
 
                 if (spawner.activeSpawnedEntities.size() < spawner.maxActive) {
-                    spawn(spawner, transform);
+                    spawn(spawnerEntity, spawner, transform);
                 }
+            }
+            
+            // Check for player position notification
+            Vector2 playerPos = globalBlackboard.get(GlobalBlackboard.PLAYER_LAST_POS, Vector2.class);
+            if (playerPos != null) {
+                float dist = Vector2.dst(transform.x, transform.y, playerPos.x, playerPos.y);
+                EngineLoggers.ENGINE.debug("Spawner {} (at {}, {}) - PlayerPos: ({}, {}), Dist: {}, Range: {}", 
+                    spawnerEntity.getId(), transform.x, transform.y, playerPos.x, playerPos.y, dist, spawner.alertRange);
+                
+                if (dist <= spawner.alertRange) {
+                    spawner.interval = spawner.alertInterval;
+                } else {
+                    spawner.interval = spawner.originalInterval;
+                }
+            } else {
+                EngineLoggers.ENGINE.debug("Spawner {} - GlobalBlackboard does not contain player position.", spawnerEntity.getId());
             }
         }
     }
@@ -74,7 +95,7 @@ public class SpawningSystem extends GameSystem {
         return score != null ? score.wave : 0;
     }
 
-    private void spawn(SpawnerComponent spawner, TransformComponent transform) {
+    private void spawn(Entity spawnerEntity, SpawnerComponent spawner, TransformComponent transform) {
         if (spawner.entityPool.isEmpty()) return;
 
         String prefabPath = spawner.entityPool.get(MathUtils.random(spawner.entityPool.size() - 1));
@@ -110,6 +131,7 @@ public class SpawningSystem extends GameSystem {
         if (spawned != null) {
             spawner.activeSpawnedEntities.add(spawned.getId());
             spawner.spawnedCount++;
+            EngineLoggers.ENGINE.debug("Spawner {} spawned entity {} at ({}, {})", spawnerEntity.getId(), spawned.getId(), spawnX, spawnY);
         }
     }
 

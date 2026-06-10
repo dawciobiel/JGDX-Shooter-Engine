@@ -30,6 +30,10 @@ public class BehaviorTreeSystem extends GameSystem {
         this.globalBlackboard = new pl.shooter.engine.ai.btree.GlobalBlackboard();
     }
 
+    public pl.shooter.engine.ai.btree.GlobalBlackboard getGlobalBlackboard() {
+        return globalBlackboard;
+    }
+
     @Override
     public void update(float deltaTime) {
         List<Entity> entities = entityManager.getEntitiesWithComponents(BehaviorTreeComponent.class);
