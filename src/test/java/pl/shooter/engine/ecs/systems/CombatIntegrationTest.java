@@ -57,7 +57,7 @@ class CombatIntegrationTest {
         collisionSystem = new CollisionSystem(entityManager, eventBus, entityFactory, configService);
         collisionSystem.setMap(map);
         movementSystem = new MovementSystem(entityManager, map, configService);
-        spawningSystem = new SpawningSystem(entityManager, entityFactory, map, eventBus);
+        spawningSystem = new SpawningSystem(entityManager, entityFactory, map, eventBus, new pl.shooter.engine.ai.btree.GlobalBlackboard());
     }
 
     @Test

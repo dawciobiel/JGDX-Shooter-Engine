@@ -117,6 +117,9 @@ public class TiledMapLoader implements MapLoader {
         if (entry.properties.containsKey("minWave")) {
             sc.minWave = Integer.parseInt(entry.properties.get("minWave").toString());
         }
+        if (entry.properties.containsKey("requiresSighting")) {
+            sc.requiresSighting = Boolean.parseBoolean(entry.properties.get("requiresSighting").toString());
+        }
         if (entry.properties.containsKey("enemyPool")) {
             String pool = entry.properties.get("enemyPool").toString();
             for (String p : pool.split(",")) {
@@ -130,5 +133,6 @@ public class TiledMapLoader implements MapLoader {
         sc.height = entry.height;
         
         em.addComponent(spawner, sc);
+        pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Created spawner entity {} at ({}, {}) with type={}, requiresSighting={}", spawner.getId(), entry.x, entry.y, sc.type, sc.requiresSighting);
     }
 }

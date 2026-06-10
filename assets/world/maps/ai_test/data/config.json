@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "mapId": "ai_test",
+  "displayName": "AI Behavior & Pathfinding Test",
+  "description": "A controlled environment for testing AI Behavior Trees, Navigation, and Steering.",
+  "render": {
+    "ambientColor": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 1.0,
+      "a": 1.0,
+      "brightness": 1.0
+    },
+    "lightingEnabled": true,
+    "shadowsEnabled": true
+  },
+  "audio": {
+    "backgroundMusic": "global/audio/music/default.mp3",
+    "ambientSounds": []
+  },
+  "gameplay": {
+    "maxPlayers": 1,
+    "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
+    "startingEquipment": {
+      "weapons": [
+        "entities/prefabs/WEAPON_pistol_vis100/config.json",
+        "entities/prefabs/WEAPON_rifle_grot/config.json",
+        "entities/prefabs/WEAPON_knife_wz98/config.json"
+      ],
+      "ammo": {
+        "entities/prefabs/PICKUP_9mm_std/config.json": 220
+      }
+    }
+  },
+  "scripts": {
+    "init": null,
+    "onUpdate": null
+  },
+  "ui": {
+    "dialogueFontPath": "data/fonts/Roboto/static/Roboto-Regular.ttf"
+  }
+}

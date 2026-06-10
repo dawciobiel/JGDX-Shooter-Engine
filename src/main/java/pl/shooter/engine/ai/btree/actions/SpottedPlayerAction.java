@@ -26,7 +26,7 @@ public class SpottedPlayerAction extends LeafTask<AIBlackboard> {
         blackboard.global.put(GlobalBlackboard.PLAYER_LAST_POS, pos);
         blackboard.global.put(GlobalBlackboard.PLAYER_SPOTTED_TIME, 0f); // Could use a global timer if available
         
-        EngineLoggers.ENGINE.debug("Entity {} spotted player at {} and shared position to GlobalBlackboard", blackboard.entity.getId(), pos);
+        EngineLoggers.ENGINE.debug("Entity {} spotted player at {} and shared position to GlobalBlackboard [Ref: {}]", blackboard.entity.getId(), pos, System.identityHashCode(blackboard.global));
 
         return Status.SUCCEEDED;
     }

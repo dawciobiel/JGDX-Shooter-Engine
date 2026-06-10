@@ -59,7 +59,7 @@ public class InvestigateAction extends LeafTask<AIBlackboard> {
             ((SimpleLocation)((Arrive<Vector2>)steering.behavior).getTarget()).set(blackboard.investigationPos.x, blackboard.investigationPos.y);
         }
 
-        return Status.SUCCEEDED;
+        return Status.RUNNING;
     }
 
     @Override

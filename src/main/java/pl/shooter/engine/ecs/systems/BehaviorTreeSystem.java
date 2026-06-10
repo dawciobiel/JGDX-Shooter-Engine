@@ -27,7 +27,7 @@ public class BehaviorTreeSystem extends GameSystem {
         this.eventBus = eventBus;
         this.assetService = assetService;
         this.parser = new BehaviorTreeParser<>(BehaviorTreeParser.DEBUG_NONE);
-        this.globalBlackboard = new pl.shooter.engine.ai.btree.GlobalBlackboard();
+        this.globalBlackboard = pl.shooter.engine.ai.btree.GlobalBlackboard.getInstance();
     }
 
     public pl.shooter.engine.ai.btree.GlobalBlackboard getGlobalBlackboard() {

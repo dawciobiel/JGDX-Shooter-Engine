@@ -34,7 +34,7 @@ class BehaviorTreeNodesTest {
     void setUp() {
         entityManager = mock(EntityManager.class);
         eventBus = mock(EventBus.class);
-        globalBlackboard = new GlobalBlackboard();
+        globalBlackboard = GlobalBlackboard.getInstance();
         aiEntity = new Entity(1);
         blackboard = new AIBlackboard(aiEntity, entityManager, eventBus, globalBlackboard);
     }

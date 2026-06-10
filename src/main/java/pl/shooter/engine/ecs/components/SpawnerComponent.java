@@ -53,6 +53,9 @@ public class SpawnerComponent implements Component {
     /** Minimum wave number required for this spawner to be active */
     public int minWave = 0;
 
+    /** If true, the spawner will only start when an enemy spots the player (via Blackboard signal) */
+    public boolean requiresSighting = false;
+
     /** IDs of entities currently spawned by this spawner and still active */
     public List<Integer> activeSpawnedEntities = new ArrayList<>();
 
