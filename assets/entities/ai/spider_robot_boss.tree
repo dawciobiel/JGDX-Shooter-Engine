@@ -1,0 +1,37 @@
+# 
+# Spider Robot - Hive Mind / Tank
+# 
+
+import canSeePlayer:"pl.shooter.engine.ai.btree.conditions.CanSeePlayer"
+import isWithinRange:"pl.shooter.engine.ai.btree.conditions.IsWithinRange"
+import chasePlayer:"pl.shooter.engine.ai.btree.actions.ChasePlayer"
+import shoot:"pl.shooter.engine.ai.btree.actions.ShootAction"
+import melee:"pl.shooter.engine.ai.btree.actions.MeleeAction"
+import alertAllies:"pl.shooter.engine.ai.btree.actions.AlertAlliesAction"
+import hasInvestigationPos:"pl.shooter.engine.ai.btree.conditions.HasInvestigationPos"
+import investigate:"pl.shooter.engine.ai.btree.actions.InvestigateAction"
+import wander:"pl.shooter.engine.ai.btree.actions.WanderAction"
+
+root
+  selector
+    # 1. Atak bezpośredni
+    sequence
+      canSeePlayer
+      # Boss alarmuje całą okolicę (duży zasięg)
+      alertAllies range:1500
+      selector
+        sequence
+          isWithinRange max:150
+          melee
+        sequence
+          isWithinRange min:151 max:1000
+          shoot
+          chasePlayer
+          
+    # 2. Reagowanie na wezwania innych
+    sequence
+      hasInvestigationPos
+      investigate speed:80 arrivalTolerance:50
+      
+    # 3. Patrol
+    wander

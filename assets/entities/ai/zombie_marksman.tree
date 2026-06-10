@@ -1,0 +1,28 @@
+# 
+# Zombie Marksman - Trzyma dystans
+# 
+
+import canSeePlayer:"pl.shooter.engine.ai.btree.conditions.CanSeePlayer"
+import isWithinRange:"pl.shooter.engine.ai.btree.conditions.IsWithinRange"
+import chasePlayer:"pl.shooter.engine.ai.btree.actions.ChasePlayer"
+import shoot:"pl.shooter.engine.ai.btree.actions.ShootAction"
+import wander:"pl.shooter.engine.ai.btree.actions.WanderAction"
+
+root
+  selector
+    # Jeśli widzisz gracza
+    sequence
+      canSeePlayer
+      selector
+        # Jeśli jest blisko -> Strzelaj i stój
+        sequence
+          isWithinRange min:150 max:500
+          shoot
+          
+        # Jeśli jest za daleko -> Podejdź bliżej
+        sequence
+          isWithinRange min:501 max:1000
+          chasePlayer
+          
+    # Jeśli nikogo nie ma
+    wander

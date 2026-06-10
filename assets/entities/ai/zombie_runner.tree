@@ -1,0 +1,27 @@
+# 
+# Zombie Runner - Agresywny i płochliwy
+# 
+
+import canSeePlayer:"pl.shooter.engine.ai.btree.conditions.CanSeePlayer"
+import chasePlayer:"pl.shooter.engine.ai.btree.actions.ChasePlayer"
+import isHealthLow:"pl.shooter.engine.ai.btree.conditions.IsHealthLow"
+import flee:"pl.shooter.engine.ai.btree.actions.FleeAction"
+import wander:"pl.shooter.engine.ai.btree.actions.WanderAction"
+import alertAllies:"pl.shooter.engine.ai.btree.actions.AlertAlliesAction"
+
+root
+  selector
+    # 1. Jeśli mało HP -> Uciekaj jeśli widzisz gracza
+    sequence
+      isHealthLow threshold:15
+      canSeePlayer
+      flee
+    
+    # 2. Jeśli widzi gracza -> Krzycz do innych i biegnij za nim
+    sequence
+      canSeePlayer
+      alertAllies range:400
+      chasePlayer
+      
+    # 3. Nic się nie dzieje -> Błądź
+    wander
