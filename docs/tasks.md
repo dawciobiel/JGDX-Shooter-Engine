@@ -56,9 +56,10 @@
     - [x] Implementacja flagi `friendlyFire`: Pociski sojusznicze nie zadają obrażeń, gdy flaga jest wyłączona.
     - [x] Naprawa wyświetlania `Damage Numbers`: Wskaźniki pojawiają się tylko przy faktycznym zadaniu obrażeń.
     - [x] Implementacja logiki `cleanShotOnly`: AI sprawdza linię ognia (ściany, sojusznicy) przed oddaniem strzału.
-- [ ] **Zaawansowana AI i "Squad Tactics"**
-    - System `Blackboard` dla współdzielenia informacji przez AI (np. pozycja gracza)
-    - Dynamiczne zachowania oparte na HP (ucieczka/szał poniżej 20% HP)
+- [x] **Zaawansowana AI i "Squad Tactics"**
+    - [x] System `Blackboard` dla współdzielenia informacji przez AI (np. pozycja gracza)
+    - [x] Dynamiczne zachowania oparte na HP (ucieczka/szał poniżej 20% HP)
+    - [x] Implementacja systemu Drzew Zachowań (Behavior Trees) i dokumentacja (docs/behavior-trees.md)
 - [x] **Uzupełnienie brakujących zasobów (Asset Completion)** (Dźwięki dla Zombie/Bazy, atlasy dla Spider Robota, skiny żołnierza)
 - [x] **Centralna konfiguracja sterowania (Input Mapping)**
 - [ ] **Wsparcie dla kontrolerów i Keymappingu**
