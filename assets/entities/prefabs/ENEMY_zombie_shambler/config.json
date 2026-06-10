@@ -12,6 +12,10 @@
   "components": {
     "Name": { "name": "Zombie Shambler" },
     "Health": { "bloodColor": "#8B4513" },
+    "AI": {
+      "behavior": "WANDER",
+      "detectRange": 500
+    },
     "BehaviorTree": {
       "treePath": "entities/ai/zombie_standard.tree"
     }

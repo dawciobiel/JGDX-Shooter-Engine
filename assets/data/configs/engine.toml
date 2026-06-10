@@ -22,7 +22,7 @@ PROJECTILE = "projectiles"
 WEAPON = "weapons"
 
 [data.debug]
-startMap = "spawning_test"
+startMap = "ai_test"
 showHitboxes = false
 showFps = false
 showPaths = false

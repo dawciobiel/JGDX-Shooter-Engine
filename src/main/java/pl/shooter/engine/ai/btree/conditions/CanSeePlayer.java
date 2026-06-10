@@ -8,6 +8,7 @@ import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.components.AIComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
 import pl.shooter.engine.ecs.components.TransformComponent;
+import pl.shooter.engine.logging.EngineLoggers;
 
 import java.util.List;
 
@@ -34,6 +35,7 @@ public class CanSeePlayer extends LeafTask<AIBlackboard> {
         if (dist <= ai.detectRange) {
             blackboard.target = player;
             blackboard.lastSeenTargetTime = 0; // Reset "memory"
+            EngineLoggers.ENGINE.debug("Entity {} SEE PLAYER! Dist: {}", blackboard.entity.getId(), dist);
             return Status.SUCCEEDED;
         }
 

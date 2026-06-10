@@ -2,6 +2,7 @@
 tools/dev/tiled-map-editor/
 
 # Build and temporary files
+target/
 .gradle/
 build/
 out/

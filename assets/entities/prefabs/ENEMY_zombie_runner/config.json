@@ -12,6 +12,13 @@
   "components": {
     "Name": { "name": "Zombie Runner" },
     "Health": { "hp": 60, "maxHp": 60, "bloodColor": "#800000" },
+    "AI": {
+      "behavior": "WANDER",
+      "detectRange": 400
+    },
+    "BehaviorTree": {
+      "treePath": "entities/ai/zombie_standard.tree"
+    },
     "Renderer": { "properties": { "primaryColor": "#FFEB3B" } }
   }
 }

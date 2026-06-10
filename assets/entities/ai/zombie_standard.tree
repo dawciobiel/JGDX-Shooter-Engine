@@ -1,39 +1,31 @@
-# 
-# Zombie Behavior Tree (Enhanced with Squad Tactics)
-# 
-
 # Custom nodes imports
 import canSeePlayer:"pl.shooter.engine.ai.btree.conditions.CanSeePlayer"
 import chasePlayer:"pl.shooter.engine.ai.btree.actions.ChasePlayer"
 import isHealthLow:"pl.shooter.engine.ai.btree.conditions.IsHealthLow"
 import flee:"pl.shooter.engine.ai.btree.actions.FleeAction"
 import wander:"pl.shooter.engine.ai.btree.actions.WanderAction"
-
-# Squad tactics imports
-import alertAllies:"pl.shooter.engine.ai.btree.actions.AlertAlliesAction"
 import hasInvestigationPos:"pl.shooter.engine.ai.btree.conditions.HasInvestigationPos"
-import investigate:"pl.shooter.engine.ai.btree.actions.InvestigateAction"
+import investigateAction:"pl.shooter.engine.ai.btree.actions.InvestigateAction"
+import syncGlobal:"pl.shooter.engine.ai.btree.actions.SyncGlobalBlackboardAction"
 
 root
   selector
-    # 1. Self Preservation: If health is low AND we see the player, run away
     sequence
       isHealthLow threshold:20
       canSeePlayer
       flee
-    
-    # 2. Combat & Communication: If we see the player, chase AND alert others
     sequence
       canSeePlayer
-      # Alert allies in 600 units radius (configurable per tree!)
-      alertAllies range:600
       chasePlayer
-    
-    # 3. Squad Awareness: If an ally alerted us, go check it out
-    sequence
-      hasInvestigationPos
-      # Go investigate at speed 60 (configurable!)
-      investigate speed:60 arrivalTolerance:40
-      
-    # 4. Idle behavior
+    # Logika dla plotek:
+    selector
+      sequence
+        # Próba aktualizacji lokalnej wiedzy z globalnej
+        syncGlobal
+        # Jeśli się udało (zaktualizowano), zbadaj
+        investigateAction
+      sequence
+        # Lub jeśli już badamy (mieliśmy info wcześniej)
+        hasInvestigationPos
+        investigateAction
     wander

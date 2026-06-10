@@ -30,7 +30,7 @@ public class WanderAction extends LeafTask<AIBlackboard> {
                 .setWanderRate(0.8f);
         }
 
-        return Status.RUNNING;
+        return Status.SUCCEEDED;
     }
 
     @Override

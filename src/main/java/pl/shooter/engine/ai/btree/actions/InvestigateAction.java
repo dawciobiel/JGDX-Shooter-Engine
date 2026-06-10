@@ -8,6 +8,7 @@ import com.badlogic.gdx.math.Vector2;
 import pl.shooter.engine.ai.btree.AIBlackboard;
 import pl.shooter.engine.ecs.components.SteeringComponent;
 import pl.shooter.engine.ecs.components.TransformComponent;
+import pl.shooter.engine.logging.EngineLoggers;
 
 /**
  * Action that makes the AI move towards the investigation position.
@@ -20,19 +21,31 @@ public class InvestigateAction extends LeafTask<AIBlackboard> {
     @TaskAttribute
     public float arrivalTolerance = 32f;
 
+    private boolean logStarted = false;
+
     @Override
     public Status execute() {
         AIBlackboard blackboard = getObject();
-        if (blackboard.investigationPos == null) return Status.FAILED;
+        if (blackboard.investigationPos == null) {
+            logStarted = false;
+            return Status.FAILED;
+        }
 
         SteeringComponent steering = blackboard.entityManager.getComponent(blackboard.entity, SteeringComponent.class);
         TransformComponent myTrans = blackboard.entityManager.getComponent(blackboard.entity, TransformComponent.class);
         if (steering == null || myTrans == null) return Status.FAILED;
 
+        if (!logStarted) {
+            EngineLoggers.ENGINE.debug("Entity {} starting investigation of position {}", blackboard.entity.getId(), blackboard.investigationPos);
+            logStarted = true;
+        }
+
         float dist = Vector2.dst(myTrans.x, myTrans.y, blackboard.investigationPos.x, blackboard.investigationPos.y);
         
         if (dist <= arrivalTolerance) {
+            EngineLoggers.ENGINE.debug("Entity {} reached investigation position {}", blackboard.entity.getId(), blackboard.investigationPos);
             blackboard.investigationPos = null; // Reached!
+            logStarted = false;
             return Status.SUCCEEDED;
         }
 
@@ -46,7 +59,7 @@ public class InvestigateAction extends LeafTask<AIBlackboard> {
             ((SimpleLocation)((Arrive<Vector2>)steering.behavior).getTarget()).set(blackboard.investigationPos.x, blackboard.investigationPos.y);
         }
 
-        return Status.RUNNING;
+        return Status.SUCCEEDED;
     }
 
     @Override

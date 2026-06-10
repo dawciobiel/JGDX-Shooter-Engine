@@ -9,6 +9,7 @@ import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.components.AIComponent;
 import pl.shooter.engine.ecs.components.TransformComponent;
 import pl.shooter.engine.ecs.components.ai.BehaviorTreeComponent;
+import pl.shooter.engine.logging.EngineLoggers;
 
 import java.util.List;
 
@@ -37,6 +38,7 @@ public class AlertAlliesAction extends LeafTask<AIBlackboard> {
         // Find nearby allies with Behavior Trees
         List<Entity> aiEntities = blackboard.entityManager.getEntitiesWithComponents(BehaviorTreeComponent.class, TransformComponent.class);
         
+        int alertedCount = 0;
         for (Entity ally : aiEntities) {
             if (ally.equals(blackboard.entity)) continue;
 
@@ -50,9 +52,14 @@ public class AlertAlliesAction extends LeafTask<AIBlackboard> {
                     // Alert the ally!
                     if (allyBlackboard != null) {
                         allyBlackboard.investigationPos = playerPos;
+                        alertedCount++;
                     }
                 }
             }
+        }
+
+        if (alertedCount > 0) {
+            EngineLoggers.ENGINE.debug("Entity {} alerted {} allies about player position at {}", blackboard.entity.getId(), alertedCount, playerPos);
         }
 
         return Status.SUCCEEDED;

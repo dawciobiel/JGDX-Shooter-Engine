@@ -31,7 +31,7 @@ public class ChasePlayer extends LeafTask<AIBlackboard> {
             ((SimpleLocation)((Seek<Vector2>)steering.behavior).getTarget()).set(targetTrans.x, targetTrans.y);
         }
 
-        return Status.RUNNING;
+        return Status.SUCCEEDED;
     }
 
     @Override
