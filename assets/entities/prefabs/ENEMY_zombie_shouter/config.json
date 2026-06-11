@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "type": "ENEMY",
+  "templates": [
+    "entities/templates/base/enemy_default.json",
+    "entities/templates/stats/medium_health.json",
+    "entities/templates/movement/standard_walker.json",
+    "entities/templates/visuals/zombie_base.json",
+    "entities/templates/ai/passive_wander.json",
+    "entities/templates/combat/melee_basic.json"
+  ],
+  "components": {
+    "Name": { "name": "Zombie Shouter" },
+    "Health": { "bloodColor": "#8B4513" },
+    "AI": {
+      "behavior": "WANDER",
+      "detectRange": 500
+    },
+    "BehaviorTree": {
+      "treePaths": [
+        "entities/ai/zombie_standard.tree",
+        "entities/ai/modules/alert_los.tree"
+      ]
+    }
+  }
+}

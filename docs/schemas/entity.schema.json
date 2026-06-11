@@ -146,6 +146,15 @@
             "maxRange": { "type": "number" }
           }
         },
+        "BehaviorTree": {
+          "type": "object",
+          "properties": {
+            "treePaths": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
         "Dialogue": {
           "type": "object",
           "properties": {

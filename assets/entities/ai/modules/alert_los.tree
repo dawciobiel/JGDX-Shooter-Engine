@@ -1,0 +1,5 @@
+import gossip:"pl.shooter.engine.ai.btree.actions.GossipAlliesAction"
+
+root
+  sequence
+    gossip range:400 checkLoS:true
