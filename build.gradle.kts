@@ -48,6 +48,26 @@ application {
     mainClass.set("pl.shooter.game.DesktopLauncher")
 }
 
+tasks.register("cleanLogs") {
+    group = "cleanup"
+    description = "Removes crash and engine log files."
+    doLast {
+        val logsDir = file("logs")
+        if (logsDir.exists() && logsDir.isDirectory()) {
+            logsDir.listFiles()?.forEach { f ->
+                val fileName = f.name
+                if (fileName.startsWith("crash") || fileName.startsWith("engine")) {
+                    f.delete()
+                }
+            }
+        }
+    }
+}
+
+tasks.named("run") {
+    dependsOn("cleanLogs")
+}
+
 tasks.named<JavaExec>("run") {
     environment("ALSOFT_DRIVERS", "pulse,alsa")
 }
