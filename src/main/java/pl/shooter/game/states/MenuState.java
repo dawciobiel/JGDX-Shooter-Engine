@@ -105,7 +105,8 @@ public class MenuState extends GameState {
 
         ScrollPane scroll = new ScrollPane(mapTable, skin);
         scroll.setFadeScrollBars(false);
-        root.add(scroll).width(350).height(250).padBottom(20).row();
+        scroll.setScrollingDisabled(false, false);
+        root.add(scroll).width(400).height(500).padBottom(20).row();
 
         TextButton exitButton = new TextButton("EXIT", skin);
         exitButton.addListener(new ClickListener() {

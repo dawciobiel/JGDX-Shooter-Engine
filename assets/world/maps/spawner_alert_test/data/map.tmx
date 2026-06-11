@@ -69,12 +69,6 @@
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
-  <object id="21" name="spider_robot" type="spawn" x="996" y="997" width="64" height="64">
-   <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_spider_robot/config.json"/>
-    <property name="role" value="ENEMY"/>
-   </properties>
-  </object>
   <object id="30" name="spawner_wave" x="645" y="929" width="32" height="32">
    <properties>
     <property name="enemyPool" value="entities/prefabs/ENEMY_zombie_runner/config.json"/>
