@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "mapId": "ai_test",
+  "mapId": "spawner_alert_test",
   "displayName": "AI Behavior & Pathfinding Test",
   "description": "A controlled environment for testing AI Behavior Trees, Navigation, and Steering.",
   "render": {

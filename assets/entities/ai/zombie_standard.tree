@@ -8,29 +8,22 @@ import hasInvestigationPos:"pl.shooter.engine.ai.btree.conditions.HasInvestigati
 import investigateAction:"pl.shooter.engine.ai.btree.actions.InvestigateAction"
 import syncGlobal:"pl.shooter.engine.ai.btree.actions.SyncGlobalBlackboardAction"
 import spottedPlayer:"pl.shooter.engine.ai.btree.actions.SpottedPlayerAction"
-
 root
   selector
     sequence
-      isHealthLow threshold:20
       canSeePlayer
       spottedPlayer
-      flee
-    sequence
-      canSeePlayer
-      spottedPlayer
-      chasePlayer
-    # Logika dla plotek:
     selector
       sequence
-        # Próba aktualizacji lokalnej wiedzy z globalnej
-        syncGlobal
-        # Jeśli się udało (zaktualizowano), zbadaj
-        spottedPlayer
-        investigateAction
+        isHealthLow threshold:20
+        flee
       sequence
-        # Lub jeśli już badamy (mieliśmy info wcześniej)
-        hasInvestigationPos
-        spottedPlayer
-        investigateAction
-    wander
+        chasePlayer
+      selector
+        sequence
+          syncGlobal
+          investigateAction
+        sequence
+          hasInvestigationPos
+          investigateAction
+      wander

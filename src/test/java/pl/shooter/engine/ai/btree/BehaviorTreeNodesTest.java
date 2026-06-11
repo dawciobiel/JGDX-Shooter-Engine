@@ -108,14 +108,14 @@ class BehaviorTreeNodesTest {
         // Ally 1 (Close)
         Entity ally1 = new Entity(3);
         TransformComponent at1 = new TransformComponent(100, 0);
-        BehaviorTreeComponent btc1 = new BehaviorTreeComponent();
+        BehaviorTreeComponent btc1 = new BehaviorTreeComponent(java.util.Collections.singletonList("ai/test.tree"));
         AIBlackboard ally1Blackboard = new AIBlackboard(ally1, entityManager, eventBus, globalBlackboard);
         btc1.tree = new BehaviorTree<>(null, ally1Blackboard);
 
         // Ally 2 (Far)
         Entity ally2 = new Entity(4);
         TransformComponent at2 = new TransformComponent(1000, 0);
-        BehaviorTreeComponent btc2 = new BehaviorTreeComponent();
+        BehaviorTreeComponent btc2 = new BehaviorTreeComponent(java.util.Collections.singletonList("ai/test.tree"));
 
         when(entityManager.getEntitiesWithComponents(BehaviorTreeComponent.class, TransformComponent.class))
                 .thenReturn(Arrays.asList(aiEntity, ally1, ally2));

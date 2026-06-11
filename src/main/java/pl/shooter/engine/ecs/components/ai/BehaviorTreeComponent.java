@@ -10,15 +10,15 @@ import pl.shooter.engine.ecs.Component;
  */
 public class BehaviorTreeComponent implements Component {
     
-    /** Path to the .tree file */
-    public String treePath;
+    /** List of paths to .tree files to be composed */
+    public java.util.List<String> treePaths = new java.util.ArrayList<>();
 
     /** The actual parsed and running tree */
     @JsonIgnore
     public BehaviorTree<AIBlackboard> tree;
 
     public BehaviorTreeComponent() {}
-    public BehaviorTreeComponent(String treePath) {
-        this.treePath = treePath;
+    public BehaviorTreeComponent(java.util.List<String> treePaths) {
+        this.treePaths = treePaths;
     }
 }

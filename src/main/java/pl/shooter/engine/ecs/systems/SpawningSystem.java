@@ -21,12 +21,12 @@ public class SpawningSystem extends GameSystem {
     private final EventBus eventBus;
     private final GlobalBlackboard globalBlackboard;
 
-    public SpawningSystem(EntityManager entityManager, EntityFactory entityFactory, GameMap map, EventBus eventBus, GlobalBlackboard globalBlackboard) {
+    public SpawningSystem(EntityManager entityManager, EntityFactory entityFactory, GameMap map, EventBus eventBus) {
         super(entityManager);
         this.entityFactory = entityFactory;
         this.map = map;
         this.eventBus = eventBus;
-        this.globalBlackboard = globalBlackboard;
+        this.globalBlackboard = GlobalBlackboard.getInstance();
         
         // Subscribe to death events to keep track of active spawned entities
         this.eventBus.subscribe(DeathEvent.class, this::onEntityDeath);
@@ -60,10 +60,9 @@ public class SpawningSystem extends GameSystem {
 
             // Check if spawner requires player to be sighted first
             if (spawner.requiresSighting) {
-                pl.shooter.engine.ai.btree.GlobalBlackboard gb = pl.shooter.engine.ai.btree.GlobalBlackboard.getInstance();
-                Vector2 playerPos = gb.get(pl.shooter.engine.ai.btree.GlobalBlackboard.PLAYER_LAST_POS, Vector2.class);
+                Vector2 playerPos = globalBlackboard.get(GlobalBlackboard.PLAYER_LAST_POS, Vector2.class);
                 if (playerPos == null) {
-                    if (MathUtils.randomBoolean(0.01f)) EngineLoggers.ENGINE.debug("Spawner {} skipped: requiresSighting=true but Player not in Blackboard [Ref: {}]", spawnerEntity.getId(), System.identityHashCode(gb));
+                    if (MathUtils.randomBoolean(0.01f)) EngineLoggers.ENGINE.debug("Spawner {} skipped: requiresSighting=true but Player not in Blackboard [Blackboard Ref: {}]", spawnerEntity.getId(), System.identityHashCode(globalBlackboard));
                     continue;
                 }
             }

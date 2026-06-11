@@ -2,6 +2,7 @@ package pl.shooter.engine.ecs.systems;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ai.btree.BehaviorTree;
+import com.badlogic.gdx.ai.btree.branch.Selector;
 import com.badlogic.gdx.ai.btree.utils.BehaviorTreeParser;
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.ai.btree.AIBlackboard;
@@ -42,11 +43,12 @@ public class BehaviorTreeSystem extends GameSystem {
             BehaviorTreeComponent btc = entityManager.getComponent(entity, BehaviorTreeComponent.class);
 
             // Lazy initialization of the tree
-            if (btc.tree == null && btc.treePath != null && !btc.treePath.isEmpty()) {
+            if (btc.tree == null && btc.treePaths != null && !btc.treePaths.isEmpty()) {
                 initializeTree(entity, btc);
             }
 
             if (btc.tree != null) {
+                pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Stepping tree for entity {}", entity.getId());
                 btc.tree.step();
             }
         }
@@ -54,16 +56,25 @@ public class BehaviorTreeSystem extends GameSystem {
 
     private void initializeTree(Entity entity, BehaviorTreeComponent btc) {
         try {
-            String resolvedPath = assetService.resolvePath(btc.treePath, "ai");
-            if (resolvedPath == null) {
-                throw new IllegalStateException("Behavior Tree file not found: " + btc.treePath);
+            Selector<AIBlackboard> rootSelector = new Selector<>();
+            
+            for (String path : btc.treePaths) {
+                String resolvedPath = assetService.resolvePath(path, "ai");
+                if (resolvedPath == null) {
+                    throw new IllegalStateException("Behavior Tree file not found: " + path);
+                }
+                
+                // Parse the sub-tree
+                BehaviorTree<AIBlackboard> subTree = parser.parse(Gdx.files.internal(resolvedPath), new AIBlackboard(entity, entityManager, eventBus, globalBlackboard));
+                
+                // Add the subtree's root to our main selector
+                rootSelector.addChild(subTree.getChild(0));
             }
             
-            BehaviorTree<AIBlackboard> tree = parser.parse(Gdx.files.internal(resolvedPath), new AIBlackboard(entity, entityManager, eventBus, globalBlackboard));
-            btc.tree = tree;
+            btc.tree = new BehaviorTree<>(rootSelector, new AIBlackboard(entity, entityManager, eventBus, globalBlackboard));
         } catch (Exception e) {
-            System.err.println("Failed to load Behavior Tree: " + btc.treePath + ". Error: " + e.getMessage());
-            btc.treePath = null; // Prevent retrying every frame
+            System.err.println("Failed to load and compose Behavior Trees: " + btc.treePaths + ". Error: " + e.getMessage());
+            btc.treePaths.clear(); // Prevent retrying every frame
         }
     }
 }

@@ -17,7 +17,7 @@
       "detectRange": 400
     },
     "BehaviorTree": {
-      "treePath": "entities/ai/zombie_standard.tree"
+      "treePaths": ["entities/ai/zombie_standard.tree"]
     },
     "Renderer": { "properties": { "primaryColor": "#FFEB3B" } }
   }

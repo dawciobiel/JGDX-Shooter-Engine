@@ -133,7 +133,7 @@ public class PlayState extends GameState {
         
         BehaviorTreeSystem bts = new BehaviorTreeSystem(context.entityManager, context.eventBus, context.assetService);
         context.engine.addSystem(bts);
-        context.engine.addSystem(new SpawningSystem(context.entityManager, context.entityFactory, map, context.eventBus, bts.getGlobalBlackboard()));
+        context.engine.addSystem(new SpawningSystem(context.entityManager, context.entityFactory, map, context.eventBus));
         
         context.engine.addSystem(new WaveSystem(context.entityManager, context.entityFactory, map, context.gameplayConfig));
         context.engine.addSystem(renderSystem);

@@ -23,10 +23,11 @@ public class SpottedPlayerAction extends LeafTask<AIBlackboard> {
 
         // Share knowledge!
         Vector2 pos = new Vector2(targetTrans.x, targetTrans.y);
-        blackboard.global.put(GlobalBlackboard.PLAYER_LAST_POS, pos);
-        blackboard.global.put(GlobalBlackboard.PLAYER_SPOTTED_TIME, 0f); // Could use a global timer if available
+        GlobalBlackboard gb = GlobalBlackboard.getInstance();
+        gb.put(GlobalBlackboard.PLAYER_LAST_POS, pos);
+        gb.put(GlobalBlackboard.PLAYER_SPOTTED_TIME, 0f);
         
-        EngineLoggers.ENGINE.debug("Entity {} spotted player at {} and shared position to GlobalBlackboard [Ref: {}]", blackboard.entity.getId(), pos, System.identityHashCode(blackboard.global));
+        EngineLoggers.ENGINE.debug("Entity {} spotted player at {} and shared position to GlobalBlackboard [Blackboard Ref: {}]", blackboard.entity.getId(), pos, System.identityHashCode(gb));
 
         return Status.SUCCEEDED;
     }

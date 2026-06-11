@@ -69,7 +69,7 @@
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
-  <object id="21" name="spider_robot" type="spawn" x="996" y="997" width="64" height="64" visible="0">
+  <object id="21" name="spider_robot" type="spawn" x="996" y="997" width="64" height="64">
    <properties>
     <property name="prefab" value="entities/prefabs/ENEMY_spider_robot/config.json"/>
     <property name="role" value="ENEMY"/>
@@ -79,7 +79,7 @@
    <properties>
     <property name="enemyPool" value="entities/prefabs/ENEMY_zombie_runner/config.json"/>
     <property name="interval" type="float" value="5"/>
-    <property name="maxActive" type="int" value="5"/>
+    <property name="maxActive" type="int" value="2"/>
     <property name="requiresSighting" type="bool" value="true"/>
     <property name="role" value="SPAWNER"/>
     <property name="type" value="POINT"/>

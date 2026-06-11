@@ -32,8 +32,7 @@ class SpawningSystemTest {
         entityFactory = mock(EntityFactory.class);
         map = mock(GameMap.class);
         eventBus = mock(EventBus.class);
-        pl.shooter.engine.ai.btree.GlobalBlackboard globalBlackboard = mock(pl.shooter.engine.ai.btree.GlobalBlackboard.class);
-        spawningSystem = new SpawningSystem(entityManager, entityFactory, map, eventBus, globalBlackboard);
+        spawningSystem = new SpawningSystem(entityManager, entityFactory, map, eventBus);
     }
 
     @Test
