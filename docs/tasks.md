@@ -91,6 +91,20 @@
 - [x] **Architektura tekstur**
 - [x] **Profesjonalny System Logowania**
 - [x] **Konfigurowalny Celownik** (Wielkość i kolor w rendering.toml)
+- [ ] **Rozbudowa systemu pogody/cyklu dnia i nocy**:
+    - [ ] Dynamiczne oświetlenie (cykl dzień/noc).
+    - [ ] Efekty pogodowe (deszcz, śnieg, mgła) wpływające na widoczność i rozgrywkę.
+- [ ] **System przedmiotów i ekwipunku**:
+    - [ ] Interfejs użytkownika do zarządzania ekwipunkiem (inventory UI).
+    - [ ] Wyrzucanie/podnoszenie przedmiotów.
+- [ ] **Bardziej zaawansowane zachowania AI**:
+    - [ ] AI unikające granatów/obszarowych ataków (Area Denial Avoidance).
+    - [ ] AI chowające się za osłonami (Cover-based AI).
+    - [ ] Koordynacja ataków między jednostkami AI (Squad Tactics).
+- [ ] **System postępów i statystyk gracza**:
+    - [ ] Podstawowe statystyki (zabójstwa, śmierci, celność).
+    - [ ] System punktacji i tabeli wyników.
+
 
 ## Etap 11: Optymalizacja i Stabilizacja (ZAKOŃCZONE)
 - [x] **Podniesienie wersji LibGDX do 1.14.0**
