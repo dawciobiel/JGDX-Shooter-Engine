@@ -57,16 +57,24 @@
     - [x] Naprawa wyświetlania `Damage Numbers`: Wskaźniki pojawiają się tylko przy faktycznym zadaniu obrażeń.
     - [x] Implementacja logiki `cleanShotOnly`: AI sprawdza linię ognia (ściany, sojusznicy) przed oddaniem strzału.
 - [x] **Zaawansowana AI i "Squad Tactics"**
-    - [x] System `Blackboard` dla współdzielenia informacji przez AI (np. pozycja gracza)
-    - [x] Dynamiczne zachowania oparte na HP (ucieczka/szał poniżej 20% HP)
-    - [x] Implementacja systemu Drzew Zachowań (Behavior Trees) i dokumentacja (docs/behavior-trees.md)
+- [x] System `Blackboard` dla współdzielenia informacji przez AI (np. pozycja gracza)
+- [x] Dynamiczne zachowania oparte na HP (ucieczka/szał poniżej 20% HP)
+- [x] Implementacja systemu Drzew Zachowań (Behavior Trees) i dokumentacja (docs/behavior-trees.md)
+- [x] **Gossip System (Powiadamianie AI)**: Implementacja telepatycznego (globalnego) i wzrokowego (LoS) systemu powiadamiania o pozycji gracza przy użyciu `Blackboard`.
+- [x] **Modularne Drzewa Zachowań**: Refaktoryzacja `BehaviorTreeComponent` na listę `treePaths` w celu kompozycji zachowań.
+- [x] **Debugowanie AI**: Wskaźnik linii wzroku (Sight Line) oraz konfiguracja debugowania w `engine.toml`.
 - [x] **Uzupełnienie brakujących zasobów (Asset Completion)** (Dźwięki dla Zombie/Bazy, atlasy dla Spider Robota, skiny żołnierza)
 - [x] **Centralna konfiguracja sterowania (Input Mapping)**
-- [ ] **Wsparcie dla kontrolerów i Keymappingu**
+- [ ] **Rozbudowa zachowań AI**
+    - [ ] **Unikacz strzałów (Dodger)**: AI poruszające się w lewo/prawo względem gracza w celu unikania pocisków.
+    - [ ] **Snajper (Kiter)**: AI utrzymujące dystans od gracza; strzela z dystansu, a gdy gracz się zbliża, wycofuje się.
 - [x] **Weryfikacja kolizji ENEMY** (Diagnoza "przyklejania się" jednostek do narożników ścian; sprawdzenie wpływu poprawek związanych z błędnym ślizganiem się pocisków po ścianach)
 - [x] **Weryfikacja efektów krwi i zwłok** (Testowanie czasu utrzymywania się plam krwi i zwłok; upewnienie się, że zmiany są zgodne z oczekiwaniami)
     - [x] Weryfikacja: Czy ślady po kulach na ścianach mają poprawny kolor (nie czerwony)?
     - [x] Weryfikacja: Czy czas trwania plam krwi Spider_robot po zranieniu oraz po zabiciu jest zgodny z konfiguracją (zwiększony czas wyświetlania)?
+- [ ] **Weryfikacja logiki AI dla jednostek ENEMY (Gossip System)**: Przetestowanie i zweryfikowanie działania systemu powiadamiania AI na mapach testowych:
+    - [ ] `gossip_test_los`
+    - [ ] `gossip_test_telepath`
 - [x] **Naprawa dziedziczenia w PrefabService** (Zastąpione nowym systemem kompozycyjnym/szablonami)
 - [x] **Usprawnienia fizyki i kolizji jednostek**
     - [x] Problem: Jednostki (ENEMY/PLAYER) mogły wypychać się nawzajem poza granice mapy (w ściany).
