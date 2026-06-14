@@ -17,7 +17,7 @@
     },
     "AI": {
       "behavior": "WANDER",
-      "detectRange": 800
+      "detectRange": 1600
     },
     "Weapon": {
       "id": "sniper_bor_enemy",

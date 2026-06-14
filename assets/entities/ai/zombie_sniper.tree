@@ -14,7 +14,7 @@ root
       canSeePlayer
       selector
         # Utrzymuj dystans (KiteAction zwraca RUNNING jeśli się rusza, SUCCEEDED jeśli jest w sweet spot)
-        kite minRange:300 maxRange:600 speedMultiplier:1.2
+        kite minRange:600 maxRange:1200 speedMultiplier:1.2
         # Strzelaj (ShootAction zwykle zwraca RUNNING lub SUCCEEDED)
         shoot
           
