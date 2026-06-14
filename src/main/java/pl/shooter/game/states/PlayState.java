@@ -108,6 +108,31 @@ public class PlayState extends GameState {
         bts.setMap(map);
         context.engine.addSystem(bts);
         context.engine.addSystem(new DecalSystem(context.entityManager));
+        context.engine.addSystem(new ParticleUpdateSystem(context.entityManager));
+        context.engine.addSystem(new AttachmentSystem(context.entityManager));
+        context.engine.addSystem(new PushingSystem(context.entityManager, map));
+        context.engine.addSystem(new InteractionSystem(context.entityManager, context.eventBus));
+        context.engine.addSystem(new MapSystem(context.entityManager, map, context.eventBus));
+        context.engine.addSystem(new LocalAvoidanceSystem(context.entityManager, map));
+        context.engine.addSystem(new MovementSystem(context.entityManager, map, context.configService)); 
+        context.engine.addSystem(new TriggerSystem(context.engine.getEntityManager(), context.eventBus));
+        context.engine.addSystem(new HitNotificationSystem(context.entityManager, context.eventBus));
+        DecisionSystem decisionSystem = new DecisionSystem(context.engine.getEntityManager(), context.configService);
+        decisionSystem.setMap(map);
+        context.engine.addSystem(decisionSystem);
+        CollisionSystem collisionSystem = new CollisionSystem(context.engine.getEntityManager(), context.eventBus, context.entityFactory, context.configService);
+        collisionSystem.setMap(map);
+        context.engine.addSystem(collisionSystem);
+        context.engine.addSystem(new DamageSystem(context.entityManager, context.eventBus, context.entityFactory, context.gameplayConfig, context.configService));
+        context.engine.addSystem(new SoundSystem(context.entityManager, context.eventBus, context.audioService, context.assetService));
+        AmbientSoundSystem ambientSoundSystem = new AmbientSoundSystem(context.entityManager, context.eventBus, context.audioService, context.assetService);
+        if (mapData.metadata != null && mapData.metadata.audio != null) {
+            ambientSoundSystem.setSoundscape(mapData.metadata.audio.soundscape);
+        }
+        context.engine.addSystem(ambientSoundSystem);
+        context.engine.addSystem(new MultiKillSystem(context.entityManager, context.eventBus, context.gameplayConfig));
+        context.engine.addSystem(new AnimationSystem(context.entityManager));
+        
         context.engine.addSystem(new SpawningSystem(context.entityManager, context.entityFactory, map, context.eventBus));
         
         context.engine.addSystem(new WaveSystem(context.entityManager, context.entityFactory, map, context.gameplayConfig));
