@@ -23,6 +23,8 @@ import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.graphics.CharacterRenderer;
+import pl.shooter.engine.graphics.ProceduralCharacterRenderer;
+import pl.shooter.engine.graphics.SpriteCharacterRenderer;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import pl.shooter.engine.world.GameMap;
 import pl.shooter.engine.world.JsonMap;
@@ -246,8 +248,16 @@ public class RenderSystem extends GameSystem {
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             RendererComponent rc = entityManager.getComponent(entity, RendererComponent.class);
             AnimationComponent anim = entityManager.getComponent(entity, AnimationComponent.class);
+            
             if (rc != null && rc.renderer != null) {
-                rc.renderer.render(batch, shapes, t.x, t.y, t.rotation, anim, getEntityTint(entity));
+                // If rendering with ShapeRenderer (procedural pass)
+                if (shapes != null && rc.renderer instanceof ProceduralCharacterRenderer) {
+                    rc.renderer.render(batch, shapes, t.x, t.y, t.rotation, anim, getEntityTint(entity));
+                }
+                // If rendering with SpriteBatch (sprite pass)
+                else if (batch != null && rc.renderer instanceof SpriteCharacterRenderer) {
+                    rc.renderer.render(batch, shapes, t.x, t.y, t.rotation, anim, getEntityTint(entity));
+                }
             }
         }
     }
@@ -328,7 +338,8 @@ public class RenderSystem extends GameSystem {
             }
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             ObjectRendererComponent r = entityManager.getComponent(entity, ObjectRendererComponent.class);
-
+            pl.shooter.engine.logging.EngineLoggers.RENDER.debug("Rendering entity {} as primitive", entity.getId());
+            // ... (keep the rest as is)
             HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
             float alpha = 1.0f;
             if (h != null && h.isDead) {
@@ -349,6 +360,7 @@ public class RenderSystem extends GameSystem {
                 entityManager.hasComponent(entity, RendererComponent.class)) continue;
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             TextureComponent tex = entityManager.getComponent(entity, TextureComponent.class);
+            pl.shooter.engine.logging.EngineLoggers.RENDER.debug("Rendering entity {} as textured", entity.getId());
             Texture texture = assetService.getTexture(tex.assetPath);
             if (texture == null) {
                 assetService.loadTexture(tex.assetPath);
