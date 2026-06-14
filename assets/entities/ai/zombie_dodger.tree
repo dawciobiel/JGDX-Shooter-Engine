@@ -1,0 +1,15 @@
+# Custom nodes imports
+import canSeePlayer:"pl.shooter.engine.ai.btree.conditions.CanSeePlayer"
+import dodge:"pl.shooter.engine.ai.btree.actions.DodgeAction"
+import shoot:"pl.shooter.engine.ai.btree.actions.ShootAction"
+import wander:"pl.shooter.engine.ai.btree.actions.WanderAction"
+
+root
+  selector
+    # Jeśli widzimy gracza, strafujemy i strzelamy
+    sequence
+      canSeePlayer
+      dodge preferredRange:300 strafeDistance:150 changeDirectionInterval:1.5 speedMultiplier:1.2
+      shoot
+    # W przeciwnym razie patrol
+    wander

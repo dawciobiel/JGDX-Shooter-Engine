@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "type": "ENEMY",
+  "templates": [
+    "entities/templates/base/enemy_default.json",
+    "entities/templates/stats/medium_health.json",
+    "entities/templates/movement/fast_runner.json",
+    "entities/templates/visuals/zombie_base.json",
+    "entities/templates/ai/passive_wander.json"
+  ],
+  "components": {
+    "Name": { "name": "Zombie Dodger" },
+    "Health": { "hp": 100, "maxHp": 100, "bloodColor": "#8B0000" },
+    "Renderer": { "properties": { "primaryColor": "#00FF00" } },
+    "BehaviorTree": {
+      "treePaths": ["entities/ai/zombie_dodger.tree"]
+    },
+    "AI": {
+      "behavior": "WANDER",
+      "detectRange": 500
+    },
+    "Weapon": {
+      "id": "dodger_pistol",
+      "name": "Dodger Pistol",
+      "attackType": "PROJECTILE",
+      "fireRate": 1.0,
+      "magazineSize": 999,
+      "magazineAmmo": 999,
+      "autoReload": false,
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json"
+      }
+    }
+  }
+}

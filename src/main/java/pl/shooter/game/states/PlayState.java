@@ -104,7 +104,9 @@ public class PlayState extends GameState {
         context.engine.addSystem(new SteeringSystem(context.entityManager)); 
         context.engine.addSystem(new CombatSystem(context.entityManager, context.eventBus, context.entityFactory, context.configService, context.prefabService, map, context.renderingConfig));
         context.engine.addSystem(new ProjectileSystem(context.entityManager));
-        context.engine.addSystem(new BehaviorTreeSystem(context.entityManager, context.eventBus, context.assetService));
+        BehaviorTreeSystem bts1 = new BehaviorTreeSystem(context.entityManager, context.eventBus, context.assetService);
+        bts1.setMap(map);
+        context.engine.addSystem(bts1);
         context.engine.addSystem(new DecalSystem(context.entityManager));
         context.engine.addSystem(new ParticleUpdateSystem(context.entityManager));
         context.engine.addSystem(new AttachmentSystem(context.entityManager));
@@ -132,6 +134,7 @@ public class PlayState extends GameState {
         context.engine.addSystem(new AnimationSystem(context.entityManager));
         
         BehaviorTreeSystem bts = new BehaviorTreeSystem(context.entityManager, context.eventBus, context.assetService);
+        bts.setMap(map);
         context.engine.addSystem(bts);
         context.engine.addSystem(new SpawningSystem(context.entityManager, context.entityFactory, map, context.eventBus));
         

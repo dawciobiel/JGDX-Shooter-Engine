@@ -11,6 +11,7 @@ import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.ai.BehaviorTreeComponent;
 import pl.shooter.engine.events.EventBus;
+import pl.shooter.engine.world.GameMap;
 
 import java.util.List;
 
@@ -22,6 +23,7 @@ public class BehaviorTreeSystem extends GameSystem {
     private final AssetService assetService;
     private final BehaviorTreeParser<AIBlackboard> parser;
     private final pl.shooter.engine.ai.btree.GlobalBlackboard globalBlackboard;
+    private GameMap map;
 
     public BehaviorTreeSystem(EntityManager entityManager, EventBus eventBus, AssetService assetService) {
         super(entityManager);
@@ -29,6 +31,10 @@ public class BehaviorTreeSystem extends GameSystem {
         this.assetService = assetService;
         this.parser = new BehaviorTreeParser<>(BehaviorTreeParser.DEBUG_NONE);
         this.globalBlackboard = pl.shooter.engine.ai.btree.GlobalBlackboard.getInstance();
+    }
+
+    public void setMap(GameMap map) {
+        this.map = map;
     }
 
     public pl.shooter.engine.ai.btree.GlobalBlackboard getGlobalBlackboard() {
@@ -65,13 +71,13 @@ public class BehaviorTreeSystem extends GameSystem {
                 }
                 
                 // Parse the sub-tree
-                BehaviorTree<AIBlackboard> subTree = parser.parse(Gdx.files.internal(resolvedPath), new AIBlackboard(entity, entityManager, eventBus, globalBlackboard));
+                BehaviorTree<AIBlackboard> subTree = parser.parse(Gdx.files.internal(resolvedPath), new AIBlackboard(entity, entityManager, eventBus, globalBlackboard, map));
                 
                 // Add the subtree's root to our main selector
                 rootSelector.addChild(subTree.getChild(0));
             }
             
-            btc.tree = new BehaviorTree<>(rootSelector, new AIBlackboard(entity, entityManager, eventBus, globalBlackboard));
+            btc.tree = new BehaviorTree<>(rootSelector, new AIBlackboard(entity, entityManager, eventBus, globalBlackboard, map));
         } catch (Exception e) {
             System.err.println("Failed to load and compose Behavior Trees: " + btc.treePaths + ". Error: " + e.getMessage());
             btc.treePaths.clear(); // Prevent retrying every frame

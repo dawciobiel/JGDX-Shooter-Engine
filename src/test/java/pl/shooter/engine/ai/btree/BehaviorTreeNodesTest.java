@@ -5,8 +5,10 @@ import com.badlogic.gdx.ai.btree.Task;
 import com.badlogic.gdx.math.Vector2;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import com.badlogic.gdx.ai.steer.behaviors.Seek;
 import pl.shooter.engine.ai.btree.actions.AlertAlliesAction;
 import pl.shooter.engine.ai.btree.actions.InvestigateAction;
+import pl.shooter.engine.ai.btree.actions.DodgeAction;
 import pl.shooter.engine.ai.btree.conditions.IsHealthLow;
 import pl.shooter.engine.ai.btree.conditions.IsWithinRange;
 import pl.shooter.engine.ecs.Entity;
@@ -14,6 +16,7 @@ import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.components.HealthComponent;
 import pl.shooter.engine.ecs.components.SteeringComponent;
 import pl.shooter.engine.ecs.components.TransformComponent;
+import pl.shooter.engine.ecs.components.VelocityComponent;
 import pl.shooter.engine.ecs.components.ai.BehaviorTreeComponent;
 import pl.shooter.engine.events.EventBus;
 
@@ -160,5 +163,50 @@ class BehaviorTreeNodesTest {
         myTrans.y = 495f;
         assertEquals(com.badlogic.gdx.ai.btree.Task.Status.SUCCEEDED, action.execute());
         assertNull(blackboard.investigationPos, "Investigation position should be cleared upon arrival");
+    }
+
+    @Test
+    void testDodgeAction() {
+        DodgeAction action = new DodgeAction();
+        action.strafeDistance = 100f;
+        action.changeDirectionInterval = 1.0f;
+        action.speedMultiplier = 1.2f;
+        action.preferredRange = 200f;
+        initTask(action);
+
+        // Target (Player) at (0, 0)
+        Entity player = new Entity(2);
+        blackboard.target = player;
+        TransformComponent pt = new TransformComponent(0, 0);
+        when(entityManager.getComponent(player, TransformComponent.class)).thenReturn(pt);
+
+        // My pos (AI) at (200, 0) - exactly at preferredRange
+        TransformComponent myTrans = new TransformComponent(200, 0);
+        SteeringComponent steering = new SteeringComponent();
+        VelocityComponent velocity = new VelocityComponent();
+        velocity.baseSpeed = 100f;
+        
+        when(entityManager.getComponent(aiEntity, TransformComponent.class)).thenReturn(myTrans);
+        when(entityManager.getComponent(aiEntity, SteeringComponent.class)).thenReturn(steering);
+        when(entityManager.getComponent(aiEntity, VelocityComponent.class)).thenReturn(velocity);
+
+        // Execute first step
+        assertEquals(com.badlogic.gdx.ai.btree.Task.Status.SUCCEEDED, action.execute());
+        
+        // Linear speed should be updated (100 * 1.2 = 120 - use delta for float precision)
+        assertEquals(120f, steering.maxLinearSpeed, 0.01f);
+        
+        // Steering behavior should be set to Seek
+        assertNotNull(steering.behavior);
+        assertTrue(steering.behavior instanceof Seek);
+        
+        // Target of Seek should be perpendicular to player (0,0) -> AI (200,0)
+        // Player to AI is (200, 0) -> norm is (1, 0) -> perp is (0, 1) or (0, -1).
+        // For direction = 1 (initially):
+        // targetPos = player_pos + norm * preferredRange + perp * strafeDistance * direction
+        // targetPos = (0, 0) + (1, 0) * 200 + (0, 1) * 100 * 1 = (200, 100)
+        Vector2 targetPos = ((Seek<Vector2>)steering.behavior).getTarget().getPosition();
+        assertEquals(200f, targetPos.x, 0.01f);
+        assertEquals(100f, targetPos.y, 0.01f);
     }
 }
