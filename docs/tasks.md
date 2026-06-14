@@ -65,9 +65,12 @@
 - [x] **Debugowanie AI**: Wskaźnik linii wzroku (Sight Line) oraz konfiguracja debugowania w `engine.toml`.
 - [x] **Uzupełnienie brakujących zasobów (Asset Completion)** (Dźwięki dla Zombie/Bazy, atlasy dla Spider Robota, skiny żołnierza)
 - [x] **Centralna konfiguracja sterowania (Input Mapping)**
-- [ ] **Rozbudowa zachowań AI**
-    - [x] **Unikacz strzałów (Dodger)**: AI poruszające się w lewo/prawo względem gracza w celu unikania pocisków.
-    - [x] **Snajper (Kiter)**: AI utrzymujące dystans od gracza; strzela z dystansu, a gdy gracz się zbliża, wycofuje się.
+- [ ] **Zaprojektowanie nowych typów broni**:
+    - [ ] Podkładany, zdalnie odpalany ładunek wybuchowy.
+    - [ ] Wyrzutnia granatów (granaty odbijające się od ścian/obiektów, wybuch czasowy 2-3s).
+    - [ ] Miotacz płomieni.
+    - [ ] Lightning gun (promień zadający obrażenia i spowalniający cel).
+    - [ ] Mina przeciwpiechotna.
 - [x] **Weryfikacja kolizji ENEMY** (Diagnoza "przyklejania się" jednostek do narożników ścian; sprawdzenie wpływu poprawek związanych z błędnym ślizganiem się pocisków po ścianach)
 - [x] **Weryfikacja efektów krwi i zwłok** (Testowanie czasu utrzymywania się plam krwi i zwłok; upewnienie się, że zmiany są zgodne z oczekiwaniami)
     - [x] Weryfikacja: Czy ślady po kulach na ścianach mają poprawny kolor (nie czerwony)?
