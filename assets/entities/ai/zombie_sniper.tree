@@ -1,0 +1,22 @@
+# 
+# Zombie Sniper - Kiter
+# 
+
+import canSeePlayer:"pl.shooter.engine.ai.btree.conditions.CanSeePlayer"
+import kite:"pl.shooter.engine.ai.btree.actions.KiteAction"
+import shoot:"pl.shooter.engine.ai.btree.actions.ShootAction"
+import wander:"pl.shooter.engine.ai.btree.actions.WanderAction"
+
+root
+  selector
+    # Jeśli widzisz gracza
+    sequence
+      canSeePlayer
+      selector
+        # Utrzymuj dystans (KiteAction zwraca RUNNING jeśli się rusza, SUCCEEDED jeśli jest w sweet spot)
+        kite minRange:300 maxRange:600 speedMultiplier:1.2
+        # Strzelaj (ShootAction zwykle zwraca RUNNING lub SUCCEEDED)
+        shoot
+          
+    # Jeśli nikogo nie ma
+    wander

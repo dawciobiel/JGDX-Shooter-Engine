@@ -66,8 +66,8 @@
 - [x] **Uzupełnienie brakujących zasobów (Asset Completion)** (Dźwięki dla Zombie/Bazy, atlasy dla Spider Robota, skiny żołnierza)
 - [x] **Centralna konfiguracja sterowania (Input Mapping)**
 - [ ] **Rozbudowa zachowań AI**
-    - [ ] **Unikacz strzałów (Dodger)**: AI poruszające się w lewo/prawo względem gracza w celu unikania pocisków.
-    - [ ] **Snajper (Kiter)**: AI utrzymujące dystans od gracza; strzela z dystansu, a gdy gracz się zbliża, wycofuje się.
+    - [x] **Unikacz strzałów (Dodger)**: AI poruszające się w lewo/prawo względem gracza w celu unikania pocisków.
+    - [x] **Snajper (Kiter)**: AI utrzymujące dystans od gracza; strzela z dystansu, a gdy gracz się zbliża, wycofuje się.
 - [x] **Weryfikacja kolizji ENEMY** (Diagnoza "przyklejania się" jednostek do narożników ścian; sprawdzenie wpływu poprawek związanych z błędnym ślizganiem się pocisków po ścianach)
 - [x] **Weryfikacja efektów krwi i zwłok** (Testowanie czasu utrzymywania się plam krwi i zwłok; upewnienie się, że zmiany są zgodne z oczekiwaniami)
     - [x] Weryfikacja: Czy ślady po kulach na ścianach mają poprawny kolor (nie czerwony)?

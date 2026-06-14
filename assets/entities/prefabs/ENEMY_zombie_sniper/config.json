@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "type": "ENEMY",
+  "templates": [
+    "entities/templates/base/enemy_default.json",
+    "entities/templates/stats/medium_health.json",
+    "entities/templates/movement/standard_walker.json",
+    "entities/templates/visuals/zombie_base.json",
+    "entities/templates/ai/passive_wander.json"
+  ],
+  "components": {
+    "Name": { "name": "Zombie Sniper" },
+    "Health": { "hp": 80, "maxHp": 80, "bloodColor": "#8B4513" },
+    "Renderer": { "properties": { "primaryColor": "#2196F3" } },
+    "BehaviorTree": {
+      "treePaths": ["entities/ai/zombie_sniper.tree"]
+    },
+    "AI": {
+      "behavior": "WANDER",
+      "detectRange": 800
+    },
+    "Weapon": {
+      "id": "sniper_bor_enemy",
+      "name": "Enemy Sniper Rifle",
+      "attackType": "PROJECTILE",
+      "fireRate": 2.0,
+      "magazineSize": 999,
+      "magazineAmmo": 999,
+      "autoReload": false,
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_7.62x51mm_NATO_bor/config.json"
+      }
+    }
+  }
+}
