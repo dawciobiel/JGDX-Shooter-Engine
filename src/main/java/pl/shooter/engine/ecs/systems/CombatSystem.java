@@ -96,6 +96,7 @@ public class CombatSystem extends GameSystem {
                         }
                     }
                 }
+                ic.wantsToShoot = false;
             }
             
             // Handle Melee Intent
