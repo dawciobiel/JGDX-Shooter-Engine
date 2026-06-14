@@ -79,9 +79,7 @@
 - [x] **Usprawnienia fizyki i kolizji jednostek**
     - [x] Problem: Jednostki (ENEMY/PLAYER) mogły wypychać się nawzajem poza granice mapy (w ściany).
     - [x] Rozwiązanie: Rozszerzenie interfejsu `GameMap` o `isAreaWalkable` i uwzględnienie weryfikacji granic w `resolveOverlap`.
-- [x] **Optymalizacja interakcji pocisków**
-    - [x] Problem: Po zestrzeleniu rakiety przez inny pocisk, w miejscu trafienia przez chwilę widoczna była nieruchoma tekstura rakiety.
-    - [x] Rozwiązanie: Natychmiastowe usuwanie komponentów renderowania przy `FATAL_DAMAGE` oraz poprawa logiki `isDestructible`.
+- [x] **Naprawa podwójnego renderowania pocisków**: Naprawiono błąd, w którym byty z `RendererComponent` były renderowane dwukrotnie (proceduralnie i przez sprite).
 - [x] **Urozmaicenie typów pocisków**
     - [x] Cel: Stworzenie unikalnych prefabrykatów pocisków dla różnych broni.
     - [x] Parametry do zróżnicowania: rozmiar grafiki/kolizji, kolorystyka (rozbłyski i ślady), prędkość lotu oraz siła rażenia (damage).
