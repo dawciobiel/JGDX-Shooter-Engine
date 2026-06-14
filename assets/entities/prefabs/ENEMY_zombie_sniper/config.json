@@ -23,6 +23,7 @@
       "id": "sniper_bor_enemy",
       "name": "Enemy Sniper Rifle",
       "attackType": "PROJECTILE",
+      "shootSound": "assets/audio/entities/weapons/shoot.wav",
       "fireRate": 2.0,
       "magazineSize": 999,
       "magazineAmmo": 999,
