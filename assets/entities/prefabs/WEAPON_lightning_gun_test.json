@@ -6,7 +6,7 @@
       "id": "lightning_gun_std",
       "name": "Lightning Gun",
       "attackType": "LIGHTNING",
-      "ammoId": "energy",
+      "ammoId": "energy_cell",
       "fireModes": { "damage": "10", "laserColor": "#20FFFF" },
       "fireRate": 0.2,
       "magazineSize": 100,
