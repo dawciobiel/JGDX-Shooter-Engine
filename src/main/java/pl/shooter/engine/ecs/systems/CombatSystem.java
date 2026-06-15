@@ -204,7 +204,7 @@ public class CombatSystem extends GameSystem {
             // Chain Targets
             Entity currentTarget = hitEntity;
             for (int i = 0; i < weapon.maxChainTargets; i++) {
-                Entity nextTarget = findNearestValidTarget(currentTarget, weapon.chainRadius, alreadyHit);
+                Entity nextTarget = findNearestValidTarget(currentTarget, shooter, weapon.chainRadius, alreadyHit);
                 if (nextTarget == null) break;
 
                 applyLightningEffect(shooter, nextTarget, weapon);
@@ -233,23 +233,26 @@ public class CombatSystem extends GameSystem {
         // TODO: Implement actual Slow Component/Effect here later
     }
 
-    private Entity findNearestValidTarget(Entity source, float radius, java.util.Set<Entity> alreadyHit) {
+    private Entity findNearestValidTarget(Entity source, Entity originalShooter, float radius, java.util.Set<Entity> alreadyHit) {
         TransformComponent sourceT = entityManager.getComponent(source, TransformComponent.class);
         if (sourceT == null) return null;
         
+        boolean shooterIsPlayer = entityManager.hasComponent(originalShooter, PlayerComponent.class);
         Entity nearest = null;
         float minDst = radius;
-        Vector2 dummyHitPoint = new Vector2();
         
         for (Entity entity : entityManager.getEntitiesWithComponents(TransformComponent.class, HealthComponent.class)) {
             if (alreadyHit.contains(entity)) continue;
             
+            // Team check
+            boolean isEnemy = entityManager.hasComponent(entity, AIComponent.class);
+            boolean isPlayer = entityManager.hasComponent(entity, PlayerComponent.class);
+            if (!((shooterIsPlayer && isEnemy) || (!shooterIsPlayer && isPlayer))) continue;
+
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             float dst = Vector2.dst(sourceT.x, sourceT.y, t.x, t.y);
             if (dst < minDst) {
-                // Line of Sight check
-                Entity hit = performRaycast(sourceT.x, sourceT.y, t.x, t.y, source, radius, dummyHitPoint);
-                if (hit != null && hit.equals(entity)) {
+                if (isPathClear(sourceT.x, sourceT.y, t.x, t.y)) {
                     minDst = dst;
                     nearest = entity;
                 }
@@ -257,6 +260,22 @@ public class CombatSystem extends GameSystem {
         }
         return nearest;
     }
+
+    private boolean isPathClear(float x1, float y1, float x2, float y2) {
+        float dx = x2 - x1;
+        float dy = y2 - y1;
+        float dist = (float) Math.sqrt(dx * dx + dy * dy);
+        int steps = (int)(dist / 4f);
+        if (steps < 1) steps = 1;
+        
+        for (int i = 1; i <= steps; i++) {
+            float tx = x1 + (x2 - x1) * i / steps;
+            float ty = y1 + (y2 - y1) * i / steps;
+            if (map != null && !map.isWalkable(tx, ty)) return false;
+        }
+        return true;
+    }
+
 
 
     private void fireProjectile(Entity shooter, ShootEvent event, WeaponComponent weapon, InventoryComponent inv) {
