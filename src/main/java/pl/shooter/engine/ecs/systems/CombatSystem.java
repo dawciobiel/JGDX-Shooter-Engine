@@ -188,32 +188,18 @@ public class CombatSystem extends GameSystem {
         TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
         if (shooterTransform == null) return;
 
-        // Calculate clamped visual endpoint
-        float dx = event.targetX - shooterTransform.x;
-        float dy = event.targetY - shooterTransform.y;
-        float dist = (float) Math.sqrt(dx * dx + dy * dy);
-        float visualEndX = event.targetX;
-        float visualEndY = event.targetY;
-        if (dist > weapon.maxRange) {
-            float ratio = weapon.maxRange / dist;
-            visualEndX = shooterTransform.x + dx * ratio;
-            visualEndY = shooterTransform.y + dy * ratio;
-        }
+        Vector2 hitPoint = new Vector2();
+        Entity hitEntity = performRaycast(shooterTransform.x, shooterTransform.y, event.targetX, event.targetY, shooter, weapon.maxRange, hitPoint);
+        float visualEndX = hitPoint.x;
+        float visualEndY = hitPoint.y;
 
         java.util.Set<Entity> alreadyHit = new java.util.HashSet<>();
         alreadyHit.add(shooter);
 
         // Primary Target
-        Entity hitEntity = performRaycast(shooterTransform.x, shooterTransform.y, event.targetX, event.targetY, shooter, weapon.maxRange);
         if (hitEntity != null) {
             applyLightningEffect(shooter, hitEntity, weapon);
             alreadyHit.add(hitEntity);
-
-            TransformComponent hitT = entityManager.getComponent(hitEntity, TransformComponent.class);
-            if (hitT != null) {
-                visualEndX = hitT.x;
-                visualEndY = hitT.y;
-            }
 
             // Chain Targets
             Entity currentTarget = hitEntity;
@@ -297,28 +283,14 @@ public class CombatSystem extends GameSystem {
         TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
         if (shooterTransform == null) return;
 
-        // Calculate clamped visual endpoint
-        float dx = event.targetX - shooterTransform.x;
-        float dy = event.targetY - shooterTransform.y;
-        float dist = (float) Math.sqrt(dx * dx + dy * dy);
-        float visualEndX = event.targetX;
-        float visualEndY = event.targetY;
-        if (dist > weapon.maxRange) {
-            float ratio = weapon.maxRange / dist;
-            visualEndX = shooterTransform.x + dx * ratio;
-            visualEndY = shooterTransform.y + dy * ratio;
-        }
+        Vector2 hitPoint = new Vector2();
+        Entity hitEntity = performRaycast(shooterTransform.x, shooterTransform.y, event.targetX, event.targetY, shooter, weapon.maxRange, hitPoint);
+        float visualEndX = hitPoint.x;
+        float visualEndY = hitPoint.y;
 
-        Entity hitEntity = performRaycast(shooterTransform.x, shooterTransform.y, event.targetX, event.targetY, shooter, weapon.maxRange);
         if (hitEntity != null) {
             float damage = weapon.fireModes.get("damage") != null ? Float.parseFloat(weapon.fireModes.get("damage")) : 10f;
             entityManager.addComponent(hitEntity, new DamageRequest(shooter.getId(), (int)damage));
-            
-            TransformComponent hitT = entityManager.getComponent(hitEntity, TransformComponent.class);
-            if (hitT != null) {
-                visualEndX = hitT.x;
-                visualEndY = hitT.y;
-            }
         }
 
         if (entityManager.hasComponent(shooter, PlayerComponent.class)) {
@@ -329,21 +301,34 @@ public class CombatSystem extends GameSystem {
         eventBus.publish(new pl.shooter.engine.events.RaycastEvent(shooterTransform.x, shooterTransform.y, visualEndX, visualEndY, weapon.shootSound, color));
     }
 
-    private Entity performRaycast(float x1, float y1, float x2, float y2, Entity shooter, float maxRange) {
+    private Entity performRaycast(float x1, float y1, float x2, float y2, Entity shooter, float maxRange, Vector2 outHitPoint) {
         float dx = x2 - x1;
         float dy = y2 - y1;
         float dist = (float) Math.sqrt(dx * dx + dy * dy);
+        
+        float tx2 = x2;
+        float ty2 = y2;
         if (dist > maxRange) {
             float ratio = maxRange / dist;
-            x2 = x1 + dx * ratio;
-            y2 = y1 + dy * ratio;
+            tx2 = x1 + dx * ratio;
+            ty2 = y1 + dy * ratio;
+            dist = maxRange;
         }
+        
+        outHitPoint.set(tx2, ty2);
 
         int steps = (int)(dist / 4f);
+        if (steps < 1) steps = 1;
+        
         for (int i = 1; i <= steps; i++) {
-            float tx = x1 + (x2 - x1) * i / steps;
-            float ty = y1 + (y2 - y1) * i / steps;
-            if (map != null && !map.isWalkable(tx, ty)) return null;
+            float tx = x1 + (tx2 - x1) * i / steps;
+            float ty = y1 + (ty2 - y1) * i / steps;
+            
+            if (map != null && !map.isWalkable(tx, ty)) {
+                outHitPoint.set(tx, ty);
+                return null;
+            }
+            
             for (Entity entity : entityManager.getEntitiesWithComponents(TransformComponent.class, ColliderComponent.class)) {
                 if (entity.equals(shooter)) continue;
                 TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
@@ -352,7 +337,10 @@ public class CombatSystem extends GameSystem {
                     boolean isEnemy = entityManager.hasComponent(entity, AIComponent.class);
                     boolean isPlayer = entityManager.hasComponent(entity, PlayerComponent.class);
                     boolean shooterIsPlayer = entityManager.hasComponent(shooter, PlayerComponent.class);
-                    if ((shooterIsPlayer && isEnemy) || (!shooterIsPlayer && isPlayer)) return entity;
+                    if ((shooterIsPlayer && isEnemy) || (!shooterIsPlayer && isPlayer)) {
+                        outHitPoint.set(tx, ty);
+                        return entity;
+                    }
                 }
             }
         }
