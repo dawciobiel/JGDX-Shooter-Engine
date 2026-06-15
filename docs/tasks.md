@@ -70,10 +70,11 @@
     - [ ] Wyrzutnia granatów (granaty odbijające się od ścian/obiektów, wybuch czasowy 2-3s).
     - [ ] Miotacz płomieni.
     - [x] Lightning gun (promień zadający obrażenia i spowalniający cel).
-        - [ ] Stworzyć dedykowany katalog dla Lightning Gun w assets/entities/prefabs/.
+        - [x] Stworzyć dedykowany katalog dla Lightning Gun w assets/entities/prefabs/WEAPON_lightning_gun/.
+        - [x] Skonfigurować ID (lightning_gun), ikony i dźwięki bazowe.
         - [ ] Zaimplementować renderowanie promienia (początek w lufie, konfiguracja offsetu dla trybów PROCEDURAL i SPRITE).
         - [ ] Dodać animację/teksturę promienia wraz z efektami specjalnymi.
-        - [ ] Wstawić dźwięki (SHOOT, IDLE, RELOAD, EMPTY/NO_AMMO).
+        - [ ] Wstawić dodatkowe dźwięki (IDLE, RELOAD, EMPTY/NO_AMMO).
     - [x] Weryfikacja Lightning Gun: przetestowanie przeskoku prądu między żywymi celami oraz "przeskoku" na trupy (zachowanie pożądane).
     - [ ] Mina przeciwpiechotna.
 - [x] **Weryfikacja kolizji ENEMY** (Diagnoza "przyklejania się" jednostek do narożników ścian; sprawdzenie wpływu poprawek związanych z błędnym ślizganiem się pocisków po ścianach)

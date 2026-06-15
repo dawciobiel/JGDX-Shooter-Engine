@@ -3,10 +3,12 @@
   "type": "WEAPON",
   "components": {
     "Weapon": {
-      "id": "lightning_gun_std",
+      "id": "lightning_gun",
       "name": "Lightning Gun",
       "attackType": "LIGHTNING",
       "ammoId": "energy_cell",
+      "iconPath": "lightning_gun.png",
+      "shootSound": "assets/audio/entities/weapons/shoot.wav",
       "fireModes": { "damage": "10", "laserColor": "#20FFFF" },
       "fireRate": 0.2,
       "magazineSize": 100,
