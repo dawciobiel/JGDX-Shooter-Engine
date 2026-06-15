@@ -239,6 +239,7 @@ public class CombatSystem extends GameSystem {
         
         Entity nearest = null;
         float minDst = radius;
+        Vector2 dummyHitPoint = new Vector2();
         
         for (Entity entity : entityManager.getEntitiesWithComponents(TransformComponent.class, HealthComponent.class)) {
             if (alreadyHit.contains(entity)) continue;
@@ -246,9 +247,12 @@ public class CombatSystem extends GameSystem {
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             float dst = Vector2.dst(sourceT.x, sourceT.y, t.x, t.y);
             if (dst < minDst) {
-                // Simplified LoS check - assume direct line if within radius
-                minDst = dst;
-                nearest = entity;
+                // Line of Sight check
+                Entity hit = performRaycast(sourceT.x, sourceT.y, t.x, t.y, source, radius, dummyHitPoint);
+                if (hit != null && hit.equals(entity)) {
+                    minDst = dst;
+                    nearest = entity;
+                }
             }
         }
         return nearest;
