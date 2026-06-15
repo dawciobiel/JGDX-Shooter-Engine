@@ -14,7 +14,7 @@
         "damage": "80",
         "laserColor": "#00FFFF"
       },
-      "shootSound": "assets/audio/sfx/global/weapons/railgun_std/shoot.wav",
+      "shootSound": "assets/audio/entities/weapons/railgun_std/shoot.wav",
       "iconPath": "railgun_std.png"
     },
     "Renderer": {
