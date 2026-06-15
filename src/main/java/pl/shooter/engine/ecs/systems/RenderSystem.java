@@ -612,7 +612,6 @@ public class RenderSystem extends GameSystem {
                     
                     float dist = com.badlogic.gdx.math.Vector2.dst(et.x, et.y, pt.x, pt.y);
                     if (dist <= ai.detectRange) {
-                        pl.shooter.engine.logging.EngineLoggers.RENDER.debug("Drawing SIGHT LINE from entity {} to player. Start: ({}, {}), End: ({}, {})", enemy.getId(), et.x, et.y, pt.x, pt.y);
                         shapeRenderer.setColor(Color.YELLOW);
                         shapeRenderer.line(et.x, et.y, pt.x, pt.y);
                     }
