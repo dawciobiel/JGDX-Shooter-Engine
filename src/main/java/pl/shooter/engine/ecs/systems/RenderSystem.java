@@ -338,8 +338,7 @@ public class RenderSystem extends GameSystem {
             }
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             ObjectRendererComponent r = entityManager.getComponent(entity, ObjectRendererComponent.class);
-            pl.shooter.engine.logging.EngineLoggers.RENDER.debug("Rendering entity {} as primitive", entity.getId());
-            // ... (keep the rest as is)
+            
             HealthComponent h = entityManager.getComponent(entity, HealthComponent.class);
             float alpha = 1.0f;
             if (h != null && h.isDead) {
@@ -360,7 +359,6 @@ public class RenderSystem extends GameSystem {
                 entityManager.hasComponent(entity, RendererComponent.class)) continue;
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             TextureComponent tex = entityManager.getComponent(entity, TextureComponent.class);
-            pl.shooter.engine.logging.EngineLoggers.RENDER.debug("Rendering entity {} as textured", entity.getId());
             Texture texture = assetService.getTexture(tex.assetPath);
             if (texture == null) {
                 assetService.loadTexture(tex.assetPath);
