@@ -9,7 +9,7 @@
       "ammoId": "energy_cell",
       "iconPath": "lightning_gun.png",
       "shootSound": "assets/audio/entities/weapons/shoot.wav",
-      "fireModes": { "damage": "10", "laserColor": "#20FFFF" },
+      "fireModes": { "damage": "10", "laserColor": "#FFFFFF" },
       "fireRate": 0.2,
       "magazineSize": 100,
       "maxRange": 400.0,
