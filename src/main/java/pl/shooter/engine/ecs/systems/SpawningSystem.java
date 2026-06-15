@@ -54,7 +54,7 @@ public class SpawningSystem extends GameSystem {
                 continue;
             }
             if (currentWave < spawner.minWave) {
-                if (MathUtils.randomBoolean(0.01f)) EngineLoggers.ENGINE.debug("Spawner {} skipped: current wave {} < min wave {}", spawnerEntity.getId(), currentWave, spawner.minWave);
+                EngineLoggers.ENGINE.debug("Spawner {} skipped: current wave {} < min wave {}", spawnerEntity.getId(), currentWave, spawner.minWave);
                 continue;
             }
 
@@ -62,7 +62,7 @@ public class SpawningSystem extends GameSystem {
             if (spawner.requiresSighting) {
                 Vector2 playerPos = globalBlackboard.get(GlobalBlackboard.PLAYER_LAST_POS, Vector2.class);
                 if (playerPos == null) {
-                    if (MathUtils.randomBoolean(0.01f)) EngineLoggers.ENGINE.debug("Spawner {} skipped: requiresSighting=true but Player not in Blackboard [Blackboard Ref: {}]", spawnerEntity.getId(), System.identityHashCode(globalBlackboard));
+                    EngineLoggers.ENGINE.debug("Spawner {} skipped: requiresSighting=true but Player not in Blackboard", spawnerEntity.getId());
                     continue;
                 }
             }
@@ -75,6 +75,8 @@ public class SpawningSystem extends GameSystem {
                 }
                 continue;
             }
+            
+            EngineLoggers.ENGINE.debug("Spawner {} is active and ready to tick. Timer: {}, Interval: {}", spawnerEntity.getId(), spawner.timer, spawner.interval);
 
             spawner.timer += deltaTime;
             if (spawner.timer >= spawner.interval) {

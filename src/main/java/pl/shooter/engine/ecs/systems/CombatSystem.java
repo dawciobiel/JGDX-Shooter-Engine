@@ -179,9 +179,77 @@ public class CombatSystem extends GameSystem {
         switch (weapon.attackType) {
             case PROJECTILE -> fireProjectile(shooter, event, weapon, inv);
             case RAYCAST -> fireRaycast(shooter, event, weapon, inv);
+            case LIGHTNING -> fireLightning(shooter, event, weapon, inv);
             case CONTINUOUS -> {}
         }
     }
+
+    private void fireLightning(Entity shooter, ShootEvent event, WeaponComponent weapon, InventoryComponent inv) {
+        TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
+        if (shooterTransform == null) return;
+
+        java.util.Set<Entity> alreadyHit = new java.util.HashSet<>();
+        alreadyHit.add(shooter);
+
+        // Primary Target
+        Entity hitEntity = performRaycast(shooterTransform.x, shooterTransform.y, event.targetX, event.targetY, shooter, weapon.maxRange);
+        if (hitEntity != null) {
+            applyLightningEffect(shooter, hitEntity, weapon);
+            alreadyHit.add(hitEntity);
+
+            // Chain Targets
+            Entity currentTarget = hitEntity;
+            for (int i = 0; i < weapon.maxChainTargets; i++) {
+                Entity nextTarget = findNearestValidTarget(currentTarget, weapon.chainRadius, alreadyHit);
+                if (nextTarget == null) break;
+
+                applyLightningEffect(shooter, nextTarget, weapon);
+                alreadyHit.add(nextTarget);
+                
+                // Visual feedback for chain
+                TransformComponent t1 = entityManager.getComponent(currentTarget, TransformComponent.class);
+                TransformComponent t2 = entityManager.getComponent(nextTarget, TransformComponent.class);
+                eventBus.publish(new pl.shooter.engine.events.RaycastEvent(t1.x, t1.y, t2.x, t2.y, null, "#00FFFF"));
+                
+                currentTarget = nextTarget;
+            }
+        }
+
+        if (entityManager.hasComponent(shooter, PlayerComponent.class)) {
+            eventBus.publish(new pl.shooter.engine.events.CameraShakeEvent(weapon.shakeIntensity, weapon.shakeDuration));
+        }
+
+        String color = weapon.fireModes.getOrDefault("laserColor", "#00FFFF");
+        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(shooterTransform.x, shooterTransform.y, event.targetX, event.targetY, weapon.shootSound, color));
+    }
+
+    private void applyLightningEffect(Entity shooter, Entity target, WeaponComponent weapon) {
+        float damage = weapon.fireModes.get("damage") != null ? Float.parseFloat(weapon.fireModes.get("damage")) : 10f;
+        entityManager.addComponent(target, new DamageRequest(shooter.getId(), (int)damage));
+        // TODO: Implement actual Slow Component/Effect here later
+    }
+
+    private Entity findNearestValidTarget(Entity source, float radius, java.util.Set<Entity> alreadyHit) {
+        TransformComponent sourceT = entityManager.getComponent(source, TransformComponent.class);
+        if (sourceT == null) return null;
+        
+        Entity nearest = null;
+        float minDst = radius;
+        
+        for (Entity entity : entityManager.getEntitiesWithComponents(TransformComponent.class, HealthComponent.class)) {
+            if (alreadyHit.contains(entity)) continue;
+            
+            TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
+            float dst = Vector2.dst(sourceT.x, sourceT.y, t.x, t.y);
+            if (dst < minDst) {
+                // Simplified LoS check - assume direct line if within radius
+                minDst = dst;
+                nearest = entity;
+            }
+        }
+        return nearest;
+    }
+
 
     private void fireProjectile(Entity shooter, ShootEvent event, WeaponComponent weapon, InventoryComponent inv) {
         AnimationComponent anim = entityManager.getComponent(shooter, AnimationComponent.class);

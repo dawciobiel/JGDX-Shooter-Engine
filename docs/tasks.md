@@ -69,7 +69,8 @@
     - [ ] Podkładany, zdalnie odpalany ładunek wybuchowy.
     - [ ] Wyrzutnia granatów (granaty odbijające się od ścian/obiektów, wybuch czasowy 2-3s).
     - [ ] Miotacz płomieni.
-    - [ ] Lightning gun (promień zadający obrażenia i spowalniający cel).
+    - [x] Lightning gun (promień zadający obrażenia i spowalniający cel).
+    - [x] Weryfikacja Lightning Gun: przetestowanie przeskoku prądu między żywymi celami oraz "przeskoku" na trupy (zachowanie pożądane).
     - [ ] Mina przeciwpiechotna.
 - [x] **Weryfikacja kolizji ENEMY** (Diagnoza "przyklejania się" jednostek do narożników ścian; sprawdzenie wpływu poprawek związanych z błędnym ślizganiem się pocisków po ścianach)
 - [x] **Weryfikacja efektów krwi i zwłok** (Testowanie czasu utrzymywania się plam krwi i zwłok; upewnienie się, że zmiany są zgodne z oczekiwaniami)

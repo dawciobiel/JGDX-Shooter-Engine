@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "mapId": "lightning_test",
+  "displayName": "Lightning Gun Test Map",
+  "description": "Small map for testing Lightning Gun mechanics.",
+  "render": {
+    "ambientColor": { "r": 1.0, "g": 1.0, "b": 1.0, "a": 1.0, "brightness": 1.0 },
+    "lightingEnabled": true,
+    "shadowsEnabled": false
+  },
+  "gameplay": {
+    "maxPlayers": 1,
+    "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
+    "startingEquipment": {
+      "weapons": [
+        "entities/prefabs/WEAPON_lightning_gun_test.json"
+      ],
+      "ammo": {
+        "entities/prefabs/PICKUP_energy_std/config.json": 999
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "type": "ENEMY",
+  "templates": [
+    "entities/templates/base/enemy_default.json",
+    "entities/templates/stats/medium_health.json",
+    "entities/templates/movement/standard_walker.json",
+    "entities/templates/visuals/npc_neutral_standard.json",
+    "entities/templates/ai/passive_wander.json"
+  ],
+  "components": {
+    "Name": { "name": "Slow Target" },
+    "Velocity": {
+      "baseSpeed": 100
+    },
+    "Steering": {
+      "maxLinearSpeed": 250,
+      "maxLinearAcceleration": 100
+    },
+    "AI": {
+      "behavior": "CHASE",
+      "detectRange": 350
+    }
+  }
+}

@@ -10,7 +10,7 @@ import java.util.HashMap;
  */
 public class WeaponComponent implements Component {
     public enum AttackType {
-        PROJECTILE, RAYCAST, CONTINUOUS
+        PROJECTILE, RAYCAST, CONTINUOUS, LIGHTNING
     }
 
     public AttackType attackType = AttackType.PROJECTILE;
@@ -37,6 +37,8 @@ public class WeaponComponent implements Component {
     public float reloadTime = 2.0f;
     public boolean autoReload = false;
     public float maxRange = 400f;
+    public float chainRadius = 100f;
+    public int maxChainTargets = 0;
     public float shakeIntensity = 5.0f;
     public float shakeDuration = 0.15f;
     

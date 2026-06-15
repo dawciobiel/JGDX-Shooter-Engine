@@ -13,7 +13,7 @@
           "properties": {
           "id": { "type": "string" },
           "name": { "type": "string" },
-          "attackType": { "type": "string", "enum": ["PROJECTILE", "RAYCAST", "CONTINUOUS"] },
+          "attackType": { "type": "string", "enum": ["PROJECTILE", "RAYCAST", "CONTINUOUS", "LIGHTNING"] },
           "ammoId": { "type": ["string", "null"] },
           "fireModes": { "type": "object" },
           "fireRate": { "type": "number" },
@@ -24,6 +24,8 @@
           "reloadTime": { "type": "number" },
           "recoil": { "type": "number" },
           "maxRange": { "type": "number" },
+          "chainRadius": { "type": "number" },
+          "maxChainTargets": { "type": "integer" },
           "shakeIntensity": { "type": "number" },
           "shakeDuration": { "type": "number" },
           "iconPath": { "type": ["string", "null"] },
