@@ -188,6 +188,18 @@ public class CombatSystem extends GameSystem {
         TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
         if (shooterTransform == null) return;
 
+        // Calculate clamped visual endpoint
+        float dx = event.targetX - shooterTransform.x;
+        float dy = event.targetY - shooterTransform.y;
+        float dist = (float) Math.sqrt(dx * dx + dy * dy);
+        float visualEndX = event.targetX;
+        float visualEndY = event.targetY;
+        if (dist > weapon.maxRange) {
+            float ratio = weapon.maxRange / dist;
+            visualEndX = shooterTransform.x + dx * ratio;
+            visualEndY = shooterTransform.y + dy * ratio;
+        }
+
         java.util.Set<Entity> alreadyHit = new java.util.HashSet<>();
         alreadyHit.add(shooter);
 
@@ -196,6 +208,12 @@ public class CombatSystem extends GameSystem {
         if (hitEntity != null) {
             applyLightningEffect(shooter, hitEntity, weapon);
             alreadyHit.add(hitEntity);
+
+            TransformComponent hitT = entityManager.getComponent(hitEntity, TransformComponent.class);
+            if (hitT != null) {
+                visualEndX = hitT.x;
+                visualEndY = hitT.y;
+            }
 
             // Chain Targets
             Entity currentTarget = hitEntity;
@@ -220,7 +238,7 @@ public class CombatSystem extends GameSystem {
         }
 
         String color = weapon.fireModes.getOrDefault("laserColor", "#00FFFF");
-        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(shooterTransform.x, shooterTransform.y, event.targetX, event.targetY, weapon.shootSound, color));
+        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(shooterTransform.x, shooterTransform.y, visualEndX, visualEndY, weapon.shootSound, color));
     }
 
     private void applyLightningEffect(Entity shooter, Entity target, WeaponComponent weapon) {
@@ -279,10 +297,28 @@ public class CombatSystem extends GameSystem {
         TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
         if (shooterTransform == null) return;
 
+        // Calculate clamped visual endpoint
+        float dx = event.targetX - shooterTransform.x;
+        float dy = event.targetY - shooterTransform.y;
+        float dist = (float) Math.sqrt(dx * dx + dy * dy);
+        float visualEndX = event.targetX;
+        float visualEndY = event.targetY;
+        if (dist > weapon.maxRange) {
+            float ratio = weapon.maxRange / dist;
+            visualEndX = shooterTransform.x + dx * ratio;
+            visualEndY = shooterTransform.y + dy * ratio;
+        }
+
         Entity hitEntity = performRaycast(shooterTransform.x, shooterTransform.y, event.targetX, event.targetY, shooter, weapon.maxRange);
         if (hitEntity != null) {
             float damage = weapon.fireModes.get("damage") != null ? Float.parseFloat(weapon.fireModes.get("damage")) : 10f;
             entityManager.addComponent(hitEntity, new DamageRequest(shooter.getId(), (int)damage));
+            
+            TransformComponent hitT = entityManager.getComponent(hitEntity, TransformComponent.class);
+            if (hitT != null) {
+                visualEndX = hitT.x;
+                visualEndY = hitT.y;
+            }
         }
 
         if (entityManager.hasComponent(shooter, PlayerComponent.class)) {
@@ -290,7 +326,7 @@ public class CombatSystem extends GameSystem {
         }
 
         String color = weapon.fireModes.get("laserColor") != null ? weapon.fireModes.get("laserColor") : "#FF0000";
-        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(shooterTransform.x, shooterTransform.y, event.targetX, event.targetY, weapon.shootSound, color));
+        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(shooterTransform.x, shooterTransform.y, visualEndX, visualEndY, weapon.shootSound, color));
     }
 
     private Entity performRaycast(float x1, float y1, float x2, float y2, Entity shooter, float maxRange) {
