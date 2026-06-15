@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "data": {
-    "showUnitNames": true,
-    "showPlayerName": true,
+    "showUnitNames": false,
+    "showPlayerName": false,
     "showProjectileNames": false,
     "showProjectileHealthBars": false,
-    "showHealthBars": true,
+    "showHealthBars": false,
     "showDamageNumbers": true,
     "enableHitFlash": true,
     "enableCameraShake": true,

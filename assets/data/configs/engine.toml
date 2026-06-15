@@ -24,9 +24,9 @@ WEAPON = "weapons"
 [data.debug]
 startMap = "lightning_test"
 showHitboxes = true
-showFps = true
+showFps = false
 showPaths = false
-showEnemySight = true
+showEnemySight = false
 showProfiler = false
 
 [data.performance]
