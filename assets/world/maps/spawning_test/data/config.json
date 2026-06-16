@@ -32,12 +32,15 @@
         "entities/prefabs/WEAPON_railgun_std/config.json",
         "entities/prefabs/WEAPON_fb_msbs_grot/config.json",
         "entities/prefabs/WEAPON_mossberg_500/config.json",
-        "entities/prefabs/WEAPON_bor_sniper_rifle/config.json"
+        "entities/prefabs/WEAPON_bor_sniper_rifle/config.json",
+        "entities/prefabs/WEAPON_flamethrower/config.json",
+        "entities/prefabs/WEAPON_lightning_gun/config.json"
       ],
       "ammo": {
         "entities/prefabs/PICKUP_9mm_std/config.json": 200,
         "entities/prefabs/PICKUP_rocket_std/config.json": 50,
-        "entities/prefabs/PICKUP_energy_std/config.json": 100
+        "entities/prefabs/PICKUP_energy_std/config.json": 100,
+        "entities/prefabs/PICKUP_napalm_std/config.json": 500
       }
     }
   },
