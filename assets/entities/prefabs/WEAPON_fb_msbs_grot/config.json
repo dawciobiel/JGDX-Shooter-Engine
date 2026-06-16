@@ -7,21 +7,21 @@
   ],
   "components": {
     "Weapon": {
-      "id": "shotgun_mossberg",
-      "name": "Mossberg 500",
+      "id": "fb_msbs_grot",
+      "name": "FB MSBS Grot",
       "ammoId": "9mm_regular",
       "fireModes": {
-        "primary": "entities/prefabs/PROJECTILE_12gauge_buckshot/config.json"
+        "primary": "entities/prefabs/PROJECTILE_5.56x45mm_NATO_grot/config.json"
       },
-      "fireRate": 0.8,
-      "magazineSize": 8,
-      "spread": 15.0,
-      "maxRange": 300,
-      "iconPath": "shotgun_mossberg.png"
+      "fireRate": 0.1,
+      "magazineSize": 30,
+      "isAutomatic": true,
+      "spread": 1.5,
+      "iconPath": "rifle_grot.png"
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/shotgun_mossberg.atlas",
+        "atlasPath": "data/textures/entities/weapons/rifle_grot.atlas",
         "regionName": "idle"
       }
     }

@@ -4,7 +4,7 @@ Ten folder służy jako wzorzec (template) dla wszystkich nowych map w silniku J
 
 ## Struktura plików
 
-- `map.tmj`: Główny plik mapy wyeksportowany z Tiled Map Editor (format JSON). Zawiera tilemapę, warstwy i obiekty (spawny, triggery).
+- `data/map.tmx`: Główny plik mapy wyeksportowany z Tiled Map Editor (format JSON). Zawiera tilemapę, warstwy i obiekty (spawny, triggery).
 - `map.meta.json`: Konfiguracja specyficzna dla silnika (oświetlenie, dźwięk, logika rozgrywki).
 - `preview.png`: Miniatura mapy dla menu wyboru. Rekomendowana rozdzielczość: od 256x256 do 512x512 px.
 - `nav/`: Folder na wygenerowane dane nawigacyjne (np. NavMesh).

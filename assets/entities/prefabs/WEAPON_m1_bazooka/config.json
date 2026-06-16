@@ -7,7 +7,7 @@
   ],
   "components": {
     "Weapon": {
-      "id": "bazooka_std",
+      "id": "m1_bazooka",
       "name": "M1 Bazooka",
       "ammoId": "AMMUNITION_60mm_warhead",
       "fireModes": {

@@ -7,7 +7,7 @@
   ],
   "components": {
     "Weapon": {
-      "id": "sniper_bor",
+      "id": "bor_sniper_rifle",
       "name": "7.62mm Bor Sniper Rifle",
       "ammoId": "9mm_regular",
       "fireModes": {
