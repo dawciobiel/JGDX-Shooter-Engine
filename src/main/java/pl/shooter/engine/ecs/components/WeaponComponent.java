@@ -41,6 +41,7 @@ public class WeaponComponent implements Component {
     public int maxChainTargets = 0;
     public float shakeIntensity = 5.0f;
     public float shakeDuration = 0.15f;
+    public float beamWidth = 1.0f;
     
     // Runtime transient data
     @JsonIgnore public boolean isReadyToShoot = true;

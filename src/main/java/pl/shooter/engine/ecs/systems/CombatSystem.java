@@ -213,7 +213,7 @@ public class CombatSystem extends GameSystem {
                 // Visual feedback for chain
                 TransformComponent t1 = entityManager.getComponent(currentTarget, TransformComponent.class);
                 TransformComponent t2 = entityManager.getComponent(nextTarget, TransformComponent.class);
-                eventBus.publish(new pl.shooter.engine.events.RaycastEvent(t1.x, t1.y, t2.x, t2.y, null, "#00FFFF"));
+                eventBus.publish(new pl.shooter.engine.events.RaycastEvent(t1.x, t1.y, t2.x, t2.y, null, "#00FFFF", weapon.beamWidth));
                 
                 currentTarget = nextTarget;
             }
@@ -224,7 +224,7 @@ public class CombatSystem extends GameSystem {
         }
 
         String color = weapon.fireModes.getOrDefault("laserColor", "#00FFFF");
-        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(shooterTransform.x, shooterTransform.y, visualEndX, visualEndY, weapon.shootSound, color));
+        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(shooterTransform.x, shooterTransform.y, visualEndX, visualEndY, weapon.shootSound, color, weapon.beamWidth));
     }
 
     private void applyLightningEffect(Entity shooter, Entity target, WeaponComponent weapon) {
@@ -323,7 +323,7 @@ public class CombatSystem extends GameSystem {
         }
 
         String color = weapon.fireModes.get("laserColor") != null ? weapon.fireModes.get("laserColor") : "#FF0000";
-        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(shooterTransform.x, shooterTransform.y, visualEndX, visualEndY, weapon.shootSound, color));
+        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(shooterTransform.x, shooterTransform.y, visualEndX, visualEndY, weapon.shootSound, color, weapon.beamWidth));
     }
 
     private Entity performRaycast(float x1, float y1, float x2, float y2, Entity shooter, float maxRange, Vector2 outHitPoint) {

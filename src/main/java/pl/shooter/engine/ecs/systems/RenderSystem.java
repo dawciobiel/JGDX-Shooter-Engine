@@ -127,7 +127,7 @@ public class RenderSystem extends GameSystem {
     private final List<RaycastEffect> raycastEffects = new ArrayList<>();
 
     public void onRaycast(pl.shooter.engine.events.RaycastEvent event) {
-        raycastEffects.add(new RaycastEffect(event.startX, event.startY, event.endX, event.endY, event.laserColor));
+        raycastEffects.add(new RaycastEffect(event.startX, event.startY, event.endX, event.endY, event.laserColor, event.beamWidth));
     }
 
     private void renderRaycasts() {
@@ -136,6 +136,7 @@ public class RenderSystem extends GameSystem {
 
         for (int i = raycastEffects.size() - 1; i >= 0; i--) {
             RaycastEffect effect = raycastEffects.get(i);
+            Gdx.gl.glLineWidth(effect.beamWidth);
             shapeRenderer.setColor(Color.valueOf(effect.color));
             shapeRenderer.line(effect.startX, effect.startY, effect.endX, effect.endY);
             effect.timer -= Gdx.graphics.getDeltaTime();
@@ -144,15 +145,18 @@ public class RenderSystem extends GameSystem {
             }
         }
         shapeRenderer.end();
+        Gdx.gl.glLineWidth(1.0f);
     }
 
     private static class RaycastEffect {
         float startX, startY, endX, endY;
         String color;
+        float beamWidth;
         float timer = 0.25f; // Laser flash duration
-        RaycastEffect(float sx, float sy, float ex, float ey, String color) {
+        RaycastEffect(float sx, float sy, float ex, float ey, String color, float beamWidth) {
             this.startX = sx; this.startY = sy; this.endX = ex; this.endY = ey;
             this.color = color;
+            this.beamWidth = beamWidth;
         }
     }
 
