@@ -21,7 +21,7 @@
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/shotgun_mossberg.atlas",
+        "atlasPath": "data/textures/entities/weapons/mossberg_500.atlas",
         "regionName": "idle"
       }
     }

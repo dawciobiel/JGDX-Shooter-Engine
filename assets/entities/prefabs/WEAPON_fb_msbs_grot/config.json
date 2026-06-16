@@ -21,7 +21,7 @@
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/rifle_grot.atlas",
+        "atlasPath": "data/textures/entities/weapons/fb_msbs_grot.atlas",
         "regionName": "idle"
       }
     }

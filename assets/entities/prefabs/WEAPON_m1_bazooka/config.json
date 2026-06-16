@@ -20,7 +20,7 @@
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/bazooka_std.atlas",
+        "atlasPath": "data/textures/entities/weapons/m1_bazooka.atlas",
         "regionName": "idle",
         "width": 32,
         "height": 16

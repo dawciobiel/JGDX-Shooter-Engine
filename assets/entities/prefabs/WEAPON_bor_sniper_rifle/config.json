@@ -25,7 +25,7 @@
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/sniper_bor.atlas",
+        "atlasPath": "data/textures/entities/weapons/bor_sniper_rifle.atlas",
         "regionName": "idle"
       }
     }
