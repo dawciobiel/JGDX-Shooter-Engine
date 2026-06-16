@@ -18,6 +18,8 @@
       "spread": 12.0,
       "iconPath": "flamethrower.png",
       "shootSound": "assets/audio/entities/weapons/flamethrower/shoot.wav",
+      "reloadSound": "assets/audio/entities/weapons/flamethrower/reload.wav",
+      "emptySound": "assets/audio/entities/weapons/flamethrower/empty_magazine.wav",
       "magazineSize": 100,
       "magazineAmmo": 100
     },
