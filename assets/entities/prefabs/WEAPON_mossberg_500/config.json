@@ -17,7 +17,7 @@
       "magazineSize": 8,
       "spread": 15.0,
       "maxRange": 300,
-      "iconPath": "shotgun_mossberg.png"
+      "iconPath": "mossberg_500.png"
     },
     "Renderer": {
       "properties": {

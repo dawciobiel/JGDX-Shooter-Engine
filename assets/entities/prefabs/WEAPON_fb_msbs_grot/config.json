@@ -17,7 +17,7 @@
       "magazineSize": 30,
       "isAutomatic": true,
       "spread": 1.5,
-      "iconPath": "rifle_grot.png"
+      "iconPath": "fb_msbs_grot.png"
     },
     "Renderer": {
       "properties": {

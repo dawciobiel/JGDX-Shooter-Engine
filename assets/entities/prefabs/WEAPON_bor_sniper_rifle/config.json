@@ -18,7 +18,7 @@
       "spread": 0.1,
       "recoil": 1.0,
       "maxRange": 1000,
-      "iconPath": "sniper_bor.png"
+      "iconPath": "bor_sniper_rifle.png"
     },
     "Name": {
       "name": "Bor Sniper Rifle"
