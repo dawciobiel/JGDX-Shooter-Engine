@@ -145,6 +145,11 @@ public class CollisionSystem extends GameSystem {
         // Add DamageRequest only if we should deal damage
         if (shouldDealDamage) {
             entityManager.addComponent(victim, new DamageRequest(pc.ownerId, (int)pc.damage, kbX, kbY));
+            
+            // Handle status effects
+            if ("BURNING".equalsIgnoreCase(pc.statusEffectType)) {
+                entityManager.addComponent(victim, new BurningComponent(pc.statusEffectValue, pc.statusEffectDuration, pc.ownerId));
+            }
         }
         
         // Spawn bullet hole decal only on obstacles

@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "type": "PROJECTILE",
+  "templates": [
+    "entities/templates/base/projectile_default.json"
+  ],
+  "components": {
+    "Name": {
+      "name": "Flame"
+    },
+    "Projectile": {
+      "damage": 5,
+      "speed": 300,
+      "lifetime": 0.8,
+      "statusEffectType": "BURNING",
+      "statusEffectValue": 15,
+      "statusEffectDuration": 3.0
+    },
+    "Velocity": {
+      "baseSpeed": 300
+    },
+    "Collider": {
+      "radius": 8
+    },
+    "ObjectRenderer": {
+      "color": "#FF4500",
+      "radius": 12,
+      "isCircle": true
+    },
+    "Particle": {
+      "fadeSpeed": 1.25,
+      "scaleSpeed": 8.0
+    }
+  }
+}

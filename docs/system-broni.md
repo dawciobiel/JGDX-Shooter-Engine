@@ -37,11 +37,21 @@ Amunicja nie jest już osobnym encją w pamięci gracza. Jest przechowywana jako
 
 ### C. Pocisk (`ProjectilePrefab`)
 Definiuje właściwości fizyczne pocisku w świecie gry.
-- `baseDamage`: Wartość obrażeń.
+- `damage`: Wartość obrażeń bezpośrednich.
 - `speed`: Prędkość przemieszczania.
-- `texturePath`: Ścieżka do grafiki pocisku.
+- `lifetime`: Czas życia pocisku w sekundach.
+- `statusEffectType`: Typ efektu nakładanego przy trafieniu (np. `BURNING`).
+- `statusEffectValue`: Wartość efektu (np. DPS dla podpalenia).
+- `statusEffectDuration`: Czas trwania efektu w sekundach.
+- `tags`: Lista tagów (np. `["fire", "plasma"]`).
+- `behavior`: Strategia zachowania (`STANDARD`, `PIERCING`, `BOUNCING`).
 
-## 3. Dodawanie broni do mapy
+## 3. Rozrzut i Celność
+Każda broń posiada parametr `spread` (rozrzut). Określa on maksymalny kąt odchylenia pocisku od idealnej linii celowania (w stopniach). 
+- Dla broni precyzyjnych (snajperki) wartość ta powinna wynosić `0.0` - `0.5`.
+- Dla broni typu miotacz płomieni lub shotgun wartości mogą wynosić `10.0` - `20.0`.
+
+## 4. Dodawanie broni do mapy
 Aby broń była dostępna jako startowe wyposażenie na mapie, należy ją zdefiniować w `assets/world/maps/<mapa>/data/config.json` w sekcji `startingEquipment`:
 
 ```json

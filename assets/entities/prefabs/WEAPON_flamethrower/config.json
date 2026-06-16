@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "templates": [
+    "entities/templates/base/weapon_procedural_base.json",
+    "entities/templates/combat/weapon_projectile_base.json"
+  ],
+  "components": {
+    "Weapon": {
+      "id": "flamethrower",
+      "name": "Miotacz Płomieni",
+      "ammoId": "napalm_fuel",
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_flame/config.json"
+      },
+      "fireRate": 0.05,
+      "isAutomatic": true,
+      "spread": 12.0,
+      "iconPath": "flamethrower.png",
+      "shootSound": "assets/audio/entities/weapons/shoot.wav",
+      "magazineSize": 100,
+      "magazineAmmo": 100
+    },
+    "Renderer": {
+      "mode": "SPRITE",
+      "properties": {
+        "primaryColor": "#FF4500",
+        "atlasPath": "data/textures/entities/weapons/bazooka_std.atlas",
+        "regionName": "idle",
+        "radius": 8,
+        "isCircle": true,
+        "useWeaponGraphic": true
+      }
+    }
+  }
+}

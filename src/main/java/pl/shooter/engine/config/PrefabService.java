@@ -58,6 +58,7 @@ public class PrefabService {
         registerComponent("Destructible", DestructibleComponent.class);
         registerComponent("Attack", AttackComponent.class);
         registerComponent("Dialogue", DialogueComponent.class);
+        registerComponent("Burning", BurningComponent.class);
 
         registerComponent("Metadata", MetadataComponent.class);
         registerComponent("BehaviorTree", pl.shooter.engine.ecs.components.ai.BehaviorTreeComponent.class);

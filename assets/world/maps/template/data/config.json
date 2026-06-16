@@ -23,7 +23,7 @@
     "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
     "startingEquipment": {
       "weapons": [
-        "entities/prefabs/WEAPON_glock_test/config.json"
+        "entities/prefabs/WEAPON_glock_17/config.json"
       ],
       "ammo": {
         "entities/prefabs/PICKUP_9mm_std/config.json": 50

@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "type": "AMMUNITION",
+  "templates": [
+    "entities/templates/base/pickup_default.json"
+  ],
+  "components": {
+    "Name": { "name": "Napalm Fuel" },
+    "AmmoPickup": { "ammoId": "napalm_fuel", "amount": 100 },
+    "ObjectRenderer": {
+      "color": "#FF8C00",
+      "radius": 10,
+      "isCircle": false
+    }
+  }
+}

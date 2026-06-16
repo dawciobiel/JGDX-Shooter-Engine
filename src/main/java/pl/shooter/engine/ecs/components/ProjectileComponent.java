@@ -25,6 +25,12 @@ public class ProjectileComponent implements Component {
     public int ownerId;
     public boolean hasImpacted;
     public Behavior behavior = Behavior.STANDARD;
+    public java.util.List<String> tags = new java.util.ArrayList<>();
+
+    // --- Status Effects ---
+    public String statusEffectType;
+    public float statusEffectValue;
+    public float statusEffectDuration;
 
     public enum Behavior {
         /** Ginie po trafieniu w ścianę lub encję. */

@@ -294,7 +294,9 @@ public class CombatSystem extends GameSystem {
         float muzzleX = (weapon.muzzleOffset != null) ? weapon.muzzleOffset.getOrDefault("x", 0f) : 0f;
         float muzzleY = (weapon.muzzleOffset != null) ? weapon.muzzleOffset.getOrDefault("y", 0f) : 0f;
         
-        entityFactory.createProjectile(projPath, shooter, shooterTransform.x, shooterTransform.y, baseAngle);
+        float finalAngle = baseAngle + MathUtils.random(-weapon.spread, weapon.spread);
+
+        entityFactory.createProjectile(projPath, shooter, shooterTransform.x, shooterTransform.y, finalAngle);
         entityFactory.createMuzzleFlash(shooter, muzzleX, muzzleY);
 
         if (entityManager.hasComponent(shooter, PlayerComponent.class)) {

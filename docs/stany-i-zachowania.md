@@ -40,7 +40,17 @@ Określają fizykę pocisku zdefiniowaną w `ProjectileComponent`.
 *   **`EXPLODING`**: Powoduje eksplozję obszarową przy trafieniu.
 *   **`SPLITTING`**: Rozpada się na mniejsze pociski po uderzeniu.
 
-## 5. Stany Logiczne (Component States)
+---
+
+## 5. Efekty Statusu (Status Effects)
+Efekty nakładane na encje czasowo, przetwarzane przez dedykowane systemy.
+
+*   **`BURNING`** (przetwarzane przez `BurningSystem`):
+    *   **Opis**: Zadaje obrażenia w czasie (DoT).
+    *   **Parametry**: `damagePerSecond` (obrażenia na sekundę), `duration` (czas trwania).
+    *   **Działanie**: Co klatkę akumuluje obrażenia; po przekroczeniu 1.0 jednostki nakłada `DamageRequest`.
+
+## 6. Stany Logiczne (Component States)
 Flagi runtime sterujące logiką systemów.
 
 *   **`isDead`** (`HealthComponent`): Jednostka jest martwa. Pomijana przez systemy AI i Kolizji.

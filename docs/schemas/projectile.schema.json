@@ -36,6 +36,24 @@
               "type": "number",
               "minimum": 0.0,
               "description": "Czas (sekundy) do wymuszonego zniszczenia pocisku. Wartość <= 0 wyłącza zapalnik."
+            },
+            "tags": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Lista tagów identyfikujących właściwości pocisku (np. 'fire', 'plasma')."
+            },
+            "statusEffectType": {
+              "type": "string",
+              "enum": ["BURNING", "SLOW", "STUN"],
+              "description": "Typ efektu statusu nakładanego przy trafieniu."
+            },
+            "statusEffectValue": {
+              "type": "number",
+              "description": "Wartość efektu (np. DPS dla BURNING, procent spowolnienia dla SLOW)."
+            },
+            "statusEffectDuration": {
+              "type": "number",
+              "description": "Czas trwania efektu statusu w sekundach."
             }
           },
           "required": ["damage", "speed"]

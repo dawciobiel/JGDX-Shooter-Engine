@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "components": {
+    "Renderer": {
+      "mode": "PROCEDURAL",
+      "properties": {
+        "radius": 8,
+        "isCircle": true,
+        "useWeaponGraphic": true
+      }
+    }
+  }
+}
