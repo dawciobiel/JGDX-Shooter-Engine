@@ -28,8 +28,9 @@
       "properties": {
         "atlasPath": "data/textures/particles/flame_particles.atlas",
         "regionName": "flame_particle",
-        "width": 32,
-        "height": 64
+        "width": 64,
+        "height": 128,
+        "rotationOffset": 90.0
       }
     },
     "Animation": {
@@ -42,8 +43,8 @@
           "looping": true
         }
       },
-      "width": 32,
-      "height": 64
+      "width": 64,
+      "height": 128
     },
     "Particle": {
       "fadeSpeed": 1.25,
