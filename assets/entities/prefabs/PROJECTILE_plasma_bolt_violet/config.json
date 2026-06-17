@@ -20,9 +20,7 @@
     "Velocity": {
       "baseSpeed": 550
     },
-    "Collider": {
-      "radius": 4
-    },
+    "Collider": { "radius": 8, "category": "PLAYER_PROJ", "mask": ["WALL", "ENEMY"] },
     "Renderer": {
       "properties": {
         "atlasPath": "entities/prefabs/PROJECTILE_plasma_bolt_violet/plasma_violet.atlas",

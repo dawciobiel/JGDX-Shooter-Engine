@@ -7,6 +7,11 @@
       "piercing": false,
       "lifetime": 5.0
     },
+    "Collider": {
+      "radius": 2,
+      "category": "PLAYER_PROJ",
+      "mask": ["WALL", "ENEMY"]
+    },
     "Health": {
       "hp": 1,
       "maxHp": 1,

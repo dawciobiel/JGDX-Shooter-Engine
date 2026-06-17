@@ -19,9 +19,7 @@
     "Velocity": {
       "baseSpeed": 450
     },
-    "Collider": {
-      "radius": 2
-    },
+    "Collider": { "radius": 8, "category": "PLAYER_PROJ", "mask": ["WALL", "ENEMY"] },
     "Renderer": {
       "properties": {
         "atlasPath": "data/textures/entities/projectiles/bullet_std.atlas",
