@@ -30,9 +30,9 @@
         "regionName": "flame_particle",
         "width": 128,
         "height": 128,
-        "rotationOffset": 90.0
-      }
-      },
+        "rotationOffset": 270.0
+        }
+        },
       "Animation": {
       "config": {
         "IDLE": {

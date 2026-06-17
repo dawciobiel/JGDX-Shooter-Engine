@@ -7,7 +7,7 @@
   ],
   "components": {
     "Weapon": {
-      "id": "m1_bazooka",
+      "id": "m1_bazooka", "crosshairPath": "crosshairs/image0003.png",
       "name": "M1 Bazooka",
       "ammoId": "AMMUNITION_60mm_warhead",
       "fireModes": {
@@ -16,7 +16,7 @@
       "fireRate": 1.5,
       "magazineSize": 1,
       "shootSound": "assets/audio/entities/weapons/shoot.wav",
-      "iconPath": "m1_bazooka.png"
+      "iconPath": "m1_bazooka.png", "muzzleOffset": { "x": 60.0, "y": 0.0 }
     },
     "Renderer": {
       "properties": {

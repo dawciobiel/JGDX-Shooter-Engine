@@ -7,7 +7,7 @@
   ],
   "components": {
     "Weapon": {
-      "id": "plasma_gun",
+      "id": "plasma_gun", "crosshairPath": "crosshairs/image0005.png",
       "name": "Plasma Gun",
       "ammoId": "energy_cell",
       "fireModes": {
@@ -16,7 +16,7 @@
       "fireRate": 0.15,
       "isAutomatic": true,
       "spread": 0.5,
-      "iconPath": "plasma_gun.png"
+      "iconPath": "plasma_gun.png", "muzzleOffset": { "x": 40.0, "y": 0.0 }
     },
     "Renderer": {
       "properties": {

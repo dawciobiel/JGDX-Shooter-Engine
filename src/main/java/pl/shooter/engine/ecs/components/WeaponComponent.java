@@ -42,6 +42,7 @@ public class WeaponComponent implements Component {
     public float shakeIntensity = 5.0f;
     public float shakeDuration = 0.15f;
     public float beamWidth = 1.0f;
+    public String crosshairPath;
     
     // Runtime transient data
     @JsonIgnore public boolean isReadyToShoot = true;

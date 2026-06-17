@@ -111,10 +111,23 @@ public class UISystem extends GameSystem {
 
         // Update Crosshair Cache
         if (renderingConfig != null) {
-            String profile = (aim != null) ? aim.profile : "default";
-            if (lastCrosshairProfile == null || !lastCrosshairProfile.equals(profile)) {
-                lastCrosshairProfile = profile;
-                String path = renderingConfig.getUi().crosshairMap.getOrDefault(profile, renderingConfig.getUi().defaultCrosshair);
+            String path = null;
+            
+            // 1. Check weapon-specific crosshair
+            if (weapon != null && weapon.crosshairPath != null && !weapon.crosshairPath.isEmpty()) {
+                path = weapon.crosshairPath;
+            } 
+            // 2. Check AimProfileComponent (fallback)
+            else if (aim != null && !"default".equals(aim.profile)) {
+                path = renderingConfig.getUi().crosshairMap.getOrDefault(aim.profile, renderingConfig.getUi().defaultCrosshair);
+            }
+            // 3. Absolute default
+            else {
+                path = renderingConfig.getUi().defaultCrosshair;
+            }
+
+            if (lastCrosshairProfile == null || !lastCrosshairProfile.equals(path)) {
+                lastCrosshairProfile = path;
                 String fullPath = assetService.resolveUIAsset(path);
                 if (fullPath != null) {
                     cachedCrosshair = assetService.getTexture(fullPath);

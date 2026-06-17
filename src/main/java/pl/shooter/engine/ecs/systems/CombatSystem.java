@@ -188,8 +188,9 @@ public class CombatSystem extends GameSystem {
         TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
         if (shooterTransform == null) return;
 
+        Vector2 muzzlePos = getMuzzleWorldPos(shooter, weapon);
         Vector2 hitPoint = new Vector2();
-        Entity hitEntity = performRaycast(shooterTransform.x, shooterTransform.y, event.targetX, event.targetY, shooter, weapon.maxRange, hitPoint);
+        Entity hitEntity = performRaycast(muzzlePos.x, muzzlePos.y, event.targetX, event.targetY, shooter, weapon.maxRange, hitPoint);
         float visualEndX = hitPoint.x;
         float visualEndY = hitPoint.y;
 
@@ -224,7 +225,7 @@ public class CombatSystem extends GameSystem {
         }
 
         String color = weapon.fireModes.getOrDefault("laserColor", "#00FFFF");
-        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(shooterTransform.x, shooterTransform.y, visualEndX, visualEndY, weapon.shootSound, color, weapon.beamWidth));
+        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(muzzlePos.x, muzzlePos.y, visualEndX, visualEndY, weapon.shootSound, color, weapon.beamWidth));
     }
 
     private void applyLightningEffect(Entity shooter, Entity target, WeaponComponent weapon) {
@@ -289,14 +290,16 @@ public class CombatSystem extends GameSystem {
 
         String projPath = weapon.fireModes.get("primary");
         TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
-        float baseAngle = MathUtils.atan2(event.targetY - shooterTransform.y, event.targetX - shooterTransform.x) * MathUtils.radiansToDegrees;
+        
+        Vector2 muzzlePos = getMuzzleWorldPos(shooter, weapon);
+        float baseAngle = MathUtils.atan2(event.targetY - muzzlePos.y, event.targetX - muzzlePos.x) * MathUtils.radiansToDegrees;
         
         float muzzleX = (weapon.muzzleOffset != null) ? weapon.muzzleOffset.getOrDefault("x", 0f) : 0f;
         float muzzleY = (weapon.muzzleOffset != null) ? weapon.muzzleOffset.getOrDefault("y", 0f) : 0f;
         
         float finalAngle = baseAngle + MathUtils.random(-weapon.spread, weapon.spread);
 
-        entityFactory.createProjectile(projPath, shooter, shooterTransform.x, shooterTransform.y, finalAngle);
+        entityFactory.createProjectile(projPath, shooter, muzzlePos.x, muzzlePos.y, finalAngle);
         entityFactory.createMuzzleFlash(shooter, muzzleX, muzzleY);
 
         if (entityManager.hasComponent(shooter, PlayerComponent.class)) {
@@ -308,8 +311,9 @@ public class CombatSystem extends GameSystem {
         TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
         if (shooterTransform == null) return;
 
+        Vector2 muzzlePos = getMuzzleWorldPos(shooter, weapon);
         Vector2 hitPoint = new Vector2();
-        Entity hitEntity = performRaycast(shooterTransform.x, shooterTransform.y, event.targetX, event.targetY, shooter, weapon.maxRange, hitPoint);
+        Entity hitEntity = performRaycast(muzzlePos.x, muzzlePos.y, event.targetX, event.targetY, shooter, weapon.maxRange, hitPoint);
         float visualEndX = hitPoint.x;
         float visualEndY = hitPoint.y;
 
@@ -323,7 +327,7 @@ public class CombatSystem extends GameSystem {
         }
 
         String color = weapon.fireModes.get("laserColor") != null ? weapon.fireModes.get("laserColor") : "#FF0000";
-        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(shooterTransform.x, shooterTransform.y, visualEndX, visualEndY, weapon.shootSound, color, weapon.beamWidth));
+        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(muzzlePos.x, muzzlePos.y, visualEndX, visualEndY, weapon.shootSound, color, weapon.beamWidth));
     }
 
     private Entity performRaycast(float x1, float y1, float x2, float y2, Entity shooter, float maxRange, Vector2 outHitPoint) {
@@ -370,5 +374,25 @@ public class CombatSystem extends GameSystem {
             }
         }
         return null;
+    }
+
+    private Vector2 getMuzzleWorldPos(Entity shooter, WeaponComponent weapon) {
+        TransformComponent t = entityManager.getComponent(shooter, TransformComponent.class);
+        WeaponMountComponent mount = entityManager.getComponent(shooter, WeaponMountComponent.class);
+
+        float muzzleX = (weapon.muzzleOffset != null) ? weapon.muzzleOffset.getOrDefault("x", 0f) : 0f;
+        float muzzleY = (weapon.muzzleOffset != null) ? weapon.muzzleOffset.getOrDefault("y", 0f) : 0f;
+
+        float mountX = (mount != null) ? mount.holdX : 0f;
+        float mountY = (mount != null) ? mount.holdY : 0f;
+
+        float totalOffsetX = mountX + muzzleX;
+        float totalOffsetY = mountY + muzzleY;
+
+        double rad = Math.toRadians(t.rotation);
+        float rotatedX = (float) (totalOffsetX * Math.cos(rad) - totalOffsetY * Math.sin(rad));
+        float rotatedY = (float) (totalOffsetX * Math.sin(rad) + totalOffsetY * Math.cos(rad));
+
+        return new Vector2(t.x + rotatedX, t.y + rotatedY);
     }
 }

@@ -7,7 +7,7 @@
   ],
   "components": {
     "Weapon": {
-      "id": "bor_sniper_rifle",
+      "id": "bor_sniper_rifle", "crosshairPath": "crosshairs/image0002.png",
       "name": "7.62mm Bor Sniper Rifle",
       "ammoId": "9mm_regular",
       "fireModes": {
@@ -18,7 +18,7 @@
       "spread": 0.1,
       "recoil": 1.0,
       "maxRange": 1000,
-      "iconPath": "bor_sniper_rifle.png"
+      "iconPath": "bor_sniper_rifle.png", "muzzleOffset": { "x": 65.0, "y": 0.0 }
     },
     "Name": {
       "name": "Bor Sniper Rifle"

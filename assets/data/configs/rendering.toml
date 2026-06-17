@@ -24,8 +24,6 @@ cursorSize = 48.0
 crosshairColor = "#FF0000"
 
 [screen.ui.crosshairMap]
-pistol = "crosshairs/image0000.png"
-rifle = "crosshairs/image0001.png"
-sniper = "crosshairs/image0002.png"
-rocket = "crosshairs/image0003.png"
-laser = "crosshairs/image0004.png"
+# Zdefiniowane w broniach (crosshairPath)
+# Tutaj można dodać jedynie profile ogólne dla AimProfileComponent
+default = "crosshairs/image0000.png"

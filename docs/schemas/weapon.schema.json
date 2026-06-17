@@ -28,6 +28,8 @@
           "maxChainTargets": { "type": "integer" },
           "shakeIntensity": { "type": "number" },
           "shakeDuration": { "type": "number" },
+          "beamWidth": { "type": "number" },
+          "crosshairPath": { "type": ["string", "null"] },
           "iconPath": { "type": ["string", "null"] },
           "muzzleFlashParticle": { "type": ["string", "null"] },
           "muzzleOffset": {

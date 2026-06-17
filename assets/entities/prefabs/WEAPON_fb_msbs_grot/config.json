@@ -7,7 +7,7 @@
   ],
   "components": {
     "Weapon": {
-      "id": "fb_msbs_grot",
+      "id": "fb_msbs_grot", "crosshairPath": "crosshairs/image0005.png",
       "name": "FB MSBS Grot",
       "ammoId": "9mm_regular",
       "fireModes": {
@@ -17,7 +17,7 @@
       "magazineSize": 30,
       "isAutomatic": true,
       "spread": 1.5,
-      "iconPath": "fb_msbs_grot.png"
+      "iconPath": "fb_msbs_grot.png", "muzzleOffset": { "x": 50.0, "y": 0.0 }
     },
     "Renderer": {
       "properties": {
