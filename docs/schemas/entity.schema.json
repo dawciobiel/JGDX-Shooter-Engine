@@ -98,6 +98,18 @@
                 "damageMultiplier": { "type": "number" }
                 }
                 },
+                "Collider": {
+                  "type": "object",
+                  "properties": {
+                    "radius": { "type": "number" },
+                    "category": { "type": ["string", "integer"] },
+                    "mask": { 
+                        "type": ["string", "integer", "array"],
+                        "items": { "type": "string" }
+                    }
+                  },
+                  "required": ["radius"]
+                },
                 "Weapon": {
                 "type": "object",
                 "properties": {
