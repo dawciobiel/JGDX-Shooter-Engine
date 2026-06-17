@@ -21,7 +21,7 @@ dialogueFontPath = "data/fonts/Noto_Sans/static/NotoSans-Regular.ttf"
 hudBackgroundColor = "#333333AA"
 crosshairSize = 48.0
 cursorSize = 48.0
-crosshairColor = "#FF0000"
+crosshairColor = "#00FF00"
 
 [screen.ui.crosshairMap]
 # Zdefiniowane w broniach (crosshairPath)
