@@ -23,10 +23,24 @@
     "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
     "startingEquipment": {
       "weapons": [
-        "entities/prefabs/WEAPON_glock_17/config.json"
+        "entities/prefabs/WEAPON_flamethrower/config.json",
+        "entities/prefabs/WEAPON_bor_sniper_rifle/config.json",
+        "entities/prefabs/WEAPON_fb_msbs_grot/config.json",
+        "entities/prefabs/WEAPON_glock_17/config.json",
+        "entities/prefabs/WEAPON_knife_wz98/config.json",
+        "entities/prefabs/WEAPON_lightning_gun/config.json",
+        "entities/prefabs/WEAPON_m1_bazooka/config.json",
+        "entities/prefabs/WEAPON_machete_karczownik/config.json",
+        "entities/prefabs/WEAPON_mossberg_500/config.json",
+        "entities/prefabs/WEAPON_pistol_vis100/config.json",
+        "entities/prefabs/WEAPON_plasma_gun/config.json",
+        "entities/prefabs/WEAPON_railgun_std/config.json"
       ],
       "ammo": {
-        "entities/prefabs/PICKUP_9mm_std/config.json": 50
+        "entities/prefabs/PICKUP_napalm_std/config.json": 500,
+        "entities/prefabs/PICKUP_9mm_std/config.png": 200,
+        "entities/prefabs/PICKUP_rocket_std/config.json": 50,
+        "entities/prefabs/PICKUP_energy_std/config.json": 100
       }
     }
   },
