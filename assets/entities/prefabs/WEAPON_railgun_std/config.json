@@ -12,7 +12,7 @@
       "ammoId": "energy_cell",
       "fireModes": {
         "damage": "80",
-        "laserColor": "#00FFFF"
+        "laserColor": "#F0FF30"
       },
       "beamWidth": 4.0,
       "shootSound": "assets/audio/entities/weapons/railgun_std/shoot.wav",
