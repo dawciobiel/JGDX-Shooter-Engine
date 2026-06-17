@@ -71,11 +71,12 @@ Pola te definiuje się w komponencie `Collider`:
 ```json
 "Collider": {
   "radius": 12,
+  "dynamic": false,
   "category": "PLAYER_PROJ",
-  "mask": "ENEMY" 
+  "mask": ["WALL", "ENEMY"] 
 }
 ```
-*(Uwaga: Obecna wersja obsługuje jedną nazwę string w `mask`. Dla wielu kategorii należy użyć sumy bitowej lub domyślnej maski `EVERYTHING`).*
+Jeśli `dynamic` jest ustawione na `true` (wartość domyślna), `EntityFactory` automatycznie przypisze kategorie i maski dla pocisków, ignorując powyższe wartości. Ustawienie `dynamic: false` pozwala na ręczne nadpisanie tych ustawień.
 
 ---
 

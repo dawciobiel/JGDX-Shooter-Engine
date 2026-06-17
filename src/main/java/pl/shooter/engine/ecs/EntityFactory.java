@@ -170,7 +170,7 @@ public class EntityFactory {
             if (pr != null) pr.ownerId = o.getId();
             
             ColliderComponent collider = entityManager.getComponent(e, ColliderComponent.class);
-            if (collider != null) {
+            if (collider != null && collider.dynamic) {
                 collider.category = category;
                 // Set mask: Player projectiles hit Enemies+Walls, Enemy projectiles hit Player+Walls
                 boolean isPlayer = (category == CollisionLayers.PLAYER_PROJ);

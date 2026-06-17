@@ -110,7 +110,8 @@
                         "type": ["string", "integer", "array"],
                         "items": { "type": "string" },
                         "description": "Maska kolizji definiująca, z którymi kategoriami obiekt koliduje."
-                    }
+                    },
+                    "dynamic": { "type": "boolean", "description": "Czy kategoria i maska mają być nadawane dynamicznie." }
                   },
                   "required": ["radius"]
                 },

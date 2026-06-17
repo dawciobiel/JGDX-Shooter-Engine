@@ -8,6 +8,7 @@ import pl.shooter.engine.ecs.Component;
  */
 public class ColliderComponent implements Component {
     public float radius;
+    public boolean dynamic = true;
     public int category = pl.shooter.engine.ecs.CollisionLayers.EVERYTHING;
     public int mask = pl.shooter.engine.ecs.CollisionLayers.EVERYTHING;
 
