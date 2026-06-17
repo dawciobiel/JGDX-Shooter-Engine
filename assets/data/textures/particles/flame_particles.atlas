@@ -1,0 +1,230 @@
+
+flame_particles.png
+size: 512, 256
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+flame_particle
+  rotate: false
+  xy: 2, 134
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 0
+flame_particle
+  rotate: false
+  xy: 2, 68
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 1
+flame_particle
+  rotate: false
+  xy: 36, 134
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 2
+flame_particle
+  rotate: false
+  xy: 2, 2
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 3
+flame_particle
+  rotate: false
+  xy: 36, 68
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 4
+flame_particle
+  rotate: false
+  xy: 70, 134
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 5
+flame_particle
+  rotate: false
+  xy: 36, 2
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 6
+flame_particle
+  rotate: false
+  xy: 70, 68
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 7
+flame_particle
+  rotate: false
+  xy: 104, 134
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 8
+flame_particle
+  rotate: false
+  xy: 70, 2
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 9
+flame_particle
+  rotate: false
+  xy: 104, 68
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 10
+flame_particle
+  rotate: false
+  xy: 138, 134
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 11
+flame_particle
+  rotate: false
+  xy: 104, 2
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 12
+flame_particle
+  rotate: false
+  xy: 138, 68
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 13
+flame_particle
+  rotate: false
+  xy: 172, 134
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 14
+flame_particle
+  rotate: false
+  xy: 138, 2
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 15
+flame_particle
+  rotate: false
+  xy: 172, 68
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 16
+flame_particle
+  rotate: false
+  xy: 206, 134
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 17
+flame_particle
+  rotate: false
+  xy: 172, 2
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 18
+flame_particle
+  rotate: false
+  xy: 206, 68
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 19
+flame_particle
+  rotate: false
+  xy: 240, 134
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 20
+flame_particle
+  rotate: false
+  xy: 206, 2
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 21
+flame_particle
+  rotate: false
+  xy: 240, 68
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 22
+flame_particle
+  rotate: false
+  xy: 274, 134
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 23
+flame_particle
+  rotate: false
+  xy: 240, 2
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 24
+flame_particle
+  rotate: false
+  xy: 274, 68
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 25
+flame_particle
+  rotate: false
+  xy: 308, 134
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 26
+flame_particle
+  rotate: false
+  xy: 274, 2
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 27
+flame_particle
+  rotate: false
+  xy: 308, 68
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 28
+flame_particle
+  rotate: false
+  xy: 342, 134
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 29
+flame_particle
+  rotate: false
+  xy: 308, 2
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 30
+flame_particle
+  rotate: false
+  xy: 342, 68
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: 31

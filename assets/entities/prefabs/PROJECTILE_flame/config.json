@@ -22,14 +22,31 @@
     "Collider": {
       "radius": 8
     },
-    "ObjectRenderer": {
-      "color": "#FF4500",
-      "radius": 12,
-      "isCircle": true
+    "Renderer": {
+      "mode": "SPRITE",
+      "properties": {
+        "atlasPath": "data/textures/particles/flame_particles.atlas",
+        "regionName": "flame_particle",
+        "width": 32,
+        "height": 64
+      }
+    },
+    "Animation": {
+      "config": {
+        "IDLE": {
+          "type": "ATLAS",
+          "path": "data/textures/particles/flame_particles.atlas",
+          "region": "flame_particle",
+          "frameDuration": 0.025,
+          "looping": true
+        }
+      },
+      "width": 32,
+      "height": 64
     },
     "Particle": {
       "fadeSpeed": 1.25,
-      "scaleSpeed": 8.0
+      "scaleSpeed": 2.0
     }
   }
 }
