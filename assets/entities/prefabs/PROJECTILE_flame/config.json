@@ -28,12 +28,12 @@
       "properties": {
         "atlasPath": "data/textures/particles/flame_particles/flame_particles.atlas",
         "regionName": "flame_particle",
-        "width": 64,
+        "width": 128,
         "height": 128,
-        "rotationOffset": 270.0
+        "rotationOffset": 90.0
       }
-    },
-    "Animation": {
+      },
+      "Animation": {
       "config": {
         "IDLE": {
           "type": "ATLAS",
@@ -43,9 +43,9 @@
           "looping": true
         }
       },
-      "width": 64,
+      "width": 128,
       "height": 128
-    },
+      },
     "Particle": {
       "fadeSpeed": 1.25,
       "scaleSpeed": 2.0
