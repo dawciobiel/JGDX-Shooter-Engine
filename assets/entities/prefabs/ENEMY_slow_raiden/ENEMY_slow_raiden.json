@@ -5,7 +5,7 @@
     "entities/templates/base/enemy_default.json",
     "entities/templates/stats/medium_health.json",
     "entities/templates/movement/standard_walker.json",
-    "entities/templates/visuals/npc_neutral_standard.json",
+    "entities/templates/visuals/zombie_base.json",
     "entities/templates/ai/passive_wander.json"
   ],
   "components": {
