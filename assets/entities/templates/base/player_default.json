@@ -6,7 +6,8 @@
     "Player": {},
     "ActiveWeaponState": {},
     "Collider": {
-      "radius": 18
+      "radius": 18,
+      "category": "PLAYER"
     }
   }
 }

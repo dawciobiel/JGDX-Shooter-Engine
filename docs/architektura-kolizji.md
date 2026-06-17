@@ -36,36 +36,56 @@ graph TD
 
 ---
 
-## 3. Specyficzne Scenariusze Kolizji
+## 3. Filtrowanie Kolizji (Warstwy i Maski)
 
-### A. Pocisk vs Pocisk (Zestrzeliwanie rakiet)
-Kolizja w silniku jest **symetryczna**. System sprawdza obie strony jako potencjalnych atakujących.
-1. `Pocisk 9MM` uderza w `Rakietę`.
-2. `CollisionSystem` widzi, że `Rakieta` ma `HealthComponent`.
-3. Dodaje `DamageRequest` do `Rakiety`.
-4. System automatycznie dodaje również `DamageRequest` dla `Pocisku 9MM` (z wartością `FATAL_DAMAGE`), aby go zniszczyć po trafieniu.
-5. `Rakieta` wybucha w `DamageSystem`.
+W celu precyzyjnego zarządzania interakcjami (np. aby pociski gracza nie niszczyły się nawzajem), silnik wykorzystuje system **kategorii (category)** oraz **masek (mask)** oparty na operacjach bitowych.
 
-### B. Pocisk vs Ściana (Wall Impact)
-Ściany i obiekty statyczne oddziałują na pociski symetrycznie:
-1. Gdy pocisk uderza w ścianę (mapy lub encji), ściana "zadaje" mu `FATAL_DAMAGE`.
-2. Pocisk natychmiast wywołuje `onEntityDeath` i znika ze świata.
-3. Jeśli ściana jest encją z `HealthComponent`, pocisk zadaje jej obrażenia, ale flaga `isIndestructible` zapobiega utracie HP, wyzwalając jedynie efekty wizualne (iskry).
+### A. Kategorie Kolizji (`CollisionLayers`)
 
-### C. Postać vs Ściana (Smooth Sliding)
-Zamiast fizycznego odpychania, używamy **Local Avoidance**:
-1. Przed wykonaniem ruchu sprawdzamy `map.isWalkable()`.
-2. Jeśli przeszkoda jest tylko z jednej strony (np. oś X), zerujemy `velocity.x`, ale pozwalamy na ruch w `velocity.y`.
-3. Efekt: Postać płynnie "ślizga się" wzdłuż ściany, nawet jeśli gracz prze naprzód.
+Każdy obiekt należy do jednej kategorii (potęga liczby 2):
 
-### D. Postać vs Postać (Ghost Movement)
-Jednostki dynamiczne (Gracz, AI) **nie kolidują fizycznie** ze sobą (przenikają przez siebie). 
-- **Zaleta**: Brak blokowania się w przejściach.
-- **Zaleta**: Całkowita eliminacja drgań (jittering) przy dużej liczbie jednostek.
+| Kategoria | Wartość | Opis |
+| :--- | :--- | :--- |
+| `WALL` | 1 | Ściany i przeszkody statyczne. |
+| `PLAYER` | 2 | Postać sterowana przez gracza. |
+| `ENEMY` | 4 | Jednostki przeciwników. |
+| `PLAYER_PROJ` | 8 | Pociski wystrzelone przez gracza. |
+| `ENEMY_PROJ` | 16 | Pociski wystrzelone przez wrogów. |
+| `PICKUP` | 32 | Przedmioty do podniesienia. |
+| `TRIGGER` | 64 | Strefy akcji (np. zmiana muzyki). |
+
+### B. Mechanizm Maskowania
+
+Kolizja następuje tylko wtedy, gdy:
+`(ColliderA.mask & ColliderB.category) != 0` **ORAZ** `(ColliderB.mask & ColliderA.category) != 0`.
+
+**Przykłady konfiguracji:**
+- **Pocisk Gracza**: `category: PLAYER_PROJ`, `mask: ["ENEMY", "WALL"]`. 
+    - *Efekt*: Przenika przez gracza i inne pociski gracza.
+- **Gracz**: `category: PLAYER`, `mask: ["WALL", "ENEMY", "ENEMY_PROJ", "PICKUP"]`.
+    - *Efekt*: Nie koliduje z własnymi pociskami, ale zbiera przedmioty i uderza w ściany.
+
+### C. Konfiguracja w JSON
+
+Pola te definiuje się w komponencie `Collider`:
+```json
+"Collider": {
+  "radius": 12,
+  "category": "PLAYER_PROJ",
+  "mask": "ENEMY" 
+}
+```
+*(Uwaga: Obecna wersja obsługuje jedną nazwę string w `mask`. Dla wielu kategorii należy użyć sumy bitowej lub domyślnej maski `EVERYTHING`).*
 
 ---
 
-## 4. Kluczowe Komponenty i Stałe
+## 4. Specyficzne Scenariusze Kolizji
+
+### A. Pocisk vs Pocisk
+Dzięki systemowi masek, pociski gracza mają ustawioną maskę ignorującą `PLAYER_PROJ`. Rozwiązuje to problem wzajemnego niszczenia się płomieni w miotaczu ognia.
+
+### B. Ghost Movement
+... (reszta bez zmian)
 
 - **`ProjectileComponent`**: Posiada flagę `hasImpacted`. Gdy `true`, pocisk nie generuje nowych kolizji.
 - **`DamageRequest`**: Komponent tymczasowy. Zawiera `damage` i `attackerId`. Usuwany przez `DamageSystem`.

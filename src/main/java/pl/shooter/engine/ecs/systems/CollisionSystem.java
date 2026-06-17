@@ -67,6 +67,18 @@ public class CollisionSystem extends GameSystem {
     }
 
     private void handleCollision(Entity e1, Entity e2) {
+        TransformComponent t1 = entityManager.getComponent(e1, TransformComponent.class);
+        ColliderComponent c1 = entityManager.getComponent(e1, ColliderComponent.class);
+        TransformComponent t2 = entityManager.getComponent(e2, TransformComponent.class);
+        ColliderComponent c2 = entityManager.getComponent(e2, ColliderComponent.class);
+
+        if (t1 == null || c1 == null || t2 == null || c2 == null) return;
+
+        // --- Bitmask Filtering ---
+        if ((c1.mask & c2.category) == 0 || (c2.mask & c1.category) == 0) {
+            return;
+        }
+
         // --- Ghost AI: Ignore collisions between two AI units ---
         if (entityManager.hasComponent(e1, AIComponent.class) && entityManager.hasComponent(e2, AIComponent.class)) {
             return;
@@ -77,13 +89,6 @@ public class CollisionSystem extends GameSystem {
             (entityManager.hasComponent(e2, TriggerComponent.class) && entityManager.hasComponent(e1, ProjectileComponent.class))) {
             return;
         }
-
-        TransformComponent t1 = entityManager.getComponent(e1, TransformComponent.class);
-        ColliderComponent c1 = entityManager.getComponent(e1, ColliderComponent.class);
-        TransformComponent t2 = entityManager.getComponent(e2, TransformComponent.class);
-        ColliderComponent c2 = entityManager.getComponent(e2, ColliderComponent.class);
-
-        if (t1 == null || c1 == null || t2 == null || c2 == null) return;
 
         float dist = Vector2.dst(t1.x, t1.y, t2.x, t2.y);
         float minDist = c1.radius + c2.radius;
