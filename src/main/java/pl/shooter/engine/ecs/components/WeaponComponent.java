@@ -34,6 +34,7 @@ public class WeaponComponent implements Component {
     public String shootSound;
     public String reloadSound;
     public String emptySound;
+    public String idleSound;
     public float reloadTime = 2.0f;
     public boolean autoReload = false;
     public float maxRange = 400f;

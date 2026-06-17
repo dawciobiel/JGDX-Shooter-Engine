@@ -97,6 +97,13 @@ public class CombatSystem extends GameSystem {
                     }
                 }
                 ic.wantsToShoot = false;
+            } else if (weapon != null && !weapon.isReloading && !ic.wantsToShoot) {
+                // Trigger Idle Sound Event if idle
+                if (weapon.idleSound != null) {
+                    eventBus.publish(new pl.shooter.engine.events.IdleSoundEvent(entity, true));
+                }
+            } else if (weapon != null && (weapon.isReloading || ic.wantsToShoot)) {
+                eventBus.publish(new pl.shooter.engine.events.IdleSoundEvent(entity, false));
             }
             
             // Handle Melee Intent

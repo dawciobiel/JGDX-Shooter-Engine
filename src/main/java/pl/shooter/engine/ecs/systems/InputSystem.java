@@ -110,8 +110,8 @@ public class InputSystem extends GameSystem {
         if (inputMapper.isJustPressed(GameAction.WEAPON_9) && inv.weapons.size() > 8) inv.currentWeaponIndex = 8;
         if (inputMapper.isJustPressed(GameAction.WEAPON_0) && inv.weapons.size() > 9) inv.currentWeaponIndex = 9;
 
-        if (inputMapper.isJustPressed(GameAction.WEAPON_PREV)) inv.previousWeapon();
-        if (inputMapper.isJustPressed(GameAction.WEAPON_NEXT)) inv.nextWeapon();
+        if (inputMapper.isJustPressed(GameAction.WEAPON_PREV)) inv.previousWeapon(eventBus, player);
+        if (inputMapper.isJustPressed(GameAction.WEAPON_NEXT)) inv.nextWeapon(eventBus, player);
         
         WeaponComponent active = inv.getActiveWeapon();
         if (active != null) {

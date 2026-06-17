@@ -76,7 +76,7 @@ public class SpawningSystem extends GameSystem {
                 continue;
             }
             
-            EngineLoggers.ENGINE.debug("Spawner {} is active and ready to tick. Timer: {}, Interval: {}", spawnerEntity.getId(), spawner.timer, spawner.interval);
+            // EngineLoggers.ENGINE.debug("Spawner {} is active and ready to tick. Timer: {}, Interval: {}", spawnerEntity.getId(), spawner.timer, spawner.interval);
 
             spawner.timer += deltaTime;
             if (spawner.timer >= spawner.interval) {

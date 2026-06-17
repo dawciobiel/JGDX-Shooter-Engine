@@ -7,6 +7,8 @@ import pl.shooter.engine.config.ConfigMapper;
 import pl.shooter.engine.config.PrefabService;
 import pl.shooter.engine.config.models.EntityPrefab;
 import pl.shooter.engine.ecs.Component;
+import pl.shooter.engine.ecs.Entity;
+import pl.shooter.engine.events.EventBus;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -39,13 +41,15 @@ public class InventoryComponent implements Component {
         return weapons.get(currentWeaponIndex);
     }
 
-    public void nextWeapon() {
+    public void nextWeapon(EventBus eventBus, Entity entity) {
         if (weapons.isEmpty()) return;
+        eventBus.publish(new pl.shooter.engine.events.IdleSoundEvent(entity, false));
         currentWeaponIndex = (currentWeaponIndex + 1) % weapons.size();
     }
 
-    public void previousWeapon() {
+    public void previousWeapon(EventBus eventBus, Entity entity) {
         if (weapons.isEmpty()) return;
+        eventBus.publish(new pl.shooter.engine.events.IdleSoundEvent(entity, false));
         currentWeaponIndex = (currentWeaponIndex - 1 + weapons.size()) % weapons.size();
     }
 

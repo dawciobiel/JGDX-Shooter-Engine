@@ -35,7 +35,7 @@ public class CanSeePlayer extends LeafTask<AIBlackboard> {
         if (dist <= ai.detectRange) {
             blackboard.target = player;
             blackboard.lastSeenTargetTime = 0; // Reset "memory"
-            EngineLoggers.ENGINE.debug("Entity {} SEE PLAYER! Dist: {}", blackboard.entity.getId(), dist);
+            // EngineLoggers.ENGINE.debug("Entity {} SEE PLAYER! Dist: {}", blackboard.entity.getId(), dist);
             return Status.SUCCEEDED;
         }
 

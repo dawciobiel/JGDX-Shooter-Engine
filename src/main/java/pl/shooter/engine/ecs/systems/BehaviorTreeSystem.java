@@ -54,7 +54,7 @@ public class BehaviorTreeSystem extends GameSystem {
             }
 
             if (btc.tree != null) {
-                pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Stepping tree for entity {}", entity.getId());
+                // pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Stepping tree for entity {}", entity.getId());
                 btc.tree.step();
 
                 // Update rotation based on velocity (if available)

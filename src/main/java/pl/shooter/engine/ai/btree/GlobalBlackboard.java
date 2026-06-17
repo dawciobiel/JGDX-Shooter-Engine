@@ -25,7 +25,7 @@ public class GlobalBlackboard {
     public static final String PLAYER_SPOTTED_TIME = "player_spotted_time";
 
     public void put(String key, Object value) {
-        pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Blackboard [{}] PUT: {} = {} (Ref: {})", System.identityHashCode(this), key, value, System.identityHashCode(value));
+        // pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Blackboard [{}] PUT: {} = {} (Ref: {})", System.identityHashCode(this), key, value, System.identityHashCode(value));
         data.put(key, value);
     }
 

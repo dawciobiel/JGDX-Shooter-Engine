@@ -14,7 +14,9 @@ import pl.shooter.engine.events.*;
 import pl.shooter.events.HitEvent;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.slf4j.Logger;
 import pl.shooter.engine.logging.EngineLoggers;
 
@@ -22,10 +24,13 @@ import pl.shooter.engine.logging.EngineLoggers;
  * Listens to game events and plays specific sounds.
  */
 public class SoundSystem extends GameSystem {
+    private record IdleSoundInstance(String path, long instanceId) {}
+    
     private static final Logger logger = EngineLoggers.ECS;
     private final AudioService audioService;
     private final AssetService assetService;
     private final List<String> tauntFiles = new ArrayList<>();
+    private final Map<Integer, IdleSoundInstance> activeIdleSounds = new HashMap<>();
     private boolean tauntsDiscovered = false;
 
     public SoundSystem(EntityManager entityManager, EventBus eventBus, AudioService audioService, AssetService assetService) {
@@ -40,6 +45,7 @@ public class SoundSystem extends GameSystem {
         eventBus.subscribe(EmptyWeaponEvent.class, this::handleEmptyClick);
         eventBus.subscribe(PickupEvent.class, this::handlePickupSound);
         eventBus.subscribe(ReloadEvent.class, this::handleReloadSound);
+        eventBus.subscribe(IdleSoundEvent.class, this::handleIdleSound);
         eventBus.subscribe(TauntEvent.class, this::handleTaunt);
     }
 
@@ -67,6 +73,29 @@ public class SoundSystem extends GameSystem {
             }
         } catch (Exception e) {
             // Silently ignore if directory doesn't exist
+        }
+    }
+
+    private void handleIdleSound(IdleSoundEvent event) {
+        if (event.entity == null) return;
+        int entityId = event.entity.getId();
+        
+        // Handle stopping
+        if (!event.shouldPlay) {
+            IdleSoundInstance instance = activeIdleSounds.remove(entityId);
+            if (instance != null) {
+                audioService.stopInstance(instance.path(), instance.instanceId());
+            }
+            return;
+        }
+
+        // Handle starting
+        if (activeIdleSounds.containsKey(entityId)) return;
+
+        WeaponComponent weapon = entityManager.getComponent(event.entity, WeaponComponent.class);
+        if (weapon != null && weapon.idleSound != null && Gdx.files.internal(weapon.idleSound).exists()) {
+            long instanceId = audioService.playLoop(weapon.idleSound, 0.2f);
+            activeIdleSounds.put(entityId, new IdleSoundInstance(weapon.idleSound, instanceId));
         }
     }
 
@@ -146,5 +175,9 @@ public class SoundSystem extends GameSystem {
 
     @Override public void dispose() {
         tauntFiles.clear();
+        for (IdleSoundInstance instance : activeIdleSounds.values()) {
+            audioService.stopInstance(instance.path(), instance.instanceId());
+        }
+        activeIdleSounds.clear();
     }
 }
