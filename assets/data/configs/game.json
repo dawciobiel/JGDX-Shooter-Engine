@@ -5,7 +5,7 @@
     "showPlayerName": false,
     "showProjectileNames": false,
     "showProjectileHealthBars": false,
-    "showHealthBars": false,
+    "showHealthBars": true,
     "showDamageNumbers": true,
     "enableHitFlash": true,
     "enableCameraShake": true,

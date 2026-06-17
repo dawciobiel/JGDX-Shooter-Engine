@@ -65,7 +65,7 @@
   </object>
   <object id="30" name="spawner_wave" x="623.16" y="572.838" width="32" height="32">
    <properties>
-    <property name="enemyPool" value="entities/prefabs/ENEMY_test_target_slow_movement.json"/>
+    <property name="enemyPool" value="entities/prefabs/ENEMY_slow_raiden/ENEMY_slow_raiden.json"/>
     <property name="interval" type="float" value="0.5"/>
     <property name="maxActive" type="int" value="7"/>
     <property name="requiresSighting" type="bool" value="false"/>

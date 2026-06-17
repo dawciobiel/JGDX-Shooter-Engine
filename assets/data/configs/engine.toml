@@ -23,7 +23,7 @@ WEAPON = "weapons"
 
 [data.debug]
 startMap = "flamethrower_test"
-showHitboxes = true
+showHitboxes = false
 showFps = false
 showPaths = false
 showEnemySight = false

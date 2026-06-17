@@ -9,7 +9,7 @@
     "entities/templates/ai/passive_wander.json"
   ],
   "components": {
-    "Name": { "name": "Slow Target" },
+    "Name": { "name": "Slow Raiden" },
     "Velocity": {
       "baseSpeed": 100
     },

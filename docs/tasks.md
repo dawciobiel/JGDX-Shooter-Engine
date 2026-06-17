@@ -68,15 +68,19 @@
 - [ ] **Zaprojektowanie nowych typów broni**:
     - [ ] Podkładany, zdalnie odpalany ładunek wybuchowy.
     - [ ] Wyrzutnia granatów (granaty odbijające się od ścian/obiektów, wybuch czasowy 2-3s).
-    - [ ] Miotacz płomieni.
+    - [x] Miotacz płomieni.
     - [x] Lightning gun (promień zadający obrażenia i spowalniający cel).
         - [x] Stworzyć dedykowany katalog dla Lightning Gun w assets/entities/prefabs/WEAPON_lightning_gun/.
         - [x] Skonfigurować ID (lightning_gun), ikony i dźwięki bazowe.
-        - [ ] Zaimplementować renderowanie promienia (początek w lufie, konfiguracja offsetu dla trybów PROCEDURAL i SPRITE).
-        - [ ] Dodać animację/teksturę promienia wraz z efektami specjalnymi.
-        - [ ] Wstawić dodatkowe dźwięki (IDLE, RELOAD, EMPTY/NO_AMMO).
+        - [x] Zaimplementować renderowanie promienia (początek w lufie, konfiguracja offsetu dla trybów PROCEDURAL i SPRITE).
+        - [x] Dodać animację/teksturę promienia wraz z efektami specjalnymi.
+        - [x] Wstawić dodatkowe dźwięki (IDLE, RELOAD, EMPTY/NO_AMMO).
     - [x] Weryfikacja Lightning Gun: przetestowanie przeskoku prądu między żywymi celami oraz "przeskoku" na trupy (zachowanie pożądane).
     - [ ] Mina przeciwpiechotna.
+- [x] **System filtrowania kolizji (Bitmaski)**
+    - [x] Implementacja warstw i masek kolizji.
+    - [x] Dynamiczne przypisywanie kategorii dla pocisków (PLAYER_PROJ/ENEMY_PROJ).
+    - [x] Rozwiązanie problemu kolizji pocisków (pociski gracza nie niszczą się nawzajem).
 - [x] **Weryfikacja kolizji ENEMY** (Diagnoza "przyklejania się" jednostek do narożników ścian; sprawdzenie wpływu poprawek związanych z błędnym ślizganiem się pocisków po ścianach)
 - [x] **Weryfikacja efektów krwi i zwłok** (Testowanie czasu utrzymywania się plam krwi i zwłok; upewnienie się, że zmiany są zgodne z oczekiwaniami)
     - [x] Weryfikacja: Czy ślady po kulach na ścianach mają poprawny kolor (nie czerwony)?
