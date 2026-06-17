@@ -252,8 +252,14 @@ public class RenderSystem extends GameSystem {
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             RendererComponent rc = entityManager.getComponent(entity, RendererComponent.class);
             AnimationComponent anim = entityManager.getComponent(entity, AnimationComponent.class);
-            
+
             if (rc != null && rc.renderer != null) {
+                // Apply blend mode
+                if (rc.blendMode == RendererComponent.BlendMode.ADDITIVE) {
+                    if (batch != null) batch.setBlendFunction(com.badlogic.gdx.graphics.GL20.GL_SRC_ALPHA, com.badlogic.gdx.graphics.GL20.GL_ONE);
+                    if (shapes != null) Gdx.gl.glBlendFunc(com.badlogic.gdx.graphics.GL20.GL_SRC_ALPHA, com.badlogic.gdx.graphics.GL20.GL_ONE);
+                }
+
                 // If rendering with ShapeRenderer (procedural pass)
                 if (shapes != null && rc.renderer instanceof ProceduralCharacterRenderer) {
                     rc.renderer.render(batch, shapes, t.x, t.y, t.rotation, anim, getEntityTint(entity));
@@ -261,6 +267,12 @@ public class RenderSystem extends GameSystem {
                 // If rendering with SpriteBatch (sprite pass)
                 else if (batch != null && rc.renderer instanceof SpriteCharacterRenderer) {
                     rc.renderer.render(batch, shapes, t.x, t.y, t.rotation, anim, getEntityTint(entity));
+                }
+
+                // Restore normal blend mode if it was changed
+                if (rc.blendMode == RendererComponent.BlendMode.ADDITIVE) {
+                    if (batch != null) batch.setBlendFunction(com.badlogic.gdx.graphics.GL20.GL_SRC_ALPHA, com.badlogic.gdx.graphics.GL20.GL_ONE_MINUS_SRC_ALPHA);
+                    if (shapes != null) Gdx.gl.glBlendFunc(com.badlogic.gdx.graphics.GL20.GL_SRC_ALPHA, com.badlogic.gdx.graphics.GL20.GL_ONE_MINUS_SRC_ALPHA);
                 }
             }
         }

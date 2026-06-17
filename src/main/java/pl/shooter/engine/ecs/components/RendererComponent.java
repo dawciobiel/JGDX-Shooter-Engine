@@ -6,7 +6,13 @@ import pl.shooter.engine.ecs.Component;
 import pl.shooter.engine.graphics.CharacterRenderer;
 
 public class RendererComponent implements Component {
+    public enum BlendMode {
+        NORMAL,
+        ADDITIVE
+    }
+
     public String mode = "PROCEDURAL"; // "PROCEDURAL" or "SPRITE"
+    public BlendMode blendMode = BlendMode.NORMAL;
     public JsonNode properties;
     
     // Runtime transient field

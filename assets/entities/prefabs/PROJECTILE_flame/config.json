@@ -24,6 +24,7 @@
     },
     "Renderer": {
       "mode": "SPRITE",
+      "blendMode": "ADDITIVE",
       "properties": {
         "atlasPath": "data/textures/particles/flame_particles.atlas",
         "regionName": "flame_particle",
