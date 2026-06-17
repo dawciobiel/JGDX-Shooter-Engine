@@ -299,7 +299,10 @@ public class CombatSystem extends GameSystem {
         
         float finalAngle = baseAngle + MathUtils.random(-weapon.spread, weapon.spread);
 
-        entityFactory.createProjectile(projPath, shooter, muzzlePos.x, muzzlePos.y, finalAngle);
+        boolean isPlayer = entityManager.hasComponent(shooter, PlayerComponent.class);
+        int category = isPlayer ? pl.shooter.engine.ecs.CollisionLayers.PLAYER_PROJ : pl.shooter.engine.ecs.CollisionLayers.ENEMY_PROJ;
+
+        entityFactory.createProjectile(projPath, shooter, muzzlePos.x, muzzlePos.y, finalAngle, category);
         entityFactory.createMuzzleFlash(shooter, muzzleX, muzzleY);
 
         if (entityManager.hasComponent(shooter, PlayerComponent.class)) {

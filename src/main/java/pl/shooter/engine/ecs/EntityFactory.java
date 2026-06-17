@@ -163,11 +163,20 @@ public class EntityFactory {
         return instantiate(role, p, x, y);
     }
 
-    public Entity createProjectile(String p, Entity o, float x, float y, float a) {
+    public Entity createProjectile(String p, Entity o, float x, float y, float a, int category) {
         Entity e = instantiate(EntityRole.PROJECTILE, p, x, y);
         if (e != null) {
             ProjectileComponent pr = entityManager.getComponent(e, ProjectileComponent.class);
             if (pr != null) pr.ownerId = o.getId();
+            
+            ColliderComponent collider = entityManager.getComponent(e, ColliderComponent.class);
+            if (collider != null) {
+                collider.category = category;
+                // Set mask: Player projectiles hit Enemies+Walls, Enemy projectiles hit Player+Walls
+                boolean isPlayer = (category == CollisionLayers.PLAYER_PROJ);
+                collider.mask = isPlayer ? (CollisionLayers.WALL | CollisionLayers.ENEMY) : (CollisionLayers.WALL | CollisionLayers.PLAYER);
+            }
+            
             TransformComponent t = entityManager.getComponent(e, TransformComponent.class);
             if (t != null) t.rotation = a;
             VelocityComponent v = entityManager.getComponent(e, VelocityComponent.class);
