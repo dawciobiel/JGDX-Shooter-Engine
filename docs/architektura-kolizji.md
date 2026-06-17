@@ -82,10 +82,14 @@ Pola te definiuje się w komponencie `Collider`:
 ## 4. Specyficzne Scenariusze Kolizji
 
 ### A. Pocisk vs Pocisk
-Dzięki systemowi masek, pociski gracza mają ustawioną maskę ignorującą `PLAYER_PROJ`. Rozwiązuje to problem wzajemnego niszczenia się płomieni w miotaczu ognia.
+Dzięki systemowi masek, pociski tego samego typu (np. gracza) mają ustawioną maskę ignorującą własną kategorię (`PLAYER_PROJ`). Rozwiązuje to problem wzajemnego niszczenia się pocisków, np. płomieni w miotaczu ognia.
 
-### B. Ghost Movement
-... (reszta bez zmian)
+**Automatyzacja:**
+W `EntityFactory.createProjectile` kategorie i maski dla pocisków są przypisywane dynamicznie w zależności od właściciela (`ownerId`):
+- **Pocisk Gracza (`PLAYER_PROJ`)**: Automatycznie maskuje `WALL` oraz `ENEMY`.
+- **Pocisk Wroga (`ENEMY_PROJ`)**: Automatycznie maskuje `WALL` oraz `PLAYER`.
+
+Pozwala to na uproszczenie plików konfiguracyjnych pocisków w JSON, gdyż system dba o poprawne filtrowanie przy ich tworzeniu.
 
 - **`ProjectileComponent`**: Posiada flagę `hasImpacted`. Gdy `true`, pocisk nie generuje nowych kolizji.
 - **`DamageRequest`**: Komponent tymczasowy. Zawiera `damage` i `attackerId`. Usuwany przez `DamageSystem`.

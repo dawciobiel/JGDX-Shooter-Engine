@@ -102,10 +102,14 @@
                   "type": "object",
                   "properties": {
                     "radius": { "type": "number" },
-                    "category": { "type": ["string", "integer"] },
+                    "category": { 
+                        "type": ["string", "integer"],
+                        "description": "Kategoria kolizji. Dla pocisków nadawana dynamicznie przez EntityFactory."
+                    },
                     "mask": { 
                         "type": ["string", "integer", "array"],
-                        "items": { "type": "string" }
+                        "items": { "type": "string" },
+                        "description": "Maska kolizji definiująca, z którymi kategoriami obiekt koliduje."
                     }
                   },
                   "required": ["radius"]
