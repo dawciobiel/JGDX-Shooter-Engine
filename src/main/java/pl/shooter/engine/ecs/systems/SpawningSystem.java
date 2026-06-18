@@ -62,20 +62,20 @@ public class SpawningSystem extends GameSystem {
             if (spawner.requiresSighting) {
                 Vector2 playerPos = globalBlackboard.get(GlobalBlackboard.PLAYER_LAST_POS, Vector2.class);
                 if (playerPos == null) {
-                    EngineLoggers.ENGINE.debug("Spawner {} skipped: requiresSighting=true but Player not in Blackboard", spawnerEntity.getId());
+                    EngineLoggers.ENGINE.trace("Spawner {} skipped: requiresSighting=true but Player not in Blackboard", spawnerEntity.getId());
                     continue;
                 }
             }
-            
+
             // Check if spawner is exhausted
             if (spawner.totalToSpawn != -1 && spawner.spawnedCount >= spawner.totalToSpawn) {
                 if (spawner.activeSpawnedEntities.isEmpty()) {
-                    EngineLoggers.ENGINE.debug("Spawner {} exhausted and all units dead. Deactivating.", spawnerEntity.getId());
+                    EngineLoggers.ENGINE.trace("Spawner {} exhausted and all units dead. Deactivating.", spawnerEntity.getId());
                     spawner.active = false;
                 }
                 continue;
             }
-            
+
             // EngineLoggers.ENGINE.debug("Spawner {} is active and ready to tick. Timer: {}, Interval: {}", spawnerEntity.getId(), spawner.timer, spawner.interval);
 
             spawner.timer += deltaTime;
@@ -84,21 +84,21 @@ public class SpawningSystem extends GameSystem {
                 spawner.activeSpawnedEntities.removeIf(id -> entityManager.getEntityById(id) == null);
 
                 if (spawner.activeSpawnedEntities.size() < spawner.maxActive) {
-                    EngineLoggers.ENGINE.debug("Spawner {} TRYING TO SPAWN: active={}, max={}", spawnerEntity.getId(), spawner.activeSpawnedEntities.size(), spawner.maxActive);
+                    EngineLoggers.ENGINE.trace("Spawner {} TRYING TO SPAWN: active={}, max={}", spawnerEntity.getId(), spawner.activeSpawnedEntities.size(), spawner.maxActive);
                     spawn(spawnerEntity, spawner, transform);
                     spawner.timer = 0;
                 } else {
-                    if (MathUtils.randomBoolean(0.01f)) EngineLoggers.ENGINE.debug("Spawner {} skipped: maxActive limit reached ({})", spawnerEntity.getId(), spawner.maxActive);
+                    if (MathUtils.randomBoolean(0.01f)) EngineLoggers.ENGINE.trace("Spawner {} skipped: maxActive limit reached ({})", spawnerEntity.getId(), spawner.maxActive);
                 }
             }
-            
+
             // Check for player position notification for interval adjustment
-            Vector2 playerPos = globalBlackboard.get(GlobalBlackboard.PLAYER_LAST_POS, Vector2.class);
-            if (playerPos != null) {
-                float dist = Vector2.dst(transform.x, transform.y, playerPos.x, playerPos.y);
+            Vector2 playerPosLocal = globalBlackboard.get(GlobalBlackboard.PLAYER_LAST_POS, Vector2.class);
+            if (playerPosLocal != null) {
+                float dist = Vector2.dst(transform.x, transform.y, playerPosLocal.x, playerPosLocal.y);
                 if (dist <= spawner.alertRange) {
                     if (spawner.interval != spawner.alertInterval) {
-                        EngineLoggers.ENGINE.debug("Spawner {} entering ALERT state (interval {} -> {})", spawnerEntity.getId(), spawner.interval, spawner.alertInterval);
+                        EngineLoggers.ENGINE.trace("Spawner {} entering ALERT state (interval {} -> {})", spawnerEntity.getId(), spawner.interval, spawner.alertInterval);
                     }
                     spawner.interval = spawner.alertInterval;
                 } else {
