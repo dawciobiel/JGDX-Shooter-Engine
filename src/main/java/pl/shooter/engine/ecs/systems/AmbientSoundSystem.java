@@ -187,7 +187,7 @@ public class AmbientSoundSystem extends GameSystem {
 
     @Override
     public void dispose() {
-        Gdx.app.log("AmbientSoundSystem", "Disposing AmbientSoundSystem, stopping " + activeLoops.size() + " loops");
+        Gdx.app.debug("AmbientSoundSystem", "Disposing AmbientSoundSystem, stopping " + activeLoops.size() + " loops");
         stopAllAmbiance();
         stopMusic();
     }

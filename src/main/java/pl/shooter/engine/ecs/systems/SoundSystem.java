@@ -66,7 +66,7 @@ public class SoundSystem extends GameSystem {
         if (!event.shouldPlay) {
             activeSustainedSounds.remove(entityId);
             if (event.soundPath != null) {
-                logger.debug("[SoundSystem] Force stopping ALL instances of sustained sound: {}", event.soundPath);
+                logger.trace("[SoundSystem] Force stopping ALL instances of sustained sound: {}", event.soundPath);
                 audioService.stopAllInstances(event.soundPath);
             }
             return;
@@ -76,7 +76,7 @@ public class SoundSystem extends GameSystem {
 
         if (event.soundPath != null && Gdx.files.internal(event.soundPath).exists()) {
             long instanceId = audioService.playLoop(event.soundPath, 0.4f);
-            logger.debug("[SoundSystem] Started sustained sound instance {} for entity {} (path: {})", instanceId, entityId, event.soundPath);
+            logger.trace("[SoundSystem] Started sustained sound instance {} for entity {} (path: {})", instanceId, entityId, event.soundPath);
             activeSustainedSounds.put(entityId, new IdleSoundInstance(event.soundPath, instanceId));
         }
     }

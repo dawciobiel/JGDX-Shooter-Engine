@@ -628,7 +628,7 @@ public class RenderSystem extends GameSystem {
     }
 
     private void renderDebugInfo() {
-        pl.shooter.engine.logging.EngineLoggers.RENDER.debug("Executing renderDebugInfo: Paths={}, Hitboxes={}, Sight={}", showDebugPaths, showDebugHitboxes, showEnemySight);
+        pl.shooter.engine.logging.EngineLoggers.RENDER.trace("Executing renderDebugInfo: Paths={}, Hitboxes={}, Sight={}", showDebugPaths, showDebugHitboxes, showEnemySight);
         Gdx.gl.glLineWidth(3.0f);
         shapeRenderer.setProjectionMatrix(camera.combined);
         shapeRenderer.begin(ShapeRenderer.ShapeType.Line);

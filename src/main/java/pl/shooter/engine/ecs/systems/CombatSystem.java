@@ -90,7 +90,7 @@ public class CombatSystem extends GameSystem {
                     // Sustained sound start
                     if (weapon.isSustained && !weapon.isSustainedSoundPlaying) {
                         weapon.isSustainedSoundPlaying = true;
-                        logger.debug("Entity {} STARTING sustained sound: {}", entity.getId(), weapon.shootSound);
+                        logger.trace("Entity {} STARTING sustained sound: {}", entity.getId(), weapon.shootSound);
                         eventBus.publish(new pl.shooter.engine.events.SustainedSoundEvent(entity, weapon.shootSound, true));
                     }
                     weapon.lastUpdateFrameTime = totalTime;
@@ -120,7 +120,7 @@ public class CombatSystem extends GameSystem {
                 // Stop if: not wanting to shoot, or reloading, or out of ammo, or simply too much time passed
                 if (!ic.wantsToShoot || weapon.isReloading || weapon.magazineAmmo <= 0 || (totalTime - weapon.lastUpdateFrameTime > weapon.fireRate * 2.0f)) {
                     weapon.isSustainedSoundPlaying = false;
-                    logger.debug("Entity {} STOPPING sustained sound. WantsShoot={}, Reloading={}, Ammo={}, TimeDelta={}", 
+                    logger.trace("Entity {} STOPPING sustained sound. WantsShoot={}, Reloading={}, Ammo={}, TimeDelta={}", 
                         entity.getId(), ic.wantsToShoot, weapon.isReloading, weapon.magazineAmmo, (totalTime - weapon.lastUpdateFrameTime));
                     eventBus.publish(new pl.shooter.engine.events.SustainedSoundEvent(entity, weapon.shootSound, false));
                 }

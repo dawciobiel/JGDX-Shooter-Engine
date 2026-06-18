@@ -36,14 +36,14 @@ public class InvestigateAction extends LeafTask<AIBlackboard> {
         if (steering == null || myTrans == null) return Status.FAILED;
 
         if (!logStarted) {
-            EngineLoggers.ENGINE.debug("Entity {} starting investigation of position {}", blackboard.entity.getId(), blackboard.investigationPos);
+            EngineLoggers.ENGINE.trace("Entity {} starting investigation of position {}", blackboard.entity.getId(), blackboard.investigationPos);
             logStarted = true;
         }
 
         float dist = Vector2.dst(myTrans.x, myTrans.y, blackboard.investigationPos.x, blackboard.investigationPos.y);
-        
+
         if (dist <= arrivalTolerance) {
-            EngineLoggers.ENGINE.debug("Entity {} reached investigation position {}", blackboard.entity.getId(), blackboard.investigationPos);
+            EngineLoggers.ENGINE.trace("Entity {} reached investigation position {}", blackboard.entity.getId(), blackboard.investigationPos);
             blackboard.investigationPos = null; // Reached!
             logStarted = false;
             return Status.SUCCEEDED;

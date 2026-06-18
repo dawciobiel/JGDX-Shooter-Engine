@@ -67,7 +67,7 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
                     try {
                         Component component = mapper.map(entry.getValue(), compClass);
                         entityManager.addComponent(entity, component);
-                        logger.debug("Added component {} to entity {}", alias, entity.getId());
+                        logger.trace("Added component {} to entity {}", alias, entity.getId());
                     } catch (Exception e) {
                         logger.error("Error building component: {} for entity role: {}. Reason: {}", alias, role, e.getMessage());
                     }

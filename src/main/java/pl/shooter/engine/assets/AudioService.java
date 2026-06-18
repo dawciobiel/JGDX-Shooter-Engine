@@ -16,7 +16,7 @@ public class AudioService {
 
     public AudioService() {
         this.serviceId = UUID.randomUUID().toString().substring(0, 8);
-        Gdx.app.log("AudioService", "[" + serviceId + "] Created new instance");
+        Gdx.app.debug("AudioService", "[" + serviceId + "] Created new instance");
     }
 
     public void loadSound(String path) {
@@ -50,14 +50,14 @@ public class AudioService {
             Gdx.app.error("AudioService", "[" + serviceId + "] Cannot loop sound, asset not found: " + path);
             return -1;
         }
-        Gdx.app.log("AudioService", "[" + serviceId + "] Starting loop: " + path);
+        Gdx.app.debug("AudioService", "[" + serviceId + "] Starting loop: " + path);
         return s.loop(volume);
     }
 
     public void stopAllInstances(String path) {
         Sound s = sounds.get(path);
         if (s != null) {
-            Gdx.app.log("AudioService", "[" + serviceId + "] Stopping all instances of: " + path);
+            Gdx.app.debug("AudioService", "[" + serviceId + "] Stopping all instances of: " + path);
             s.stop();
         }
     }
@@ -65,12 +65,12 @@ public class AudioService {
     public void stopInstance(String path, long soundId) {
         Sound s = sounds.get(path);
         if (s != null && soundId != -1) {
-            Gdx.app.log("AudioService", "[" + serviceId + "] Stopping instance ID " + soundId + " for path: " + path);
+            Gdx.app.debug("AudioService", "[" + serviceId + "] Stopping instance ID " + soundId + " for path: " + path);
             s.stop(soundId);
         } else if (s == null) {
-            Gdx.app.error("AudioService", "[" + serviceId + "] Failed to stop instance ID " + soundId + ": path not found: " + path);
+            Gdx.app.debug("AudioService", "[" + serviceId + "] Failed to stop instance ID " + soundId + ": path not found: " + path);
         } else {
-            Gdx.app.error("AudioService", "[" + serviceId + "] Failed to stop instance: invalid ID " + soundId + " for path: " + path);
+            Gdx.app.debug("AudioService", "[" + serviceId + "] Failed to stop instance: invalid ID " + soundId + " for path: " + path);
         }
     }
 
@@ -84,9 +84,9 @@ public class AudioService {
     }
 
     public void dispose() {
-        Gdx.app.log("AudioService", "[" + serviceId + "] Disposing AudioService, clearing " + sounds.size() + " sounds");
+        Gdx.app.debug("AudioService", "[" + serviceId + "] Disposing AudioService, clearing " + sounds.size() + " sounds");
         for (Map.Entry<String, Sound> entry : sounds.entrySet()) {
-            Gdx.app.log("AudioService", "[" + serviceId + "] Disposing sound object: " + entry.getKey());
+            Gdx.app.trace("AudioService", "[" + serviceId + "] Disposing sound object: " + entry.getKey());
             entry.getValue().stop();
             entry.getValue().dispose();
         }
