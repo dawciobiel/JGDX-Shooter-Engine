@@ -133,6 +133,6 @@ public class TiledMapLoader implements MapLoader {
         sc.height = entry.height;
         
         em.addComponent(spawner, sc);
-        pl.shooter.engine.logging.EngineLoggers.ENGINE.debug("Created spawner entity {} at ({}, {}) with type={}, requiresSighting={}", spawner.getId(), entry.x, entry.y, sc.type, sc.requiresSighting);
+        pl.shooter.engine.logging.EngineLoggers.ENGINE.trace("Created spawner entity {} at ({}, {}) with type={}, requiresSighting={}", spawner.getId(), entry.x, entry.y, sc.type, sc.requiresSighting);
     }
 }

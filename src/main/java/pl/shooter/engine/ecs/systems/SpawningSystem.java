@@ -151,7 +151,7 @@ public class SpawningSystem extends GameSystem {
         if (spawned != null) {
             spawner.activeSpawnedEntities.add(spawned.getId());
             spawner.spawnedCount++;
-            EngineLoggers.ENGINE.debug("Spawner {} spawned entity {} at ({}, {})", spawnerEntity.getId(), spawned.getId(), spawnX, spawnY);
+            EngineLoggers.ENGINE.trace("Spawner {} spawned entity {} at ({}, {})", spawnerEntity.getId(), spawned.getId(), spawnX, spawnY);
         }
     }
 

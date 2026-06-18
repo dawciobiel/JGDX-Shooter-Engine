@@ -96,7 +96,7 @@ public class EntityFactory {
 
                     String ammoId = resolveAmmoId(ammoPath);
                     inv.addAmmo(ammoId, amount);
-                    logger.debug("Added {} rounds of ammo (ID: {}) to player inventory from {}", amount, ammoId, ammoPath);
+                    logger.trace("Added {} rounds of ammo (ID: {}) to player inventory from {}", amount, ammoId, ammoPath);
                 }
             }
 
@@ -110,7 +110,7 @@ public class EntityFactory {
                             // Subtract magazine ammo from inventory to show true reserve
                             if (wc.ammoId != null) {
                                 inv.addAmmo(wc.ammoId, -wc.magazineAmmo);
-                                logger.debug("Subtracted {} rounds from {} reserve for initial magazine", wc.magazineAmmo, wc.ammoId);
+                                logger.trace("Subtracted {} rounds from {} reserve for initial magazine", wc.magazineAmmo, wc.ammoId);
                             } else {
                                 logger.warn("Weapon {} has no ammoId defined! Reloading will not work.", wc.id);
                             }
