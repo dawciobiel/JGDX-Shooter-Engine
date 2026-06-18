@@ -6,63 +6,57 @@ filter: Nearest, Nearest
 repeat: none
 lightning
   rotate: false
-  xy: 2, 3086
-  size: 2048, 512
-  orig: 2048, 512
-  offset: 0, 0
-  index: 0
-lightning
-  rotate: false
-  xy: 2, 2572
-  size: 2048, 512
-  orig: 2048, 512
-  offset: 0, 0
-  index: 1
-lightning
-  rotate: false
-  xy: 2, 2058
-  size: 2048, 512
-  orig: 2048, 512
-  offset: 0, 0
-  index: 2
-lightning
-  rotate: false
-  xy: 2, 1544
+  xy: 2, 3109
   size: 2048, 512
   orig: 2048, 512
   offset: 0, 0
   index: 3
 lightning
   rotate: false
-  xy: 2, 1030
+  xy: 2, 2595
   size: 2048, 512
   orig: 2048, 512
   offset: 0, 0
-  index: 4
+  index: 7
 lightning
   rotate: false
-  xy: 2, 516
-  size: 2048, 512
+  xy: 2, 2095
+  size: 2048, 498
+  orig: 2048, 512
+  offset: 0, 14
+  index: 2
+lightning
+  rotate: false
+  xy: 2, 1595
+  size: 2048, 498
+  orig: 2048, 512
+  offset: 0, 14
+  index: 6
+lightning
+  rotate: false
+  xy: 2, 1103
+  size: 2048, 490
+  orig: 2048, 512
+  offset: 0, 0
+  index: 1
+lightning
+  rotate: false
+  xy: 2, 631
+  size: 2048, 470
   orig: 2048, 512
   offset: 0, 0
   index: 5
 lightning
   rotate: false
-  xy: 2, 2
-  size: 2048, 512
+  xy: 2, 316
+  size: 2048, 313
   orig: 2048, 512
-  offset: 0, 0
-  index: 6
-
-lightning2.png
-size: 4096, 1024
-format: RGBA8888
-filter: Nearest, Nearest
-repeat: none
+  offset: 0, 149
+  index: 0
 lightning
   rotate: false
   xy: 2, 2
-  size: 2048, 512
+  size: 2048, 312
   orig: 2048, 512
-  offset: 0, 0
-  index: 7
+  offset: 0, 149
+  index: 4
