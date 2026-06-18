@@ -65,7 +65,12 @@ public class AudioService {
     public void stopInstance(String path, long soundId) {
         Sound s = sounds.get(path);
         if (s != null && soundId != -1) {
+            Gdx.app.log("AudioService", "[" + serviceId + "] Stopping instance ID " + soundId + " for path: " + path);
             s.stop(soundId);
+        } else if (s == null) {
+            Gdx.app.error("AudioService", "[" + serviceId + "] Failed to stop instance ID " + soundId + ": path not found: " + path);
+        } else {
+            Gdx.app.error("AudioService", "[" + serviceId + "] Failed to stop instance: invalid ID " + soundId + " for path: " + path);
         }
     }
 

@@ -8,7 +8,9 @@
       "attackType": "LIGHTNING",
       "ammoId": "energy_cell",
       "iconPath": "lightning_gun.png",
-      "shootSound": "assets/audio/entities/weapons/shoot.wav",
+      "emptySound": "assets/audio/entities/weapons/empty_magazine.wav",
+      "reloadSound": "assets/audio/entities/weapons/lightning_gun/reload.wav",
+      "shootSound": "assets/audio/entities/weapons/lightning_gun/shoot.wav",
       "muzzleOffset": { "x": 40.0, "y": 0.0 },
       "fireModes": { "damage": "2", "laserColor": "#FFFFFF" },
       "fireRate": 0.1,
@@ -17,6 +19,7 @@
       "chainRadius": 150.0,
       "maxChainTargets": 3,
       "beamWidth": 2.5,
+      "isSustained": true,
       "shakeIntensity": 2.0,
       "shakeDuration": 0.1
     }

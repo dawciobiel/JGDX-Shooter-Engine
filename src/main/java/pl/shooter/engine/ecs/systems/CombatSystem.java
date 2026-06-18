@@ -85,6 +85,15 @@ public class CombatSystem extends GameSystem {
                 if (!weapon.isReloading && weapon.magazineAmmo > 0 && (totalTime - weapon.lastShotTime) >= weapon.fireRate) {
                     weapon.triggerShoot(totalTime);
                     eventBus.publish(new ShootEvent(entity, ic.targetX, ic.targetY));
+                    eventBus.publish(new BulletFiredEvent(entity, weapon.shootSound, null));
+                    
+                    // Sustained sound start
+                    if (weapon.isSustained && !weapon.isSustainedSoundPlaying) {
+                        weapon.isSustainedSoundPlaying = true;
+                        logger.debug("Entity {} STARTING sustained sound: {}", entity.getId(), weapon.shootSound);
+                        eventBus.publish(new pl.shooter.engine.events.SustainedSoundEvent(entity, weapon.shootSound, true));
+                    }
+                    weapon.lastUpdateFrameTime = totalTime;
                 } else if (weapon.magazineAmmo <= 0 && !weapon.isReloading && (totalTime - weapon.lastShotTime) >= weapon.fireRate) {
                     // Debounced Empty Click
                     float minDelay = configService.getEngineConfig().combat.minEmptyClickDelay;
@@ -96,7 +105,7 @@ public class CombatSystem extends GameSystem {
                         }
                     }
                 }
-                ic.wantsToShoot = false;
+                // Move reset after sustained sound check or use a local flag
             } else if (weapon != null && !weapon.isReloading && !ic.wantsToShoot) {
                 // Trigger Idle Sound Event if idle
                 if (weapon.idleSound != null) {
@@ -105,6 +114,20 @@ public class CombatSystem extends GameSystem {
             } else if (weapon != null && (weapon.isReloading || ic.wantsToShoot)) {
                 eventBus.publish(new pl.shooter.engine.events.IdleSoundEvent(entity, false));
             }
+
+            // Sustained sound stop check: if weapon is sustained and we haven't fired this frame
+            if (weapon != null && weapon.isSustained && weapon.isSustainedSoundPlaying) {
+                // Stop if: not wanting to shoot, or reloading, or out of ammo, or simply too much time passed
+                if (!ic.wantsToShoot || weapon.isReloading || weapon.magazineAmmo <= 0 || (totalTime - weapon.lastUpdateFrameTime > weapon.fireRate * 2.0f)) {
+                    weapon.isSustainedSoundPlaying = false;
+                    logger.debug("Entity {} STOPPING sustained sound. WantsShoot={}, Reloading={}, Ammo={}, TimeDelta={}", 
+                        entity.getId(), ic.wantsToShoot, weapon.isReloading, weapon.magazineAmmo, (totalTime - weapon.lastUpdateFrameTime));
+                    eventBus.publish(new pl.shooter.engine.events.SustainedSoundEvent(entity, weapon.shootSound, false));
+                }
+            }
+
+            // Reset shoot intent at the very end of the loop
+            ic.wantsToShoot = false;
             
             // Handle Melee Intent
             if (ic.wantsToMelee && melee != null) {

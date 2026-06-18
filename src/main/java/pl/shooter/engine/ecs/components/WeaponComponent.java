@@ -44,12 +44,15 @@ public class WeaponComponent implements Component {
     public float shakeDuration = 0.15f;
     public float beamWidth = 1.0f;
     public String crosshairPath;
+    public boolean isSustained = false; // Whether the shoot sound should loop while firing
     
     // Runtime transient data
     @JsonIgnore public boolean isReadyToShoot = true;
     @JsonIgnore public float lastShotTime;
     @JsonIgnore public float reloadTimer;
     @JsonIgnore public boolean isReloading;
+    @JsonIgnore public boolean isSustainedSoundPlaying = false;
+    @JsonIgnore public float lastUpdateFrameTime; // Track if we were firing in the last frame
 
     public boolean canShoot(float currentTime) {
         return !isReloading && magazineAmmo > 0 && (currentTime - lastShotTime) >= fireRate;

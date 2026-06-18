@@ -31,6 +31,7 @@ public class SoundSystem extends GameSystem {
     private final AssetService assetService;
     private final List<String> tauntFiles = new ArrayList<>();
     private final Map<Integer, IdleSoundInstance> activeIdleSounds = new HashMap<>();
+    private final Map<Integer, IdleSoundInstance> activeSustainedSounds = new HashMap<>();
     private boolean tauntsDiscovered = false;
 
     public SoundSystem(EntityManager entityManager, EventBus eventBus, AudioService audioService, AssetService assetService) {
@@ -47,6 +48,7 @@ public class SoundSystem extends GameSystem {
         eventBus.subscribe(ReloadEvent.class, this::handleReloadSound);
         eventBus.subscribe(IdleSoundEvent.class, this::handleIdleSound);
         eventBus.subscribe(TauntEvent.class, this::handleTaunt);
+        eventBus.subscribe(SustainedSoundEvent.class, this::handleSustainedSound);
     }
 
     @Override
@@ -54,6 +56,28 @@ public class SoundSystem extends GameSystem {
         if (!tauntsDiscovered) {
             discoverTaunts();
             tauntsDiscovered = true;
+        }
+    }
+
+    private void handleSustainedSound(SustainedSoundEvent event) {
+        if (event.entity == null) return;
+        int entityId = event.entity.getId();
+
+        if (!event.shouldPlay) {
+            activeSustainedSounds.remove(entityId);
+            if (event.soundPath != null) {
+                logger.debug("[SoundSystem] Force stopping ALL instances of sustained sound: {}", event.soundPath);
+                audioService.stopAllInstances(event.soundPath);
+            }
+            return;
+        }
+
+        if (activeSustainedSounds.containsKey(entityId)) return;
+
+        if (event.soundPath != null && Gdx.files.internal(event.soundPath).exists()) {
+            long instanceId = audioService.playLoop(event.soundPath, 0.4f);
+            logger.debug("[SoundSystem] Started sustained sound instance {} for entity {} (path: {})", instanceId, entityId, event.soundPath);
+            activeSustainedSounds.put(entityId, new IdleSoundInstance(event.soundPath, instanceId));
         }
     }
 
@@ -120,6 +144,13 @@ public class SoundSystem extends GameSystem {
     }
 
     private void handleBulletFired(BulletFiredEvent event) {
+        if (event.shooter != null) {
+            WeaponComponent weapon = entityManager.getComponent(event.shooter, WeaponComponent.class);
+            if (weapon != null && weapon.isSustained) {
+                return; // Sustained sounds are handled via SustainedSoundEvent
+            }
+        }
+
         if (event.soundPath != null && !event.soundPath.equals("null")) {
             // Path should be already resolved by EntityFactory/CombatSystem
             if (Gdx.files.internal(event.soundPath).exists()) {
@@ -179,5 +210,9 @@ public class SoundSystem extends GameSystem {
             audioService.stopInstance(instance.path(), instance.instanceId());
         }
         activeIdleSounds.clear();
+        for (IdleSoundInstance instance : activeSustainedSounds.values()) {
+            audioService.stopInstance(instance.path(), instance.instanceId());
+        }
+        activeSustainedSounds.clear();
     }
 }
