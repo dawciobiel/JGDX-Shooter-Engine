@@ -86,7 +86,6 @@ public class AudioService {
     public void dispose() {
         Gdx.app.debug("AudioService", "[" + serviceId + "] Disposing AudioService, clearing " + sounds.size() + " sounds");
         for (Map.Entry<String, Sound> entry : sounds.entrySet()) {
-            Gdx.app.trace("AudioService", "[" + serviceId + "] Disposing sound object: " + entry.getKey());
             entry.getValue().stop();
             entry.getValue().dispose();
         }
