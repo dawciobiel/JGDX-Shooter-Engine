@@ -22,7 +22,7 @@ PROJECTILE = "projectiles"
 WEAPON = "weapons"
 
 [data.debug]
-startMap = "flamethrower_test"
+startMap = "lightning_test"
 showHitboxes = false
 showFps = false
 showPaths = false

@@ -221,7 +221,7 @@ public class CombatSystem extends GameSystem {
                 // Visual feedback for chain
                 TransformComponent t1 = entityManager.getComponent(currentTarget, TransformComponent.class);
                 TransformComponent t2 = entityManager.getComponent(nextTarget, TransformComponent.class);
-                eventBus.publish(new pl.shooter.engine.events.RaycastEvent(t1.x, t1.y, t2.x, t2.y, null, "#00FFFF", weapon.beamWidth));
+                eventBus.publish(new pl.shooter.engine.events.RaycastEvent(t1.x, t1.y, t2.x, t2.y, null, "#00FFFF", weapon.beamWidth, pl.shooter.engine.events.RaycastEvent.Type.LIGHTNING));
                 
                 currentTarget = nextTarget;
             }
@@ -232,7 +232,7 @@ public class CombatSystem extends GameSystem {
         }
 
         String color = weapon.fireModes.getOrDefault("laserColor", "#00FFFF");
-        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(muzzlePos.x, muzzlePos.y, visualEndX, visualEndY, weapon.shootSound, color, weapon.beamWidth));
+        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(muzzlePos.x, muzzlePos.y, visualEndX, visualEndY, weapon.shootSound, color, weapon.beamWidth, pl.shooter.engine.events.RaycastEvent.Type.LIGHTNING));
     }
 
     private void applyLightningEffect(Entity shooter, Entity target, WeaponComponent weapon) {

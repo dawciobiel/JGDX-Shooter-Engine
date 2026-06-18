@@ -10,12 +10,13 @@
       "iconPath": "lightning_gun.png",
       "shootSound": "assets/audio/entities/weapons/shoot.wav",
       "muzzleOffset": { "x": 40.0, "y": 0.0 },
-      "fireModes": { "damage": "10", "laserColor": "#FFFFFF" },
-      "fireRate": 0.2,
+      "fireModes": { "damage": "2", "laserColor": "#FFFFFF" },
+      "fireRate": 0.1,
       "magazineSize": 100,
       "maxRange": 400.0,
       "chainRadius": 150.0,
       "maxChainTargets": 3,
+      "beamWidth": 2.5,
       "shakeIntensity": 2.0,
       "shakeDuration": 0.1
     }

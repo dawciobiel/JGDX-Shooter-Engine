@@ -4,11 +4,15 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.graphics.g2d.Animation;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.FrameBuffer;
 import com.badlogic.gdx.graphics.glutils.ShaderProgram;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
@@ -61,6 +65,7 @@ public class RenderSystem extends GameSystem {
 
     private TextureRegion[][] cachedTiles;
     private String lastTilesetPath;
+    private Animation<TextureRegion> lightningAnimation;
 
     public RenderSystem(EntityManager entityManager, AssetService assetService, SpriteBatch batch, ShapeRenderer shapeRenderer, RenderingConfig renderingConfig, pl.shooter.engine.events.EventBus eventBus) {
         super(entityManager);
@@ -100,6 +105,16 @@ public class RenderSystem extends GameSystem {
         this.gameplayConfig = gameplayConfig;
         initShaders(engineConfig);
         resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+
+        // Initialize Lightning Animation
+        try {
+            TextureAtlas atlas = assetService.getAtlas("assets/data/textures/entities/projectiles/lightning/sprites/lightning.atlas");
+            if (atlas != null) {
+                lightningAnimation = new Animation<>(0.03f, atlas.findRegions("lightning"), Animation.PlayMode.LOOP);
+            }
+        } catch (Exception e) {
+            Gdx.app.error("RenderSystem", "Failed to load lightning atlas: " + e.getMessage());
+        }
     }
 
     private void initShaders(EngineConfig config) {
@@ -127,7 +142,7 @@ public class RenderSystem extends GameSystem {
     private final List<RaycastEffect> raycastEffects = new ArrayList<>();
 
     public void onRaycast(pl.shooter.engine.events.RaycastEvent event) {
-        raycastEffects.add(new RaycastEffect(event.startX, event.startY, event.endX, event.endY, event.laserColor, event.beamWidth));
+        raycastEffects.add(new RaycastEffect(event.startX, event.startY, event.endX, event.endY, event.laserColor, event.beamWidth, event.type));
     }
 
     private void renderRaycasts() {
@@ -136,9 +151,14 @@ public class RenderSystem extends GameSystem {
 
         for (int i = raycastEffects.size() - 1; i >= 0; i--) {
             RaycastEffect effect = raycastEffects.get(i);
-            Gdx.gl.glLineWidth(effect.beamWidth);
-            shapeRenderer.setColor(Color.valueOf(effect.color));
-            shapeRenderer.line(effect.startX, effect.startY, effect.endX, effect.endY);
+            
+            // Render only LASER types here (procedural)
+            if (effect.type == pl.shooter.engine.events.RaycastEvent.Type.LASER || !"SPRITE".equalsIgnoreCase(config.rendererMode)) {
+                Gdx.gl.glLineWidth(effect.beamWidth);
+                shapeRenderer.setColor(Color.valueOf(effect.color));
+                shapeRenderer.line(effect.startX, effect.startY, effect.endX, effect.endY);
+            }
+
             effect.timer -= Gdx.graphics.getDeltaTime();
             if (effect.timer <= 0) {
                 raycastEffects.remove(i);
@@ -148,15 +168,48 @@ public class RenderSystem extends GameSystem {
         Gdx.gl.glLineWidth(1.0f);
     }
 
+    private void renderRaycastSprites() {
+        if (!"SPRITE".equalsIgnoreCase(config.rendererMode)) return;
+
+        spriteBatch.setProjectionMatrix(camera.combined);
+        spriteBatch.begin();
+        for (RaycastEffect effect : raycastEffects) {
+            if (effect.type == pl.shooter.engine.events.RaycastEvent.Type.LIGHTNING && lightningAnimation != null) {
+                float dist = Vector2.dst(effect.startX, effect.startY, effect.endX, effect.endY);
+                float angle = MathUtils.atan2(effect.endY - effect.startY, effect.endX - effect.startX) * MathUtils.radiansToDegrees;
+                
+                // Animate based on remaining life
+                float stateTime = 0.25f - effect.timer;
+                TextureRegion frame = lightningAnimation.getKeyFrame(stateTime);
+                
+                spriteBatch.setColor(Color.valueOf(effect.color));
+                // We draw the lightning sprite stretched from start to end
+                // Origin is center-left (0, height/2)
+                float beamHeight = effect.beamWidth * 16f; // Scale height by beamWidth
+                spriteBatch.draw(frame, 
+                    effect.startX, effect.startY - beamHeight/2, 
+                    0, beamHeight/2, 
+                    dist, beamHeight, 
+                    1.0f, 1.0f, 
+                    angle);
+            }
+        }
+        spriteBatch.setColor(Color.WHITE);
+        spriteBatch.end();
+    }
+
     private static class RaycastEffect {
         float startX, startY, endX, endY;
         String color;
         float beamWidth;
         float timer = 0.25f; // Laser flash duration
-        RaycastEffect(float sx, float sy, float ex, float ey, String color, float beamWidth) {
+        pl.shooter.engine.events.RaycastEvent.Type type;
+
+        RaycastEffect(float sx, float sy, float ex, float ey, String color, float beamWidth, pl.shooter.engine.events.RaycastEvent.Type type) {
             this.startX = sx; this.startY = sy; this.endX = ex; this.endY = ey;
             this.color = color;
             this.beamWidth = beamWidth;
+            this.type = type;
         }
     }
 
@@ -230,6 +283,8 @@ public class RenderSystem extends GameSystem {
                 renderUnitNames(namedEntities);
             }
             spriteBatch.end();
+
+            renderRaycastSprites();
 
             sceneFbo.end();
         }

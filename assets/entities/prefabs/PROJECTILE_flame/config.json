@@ -24,8 +24,8 @@
       "mode": "SPRITE",
       "blendMode": "ADDITIVE",
       "properties": {
-        "atlasPath": "data/textures/particles/flame_particles/flame_particles.atlas",
-        "regionName": "flame_particle",
+        "atlasPath": "data/textures/entities/projectiles/flame/flame.atlas",
+        "regionName": "flame",
         "width": 128,
         "height": 128,
         "rotationOffset": 270.0
@@ -35,8 +35,8 @@
       "config": {
         "IDLE": {
           "type": "ATLAS",
-          "path": "data/textures/particles/flame_particles/flame_particles.atlas",
-          "region": "flame_particle",
+          "path": "data/textures/entities/projectiles/flame/flame.atlas",
+          "region": "flame",
           "frameDuration": 0.025,
           "looping": true
         }

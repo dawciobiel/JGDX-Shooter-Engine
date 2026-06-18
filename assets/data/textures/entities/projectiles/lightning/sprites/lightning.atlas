@@ -1,0 +1,68 @@
+
+lightning.png
+size: 4096, 4096
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+lightning
+  rotate: false
+  xy: 2, 3086
+  size: 2048, 512
+  orig: 2048, 512
+  offset: 0, 0
+  index: 0
+lightning
+  rotate: false
+  xy: 2, 2572
+  size: 2048, 512
+  orig: 2048, 512
+  offset: 0, 0
+  index: 1
+lightning
+  rotate: false
+  xy: 2, 2058
+  size: 2048, 512
+  orig: 2048, 512
+  offset: 0, 0
+  index: 2
+lightning
+  rotate: false
+  xy: 2, 1544
+  size: 2048, 512
+  orig: 2048, 512
+  offset: 0, 0
+  index: 3
+lightning
+  rotate: false
+  xy: 2, 1030
+  size: 2048, 512
+  orig: 2048, 512
+  offset: 0, 0
+  index: 4
+lightning
+  rotate: false
+  xy: 2, 516
+  size: 2048, 512
+  orig: 2048, 512
+  offset: 0, 0
+  index: 5
+lightning
+  rotate: false
+  xy: 2, 2
+  size: 2048, 512
+  orig: 2048, 512
+  offset: 0, 0
+  index: 6
+
+lightning2.png
+size: 4096, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+lightning
+  rotate: false
+  xy: 2, 2
+  size: 2048, 512
+  orig: 2048, 512
+  offset: 0, 0
+  index: 7

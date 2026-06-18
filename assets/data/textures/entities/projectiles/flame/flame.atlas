@@ -1,234 +1,234 @@
 
-flame_particles.png
+flame.png
 size: 512, 256
 format: RGBA8888
 filter: Nearest, Nearest
 repeat: none
-flame_particle
+flame
   rotate: false
   xy: 2, 134
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 0
-flame_particle
+flame
   rotate: false
   xy: 2, 68
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 1
-flame_particle
+flame
   rotate: false
   xy: 35, 134
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 2
-flame_particle
+flame
   rotate: false
   xy: 2, 2
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 3
-flame_particle
+flame
   rotate: false
   xy: 35, 68
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 4
-flame_particle
+flame
   rotate: false
   xy: 68, 134
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 5
-flame_particle
+flame
   rotate: false
   xy: 35, 2
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 6
-flame_particle
+flame
   rotate: false
   xy: 68, 68
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 7
-flame_particle
+flame
   rotate: false
   xy: 101, 134
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 8
-flame_particle
+flame
   rotate: false
   xy: 68, 2
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 9
-flame_particle
+flame
   rotate: false
   xy: 101, 68
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 10
-flame_particle
+flame
   rotate: false
   xy: 134, 134
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 11
-flame_particle
+flame
   rotate: false
   xy: 101, 2
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 12
-flame_particle
+flame
   rotate: false
   xy: 134, 68
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 13
-flame_particle
+flame
   rotate: false
   xy: 167, 134
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 14
-flame_particle
+flame
   rotate: false
   xy: 134, 2
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 15
-flame_particle
+flame
   rotate: false
   xy: 167, 68
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 16
-flame_particle
+flame
   rotate: false
   xy: 200, 134
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 17
-flame_particle
+flame
   rotate: false
   xy: 167, 2
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 18
-flame_particle
+flame
   rotate: false
   xy: 200, 68
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 19
-flame_particle
+flame
   rotate: false
   xy: 233, 134
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 20
-flame_particle
+flame
   rotate: false
   xy: 200, 2
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 21
-flame_particle
+flame
   rotate: false
   xy: 233, 68
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 22
-flame_particle
+flame
   rotate: false
   xy: 266, 134
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 23
-flame_particle
+flame
   rotate: false
   xy: 233, 2
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 24
-flame_particle
+flame
   rotate: false
   xy: 266, 68
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 25
-flame_particle
+flame
   rotate: false
   xy: 299, 134
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 26
-flame_particle
+flame
   rotate: false
   xy: 266, 2
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 27
-flame_particle
+flame
   rotate: false
   xy: 299, 68
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 28
-flame_particle
+flame
   rotate: false
   xy: 332, 134
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 29
-flame_particle
+flame
   rotate: false
   xy: 299, 2
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 30
-flame_particle
+flame
   rotate: false
   xy: 332, 68
   size: 31, 64
   orig: 31, 64
   offset: 0, 0
   index: 31
-flame_particle
+flame
   rotate: false
   xy: 365, 134
   size: 31, 64
