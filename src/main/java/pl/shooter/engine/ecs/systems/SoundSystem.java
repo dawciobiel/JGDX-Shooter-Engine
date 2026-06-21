@@ -91,7 +91,6 @@ public class SoundSystem extends GameSystem {
                 for (FileHandle file : dir.list()) {
                     if (file.extension().equalsIgnoreCase("wav") || file.extension().equalsIgnoreCase("mp3")) {
                         tauntFiles.add(file.path());
-                        audioService.loadSound(file.path());
                     }
                 }
             }
