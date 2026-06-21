@@ -11,6 +11,7 @@ import pl.shooter.engine.config.models.EngineConfig;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Professional Asset Resolver. 
@@ -21,6 +22,30 @@ import java.util.List;
  * 4. Global Resources (ui/, audio/, etc.)
  */
 public class AssetService implements AssetErrorListener {
+
+    /**
+     * Maps JSON config field names to their EngineConfig path category.
+     * Format: jsonKey → subfolder under assetsRoot (relative to config.paths.*)
+     *
+     * Audio keys: value is already a full path (e.g. "assets/audio/...") — category
+     *   is used only when the path is relative (no assetsRoot prefix).
+     * UI keys:    value is always a relative name (e.g. "crosshairs/image0004.png").
+     */
+    private static final Map<String, String> KEY_TO_CATEGORY = Map.ofEntries(
+        // --- Audio fields (WeaponComponent, SoundComponent) ---
+        Map.entry("shootSound",    "audio"),
+        Map.entry("reloadSound",   "audio"),
+        Map.entry("emptySound",    "audio"),
+        Map.entry("idleSound",     "audio"),
+        Map.entry("hitSound",      "audio"),
+        Map.entry("deathSound",    "audio"),
+        Map.entry("walkSound",     "audio"),
+        Map.entry("backgroundMusic", "audio"),
+        // --- UI fields (WeaponComponent) ---
+        Map.entry("crosshairPath", "ui"),          // e.g. "crosshairs/image0004.png"
+        Map.entry("iconPath",      "ui/icons")      // e.g. "lightning_gun.png"
+    );
+
     private final AssetManager manager;
     private final EngineConfig config;
     private String currentMapId = null;
@@ -116,21 +141,60 @@ public class AssetService implements AssetErrorListener {
     }
 
     /**
-     * Legacy/Generic resolver for simple cases (shaders, fonts).
+     * Generic resolver: tries the path as-is, then prepends assetsRoot if needed.
+     * The assetTypeSubfolder parameter is accepted for API compatibility but currently
+     * unused — resolution is purely existence-based.
      */
     public String resolvePath(String originalPath, String assetTypeSubfolder) {
         if (originalPath == null || originalPath.isEmpty()) return null;
         if (Gdx.files.internal(originalPath).exists()) return originalPath;
-        String fallback = "assets/" + originalPath;
-        if (Gdx.files.internal(fallback).exists()) return fallback;
+        String withRoot = config.paths.assetsRoot + "/" + originalPath;
+        if (Gdx.files.internal(withRoot).exists()) return withRoot;
         return null;
+    }
+
+    /**
+     * Key-driven resolver for prefab config fields.
+     * Uses KEY_TO_CATEGORY to determine the correct subdirectory for a given JSON key.
+     *
+     * Rules:
+     *  - If the value already begins with assetsRoot ("/assets/..."), it is treated
+     *    as an already-resolved absolute path and verified directly.
+     *  - Otherwise the full path is built as: assetsRoot / category / value
+     *  - If the key is unknown, falls back to {@link #resolvePath}.
+     *
+     * @param jsonKey   the JSON field name (e.g. "shootSound", "crosshairPath")
+     * @param value     the raw value from the config file
+     * @return resolved absolute path, or null if the file was not found
+     */
+    public String resolveByConfigKey(String jsonKey, String value) {
+        if (jsonKey == null || value == null || value.isEmpty()) return null;
+
+        String category = KEY_TO_CATEGORY.get(jsonKey);
+        if (category == null) {
+            // Unknown key — fall back to generic resolver
+            return resolvePath(value, null);
+        }
+
+        String root = config.paths.assetsRoot;  // e.g. "assets"
+
+        // If value is already absolute (starts with assetsRoot/), verify and return
+        if (value.startsWith(root + "/")) {
+            return Gdx.files.internal(value).exists() ? value : null;
+        }
+
+        // Build: assetsRoot / category / value
+        String fullPath = root + "/" + category + "/" + value;
+        return Gdx.files.internal(fullPath).exists() ? fullPath : null;
     }
 
     // --- Loading Helpers ---
 
     public void loadTexture(String path) {
         if (path == null || path.isEmpty()) return;
-        if (!manager.isLoaded(path)) manager.load(path, Texture.class);
+        String resolved = resolvePath(path, "textures");
+        if (resolved == null) resolved = path;
+        if (!manager.isLoaded(resolved)) manager.load(resolved, Texture.class);
     }
 
     public Texture getTexture(String path) {
@@ -150,7 +214,9 @@ public class AssetService implements AssetErrorListener {
 
     public void loadAtlas(String path) {
         if (path == null || path.isEmpty()) return;
-        if (!manager.isLoaded(path)) manager.load(path, TextureAtlas.class);
+        String resolved = resolvePath(path, "sprites");
+        if (resolved == null) resolved = path;
+        if (!manager.isLoaded(resolved)) manager.load(resolved, TextureAtlas.class);
     }
 
     public TextureAtlas getAtlas(String path) {

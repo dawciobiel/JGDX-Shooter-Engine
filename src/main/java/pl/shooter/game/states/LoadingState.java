@@ -140,6 +140,9 @@ public class LoadingState extends GameState {
         assetService.setCurrentMap(mapPath, fullMapFolder);
         this.mapData = mapService.loadMap(mapPath);
         
+        // Eagerly preload all assets for the map and its entities
+        pl.shooter.engine.assets.PreloadService.preloadMapAssets(mapData, assetService, audioService, prefabService);
+        
         // Use RenderingConfig for UI cursor
         if (renderingConfig.getUi().useCustomCursor && renderingConfig.getUi().cursorImagePath != null) {
             String resolved = assetService.resolveUIAsset(renderingConfig.getUi().cursorImagePath);
