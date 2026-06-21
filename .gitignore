@@ -27,10 +27,14 @@ Thumbs.db
 # logs
 logs/
 #*.log
+**/nohup.out
 
 # tmp, temp
 tmp/
 temp/
+
+# The built-in kotlin-ls LSP server writes its index database (kls_database.db) to the current working directory — wherever OpenCode was launched from. This pollutes the user's project directory and causes the file to appear as untracked in git status.
+kls_database.db
 
 # backups
 backups/
