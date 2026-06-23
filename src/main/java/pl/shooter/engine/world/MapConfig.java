@@ -25,6 +25,7 @@ public class MapConfig {
         public AmbientColor ambientColor = new AmbientColor();
         public StartingEquipment startingEquipment = new StartingEquipment();
         public Soundscape soundscape = new Soundscape();
+        public MapCompletionConfig completion;
         
         @JsonIgnoreProperties(ignoreUnknown = true)
         public static class AmbientColor {

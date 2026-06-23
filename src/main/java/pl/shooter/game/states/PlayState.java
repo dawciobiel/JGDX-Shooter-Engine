@@ -16,8 +16,10 @@ import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.components.HealthComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
 import pl.shooter.engine.ecs.systems.*;
+import pl.shooter.engine.events.MapCompletedEvent;
 import pl.shooter.engine.events.MessageEvent;
 import pl.shooter.engine.input.InputMapper;
+import pl.shooter.engine.world.MapCompletionConfig;
 import pl.shooter.engine.state.GameState;
 import pl.shooter.engine.state.GameStateManager;
 import pl.shooter.engine.config.PrefabService;
@@ -44,6 +46,7 @@ public class PlayState extends GameState {
     private final Viewport uiViewport;
     private final String mapPath;
     private boolean isGameOver = false;
+    private String pendingMapTransition = null;
 
     public PlayState(GameStateManager gsm, String mapPath, GameContext context, MapData mapData) {
         this(gsm, mapPath, context, mapData, true);
@@ -139,14 +142,45 @@ public class PlayState extends GameState {
         context.engine.addSystem(new SpawningSystem(context.entityManager, context.entityFactory, map, context.eventBus));
         
         context.engine.addSystem(new WaveSystem(context.entityManager, context.entityFactory, map, context.gameplayConfig));
+
+        // Map Completion System (evaluates exit conditions)
+        MapCompletionConfig completionConfig = resolveCompletionConfig();
+        if (completionConfig != null && completionConfig.exitZoneId != null) {
+            context.engine.addSystem(new MapCompletionSystem(context.entityManager, context.eventBus, completionConfig));
+        }
+
         context.engine.addSystem(renderSystem);
         context.engine.addSystem(uiSystem);
 
         if (shouldSpawnEntities) {
             context.mapService.spawnEntities(mapData);
         }
+
+        // Subscribe to map completion
+        context.eventBus.subscribe(MapCompletedEvent.class, this::onMapCompleted);
         
         checkGameOver();
+    }
+
+    private MapCompletionConfig resolveCompletionConfig() {
+        if (mapData.metadata != null && mapData.metadata.completion != null) {
+            return mapData.metadata.completion;
+        }
+        if (mapData.legacyConfig != null && mapData.legacyConfig.settings != null
+                && mapData.legacyConfig.settings.completion != null) {
+            return mapData.legacyConfig.settings.completion;
+        }
+        return null;
+    }
+
+    private void onMapCompleted(MapCompletedEvent event) {
+        if (event.nextMap != null) {
+            pendingMapTransition = event.nextMap;
+        } else {
+            // Final map — show victory message
+            context.eventBus.publish(new MessageEvent("LEVEL COMPLETE!", 9999f));
+            isGameOver = true;
+        }
     }
 
     private void checkGameOver() {
@@ -205,6 +239,12 @@ public class PlayState extends GameState {
         }
 
         context.engine.update(deltaTime);
+
+        // Handle map transition triggered by MapCompletionSystem
+        if (pendingMapTransition != null) {
+            gsm.setAbsoluteState(new LoadingState(gsm, pendingMapTransition));
+            return;
+        }
 
         if (isGameOver) {
             pl.shooter.engine.utils.CursorUtils.showSystemCursor();

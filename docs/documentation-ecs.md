@@ -61,8 +61,9 @@ Kolejność wywołań w pętli gry (kluczowa dla spójności):
 16. `SoundSystem`: Odtwarzanie efektów SFX na podstawie zdarzeń.
 17. `AmbientSoundSystem`: Zarządzanie muzyką i pętlami tła.
 18. `WaveSystem`: Dynamiczne fale przeciwników.
-19. `RenderSystem`: Renderowanie świata (Scene -> Lights -> Mix).
-20. `UISystem`: HUD (odczyt bezpośredni z komponentów).
+19. `MapCompletionSystem`: Ewaluacja warunków ukończenia mapy i przejścia do kolejnej.
+20. `RenderSystem`: Renderowanie świata (Scene -> Lights -> Mix).
+21. `UISystem`: HUD (odczyt bezpośredni z komponentów).
 
 ## 4. Usługi (Services)
 
@@ -74,7 +75,7 @@ Kolejność wywołań w pętli gry (kluczowa dla spójności):
 
 ## 5. System Zdarzeń (Event Bus)
 Systemy komunikują się asynchronicznie:
-- `ShootEvent`, `HitEvent`, `DeathEvent`, `TriggerEvent`, `PickupEvent`, `BulletFiredEvent`, `EmptyWeaponEvent`, `TerrainChangeEvent`, `ScoreEvent`, `ReloadEvent`, `TauntEvent`.
+- `ShootEvent`, `HitEvent`, `DeathEvent`, `TriggerEvent`, `PickupEvent`, `BulletFiredEvent`, `EmptyWeaponEvent`, `TerrainChangeEvent`, `ScoreEvent`, `ReloadEvent`, `TauntEvent`, `MapCompletedEvent`.
 
 ## 6. Dane i Konfiguracja (Data-Driven)
 
