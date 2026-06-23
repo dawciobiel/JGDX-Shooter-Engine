@@ -13,6 +13,7 @@
     "multiKillWindow": 3.0,
     "difficulty": "NORMAL",
     "friendlyFire": false,
-    "cleanShotOnly": true
+    "cleanShotOnly": true,
+    "autoEquipOnPickup": true
   }
 }

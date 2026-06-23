@@ -50,6 +50,9 @@ public class GameplayConfig {
     @JsonProperty("cleanShotOnly")
     public boolean cleanShotOnly = true;
 
+    @JsonProperty("autoEquipOnPickup")
+    public boolean autoEquipOnPickup = true;
+
     // Wave settings
     @JsonProperty("spawnInterval")
     public float spawnInterval = 5.0f;

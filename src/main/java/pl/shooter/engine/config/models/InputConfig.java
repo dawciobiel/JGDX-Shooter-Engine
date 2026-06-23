@@ -32,6 +32,12 @@ public class InputConfig {
     
     @JsonProperty("interactKeys")
     public int[] interactKeys = {Input.Keys.F};
+
+    @JsonProperty("pickupItemKeys")
+    public int[] pickupItemKeys = {Input.Keys.G};
+
+    @JsonProperty("dropItemKeys")
+    public int[] dropItemKeys = {Input.Keys.H};
     
     @JsonProperty("pauseKeys")
     public int[] pauseKeys = {Input.Keys.ESCAPE};
