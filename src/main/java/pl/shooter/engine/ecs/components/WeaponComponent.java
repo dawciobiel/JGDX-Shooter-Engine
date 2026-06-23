@@ -17,6 +17,8 @@ public class WeaponComponent implements Component {
 
     public String id;
     public String name;
+    /** Prefab path this weapon was instantiated from. Used to re-create the weapon as a world pickup when dropped. */
+    public String sourcePrefab;
     public String ammoId;
     public java.util.List<String> allowedAmmoTags;
     public String activeAmmoId;

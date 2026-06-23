@@ -60,6 +60,16 @@ public class EntityFactory {
             t.y = y;
         }
 
+        // Record the source prefab on standalone weapon entities (ground weapons)
+        // so they can be re-created when dropped/picked up again. Skip living units
+        // (players/AI), whose weapon comes from a composed prefab.
+        WeaponComponent weapon = entityManager.getComponent(entity, WeaponComponent.class);
+        if (weapon != null && weapon.sourcePrefab == null
+                && !entityManager.hasComponent(entity, PlayerComponent.class)
+                && !entityManager.hasComponent(entity, AIComponent.class)) {
+            weapon.sourcePrefab = prefabPath;
+        }
+
         return entity;
     }
 
@@ -106,6 +116,7 @@ public class EntityFactory {
                     if (weaponEntity != null) {
                         WeaponComponent wc = entityManager.getComponent(weaponEntity, WeaponComponent.class);
                         if (wc != null) {
+                            if (wc.sourcePrefab == null) wc.sourcePrefab = weaponPath;
                             wc.magazineAmmo = wc.magazineSize;
                             // Subtract magazine ammo from inventory to show true reserve
                             if (wc.ammoId != null) {

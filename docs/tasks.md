@@ -111,7 +111,7 @@
   - [ ] Efekty pogodowe (deszcz, śnieg, mgła) wpływające na widoczność i rozgrywkę.
 - [ ] **System przedmiotów i ekwipunku**:
   - [ ] Interfejs użytkownika do zarządzania ekwipunkiem (inventory UI).
-  - [ ] Wyrzucanie/podnoszenie przedmiotów.
+  - [x] Wyrzucanie/podnoszenie przedmiotów.
 - [ ] **Bardziej zaawansowane zachowania AI**:
   - [ ] AI unikające granatów/obszarowych ataków (Area Denial Avoidance).
   - [ ] AI chowające się za osłonami (Cover-based AI).

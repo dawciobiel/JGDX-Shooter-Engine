@@ -29,6 +29,10 @@
           "type": "boolean",
           "description": "If true, AI will only shoot if there is no obstacle or ally in the line of fire."
         },
+        "autoEquipOnPickup": {
+          "type": "boolean",
+          "description": "If true, a weapon picked up from the ground becomes the player's active weapon immediately."
+        },
         "spawnInterval": { "type": "number" },
         "maxEnemiesBase": { "type": "integer" },
         "killsPerWave": { "type": "integer" },

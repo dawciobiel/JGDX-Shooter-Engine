@@ -112,6 +112,7 @@ public class PlayState extends GameState {
         context.engine.addSystem(new AttachmentSystem(context.entityManager));
         context.engine.addSystem(new PushingSystem(context.entityManager, map));
         context.engine.addSystem(new InteractionSystem(context.entityManager, context.eventBus));
+        context.engine.addSystem(new ItemPickupSystem(context.entityManager, context.eventBus, inputMapper, context.entityFactory, context.gameplayConfig));
         context.engine.addSystem(new MapSystem(context.entityManager, map, context.eventBus));
         context.engine.addSystem(new LocalAvoidanceSystem(context.entityManager, map));
         context.engine.addSystem(new MovementSystem(context.entityManager, map, context.configService)); 

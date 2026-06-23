@@ -70,3 +70,36 @@ Aby broń była dostępna jako startowe wyposażenie na mapie, należy ją zdefi
 4. **Konfiguracja mapy**: Dodaj ścieżki do plików `.json` broni i amunicji w konfiguracji mapy.
 
 *Uwaga: Silnik automatycznie oblicza rezerwę amunicji, odejmując pociski w magazynku od całkowitej puli zdefiniowanej w mapie.*
+
+## 5. Podnoszenie i wyrzucanie przedmiotów (Pickup / Drop)
+
+Gracz może ręcznie podnosić przedmioty leżące w świecie oraz wyrzucać aktualnie trzymaną broń. Obsługuje to `ItemPickupSystem`.
+
+### Sterowanie
+Klawisze są zdefiniowane w konfiguracji wejścia (`assets/data/configs/input.toml` – nadpisania użytkownika oraz `assets/data/configs/input.json` – wartości domyślne):
+
+- `pickupItemKeys` – podniesienie najbliższego przedmiotu w zasięgu (domyślnie `G`, kod `35`).
+- `dropItemKeys` – wyrzucenie aktywnej broni (domyślnie `H`, kod `36`).
+
+Akcje są zmapowane na `GameAction.PICKUP_ITEM` oraz `GameAction.DROP_ITEM`.
+
+### Co można podnieść
+`ItemPickupSystem` szuka najbliższego bytu w promieniu (`PICKUP_RADIUS`), który posiada `Transform` oraz jeden z komponentów: `Weapon` (broń leżąca na ziemi), `AmmoPickup` lub `HealthPickup`. Byty będące jednostkami (`Player`, `AI`), pociskami (`Projectile`) lub przedmiotami przyczepionymi (`AttachedTo`) są ignorowane – dzięki temu nie można „podebrać” broni trzymanej przez przeciwnika.
+
+- **Broń** – trafia do `InventoryComponent`. Jeśli `autoEquipOnPickup` jest włączone, staje się od razu bronią aktywną.
+- **Amunicja** – zwiększa rezerwę w ekwipunku (`addAmmo`).
+- **Apteczka** – leczy gracza do wartości `maxHp`.
+
+### Wyrzucanie
+Wyrzucenie usuwa aktywną broń z ekwipunku i tworzy jej reprezentację w świecie (przed graczem, zgodnie z jego orientacją). Stan magazynka (`magazineAmmo`) jest zachowywany razem z bronią, dzięki czemu po ponownym podniesieniu broń ma tyle samo nabojów. Do odtworzenia wyglądu broni na ziemi wykorzystywane jest pole `WeaponComponent.sourcePrefab` (ścieżka prefabu, z którego broń powstała).
+
+### Konfiguracja zachowania
+Parametr `autoEquipOnPickup` w `assets/data/configs/game.json` (`data.autoEquipOnPickup`) decyduje, czy podniesiona broń jest automatycznie ustawiana jako aktywna:
+
+```json
+"data": {
+  "autoEquipOnPickup": true
+}
+```
+
+Schemat tego pola znajduje się w `docs/schemas/gameplay_config.schema.json`.
