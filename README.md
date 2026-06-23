@@ -1,6 +1,6 @@
 # JGDX-Shooter-Engine
 
-A professional-grade, modular 2D top-down shooter engine built with **Java 17+** and **LibGDX**. This project focuses on clean code, scalability through **Entity Component System (ECS)**, and data-driven design.
+A professional-grade, modular 2D top-down shooter engine built with **Java 21+** and **LibGDX**. This project focuses on clean code, scalability through **Entity Component System (ECS)**, and data-driven design.
 
 ## 🚀 Key Features
 - **Custom ECS Architecture**: Pure separation of data (Components) and logic (Systems).
@@ -12,7 +12,7 @@ A professional-grade, modular 2D top-down shooter engine built with **Java 17+**
 - **HUD & UI**: Ready-to-use health bars and score tracking.
 
 ## 🛠 Tech Stack
-- **Language**: Java 17+
+- **Language**: Java 21+
 - **Framework**: [LibGDX](https://libgdx.com/) (Core, LWJGL3 Backend, AI, FreeType)
 - **Build Tool**: Gradle
 - **Configuration**: [night-config](https://github.com/TheElectronWill/night-config) (TOML/JSON)

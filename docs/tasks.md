@@ -110,7 +110,7 @@
   - [ ] Dynamiczne oświetlenie (cykl dzień/noc).
   - [ ] Efekty pogodowe (deszcz, śnieg, mgła) wpływające na widoczność i rozgrywkę.
 - [ ] **System przedmiotów i ekwipunku**:
-  - [ ] Interfejs użytkownika do zarządzania ekwipunkiem (inventory UI).
+  - [ ] Konfigurowalny (.json) interfejs użytkownika do zarządzania ekwipunkiem (inventory UI).
   - [x] Wyrzucanie/podnoszenie przedmiotów.
 - [ ] **Bardziej zaawansowane zachowania AI**:
   - [ ] AI unikające granatów/obszarowych ataków (Area Denial Avoidance).
