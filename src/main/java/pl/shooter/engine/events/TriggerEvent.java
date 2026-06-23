@@ -16,7 +16,8 @@ public class TriggerEvent implements Event {
         TRAP,
         GAME_OVER,
         LEVEL_COMPLETE,
-        SPAWN_WAVE
+        SPAWN_WAVE,
+        EXIT_ZONE
     }
 
     public enum State {

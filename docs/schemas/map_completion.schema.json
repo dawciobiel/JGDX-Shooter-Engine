@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "map_completion.schema.json",
+  "title": "Map Completion Config",
+  "description": "Declares conditions required to complete a map and transition to the next one. Placed in map.meta.json (V2) or config.json (V1) under the 'completion' key.",
+  "type": "object",
+  "properties": {
+    "conditions": {
+      "type": "array",
+      "description": "List of conditions evaluated for map completion.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["KILL_ALL_ENEMIES", "REACH_ZONE", "COLLECT_ITEMS"],
+            "description": "Condition type."
+          },
+          "zoneId": {
+            "type": "string",
+            "description": "Trigger zone identifier (for REACH_ZONE). Matches TriggerComponent.value of a ZONE_ENTER trigger."
+          },
+          "items": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Item identifiers required (for COLLECT_ITEMS — future extension)."
+          },
+          "count": {
+            "type": "integer",
+            "default": 1,
+            "description": "Required item count (for COLLECT_ITEMS — future extension)."
+          }
+        },
+        "required": ["type"]
+      }
+    },
+    "requireAll": {
+      "type": "boolean",
+      "default": false,
+      "description": "If true, ALL conditions must be satisfied (AND). If false (default), ANY single condition suffices (OR)."
+    },
+    "nextMap": {
+      "type": "string",
+      "description": "Map path to load after completion (e.g. 'level_02'). Null/omitted means final map (victory screen)."
+    },
+    "exitZoneId": {
+      "type": "string",
+      "description": "The EXIT_ZONE trigger identifier the player must enter after conditions are met."
+    }
+  },
+  "required": ["exitZoneId"]
+}

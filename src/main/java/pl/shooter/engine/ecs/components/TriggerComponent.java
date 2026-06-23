@@ -14,7 +14,8 @@ public class TriggerComponent implements Component {
         MUSIC_STOP,
         TRAP,
         MESSAGE,
-        ZONE_ENTER
+        ZONE_ENTER,
+        EXIT_ZONE
     }
 
     public TriggerType type;

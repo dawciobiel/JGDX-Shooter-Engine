@@ -14,6 +14,7 @@ public class MapMetadata {
     public RenderSettings render = new RenderSettings();
     public AudioSettings audio = new AudioSettings();
     public GameplaySettings gameplay = new GameplaySettings();
+    public MapCompletionConfig completion;
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class RenderSettings {

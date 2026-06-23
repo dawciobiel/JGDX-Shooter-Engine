@@ -85,6 +85,7 @@ public class TriggerSystem extends GameSystem {
             case TRAP -> TriggerEvent.Type.TRAP;
             case MESSAGE -> TriggerEvent.Type.MESSAGE;
             case ZONE_ENTER -> TriggerEvent.Type.TELEPORT;
+            case EXIT_ZONE -> TriggerEvent.Type.EXIT_ZONE;
         };
     }
 
