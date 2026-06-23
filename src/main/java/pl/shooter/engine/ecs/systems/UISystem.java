@@ -86,6 +86,7 @@ public class UISystem extends GameSystem {
         Entity player = players.getFirst();
         HealthComponent health = entityManager.getComponent(player, HealthComponent.class);
         ScoreComponent score = entityManager.getComponent(player, ScoreComponent.class);
+        PlayerStatsComponent stats = entityManager.getComponent(player, PlayerStatsComponent.class);
         InventoryComponent inv = entityManager.getComponent(player, InventoryComponent.class);
         WeaponComponent weapon = (inv != null) ? inv.getActiveWeapon() : null;
         AimProfileComponent aim = entityManager.getComponent(player, AimProfileComponent.class);
@@ -143,7 +144,7 @@ public class UISystem extends GameSystem {
 
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
-        renderHUDText(player, health, score, weapon, inv);
+        renderHUDText(player, health, score, stats, weapon, inv);
         
         // RENDER CROSSHAIR
         if (cachedCrosshair != null) {
@@ -167,7 +168,7 @@ public class UISystem extends GameSystem {
         }
     }
 
-    private void renderHUDText(Entity player, HealthComponent health, ScoreComponent score, WeaponComponent weapon, InventoryComponent inv) {
+    private void renderHUDText(Entity player, HealthComponent health, ScoreComponent score, PlayerStatsComponent stats, WeaponComponent weapon, InventoryComponent inv) {
         float vh = viewport.getWorldHeight();
         float vw = viewport.getWorldWidth();
         float scale = vh / 600f;
@@ -178,6 +179,13 @@ public class UISystem extends GameSystem {
             font.draw(batch, "HP: " + (int)health.hp, 25 * scale, vh - 23 * scale);
         }
 
+        // 1b. Player stats (Top Left, under HP)
+        if (stats != null) {
+            font.setColor(Color.WHITE);
+            font.draw(batch, "KILLS: " + stats.kills + "   DEATHS: " + stats.deaths, 25 * scale, vh - 50 * scale);
+            font.draw(batch, "ACCURACY: " + Math.round(stats.getAccuracy() * 100f) + "%", 25 * scale, vh - 75 * scale);
+        }
+
         // 2. Score & Wave (Top Right)
         if (score != null) {
             float rightOffset = 180 * scale;
@@ -185,10 +193,6 @@ public class UISystem extends GameSystem {
             font.draw(batch, "SCORE: " + (int)score.score, vw - rightOffset, vh - 25 * scale);
             font.setColor(Color.RED);
             font.draw(batch, "WAVE: " + score.wave, vw - rightOffset, vh - 70 * scale);
-
-            font.setColor(Color.WHITE);
-            font.draw(batch, "KILLS: " + score.kills + "  DEATHS: " + score.deaths, vw - rightOffset, vh - 115 * scale);
-            font.draw(batch, "ACC: " + Math.round(score.getAccuracy() * 100f) + "%", vw - rightOffset, vh - 160 * scale);
         }
 
         // 3. Weapon & Ammo (Bottom Right)

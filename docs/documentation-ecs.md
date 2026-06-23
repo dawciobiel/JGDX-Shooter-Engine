@@ -39,6 +39,7 @@ Klasy POJO przechowujące czyste dane:
 - `ColliderComponent`: Fizyczny promień kolizji.
 - `NameComponent`: Nazwa wyświetlana nad jednostką.
 - `InventoryComponent`: Zarządzanie posiadanym uzbrojeniem i pulami amunicji.
+- `PlayerStatsComponent`: Statystyki gracza (zabójstwa, śmierci, oddane/trafione strzały → celność).
 
 ### Systemy (`pl.shooter.engine.ecs.systems`)
 Kolejność wywołań w pętli gry (kluczowa dla spójności):

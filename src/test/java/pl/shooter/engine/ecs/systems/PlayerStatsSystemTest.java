@@ -7,7 +7,7 @@ import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.components.AIComponent;
 import pl.shooter.engine.ecs.components.HealthComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
-import pl.shooter.engine.ecs.components.ScoreComponent;
+import pl.shooter.engine.ecs.components.PlayerStatsComponent;
 import pl.shooter.engine.ecs.components.TransformComponent;
 import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.EventBus;
@@ -20,7 +20,7 @@ class PlayerStatsSystemTest {
     private EntityManager entityManager;
     private EventBus eventBus;
     private Entity player;
-    private ScoreComponent stats;
+    private PlayerStatsComponent stats;
 
     @BeforeEach
     void setUp() {
@@ -31,7 +31,7 @@ class PlayerStatsSystemTest {
         player = entityManager.createEntity();
         entityManager.addComponent(player, new PlayerComponent());
         entityManager.addComponent(player, new TransformComponent(0, 0));
-        stats = new ScoreComponent();
+        stats = new PlayerStatsComponent();
         entityManager.addComponent(player, stats);
     }
 
@@ -110,10 +110,19 @@ class PlayerStatsSystemTest {
     }
 
     @Test
-    void enemyDeathDoesNotIncrementPlayerDeaths() {
+    void enemyKilledByPlayerIncrementsKills() {
         Entity enemy = createEnemy();
         eventBus.publish(new DeathEvent(enemy, player.getId()));
+        assertEquals(1, stats.kills);
         assertEquals(0, stats.deaths);
+    }
+
+    @Test
+    void enemyKilledByNonPlayerDoesNotCount() {
+        Entity enemy = createEnemy();
+        Entity other = createEnemy();
+        eventBus.publish(new DeathEvent(enemy, other.getId()));
+        assertEquals(0, stats.kills);
     }
 
     @Test
