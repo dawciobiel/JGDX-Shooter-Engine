@@ -185,6 +185,10 @@ public class UISystem extends GameSystem {
             font.draw(batch, "SCORE: " + (int)score.score, vw - rightOffset, vh - 25 * scale);
             font.setColor(Color.RED);
             font.draw(batch, "WAVE: " + score.wave, vw - rightOffset, vh - 70 * scale);
+
+            font.setColor(Color.WHITE);
+            font.draw(batch, "KILLS: " + score.kills + "  DEATHS: " + score.deaths, vw - rightOffset, vh - 115 * scale);
+            font.draw(batch, "ACC: " + Math.round(score.getAccuracy() * 100f) + "%", vw - rightOffset, vh - 160 * scale);
         }
 
         // 3. Weapon & Ammo (Bottom Right)
