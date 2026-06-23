@@ -96,6 +96,10 @@ public class EntityFactory {
         pc.invincible = playerConfig.invincible;
         pc.infiniteAmmo = playerConfig.infiniteAmmo;
 
+        if (entityManager.getComponent(entity, PlayerStatsComponent.class) == null) {
+            entityManager.addComponent(entity, new PlayerStatsComponent());
+        }
+
         entityManager.addComponent(entity, new NameComponent(playerConfig.nickname));
 
         if (equipment != null) {
