@@ -56,11 +56,12 @@ Kolejność wywołań w pętli gry (kluczowa dla spójności):
 12. `TriggerSystem`: Wykrywanie wejścia/wyjścia ze stref akcji.
 13. `CollisionSystem`: Wykrywanie trafień i podnoszenia przedmiotów.
 14. `DamageSystem`: HP, efekty krwi i logika śmierci (`DeathEvent`).
-15. `SoundSystem`: Odtwarzanie efektów SFX na podstawie zdarzeń.
-16. `AmbientSoundSystem`: Zarządzanie muzyką i pętlami tła.
-17. `WaveSystem`: Dynamiczne fale przeciwników.
-18. `RenderSystem`: Renderowanie świata (Scene -> Lights -> Mix).
-19. `UISystem`: HUD (odczyt bezpośredni z komponentów).
+15. `PlayerStatsSystem`: Zliczanie statystyk gracza (śmierci, celność) na podstawie zdarzeń.
+16. `SoundSystem`: Odtwarzanie efektów SFX na podstawie zdarzeń.
+17. `AmbientSoundSystem`: Zarządzanie muzyką i pętlami tła.
+18. `WaveSystem`: Dynamiczne fale przeciwników.
+19. `RenderSystem`: Renderowanie świata (Scene -> Lights -> Mix).
+20. `UISystem`: HUD (odczyt bezpośredni z komponentów).
 
 ## 4. Usługi (Services)
 

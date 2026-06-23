@@ -117,7 +117,7 @@
   - [ ] AI chowające się za osłonami (Cover-based AI).
   - [ ] Koordynacja ataków między jednostkami AI (Squad Tactics).
 - [ ] **System postępów i statystyk gracza**:
-  - [ ] Podstawowe statystyki (zabójstwa, śmierci, celność).
+  - [x] Podstawowe statystyki (zabójstwa, śmierci, celność).
   - [ ] System punktacji i tabeli wyników.
 
 ## Etap 11: Optymalizacja i Stabilizacja (ZAKOŃCZONE)
