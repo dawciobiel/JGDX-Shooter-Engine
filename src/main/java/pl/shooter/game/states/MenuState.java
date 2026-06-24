@@ -32,6 +32,9 @@ public class MenuState extends GameState {
     private final ConfigService configService;
     private final MapService mapService;
     private final RenderingConfig renderingConfig;
+    private Label detailName;
+    private Label detailDescription;
+    private Label detailSize;
 
     public MenuState(GameStateManager gsm) {
         super(gsm);
@@ -99,6 +102,12 @@ public class MenuState extends GameState {
                 public void clicked(InputEvent event, float x, float y) {
                     gsm.setAbsoluteState(new LoadingState(gsm, mapId));
                 }
+
+                @Override
+                public void enter(InputEvent event, float x, float y, int pointer, com.badlogic.gdx.scenes.scene2d.Actor fromActor) {
+                    super.enter(event, x, y, pointer, fromActor);
+                    if (pointer == -1) showMapDetails(mapId);
+                }
             });
             mapTable.add(mapBtn).width(300).height(40).padBottom(5).row();
         }
@@ -106,7 +115,17 @@ public class MenuState extends GameState {
         ScrollPane scroll = new ScrollPane(mapTable, skin);
         scroll.setFadeScrollBars(false);
         scroll.setScrollingDisabled(false, false);
-        root.add(scroll).width(400).height(500).padBottom(20).row();
+
+        Table detailsPanel = createDetailsPanel();
+
+        Table columns = new Table();
+        columns.add(scroll).width(360).height(500).top().padRight(20);
+        columns.add(detailsPanel).width(380).height(500).top();
+        root.add(columns).padBottom(20).row();
+
+        if (!maps.isEmpty()) {
+            showMapDetails(maps.get(0));
+        }
 
         TextButton exitButton = new TextButton("EXIT", skin);
         exitButton.addListener(new ClickListener() {
@@ -116,6 +135,46 @@ public class MenuState extends GameState {
             }
         });
         root.add(exitButton).width(200).height(50);
+    }
+
+    private Table createDetailsPanel() {
+        Table panel = new Table();
+        panel.background(skin.newDrawable("white", new Color(0.12f, 0.12f, 0.16f, 0.9f)));
+        panel.pad(15);
+        panel.top();
+
+        Label header = new Label("MAP DETAILS", skin);
+        header.setFontScale(1.2f);
+        panel.add(header).left().padBottom(15).row();
+
+        detailName = new Label("", skin);
+        detailName.setFontScale(1.3f);
+        detailName.setWrap(true);
+        panel.add(detailName).left().width(350).padBottom(12).row();
+
+        detailSize = new Label("", skin);
+        detailSize.setColor(Color.LIGHT_GRAY);
+        panel.add(detailSize).left().padBottom(12).row();
+
+        detailDescription = new Label("", skin);
+        detailDescription.setWrap(true);
+        detailDescription.setColor(Color.WHITE);
+        panel.add(detailDescription).left().top().width(350).expandY().row();
+
+        return panel;
+    }
+
+    private void showMapDetails(String mapId) {
+        pl.shooter.engine.world.MapInfo info = mapService.getMapInfo(mapId);
+        detailName.setText(info.displayName != null ? info.displayName : mapId);
+        if (info.width > 0 && info.height > 0) {
+            detailSize.setText("Size: " + info.width + " x " + info.height);
+        } else {
+            detailSize.setText("Size: unknown");
+        }
+        detailDescription.setText(info.description != null && !info.description.isBlank()
+                ? info.description
+                : "(no description)");
     }
 
     @Override

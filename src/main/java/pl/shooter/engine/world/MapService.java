@@ -14,10 +14,13 @@ import java.util.List;
 public class MapService {
     private final MapLoader v1Loader;
     private final MapLoader v2Loader;
-    
+    private final ConfigService configService;
+    private final java.util.Map<String, MapInfo> mapInfoCache = new java.util.HashMap<>();
+
     public MapService(EntityFactory entityFactory, AssetService assetService, ConfigService configService, PrefabService prefabService) {
         this.v1Loader = new LegacyMapLoader(entityFactory, assetService, configService, prefabService);
         this.v2Loader = new TiledMapLoader(configService, entityFactory);
+        this.configService = configService;
     }
     
     public void spawnEntities(MapData data) {
@@ -60,6 +63,49 @@ public class MapService {
         }
         mapIds.sort(String.CASE_INSENSITIVE_ORDER);
         return mapIds;
+    }
+
+    /**
+     * Returns a display-only summary of a map (name, description, dimensions),
+     * read from {@code data/config.json} and the {@code data/map.tmx} header.
+     * Results are cached, so repeated calls (e.g. on hover) are cheap.
+     */
+    public MapInfo getMapInfo(String mapId) {
+        MapInfo cached = mapInfoCache.get(mapId);
+        if (cached != null) return cached;
+
+        String mapFolderPath = "assets/world/maps/" + mapId;
+        String configPath = mapFolderPath + "/data/config.json";
+        String tmxPath = mapFolderPath + "/data/map.tmx";
+
+        String displayName = mapId;
+        String description = null;
+        try {
+            MapMetadata meta = configService.loadAssetConfig(configPath, MapMetadata.class);
+            if (meta != null) {
+                if (meta.displayName != null && !meta.displayName.isBlank()) displayName = meta.displayName;
+                description = meta.description;
+            }
+        } catch (Exception e) {
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.warn("Failed to read config.json for map {}: {}", mapId, e.getMessage());
+        }
+
+        int width = 0;
+        int height = 0;
+        try {
+            com.badlogic.gdx.files.FileHandle tmx = Gdx.files.internal(tmxPath);
+            if (tmx.exists()) {
+                com.badlogic.gdx.utils.XmlReader.Element root = new com.badlogic.gdx.utils.XmlReader().parse(tmx);
+                width = root.getIntAttribute("width", 0);
+                height = root.getIntAttribute("height", 0);
+            }
+        } catch (Exception e) {
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.warn("Failed to read map.tmx header for map {}: {}", mapId, e.getMessage());
+        }
+
+        MapInfo info = new MapInfo(mapId, displayName, description, width, height);
+        mapInfoCache.put(mapId, info);
+        return info;
     }
 
     public MapData loadMap(String mapId) {
