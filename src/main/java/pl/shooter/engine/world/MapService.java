@@ -58,6 +58,7 @@ public class MapService {
                 }
             }
         }
+        mapIds.sort(String.CASE_INSENSITIVE_ORDER);
         return mapIds;
     }
 
