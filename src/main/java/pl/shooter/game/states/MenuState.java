@@ -150,7 +150,8 @@ public class MenuState extends GameState {
         detailName = new Label("", skin);
         detailName.setFontScale(1.3f);
         detailName.setWrap(true);
-        panel.add(detailName).left().width(350).padBottom(12).row();
+        detailName.setAlignment(com.badlogic.gdx.utils.Align.topLeft);
+        panel.add(detailName).width(350).fillX().padBottom(12).row();
 
         detailSize = new Label("", skin);
         detailSize.setColor(Color.LIGHT_GRAY);
@@ -159,7 +160,8 @@ public class MenuState extends GameState {
         detailDescription = new Label("", skin);
         detailDescription.setWrap(true);
         detailDescription.setColor(Color.WHITE);
-        panel.add(detailDescription).left().top().width(350).expandY().row();
+        detailDescription.setAlignment(com.badlogic.gdx.utils.Align.topLeft);
+        panel.add(detailDescription).width(350).grow().row();
 
         return panel;
     }
