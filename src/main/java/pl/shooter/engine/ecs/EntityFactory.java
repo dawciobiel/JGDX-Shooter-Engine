@@ -1,20 +1,35 @@
 package pl.shooter.engine.ecs;
 
+import java.util.Map;
+
+import org.slf4j.Logger;
+
 import com.badlogic.gdx.graphics.Color;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.slf4j.Logger;
+
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.JsonService;
 import pl.shooter.engine.config.PrefabService;
-import pl.shooter.engine.world.MapConfig;
 import pl.shooter.engine.config.models.EntityPrefab;
 import pl.shooter.engine.config.models.PlayerConfig;
-import pl.shooter.engine.ecs.components.*;
-import pl.shooter.engine.ecs.components.ai.DecisionComponent;
+import pl.shooter.engine.ecs.components.AIComponent;
+import pl.shooter.engine.ecs.components.AttachedToComponent;
+import pl.shooter.engine.ecs.components.ColliderComponent;
+import pl.shooter.engine.ecs.components.DecalComponent;
+import pl.shooter.engine.ecs.components.InventoryComponent;
+import pl.shooter.engine.ecs.components.NameComponent;
+import pl.shooter.engine.ecs.components.ObjectRendererComponent;
+import pl.shooter.engine.ecs.components.ParticleComponent;
+import pl.shooter.engine.ecs.components.PlayerComponent;
+import pl.shooter.engine.ecs.components.PlayerStatsComponent;
+import pl.shooter.engine.ecs.components.ProjectileComponent;
+import pl.shooter.engine.ecs.components.TextComponent;
+import pl.shooter.engine.ecs.components.TransformComponent;
+import pl.shooter.engine.ecs.components.VelocityComponent;
+import pl.shooter.engine.ecs.components.WeaponComponent;
+import pl.shooter.engine.ecs.components.WeaponMountComponent;
 import pl.shooter.engine.logging.EngineLoggers;
-
-import java.util.Map;
 
 /**
  * Factory for creating entities from prefabs and configurations.
@@ -182,7 +197,14 @@ public class EntityFactory {
         Entity e = instantiate(EntityRole.PROJECTILE, p, x, y);
         if (e != null) {
             ProjectileComponent pr = entityManager.getComponent(e, ProjectileComponent.class);
-            if (pr != null) pr.ownerId = o.getId();
+            if (pr != null) {
+                pr.ownerId = o.getId();
+                // Get weapon ID from shooter's active weapon
+                WeaponComponent weapon = entityManager.getComponent(o, WeaponComponent.class);
+                if (weapon != null) {
+                    pr.weaponId = weapon.id;
+                }
+            }
             
             ColliderComponent collider = entityManager.getComponent(e, ColliderComponent.class);
             if (collider != null && collider.dynamic) {

@@ -1,7 +1,9 @@
 package pl.shooter.engine.ecs.systems;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.components.AIComponent;
@@ -13,8 +15,6 @@ import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ShootEvent;
 import pl.shooter.events.HitEvent;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class PlayerStatsSystemTest {
     private EntityManager entityManager;
@@ -44,62 +44,62 @@ class PlayerStatsSystemTest {
 
     @Test
     void playerShotIncrementsShotsFired() {
-        eventBus.publish(new ShootEvent(player, 1, 1));
-        eventBus.publish(new ShootEvent(player, 1, 1));
-        assertEquals(2, stats.shotsFired);
+        eventBus.publish(new ShootEvent(player, 1, 1, "pistol"));
+        eventBus.publish(new ShootEvent(player, 1, 1, "pistol"));
+        assertEquals(2, stats.getShotsFired());
     }
 
     @Test
     void enemyShotDoesNotAffectPlayerStats() {
         Entity enemy = createEnemy();
-        eventBus.publish(new ShootEvent(enemy, 0, 0));
-        assertEquals(0, stats.shotsFired);
+        eventBus.publish(new ShootEvent(enemy, 0, 0, "enemy_gun"));
+        assertEquals(0, stats.getShotsFired());
     }
 
     @Test
     void hitOnEnemyCountsAsAccurateShot() {
         Entity enemy = createEnemy();
-        eventBus.publish(new ShootEvent(player, 1, 1));
-        eventBus.publish(new HitEvent(enemy, player.getId(), 10));
+        eventBus.publish(new ShootEvent(player, 1, 1, "pistol"));
+        eventBus.publish(new HitEvent(enemy, player.getId(), 10, "pistol"));
 
-        assertEquals(1, stats.shotsFired);
-        assertEquals(1, stats.shotsHit);
+        assertEquals(1, stats.getShotsFired());
+        assertEquals(1, stats.getShotsHit());
         assertEquals(1.0f, stats.getAccuracy(), 0.001f);
     }
 
     @Test
     void shotsHitNeverExceedShotsFired() {
         Entity enemy = createEnemy();
-        eventBus.publish(new ShootEvent(player, 1, 1));
+        eventBus.publish(new ShootEvent(player, 1, 1, "shotgun"));
         // A single shotgun blast hitting multiple targets still counts as one hit.
-        eventBus.publish(new HitEvent(enemy, player.getId(), 10));
-        eventBus.publish(new HitEvent(enemy, player.getId(), 10));
+        eventBus.publish(new HitEvent(enemy, player.getId(), 10, "shotgun"));
+        eventBus.publish(new HitEvent(enemy, player.getId(), 10, "shotgun"));
 
-        assertEquals(1, stats.shotsHit);
+        assertEquals(1, stats.getShotsHit());
         assertEquals(1.0f, stats.getAccuracy(), 0.001f);
     }
 
     @Test
     void accuracyReflectsMissedShots() {
         Entity enemy = createEnemy();
-        eventBus.publish(new ShootEvent(player, 1, 1));
-        eventBus.publish(new ShootEvent(player, 1, 1));
-        eventBus.publish(new ShootEvent(player, 1, 1));
-        eventBus.publish(new ShootEvent(player, 1, 1));
-        eventBus.publish(new HitEvent(enemy, player.getId(), 10));
+        eventBus.publish(new ShootEvent(player, 1, 1, "rifle"));
+        eventBus.publish(new ShootEvent(player, 1, 1, "rifle"));
+        eventBus.publish(new ShootEvent(player, 1, 1, "rifle"));
+        eventBus.publish(new ShootEvent(player, 1, 1, "rifle"));
+        eventBus.publish(new HitEvent(enemy, player.getId(), 10, "rifle"));
 
-        assertEquals(4, stats.shotsFired);
-        assertEquals(1, stats.shotsHit);
+        assertEquals(4, stats.getShotsFired());
+        assertEquals(1, stats.getShotsHit());
         assertEquals(0.25f, stats.getAccuracy(), 0.001f);
     }
 
     @Test
     void hitByEnemyDoesNotCountForPlayer() {
         Entity enemy = createEnemy();
-        eventBus.publish(new ShootEvent(player, 1, 1));
-        eventBus.publish(new HitEvent(player, enemy.getId(), 10));
+        eventBus.publish(new ShootEvent(player, 1, 1, "pistol"));
+        eventBus.publish(new HitEvent(player, enemy.getId(), 10, "enemy_gun"));
 
-        assertEquals(0, stats.shotsHit);
+        assertEquals(0, stats.getShotsHit());
     }
 
     @Test
@@ -113,7 +113,7 @@ class PlayerStatsSystemTest {
     void enemyKilledByPlayerIncrementsKills() {
         Entity enemy = createEnemy();
         eventBus.publish(new DeathEvent(enemy, player.getId()));
-        assertEquals(1, stats.kills);
+        assertEquals(1, stats.getKills());
         assertEquals(0, stats.deaths);
     }
 
@@ -122,7 +122,7 @@ class PlayerStatsSystemTest {
         Entity enemy = createEnemy();
         Entity other = createEnemy();
         eventBus.publish(new DeathEvent(enemy, other.getId()));
-        assertEquals(0, stats.kills);
+        assertEquals(0, stats.getKills());
     }
 
     @Test

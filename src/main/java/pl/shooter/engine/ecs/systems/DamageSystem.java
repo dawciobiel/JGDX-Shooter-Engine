@@ -1,21 +1,35 @@
 package pl.shooter.engine.ecs.systems;
 
+import java.util.List;
+
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
+
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.models.GameplayConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
-import pl.shooter.engine.ecs.components.*;
+import pl.shooter.engine.ecs.components.AIComponent;
+import pl.shooter.engine.ecs.components.AnimationComponent;
+import pl.shooter.engine.ecs.components.ColliderComponent;
+import pl.shooter.engine.ecs.components.DamageRequest;
+import pl.shooter.engine.ecs.components.DestructibleComponent;
+import pl.shooter.engine.ecs.components.HealthComponent;
+import pl.shooter.engine.ecs.components.IntentComponent;
+import pl.shooter.engine.ecs.components.PlayerComponent;
+import pl.shooter.engine.ecs.components.ProjectileComponent;
+import pl.shooter.engine.ecs.components.RendererComponent;
+import pl.shooter.engine.ecs.components.ScoreComponent;
+import pl.shooter.engine.ecs.components.SteeringComponent;
+import pl.shooter.engine.ecs.components.TransformComponent;
+import pl.shooter.engine.ecs.components.VelocityComponent;
+import pl.shooter.engine.ecs.components.WeaponComponent;
 import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ScoreEvent;
-import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.events.HitEvent;
-
-import java.util.List;
 
 /**
  * Handles health reduction, death, scoring, item drops, and corpse/blood system.
@@ -67,7 +81,7 @@ public class DamageSystem extends GameSystem {
                         health.hitFlashTimer = 0.15f; // Flash for 150ms
 
                         // Publish HitEvent to trigger sound/effects
-                        eventBus.publish(new HitEvent(victim, request.attackerId, request.damage));
+                        eventBus.publish(new HitEvent(victim, request.attackerId, request.damage, request.weaponId));
                         
                         // Spawn damage indicator and blood if applicable
                         TransformComponent vtPos = entityManager.getComponent(victim, TransformComponent.class);

@@ -23,6 +23,7 @@ public class ProjectileComponent implements Component {
     public float speed;
     public float knockbackForce = 200.0f;
     public int ownerId;
+    public String weaponId;
     public boolean hasImpacted;
     public Behavior behavior = Behavior.STANDARD;
     public java.util.List<String> tags = new java.util.ArrayList<>();

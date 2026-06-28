@@ -1,18 +1,27 @@
 package pl.shooter.engine.ecs.systems;
 
+import java.util.List;
+
 import com.badlogic.gdx.math.Vector2;
+
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
-import pl.shooter.engine.ecs.components.*;
+import pl.shooter.engine.ecs.components.AIComponent;
+import pl.shooter.engine.ecs.components.BurningComponent;
+import pl.shooter.engine.ecs.components.ColliderComponent;
+import pl.shooter.engine.ecs.components.DamageRequest;
+import pl.shooter.engine.ecs.components.ObstacleComponent;
+import pl.shooter.engine.ecs.components.PlayerComponent;
+import pl.shooter.engine.ecs.components.ProjectileComponent;
+import pl.shooter.engine.ecs.components.TransformComponent;
+import pl.shooter.engine.ecs.components.TriggerComponent;
+import pl.shooter.engine.ecs.components.VelocityComponent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.world.GameMap;
-import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.events.HitNotificationEvent;
-
-import java.util.List;
 
 /**
  * Handles physical collisions between entities.
@@ -149,7 +158,7 @@ public class CollisionSystem extends GameSystem {
 
         // Add DamageRequest only if we should deal damage
         if (shouldDealDamage) {
-            entityManager.addComponent(victim, new DamageRequest(pc.ownerId, (int)pc.damage, kbX, kbY));
+            entityManager.addComponent(victim, new DamageRequest(pc.ownerId, (int)pc.damage, kbX, kbY, pc.weaponId));
             
             // Handle status effects
             if ("BURNING".equalsIgnoreCase(pc.statusEffectType)) {

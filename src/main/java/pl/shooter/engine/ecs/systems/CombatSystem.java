@@ -1,9 +1,11 @@
 package pl.shooter.engine.ecs.systems;
 
+import org.slf4j.Logger;
+
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.slf4j.Logger;
+
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.JsonService;
 import pl.shooter.engine.config.PrefabService;
@@ -12,19 +14,25 @@ import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
-import pl.shooter.engine.ecs.components.*;
-import pl.shooter.engine.ecs.components.ai.DecisionComponent;
+import pl.shooter.engine.ecs.components.AIComponent;
+import pl.shooter.engine.ecs.components.AnimationComponent;
+import pl.shooter.engine.ecs.components.ColliderComponent;
+import pl.shooter.engine.ecs.components.DamageRequest;
+import pl.shooter.engine.ecs.components.HealthComponent;
+import pl.shooter.engine.ecs.components.IntentComponent;
+import pl.shooter.engine.ecs.components.InventoryComponent;
+import pl.shooter.engine.ecs.components.PlayerComponent;
+import pl.shooter.engine.ecs.components.TransformComponent;
+import pl.shooter.engine.ecs.components.WeaponComponent;
+import pl.shooter.engine.ecs.components.WeaponMountComponent;
 import pl.shooter.engine.ecs.components.ai.MeleeTraitComponent;
-import pl.shooter.engine.ecs.components.ai.ShootingTraitComponent;
 import pl.shooter.engine.events.BulletFiredEvent;
+import pl.shooter.engine.events.EmptyWeaponEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ReloadEvent;
 import pl.shooter.engine.events.ShootEvent;
-import pl.shooter.engine.events.EmptyWeaponEvent;
 import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.world.GameMap;
-
-import java.util.List;
 
 /**
  * Handles the logic of combat, weapon firing, reloading, and projectile spawning.
@@ -84,7 +92,7 @@ public class CombatSystem extends GameSystem {
             if (ic.wantsToShoot && weapon != null) {
                 if (!weapon.isReloading && weapon.magazineAmmo > 0 && (totalTime - weapon.lastShotTime) >= weapon.fireRate) {
                     weapon.triggerShoot(totalTime);
-                    eventBus.publish(new ShootEvent(entity, ic.targetX, ic.targetY));
+                    eventBus.publish(new ShootEvent(entity, ic.targetX, ic.targetY, weapon.id));
                     eventBus.publish(new BulletFiredEvent(entity, weapon.shootSound, null));
                     
                     // Sustained sound start
@@ -192,7 +200,7 @@ public class CombatSystem extends GameSystem {
                     TransformComponent tCand = entityManager.getComponent(candidate, TransformComponent.class);
                     float dist = Vector2.dst(tAttacker.x, tAttacker.y, tCand.x, tCand.y);
                     if (dist <= range) {
-                        entityManager.addComponent(candidate, new DamageRequest(attacker.getId(), (int)melee.damage));
+                        entityManager.addComponent(candidate, new DamageRequest(attacker.getId(), (int)melee.damage, 0, 0, "melee"));
                     }
                 }
             }
@@ -260,7 +268,7 @@ public class CombatSystem extends GameSystem {
 
     private void applyLightningEffect(Entity shooter, Entity target, WeaponComponent weapon) {
         float damage = weapon.fireModes.get("damage") != null ? Float.parseFloat(weapon.fireModes.get("damage")) : 10f;
-        entityManager.addComponent(target, new DamageRequest(shooter.getId(), (int)damage));
+        entityManager.addComponent(target, new DamageRequest(shooter.getId(), (int)damage, 0, 0, weapon.id));
         // TODO: Implement actual Slow Component/Effect here later
     }
 
@@ -352,7 +360,7 @@ public class CombatSystem extends GameSystem {
 
         if (hitEntity != null) {
             float damage = weapon.fireModes.get("damage") != null ? Float.parseFloat(weapon.fireModes.get("damage")) : 10f;
-            entityManager.addComponent(hitEntity, new DamageRequest(shooter.getId(), (int)damage));
+            entityManager.addComponent(hitEntity, new DamageRequest(shooter.getId(), (int)damage, 0, 0, weapon.id));
         }
 
         if (entityManager.hasComponent(shooter, PlayerComponent.class)) {

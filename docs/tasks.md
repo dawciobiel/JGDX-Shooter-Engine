@@ -118,7 +118,10 @@
   - [ ] Koordynacja ataków między jednostkami AI (Squad Tactics).
 - [ ] **System postępów i statystyk gracza**:
   - [x] Podstawowe statystyki (zabójstwa, śmierci, celność).
+  - [ ] Generowanie statystyk po zakończeniu mapy.
+  - [ ] Generowanie statystyk po zakończeniu gry (śmierć gracza, decyzja gracza, ukończenie gry).
   - [ ] System punktacji i tabeli wyników.
+  - [ ] Wyświetlanie statystyk na ekranie (po zakończeniu mapy/gry).
 
 ## Etap 11: Optymalizacja i Stabilizacja (ZAKOŃCZONE)
 

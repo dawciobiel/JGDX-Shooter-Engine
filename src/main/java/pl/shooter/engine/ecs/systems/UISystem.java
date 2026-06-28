@@ -1,5 +1,7 @@
 package pl.shooter.engine.ecs.systems;
 
+import java.util.List;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
@@ -12,16 +14,21 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.config.models.RenderingConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
-import pl.shooter.engine.ecs.components.*;
+import pl.shooter.engine.ecs.components.AimProfileComponent;
+import pl.shooter.engine.ecs.components.HealthComponent;
+import pl.shooter.engine.ecs.components.InventoryComponent;
+import pl.shooter.engine.ecs.components.PlayerComponent;
+import pl.shooter.engine.ecs.components.PlayerStatsComponent;
+import pl.shooter.engine.ecs.components.ScoreComponent;
+import pl.shooter.engine.ecs.components.WeaponComponent;
 import pl.shooter.engine.narrative.ui.DialogueRenderer;
 import pl.shooter.engine.narrative.ui.DialogueUIStyle;
-
-import java.util.List;
 
 /**
  * Handles UI rendering and heads-up display.
@@ -182,7 +189,7 @@ public class UISystem extends GameSystem {
         // 1b. Player stats (Top Left, under HP)
         if (stats != null) {
             font.setColor(Color.WHITE);
-            font.draw(batch, "KILLS: " + stats.kills + "   DEATHS: " + stats.deaths, 25 * scale, vh - 50 * scale);
+            font.draw(batch, "KILLS: " + stats.getKills() + "   DEATHS: " + stats.deaths, 25 * scale, vh - 50 * scale);
             font.draw(batch, "ACCURACY: " + Math.round(stats.getAccuracy() * 100f) + "%", 25 * scale, vh - 75 * scale);
         }
 

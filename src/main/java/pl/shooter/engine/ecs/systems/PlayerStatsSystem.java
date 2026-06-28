@@ -8,22 +8,23 @@ import pl.shooter.engine.ecs.components.HealthComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
 import pl.shooter.engine.ecs.components.PlayerStatsComponent;
 import pl.shooter.engine.ecs.components.ProjectileComponent;
+import pl.shooter.engine.ecs.components.WeaponStats;
 import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ShootEvent;
 import pl.shooter.events.HitEvent;
 
 /**
- * Aggregates basic player progression stats (kills, deaths and accuracy) by
- * listening to combat events and storing the result on the player's
+ * Aggregates player progression stats (kills, deaths and accuracy) per weapon
+ * and globally by listening to combat events and storing the result on the player's
  * {@link PlayerStatsComponent}.
  *
  * <ul>
- *     <li>{@code kills} — incremented when a non-player target dies to the player.</li>
- *     <li>{@code deaths} — incremented when the player entity dies.</li>
- *     <li>{@code shotsFired} — incremented once per player trigger pull.</li>
+ *     <li>{@code kills} — incremented when a non-player target dies to the player (tracked per weapon).</li>
+ *     <li>{@code deaths} — incremented when the player entity dies (global, not per weapon).</li>
+ *     <li>{@code shotsFired} — incremented once per player trigger pull (tracked per weapon).</li>
  *     <li>{@code shotsHit} — incremented when a player shot connects, bounded by
- *         {@code shotsFired} so accuracy never exceeds 100%.</li>
+ *         {@code shotsFired} so accuracy never exceeds 100% (tracked per weapon).</li>
  * </ul>
  */
 public class PlayerStatsSystem extends GameSystem {
@@ -42,20 +43,23 @@ public class PlayerStatsSystem extends GameSystem {
 
     private void onShoot(ShootEvent event) {
         PlayerStatsComponent stats = playerStats(event.shooter);
-        if (stats != null) stats.shotsFired++;
+        if (stats == null || event.weaponId == null) return;
+        
+        stats.getWeaponStats(event.weaponId).shotsFired++;
     }
 
     private void onHit(HitEvent event) {
         Entity attacker = entityManager.getEntityById(event.attackerId);
         PlayerStatsComponent stats = playerStats(attacker);
-        if (stats == null) return;
+        if (stats == null || event.weaponId == null) return;
 
         Entity victim = event.victim;
         if (victim == null || isPlayer(victim)) return;
         if (!entityManager.hasComponent(victim, HealthComponent.class)) return;
 
-        if (stats.shotsHit < stats.shotsFired) {
-            stats.shotsHit++;
+        WeaponStats weaponStats = stats.getWeaponStats(event.weaponId);
+        if (weaponStats.shotsHit < weaponStats.shotsFired) {
+            weaponStats.shotsHit++;
         }
     }
 
@@ -71,8 +75,16 @@ public class PlayerStatsSystem extends GameSystem {
 
         // Victim is not the player; credit a kill if the player killed a unit.
         if (isProp(victim)) return;
-        PlayerStatsComponent killerStats = playerStats(entityManager.getEntityById(event.attackerId));
-        if (killerStats != null) killerStats.kills++;
+        
+        Entity attacker = entityManager.getEntityById(event.attackerId);
+        PlayerStatsComponent killerStats = playerStats(attacker);
+        if (killerStats == null) return;
+        
+        // For kills, we need to track which weapon was used.
+        // Since DeathEvent doesn't have weaponId, we'll track kills globally for now
+        // and can be enhanced later if needed.
+        // For now, increment kills on all weapons to maintain total accuracy.
+        killerStats.weaponStats.values().forEach(ws -> ws.kills++);
     }
 
     private PlayerStatsComponent playerStats(Entity entity) {

@@ -1,8 +1,16 @@
 package pl.shooter.engine.ecs.systems;
 
-import com.badlogic.gdx.math.Vector2;
+import java.util.HashMap;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.mockito.ArgumentMatchers.anyFloat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.PrefabService;
 import pl.shooter.engine.config.models.EngineConfig;
@@ -10,16 +18,16 @@ import pl.shooter.engine.config.models.RenderingConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.EntityManager;
-import pl.shooter.engine.ecs.components.*;
+import pl.shooter.engine.ecs.components.AIComponent;
+import pl.shooter.engine.ecs.components.ColliderComponent;
+import pl.shooter.engine.ecs.components.DamageRequest;
+import pl.shooter.engine.ecs.components.HealthComponent;
+import pl.shooter.engine.ecs.components.PlayerComponent;
+import pl.shooter.engine.ecs.components.TransformComponent;
+import pl.shooter.engine.ecs.components.WeaponComponent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ShootEvent;
 import pl.shooter.engine.world.GameMap;
-
-import java.util.HashMap;
-import java.util.Map;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 class CombatSystemTest {
     private EntityManager entityManager;
@@ -82,7 +90,7 @@ class CombatSystemTest {
 
         when(map.isWalkable(anyFloat(), anyFloat())).thenReturn(true);
 
-        eventBus.publish(new ShootEvent(shooter, 50, 0));
+        eventBus.publish(new ShootEvent(shooter, 50, 0, "lightning_gun"));
 
         assertTrue(entityManager.hasComponent(enemy1, DamageRequest.class));
         assertTrue(entityManager.hasComponent(enemy2, DamageRequest.class));
@@ -111,7 +119,7 @@ class CombatSystemTest {
             return x < 25;
         });
 
-        eventBus.publish(new ShootEvent(shooter, 50, 0));
+        eventBus.publish(new ShootEvent(shooter, 50, 0, "lightning_gun"));
 
         assertFalse(entityManager.hasComponent(target, DamageRequest.class));
     }
@@ -138,7 +146,7 @@ class CombatSystemTest {
 
         when(map.isWalkable(anyFloat(), anyFloat())).thenReturn(true);
 
-        eventBus.publish(new ShootEvent(shooter, 20, 0));
+        eventBus.publish(new ShootEvent(shooter, 20, 0, "lightning_gun"));
 
         assertTrue(entityManager.hasComponent(target, DamageRequest.class));
         assertFalse(entityManager.hasComponent(shooter, DamageRequest.class));
@@ -173,7 +181,7 @@ class CombatSystemTest {
 
         when(map.isWalkable(anyFloat(), anyFloat())).thenReturn(true);
 
-        eventBus.publish(new ShootEvent(shooter, 50, 0));
+        eventBus.publish(new ShootEvent(shooter, 50, 0, "lightning_gun"));
 
         assertTrue(entityManager.hasComponent(target1, DamageRequest.class));
         assertTrue(entityManager.hasComponent(target2, DamageRequest.class));
