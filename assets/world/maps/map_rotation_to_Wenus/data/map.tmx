@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.1" orientation="orthogonal" renderorder="right-down" width="20" height="15" tilewidth="32" tileheight="32" infinite="0" nextlayerid="4" nextobjectid="10">
+ <tileset firstgid="1" name="environment-city" tilewidth="32" tileheight="32" tilecount="8100" columns="90">
+  <image source="../../../../data/textures/environment/city/city.png" width="2904" height="2904"/>
+ </tileset>
+ <layer id="1" name="ground" width="20" height="15">
+  <data encoding="csv">
+361,362,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,378,379,361,
+451,452,453,454,455,456,457,458,459,460,461,462,463,464,465,466,467,468,469,451,
+541,542,543,544,545,546,547,548,549,550,551,552,553,554,555,556,557,558,559,541,
+631,632,633,634,635,636,637,638,639,640,641,642,643,644,645,646,647,648,649,631,
+721,722,723,724,725,726,727,728,729,730,731,732,733,734,735,736,737,738,739,721,
+811,812,813,814,815,816,817,818,819,820,821,822,823,824,825,826,827,828,829,811,
+901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,901,
+991,992,993,994,995,996,997,998,999,1000,1001,1002,1003,1004,1005,1006,1007,1008,1009,991,
+1081,1082,1083,1084,1085,1086,1087,1088,1089,1090,1091,1092,1093,1094,1095,1096,1097,1098,1099,1081,
+1171,1172,1173,1174,1175,1176,1177,1178,1179,1180,1181,1182,1183,1184,1185,1186,1187,1188,1189,1171,
+1261,1262,1263,1264,1265,1266,1267,1268,1269,1270,1271,1272,1273,1274,1275,1276,1277,1278,1279,1261,
+1351,1352,1353,1354,1355,1356,1357,1358,1359,1360,1361,1362,1363,1364,1365,1366,1367,1368,1369,1351,
+1441,1442,1443,1444,1445,1446,1447,1448,1449,1450,1451,1452,1453,1454,1455,1456,1457,1458,1459,1441,
+1531,1532,1533,1534,1535,1536,1537,1538,1539,1540,1541,1542,1543,1544,1545,1546,1547,1548,1549,1531,
+1621,1622,1623,1624,1625,1626,1627,1628,1629,1630,1631,1632,1633,1634,1635,1636,1637,1638,1639,1621
+</data>
+ </layer>
+ <objectgroup id="2" name="walls">
+  <object id="1" name="wall_top" type="collidable" x="0" y="0" width="640" height="32"/>
+  <object id="2" name="wall_left" type="collidable" x="0" y="32" width="32" height="416"/>
+  <object id="3" name="wall_right" type="collidable" x="608" y="32" width="32" height="416"/>
+  <object id="4" name="wall_bottom" type="collidable" x="0" y="448" width="640" height="32"/>
+ </objectgroup>
+ <objectgroup id="3" name="entities">
+  <object id="5" name="player_start" type="spawn" x="80" y="220" width="64" height="64">
+   <properties>
+    <property name="prefab" value="entities/prefabs/PLAYER_soldier/config.json"/>
+    <property name="role" value="PLAYER"/>
+   </properties>
+  </object>
+  <object id="6" name="enemy_guard" type="spawn" x="320" y="220" width="64" height="64">
+   <properties>
+    <property name="prefab" value="entities/prefabs/ENEMY_zombie_shambler/config.json"/>
+    <property name="role" value="ENEMY"/>
+   </properties>
+  </object>
+  <object id="7" name="exit_zone_mars" type="spawn" x="520" y="188" width="80" height="80">
+   <properties>
+    <property name="prefab" value="entities/prefabs/TRIGGER_exit_zone_to_mars/config.json"/>
+    <property name="role" value="OBJECT"/>
+   </properties>
+  </object>
+ </objectgroup>
+</map>

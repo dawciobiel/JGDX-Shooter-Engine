@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "type": "OBJECT",
+  "templates": ["entities/templates/base/trigger_default.json"],
+  "components": {
+    "Trigger": {
+      "type": "EXIT_ZONE",
+      "value": "exit_to_mars",
+      "oneShot": true
+    }
+  }
+}

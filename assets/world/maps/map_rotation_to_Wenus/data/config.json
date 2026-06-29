@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "mapId": "map_rotation_to_Wenus",
+  "displayName": "W drodze na Wenus",
+  "description": "Mała mapa tranzytowa. Zabij wroga i wejdź do strefy wyjścia, aby polecieć na Marsa.",
+  "render": {
+    "ambientColor": {
+      "r": 1.0,
+      "g": 0.85,
+      "b": 0.7,
+      "a": 1.0,
+      "brightness": 1.0
+    },
+    "lightingEnabled": true,
+    "shadowsEnabled": false
+  },
+  "audio": {
+    "backgroundMusic": "global/audio/music/default.mp3",
+    "ambientSounds": []
+  },
+  "gameplay": {
+    "maxPlayers": 1,
+    "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
+    "startingEquipment": {
+      "weapons": [
+        "entities/prefabs/WEAPON_glock_17/config.json",
+        "entities/prefabs/WEAPON_fb_msbs_grot/config.json"
+      ],
+      "ammo": {
+        "entities/prefabs/PICKUP_9mm_std/config.json": 200,
+        "entities/prefabs/PICKUP_energy_std/config.json": 100
+      }
+    }
+  },
+  "scripts": {
+    "init": null,
+    "onUpdate": null
+  },
+  "completion": {
+    "conditions": [
+      { "type": "KILL_ALL_ENEMIES" }
+    ],
+    "requireAll": true,
+    "nextMap": "map_rotation_to_Mars",
+    "exitZoneId": "exit_to_mars"
+  }
+}
