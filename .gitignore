@@ -49,6 +49,7 @@ download/
 tools/dev/gemini-with-log-history.sh
 tools/dev/gemini-with-compressed-log-history.sh
 tools/dev/gemini-with-log-history.last-resume.txt
+.antigravitycli/
 
 # Keep Gradle wrapper JAR
 !gradle/wrapper/gradle-wrapper.jar
