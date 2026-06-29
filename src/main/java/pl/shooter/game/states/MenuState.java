@@ -114,7 +114,20 @@ public class MenuState extends GameState {
 
         ScrollPane scroll = new ScrollPane(mapTable, skin);
         scroll.setFadeScrollBars(false);
-        scroll.setScrollingDisabled(false, false);
+        scroll.setScrollingDisabled(true, false);
+        scroll.addListener(new ClickListener() {
+            @Override
+            public void enter(InputEvent event, float x, float y, int pointer, com.badlogic.gdx.scenes.scene2d.Actor fromActor) {
+                stage.setScrollFocus(scroll);
+            }
+
+            @Override
+            public void exit(InputEvent event, float x, float y, int pointer, com.badlogic.gdx.scenes.scene2d.Actor toActor) {
+                if (stage.getScrollFocus() == scroll) {
+                    stage.setScrollFocus(null);
+                }
+            }
+        });
 
         Table detailsPanel = createDetailsPanel();
 
