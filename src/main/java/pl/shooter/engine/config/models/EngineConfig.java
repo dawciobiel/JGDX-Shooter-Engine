@@ -1,9 +1,10 @@
 package pl.shooter.engine.config.models;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.HashMap;
 import java.util.Map;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  * Core engine settings. Loaded from data/configs/engine.toml.
@@ -73,6 +74,9 @@ public class EngineConfig {
 
         @JsonProperty("showProfiler")
         public boolean showProfiler = false;
+        
+        @JsonProperty("showPlayerStats")
+        public boolean showPlayerStats = false;
         
         @JsonProperty("startMap")
         public String startMap = null;

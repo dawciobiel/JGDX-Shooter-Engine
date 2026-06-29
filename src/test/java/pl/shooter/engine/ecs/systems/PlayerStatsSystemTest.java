@@ -3,7 +3,11 @@ package pl.shooter.engine.ecs.systems;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
+import pl.shooter.engine.config.ConfigService;
+import pl.shooter.engine.config.models.EngineConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.components.AIComponent;
@@ -26,7 +30,11 @@ class PlayerStatsSystemTest {
     void setUp() {
         entityManager = new EntityManager();
         eventBus = new EventBus();
-        new PlayerStatsSystem(entityManager, eventBus);
+        ConfigService configService = mock(ConfigService.class);
+        EngineConfig engineConfig = new EngineConfig();
+        engineConfig.debug.showPlayerStats = false;
+        when(configService.getEngineConfig()).thenReturn(engineConfig);
+        new PlayerStatsSystem(entityManager, eventBus, configService);
 
         player = entityManager.createEntity();
         entityManager.addComponent(player, new PlayerComponent());

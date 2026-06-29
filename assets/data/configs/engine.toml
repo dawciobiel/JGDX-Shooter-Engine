@@ -28,6 +28,7 @@ showFps = false
 showPaths = false
 showEnemySight = false
 showProfiler = false
+showPlayerStats = false
 
 [data.performance]
 targetFps = 60

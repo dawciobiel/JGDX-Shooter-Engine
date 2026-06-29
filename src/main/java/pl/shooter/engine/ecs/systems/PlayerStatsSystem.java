@@ -1,5 +1,6 @@
 package pl.shooter.engine.ecs.systems;
 
+import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
@@ -12,6 +13,7 @@ import pl.shooter.engine.ecs.components.WeaponStats;
 import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ShootEvent;
+import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.events.HitEvent;
 
 /**
@@ -28,9 +30,12 @@ import pl.shooter.events.HitEvent;
  * </ul>
  */
 public class PlayerStatsSystem extends GameSystem {
+    private static final org.slf4j.Logger logger = EngineLoggers.ECS;
+    private final ConfigService configService;
 
-    public PlayerStatsSystem(EntityManager entityManager, EventBus eventBus) {
+    public PlayerStatsSystem(EntityManager entityManager, EventBus eventBus, ConfigService configService) {
         super(entityManager);
+        this.configService = configService;
         eventBus.subscribe(ShootEvent.class, this::onShoot);
         eventBus.subscribe(HitEvent.class, this::onHit);
         eventBus.subscribe(DeathEvent.class, this::onDeath);
@@ -70,6 +75,7 @@ public class PlayerStatsSystem extends GameSystem {
         PlayerStatsComponent victimStats = playerStats(victim);
         if (victimStats != null) {
             victimStats.deaths++;
+            logDebugStats(victimStats);
             return;
         }
 
@@ -85,6 +91,29 @@ public class PlayerStatsSystem extends GameSystem {
         // and can be enhanced later if needed.
         // For now, increment kills on all weapons to maintain total accuracy.
         killerStats.weaponStats.values().forEach(ws -> ws.kills++);
+        logDebugStats(killerStats);
+    }
+
+    private void logDebugStats(PlayerStatsComponent stats) {
+        if (configService != null && configService.getEngineConfig().debug.showPlayerStats) {
+            logger.debug("Player Stats - Kills: {}, Deaths: {}, Shots Fired: {}, Shots Hit: {}, Accuracy: {}%",
+                stats.getKills(),
+                stats.deaths,
+                stats.getShotsFired(),
+                stats.getShotsHit(),
+                Math.round(stats.getAccuracy() * 100f));
+            
+            // Log per-weapon stats
+            for (java.util.Map.Entry<String, WeaponStats> entry : stats.weaponStats.entrySet()) {
+                WeaponStats ws = entry.getValue();
+                logger.debug("  Weapon '{}' - Kills: {}, Shots: {}, Hits: {}, Accuracy: {}%",
+                    entry.getKey(),
+                    ws.kills,
+                    ws.shotsFired,
+                    ws.shotsHit,
+                    Math.round(ws.getAccuracy() * 100f));
+            }
+        }
     }
 
     private PlayerStatsComponent playerStats(Entity entity) {

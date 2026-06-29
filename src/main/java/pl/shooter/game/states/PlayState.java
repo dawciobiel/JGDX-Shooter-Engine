@@ -1,37 +1,64 @@
 package pl.shooter.game.states;
 
+import java.util.List;
+
+import org.slf4j.Logger;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Cursor;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import pl.shooter.engine.Engine;
-import pl.shooter.engine.assets.AssetService;
-import pl.shooter.engine.assets.AudioService;
-import pl.shooter.engine.config.ConfigService;
-import pl.shooter.engine.config.models.*;
+
+import pl.shooter.engine.context.GameContext;
 import pl.shooter.engine.ecs.Entity;
-import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.components.HealthComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
-import pl.shooter.engine.ecs.systems.*;
+import pl.shooter.engine.ecs.systems.AISystem;
+import pl.shooter.engine.ecs.systems.AmbientSoundSystem;
+import pl.shooter.engine.ecs.systems.AnimationSystem;
+import pl.shooter.engine.ecs.systems.AttachmentSystem;
+import pl.shooter.engine.ecs.systems.BehaviorTreeSystem;
+import pl.shooter.engine.ecs.systems.BurningSystem;
+import pl.shooter.engine.ecs.systems.CollisionSystem;
+import pl.shooter.engine.ecs.systems.CombatSystem;
+import pl.shooter.engine.ecs.systems.DamageSystem;
+import pl.shooter.engine.ecs.systems.DecalSystem;
+import pl.shooter.engine.ecs.systems.DecisionSystem;
+import pl.shooter.engine.ecs.systems.DialogueInputSystem;
+import pl.shooter.engine.ecs.systems.DialogueSystem;
+import pl.shooter.engine.ecs.systems.HitNotificationSystem;
+import pl.shooter.engine.ecs.systems.InputSystem;
+import pl.shooter.engine.ecs.systems.InteractionSystem;
+import pl.shooter.engine.ecs.systems.ItemPickupSystem;
+import pl.shooter.engine.ecs.systems.LightSystem;
+import pl.shooter.engine.ecs.systems.LocalAvoidanceSystem;
+import pl.shooter.engine.ecs.systems.MapCompletionSystem;
+import pl.shooter.engine.ecs.systems.MapSystem;
+import pl.shooter.engine.ecs.systems.MovementSystem;
+import pl.shooter.engine.ecs.systems.MultiKillSystem;
+import pl.shooter.engine.ecs.systems.ParticleUpdateSystem;
+import pl.shooter.engine.ecs.systems.PathfindingSystem;
+import pl.shooter.engine.ecs.systems.PlayerStatsSystem;
+import pl.shooter.engine.ecs.systems.ProjectileSystem;
+import pl.shooter.engine.ecs.systems.PushingSystem;
+import pl.shooter.engine.ecs.systems.RenderSystem;
+import pl.shooter.engine.ecs.systems.SoundSystem;
+import pl.shooter.engine.ecs.systems.SpawningSystem;
+import pl.shooter.engine.ecs.systems.SteeringSystem;
+import pl.shooter.engine.ecs.systems.TriggerSystem;
+import pl.shooter.engine.ecs.systems.UISystem;
+import pl.shooter.engine.ecs.systems.WaveSystem;
 import pl.shooter.engine.events.MapCompletedEvent;
 import pl.shooter.engine.events.MessageEvent;
 import pl.shooter.engine.input.InputMapper;
-import pl.shooter.engine.world.MapCompletionConfig;
+import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.state.GameState;
 import pl.shooter.engine.state.GameStateManager;
-import pl.shooter.engine.config.PrefabService;
+import pl.shooter.engine.world.MapCompletionConfig;
 import pl.shooter.engine.world.MapData;
-import pl.shooter.engine.world.MapService;
 import pl.shooter.engine.world.TiledGameMap;
-
-import java.util.List;
-
-import org.slf4j.Logger;
-import pl.shooter.engine.logging.EngineLoggers;
-import pl.shooter.engine.context.GameContext;
 
 /**
  * Main gameplay state.
@@ -129,7 +156,7 @@ public class PlayState extends GameState {
         context.engine.addSystem(collisionSystem);
         context.engine.addSystem(new BurningSystem(context.entityManager));
         context.engine.addSystem(new DamageSystem(context.entityManager, context.eventBus, context.entityFactory, context.gameplayConfig, context.configService));
-        context.engine.addSystem(new PlayerStatsSystem(context.entityManager, context.eventBus));
+        context.engine.addSystem(new PlayerStatsSystem(context.entityManager, context.eventBus, context.configService));
         context.engine.addSystem(new SoundSystem(context.entityManager, context.eventBus, context.audioService, context.assetService));
         AmbientSoundSystem ambientSoundSystem = new AmbientSoundSystem(context.entityManager, context.eventBus, context.audioService, context.assetService);
         if (mapData.metadata != null && mapData.metadata.audio != null) {
