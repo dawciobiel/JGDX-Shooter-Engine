@@ -51,7 +51,20 @@ public class MenuState extends GameState {
 
     private Skin createBasicSkin() {
         Skin newSkin = new Skin();
-        BitmapFont font = new BitmapFont();
+        
+        String fontPath = (renderingConfig != null && renderingConfig.getUi().dialogueFontPath != null)
+                          ? renderingConfig.getUi().dialogueFontPath
+                          : "data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
+        
+        com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator generator = 
+            new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator(Gdx.files.internal("assets/" + fontPath));
+        com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter parameter = 
+            new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter();
+        parameter.size = 16;
+        parameter.characters = com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.DEFAULT_CHARS + "ąĄćĆęĘłŁńŃóÓśŚźŹżŻ";
+        BitmapFont font = generator.generateFont(parameter);
+        generator.dispose();
+        
         newSkin.add("default", font);
 
         Pixmap pixmap = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
@@ -71,6 +84,21 @@ public class MenuState extends GameState {
         labelStyle.fontColor = Color.YELLOW;
         newSkin.add("default", labelStyle);
 
+        Label.LabelStyle cyanLabel = new Label.LabelStyle();
+        cyanLabel.font = newSkin.getFont("default");
+        cyanLabel.fontColor = Color.CYAN;
+        newSkin.add("cyan", cyanLabel);
+
+        Label.LabelStyle darkRedLabel = new Label.LabelStyle();
+        darkRedLabel.font = newSkin.getFont("default");
+        darkRedLabel.fontColor = new Color(0.8f, 0.1f, 0.1f, 1.0f);
+        newSkin.add("dark_red", darkRedLabel);
+
+        Label.LabelStyle whiteLabel = new Label.LabelStyle();
+        whiteLabel.font = newSkin.getFont("default");
+        whiteLabel.fontColor = Color.WHITE;
+        newSkin.add("white", whiteLabel);
+
         ScrollPane.ScrollPaneStyle scrollStyle = new ScrollPane.ScrollPaneStyle();
         scrollStyle.background = newSkin.newDrawable("white", new Color(0.1f, 0.1f, 0.1f, 0.5f));
         newSkin.add("default", scrollStyle);
@@ -83,11 +111,11 @@ public class MenuState extends GameState {
         root.setFillParent(true);
         stage.addActor(root);
 
-        Label title = new Label("SHOOTER ENGINE", skin);
+        Label title = new Label("SHOOTER ENGINE", skin, "cyan");
         title.setFontScale(2.5f);
         root.add(title).padBottom(30).row();
 
-        Label selectMapLabel = new Label("SELECT MAP:", skin);
+        Label selectMapLabel = new Label("SELECT MAP:", skin, "dark_red");
         selectMapLabel.setFontScale(1.2f);
         root.add(selectMapLabel).padBottom(10).row();
 
@@ -156,7 +184,7 @@ public class MenuState extends GameState {
         panel.pad(15);
         panel.top();
 
-        Label header = new Label("MAP DETAILS", skin);
+        Label header = new Label("MAP DETAILS", skin, "white");
         header.setFontScale(1.2f);
         panel.add(header).left().padBottom(15).row();
 
@@ -166,8 +194,8 @@ public class MenuState extends GameState {
         detailName.setAlignment(com.badlogic.gdx.utils.Align.topLeft);
         panel.add(detailName).width(350).fillX().padBottom(12).row();
 
-        detailSize = new Label("", skin);
-        detailSize.setColor(Color.LIGHT_GRAY);
+        detailSize = new Label("", skin, "white");
+        detailSize.setColor(Color.WHITE);
         panel.add(detailSize).left().padBottom(12).row();
 
         detailDescription = new Label("", skin);
