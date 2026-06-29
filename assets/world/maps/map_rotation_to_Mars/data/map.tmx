@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="15" tilewidth="32" tileheight="32" infinite="0" nextlayerid="4" nextobjectid="10">
+ <tileset firstgid="1" name="environment-city" tilewidth="32" tileheight="32" tilecount="8100" columns="90">
+  <image source="../../../../data/textures/environment/city/city.png" width="2904" height="2904"/>
+ </tileset>
+ <layer id="1" name="ground" width="20" height="15">
+  <data encoding="csv">
+1081,1082,1083,1084,1085,1086,1087,1088,1089,1090,1091,1092,1093,1094,1095,1096,1097,1098,1099,1081,
+1171,1172,1173,1174,1175,1176,1177,1178,1179,1180,1181,1182,1183,1184,1185,1186,1187,1188,1189,1171,
+1261,1262,1263,1264,1265,1266,1267,1268,1269,1270,1271,1272,1273,1274,1275,1276,1277,1278,1279,1261,
+1351,1352,1353,1354,1355,1356,1357,1358,1359,1360,1361,1362,1363,1364,1365,1366,1367,1368,1369,1351,
+1441,1442,1443,1444,1445,1446,1447,1448,1449,1450,1451,1452,1453,1454,1455,1456,1457,1458,1459,1441,
+1531,1532,1533,1534,1535,1536,1537,1538,1539,1540,1541,1542,1543,1544,1545,1546,1547,1548,1549,1531,
+1621,1622,3906,3907,3908,3909,1627,1628,1629,1630,1631,1632,1633,1634,1635,1636,1637,1638,1639,1621,
+1711,1712,3996,4898,4899,3999,1717,1718,1719,1720,1721,1722,1723,1724,1725,1726,1727,1728,1729,1711,
+1801,1802,4086,4898,4899,4089,1807,1808,1809,1810,1811,1812,1813,1814,1815,1816,1817,1818,1819,1801,
+1621,1622,4176,4988,4989,4179,1627,1628,1629,1630,1631,1632,1633,1634,1635,1636,1637,1638,1639,1621,
+1531,1532,4266,4267,4268,4269,1537,1538,1539,1540,1541,1542,1543,1544,1545,1546,1547,1548,1549,1531,
+1441,1442,1443,1444,1445,1446,1447,1448,1449,1450,1451,1452,1453,1454,1455,1456,1457,1458,1459,1441,
+1351,1352,1353,1354,1355,1356,1357,1358,1359,1360,1361,1362,1363,1364,1365,1366,1367,1368,1369,1351,
+1261,1262,1263,1264,1265,1266,1267,1268,1269,1270,1271,1272,1273,1274,1275,1276,1277,1278,1279,1261,
+1171,1172,1173,1174,1175,1176,1177,1178,1179,1180,1181,1182,1183,1184,1185,1186,1187,1188,1189,1171
+</data>
+ </layer>
+ <objectgroup id="2" name="walls">
+  <object id="1" name="wall_top" type="collidable" x="0" y="0" width="640" height="32"/>
+  <object id="2" name="wall_left" type="collidable" x="0" y="32" width="32" height="416"/>
+  <object id="3" name="wall_right" type="collidable" x="608" y="32" width="32" height="416"/>
+  <object id="4" name="wall_bottom" type="collidable" x="0" y="448" width="640" height="32"/>
+ </objectgroup>
+ <objectgroup id="3" name="entities">
+  <object id="5" name="player_start" type="spawn" x="502.87" y="248.213" width="64" height="64">
+   <properties>
+    <property name="prefab" value="entities/prefabs/PLAYER_soldier/config.json"/>
+    <property name="role" value="PLAYER"/>
+   </properties>
+  </object>
+  <object id="6" name="enemy_guard" type="spawn" x="198.6" y="245.648" width="64" height="64">
+   <properties>
+    <property name="prefab" value="entities/prefabs/ENEMY_zombie_shambler/config.json"/>
+    <property name="role" value="ENEMY"/>
+   </properties>
+  </object>
+  <object id="7" name="exit_zone_wenus" type="spawn" x="92.1507" y="230.746" width="80" height="80">
+   <properties>
+    <property name="prefab" value="entities/prefabs/TRIGGER_exit_zone_to_wenus/config.json"/>
+    <property name="role" value="OBJECT"/>
+   </properties>
+  </object>
+ </objectgroup>
+</map>
