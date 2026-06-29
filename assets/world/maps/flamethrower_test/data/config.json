@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
   "mapId": "flamethrower_test",
-  "displayName": "Test Miotacza Płomieni",
+  "displayName": "Flamethrower Test",
   "description": "A blueprint for creating new maps in the v2 architecture.",
   "render": {
     "ambientColor": {

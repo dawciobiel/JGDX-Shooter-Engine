@@ -1,8 +1,8 @@
 {
   "version": "2.0.0",
   "mapId": "map_rotation_to_Wenus",
-  "displayName": "W drodze na Wenus",
-  "description": "Mała mapa tranzytowa. Zabij wroga i wejdź do strefy wyjścia, aby polecieć na Marsa.",
+  "displayName": "On the way to Venus",
+  "description": "Small transit map. Kill the enemy and enter the exit zone to fly to Mars.",
   "render": {
     "ambientColor": {
       "r": 1.0,
