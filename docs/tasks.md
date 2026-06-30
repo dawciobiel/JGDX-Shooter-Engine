@@ -1,5 +1,11 @@
 # Lista zadań — Silnik Gry Shooter (Architektura ECS)
 
+## Etap 16: Refactoring
+
+- [ ] **Weryfikacja klas** `pl.shooter.util.JsonService` vs `pl.shooter.engine.config.JsonService` — dwie klasy o tej samej nazwie w różnych packageach. Potencjalny bałagan.
+- [ ] **Weryfikacja potrzeby istnienia klasy** `LegacyMapLoader.java` — czy to martwy kod? Jeśli tak, warto usunąć przed commitem.
+- [ ] **Weryfikacja potrzeby istnienia dokumentu** `docs/database-schema.md` — Dokument nie jest aktualny. Był stworzony w dawnej fazie rozwojowej projektu (konfiguracja z SQLite zamiast JSON.
+
 ## Etap 15: Quality Assurance i System Testowy (ZAKOŃCZONE)
 
 - [x] **Testy jednostkowe (JUnit 5 / Mockito)**
