@@ -17,6 +17,9 @@ public class PlayerStatsComponent implements Component {
     
     /** Total number of deaths (global, not per-weapon) */
     public int deaths = 0;
+    
+    /** Total number of kills (global, not per-weapon) */
+    public int kills = 0;
 
     public PlayerStatsComponent() {}
 
@@ -31,7 +34,7 @@ public class PlayerStatsComponent implements Component {
      * Total kills across all weapons.
      */
     public int getKills() {
-        return weaponStats.values().stream().mapToInt(s -> s.kills).sum();
+        return kills;
     }
 
     /**

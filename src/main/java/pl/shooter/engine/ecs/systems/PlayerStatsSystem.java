@@ -89,8 +89,7 @@ public class PlayerStatsSystem extends GameSystem {
         // For kills, we need to track which weapon was used.
         // Since DeathEvent doesn't have weaponId, we'll track kills globally for now
         // and can be enhanced later if needed.
-        // For now, increment kills on all weapons to maintain total accuracy.
-        killerStats.weaponStats.values().forEach(ws -> ws.kills++);
+        killerStats.kills++;
         logDebugStats(killerStats);
     }
 
