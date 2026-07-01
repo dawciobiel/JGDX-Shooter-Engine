@@ -8,13 +8,14 @@ import pl.shooter.engine.config.PrefabService;
 import pl.shooter.engine.config.models.EngineConfig;
 import pl.shooter.engine.config.models.GameplayConfig;
 import pl.shooter.engine.config.models.InputConfig;
+import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.config.models.RenderingConfig;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.events.EventBus;
-import pl.shooter.engine.world.MapService;
 import pl.shooter.engine.narrative.NarrativeService;
 import pl.shooter.engine.save.SaveService;
+import pl.shooter.engine.world.MapService;
 
 /**
  * Central container for all engine services and configurations.
@@ -38,12 +39,13 @@ public class GameContext {
     public GameplayConfig gameplayConfig;
     public InputConfig userInputConfig;
     public InputConfig defaultInputConfig;
+    public PlayerConfig playerConfig;
 
     public GameContext(Engine engine, EntityManager entityManager, AssetService assetService, AudioService audioService, 
                        ConfigService configService, PrefabService prefabService, EntityFactory entityFactory, 
                        MapService mapService, EventBus eventBus, SaveService saveService, NarrativeService narrativeService,
                        EngineConfig engineConfig, RenderingConfig renderingConfig, GameplayConfig gameplayConfig, 
-                       InputConfig userInputConfig, InputConfig defaultInputConfig) {
+                       InputConfig userInputConfig, InputConfig defaultInputConfig, PlayerConfig playerConfig) {
         this.engine = engine;
         this.entityManager = entityManager;
         this.assetService = assetService;
@@ -60,5 +62,6 @@ public class GameContext {
         this.gameplayConfig = gameplayConfig;
         this.userInputConfig = userInputConfig;
         this.defaultInputConfig = defaultInputConfig;
+        this.playerConfig = playerConfig;
     }
 }

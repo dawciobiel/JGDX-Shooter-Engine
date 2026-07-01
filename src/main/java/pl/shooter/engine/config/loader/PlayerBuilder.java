@@ -14,6 +14,15 @@ public class PlayerBuilder implements EntityBuilder<PlayerConfig> {
         pc.initialScore = node.getInt("initialScore", 0);
         pc.invincible = node.getBoolean("invincible", false);
         pc.infiniteAmmo = node.getBoolean("infiniteAmmo", false);
+        
+        // Load audio configuration
+        ConfigNode audioNode = node.getNode("audio");
+        if (audioNode != null) {
+            pc.audio.masterVolume = audioNode.getFloat("masterVolume", 1.0f);
+            pc.audio.sfxVolume = audioNode.getFloat("sfxVolume", 0.3f);
+            pc.audio.musicVolume = audioNode.getFloat("musicVolume", 0.5f);
+        }
+        
         return pc;
     }
 

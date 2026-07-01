@@ -1,8 +1,16 @@
 package pl.shooter.engine.ecs.systems;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.slf4j.Logger;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.math.MathUtils;
+
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.assets.AudioService;
 import pl.shooter.engine.ecs.Entity;
@@ -10,15 +18,17 @@ import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.SoundComponent;
 import pl.shooter.engine.ecs.components.WeaponComponent;
-import pl.shooter.engine.events.*;
-import pl.shooter.events.HitEvent;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import org.slf4j.Logger;
+import pl.shooter.engine.events.BulletFiredEvent;
+import pl.shooter.engine.events.DeathEvent;
+import pl.shooter.engine.events.EmptyWeaponEvent;
+import pl.shooter.engine.events.EventBus;
+import pl.shooter.engine.events.IdleSoundEvent;
+import pl.shooter.engine.events.PickupEvent;
+import pl.shooter.engine.events.ReloadEvent;
+import pl.shooter.engine.events.SustainedSoundEvent;
+import pl.shooter.engine.events.TauntEvent;
 import pl.shooter.engine.logging.EngineLoggers;
+import pl.shooter.events.HitEvent;
 
 /**
  * Listens to game events and plays specific sounds.
@@ -29,15 +39,17 @@ public class SoundSystem extends GameSystem {
     private static final Logger logger = EngineLoggers.ECS;
     private final AudioService audioService;
     private final AssetService assetService;
+    private final pl.shooter.engine.config.models.PlayerConfig playerConfig;
     private final List<String> tauntFiles = new ArrayList<>();
     private final Map<Integer, IdleSoundInstance> activeIdleSounds = new HashMap<>();
     private final Map<Integer, IdleSoundInstance> activeSustainedSounds = new HashMap<>();
     private boolean tauntsDiscovered = false;
 
-    public SoundSystem(EntityManager entityManager, EventBus eventBus, AudioService audioService, AssetService assetService) {
+    public SoundSystem(EntityManager entityManager, EventBus eventBus, AudioService audioService, AssetService assetService, pl.shooter.engine.config.models.PlayerConfig playerConfig) {
         super(entityManager);
         this.audioService = audioService;
         this.assetService = assetService;
+        this.playerConfig = playerConfig;
 
         eventBus.subscribe(BulletFiredEvent.class, this::handleBulletFired);
         eventBus.subscribe(pl.shooter.engine.events.RaycastEvent.class, event -> handleBulletFired(new BulletFiredEvent(null, event.soundPath, null)));
@@ -75,7 +87,8 @@ public class SoundSystem extends GameSystem {
         if (activeSustainedSounds.containsKey(entityId)) return;
 
         if (event.soundPath != null && Gdx.files.internal(event.soundPath).exists()) {
-            long instanceId = audioService.playLoop(event.soundPath, 0.4f);
+            float volume = 0.4f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+            long instanceId = audioService.playLoop(event.soundPath, volume);
             logger.trace("[SoundSystem] Started sustained sound instance {} for entity {} (path: {})", instanceId, entityId, event.soundPath);
             activeSustainedSounds.put(entityId, new IdleSoundInstance(event.soundPath, instanceId));
         }
@@ -117,7 +130,8 @@ public class SoundSystem extends GameSystem {
 
         WeaponComponent weapon = entityManager.getComponent(event.entity, WeaponComponent.class);
         if (weapon != null && weapon.idleSound != null && Gdx.files.internal(weapon.idleSound).exists()) {
-            long instanceId = audioService.playLoop(weapon.idleSound, 0.2f);
+            float volume = 0.2f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+            long instanceId = audioService.playLoop(weapon.idleSound, volume);
             activeIdleSounds.put(entityId, new IdleSoundInstance(weapon.idleSound, instanceId));
         }
     }
@@ -129,7 +143,8 @@ public class SoundSystem extends GameSystem {
             if (sc != null && sc.soundPaths.containsKey(SoundComponent.Action.TAUNT)) {
                 String resolved = sc.soundPaths.get(SoundComponent.Action.TAUNT);
                 if (resolved != null && Gdx.files.internal(resolved).exists()) {
-                    audioService.playSound(resolved, 0.8f);
+                    float volume = 0.8f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+                    audioService.playSound(resolved, volume);
                     return;
                 }
             }
@@ -138,7 +153,8 @@ public class SoundSystem extends GameSystem {
         // Fallback to global random taunt
         if (!tauntFiles.isEmpty()) {
             String randomTaunt = tauntFiles.get(MathUtils.random(tauntFiles.size() - 1));
-            audioService.playSound(randomTaunt, 0.8f);
+            float volume = 0.8f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+            audioService.playSound(randomTaunt, volume);
         }
     }
 
@@ -153,14 +169,18 @@ public class SoundSystem extends GameSystem {
         if (event.soundPath != null && !event.soundPath.equals("null")) {
             // Path should be already resolved by EntityFactory/CombatSystem
             if (Gdx.files.internal(event.soundPath).exists()) {
-                audioService.playSound(event.soundPath, 0.4f);
+                float volume = 0.4f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+                audioService.playSound(event.soundPath, volume);
                 return;
             }
         }
         
         // Fallback to global shoot sound if any
         String fallback = assetService.resolveAudioPath("shoot.wav", "sfx", null);
-        if (fallback != null) audioService.playSound(fallback, 0.3f);
+        if (fallback != null) {
+            float volume = 0.3f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+            audioService.playSound(fallback, volume);
+        }
     }
 
     private void handleHitSound(HitEvent event) {
@@ -168,7 +188,8 @@ public class SoundSystem extends GameSystem {
         if (sc != null && sc.soundPaths.containsKey(SoundComponent.Action.HIT)) {
             String resolved = sc.soundPaths.get(SoundComponent.Action.HIT);
             if (resolved != null && Gdx.files.internal(resolved).exists()) {
-                audioService.playSound(resolved, 0.6f);
+                float volume = 0.6f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+                audioService.playSound(resolved, volume);
             }
         }
     }
@@ -178,7 +199,8 @@ public class SoundSystem extends GameSystem {
         if (sc != null && sc.soundPaths.containsKey(SoundComponent.Action.DEATH)) {
             String resolved = sc.soundPaths.get(SoundComponent.Action.DEATH);
             if (resolved != null && Gdx.files.internal(resolved).exists()) {
-                audioService.playSound(resolved, 0.8f);
+                float volume = 0.8f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+                audioService.playSound(resolved, volume);
             }
         }
     }
@@ -187,20 +209,25 @@ public class SoundSystem extends GameSystem {
         if (event.shooter == null) return;
         WeaponComponent weapon = entityManager.getComponent(event.shooter, WeaponComponent.class);
         if (weapon != null && weapon.reloadSound != null && Gdx.files.internal(weapon.reloadSound).exists()) {
-            audioService.playSound(weapon.reloadSound, 0.5f);
+            float volume = 0.5f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+            audioService.playSound(weapon.reloadSound, volume);
         }
     }
 
     private void handleEmptyClick(EmptyWeaponEvent event) {
         WeaponComponent weapon = entityManager.getComponent(event.entity, WeaponComponent.class);
         if (weapon != null && weapon.emptySound != null && Gdx.files.internal(weapon.emptySound).exists()) {
-            audioService.playSound(weapon.emptySound, 0.3f);
+            float volume = 0.3f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+            audioService.playSound(weapon.emptySound, volume);
         }
     }
 
     private void handlePickupSound(PickupEvent event) {
         String sound = assetService.resolveAudioPath("pickup.wav", "sfx", null);
-        if (sound != null) audioService.playSound(sound, 0.5f);
+        if (sound != null) {
+            float volume = 0.5f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+            audioService.playSound(sound, volume);
+        }
     }
 
     @Override public void dispose() {

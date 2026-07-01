@@ -3,6 +3,7 @@
 ## Etap 16: Refactoring
 
 - [ ] **Weryfikacja klas** `pl.shooter.util.JsonService` vs `pl.shooter.engine.config.JsonService` — dwie klasy o tej samej nazwie w różnych packageach. Potencjalny bałagan.
+- [ ] **Weryfikacja i stworzenie wspólnego pakietu utils** Być może należy zmergować te pakiety w jeden: `pl.shooter.engine.utils` i `pl.shooter.engine.utils`
 - [ ] **Weryfikacja potrzeby istnienia klasy** `LegacyMapLoader.java` — czy to martwy kod? Jeśli tak, warto usunąć przed commitem.
 - [ ] **Weryfikacja potrzeby istnienia dokumentu** `docs/database-schema.md` — Dokument nie jest aktualny. Był stworzony w dawnej fazie rozwojowej projektu (konfiguracja z SQLite zamiast JSON.
 - [ ] **Optymalizacja ładowania i zwalniania zasobów** Sprawdzić czy zasoby wyczytane dla "starej" mapy są zwalniane przed wczytaniem kolejnej podczas gry.
