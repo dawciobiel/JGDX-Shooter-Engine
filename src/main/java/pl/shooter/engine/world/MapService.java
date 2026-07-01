@@ -9,24 +9,20 @@ import java.util.List;
 
 /**
  * Main map service.
- * Delegates to appropriate loader based on map architecture.
+ * Uses TiledMapLoader for all maps (V2 architecture).
  */
 public class MapService {
-    private final MapLoader v1Loader;
     private final MapLoader v2Loader;
     private final ConfigService configService;
     private final java.util.Map<String, MapInfo> mapInfoCache = new java.util.HashMap<>();
 
     public MapService(EntityFactory entityFactory, AssetService assetService, ConfigService configService, PrefabService prefabService) {
-        this.v1Loader = new LegacyMapLoader(entityFactory, assetService, configService, prefabService);
         this.v2Loader = new TiledMapLoader(configService, entityFactory);
         this.configService = configService;
     }
     
     public void spawnEntities(MapData data) {
-        if (data.legacyConfig != null) {
-            v1Loader.spawnEntities(data.legacyConfig);
-        } else if (data.tiledMap != null) {
+        if (data.tiledMap != null) {
             MapConfig config = new MapConfig();
             config.entities = data.entities;
             config.settings = new MapConfig.LevelSettings(); 
@@ -35,8 +31,6 @@ public class MapService {
                 config.settings.characterPrefab = data.metadata.gameplay.characterPrefab;
                 config.settings.startingEquipment.weapons = data.metadata.gameplay.startingEquipment.weapons;
                 config.settings.startingEquipment.ammo = data.metadata.gameplay.startingEquipment.ammo;
-            }
- else {
             }
 
             v2Loader.spawnEntities(config);
@@ -116,6 +110,6 @@ public class MapService {
             }
             return data;
         }
-        return v1Loader.load(mapFolderPath);
+        throw new IllegalStateException("Map not found or not in Tiled format: " + mapId);
     }
 }
