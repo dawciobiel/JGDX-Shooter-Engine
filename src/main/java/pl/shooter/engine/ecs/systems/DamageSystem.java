@@ -91,7 +91,7 @@ public class DamageSystem extends GameSystem {
                                 factory.createBloodDecal(vtPos.x, vtPos.y, health.bloodColor, health.bloodSize * 0.5f, health.bloodDecalDuration);
                             }
                                 
-                            if (config.showDamageNumbers) {
+                            if (config.showDamageNumbers && health.damageNumberCooldown <= 0) {
                                 Color dmgColor = Color.WHITE;
                                 float damagePercent = (float) request.damage / health.maxHp;
                                 
@@ -99,6 +99,7 @@ public class DamageSystem extends GameSystem {
                                 else if (damagePercent > 0.5f) dmgColor = Color.YELLOW;
                                 
                                 factory.createDamageIndicator(vtPos.x, vtPos.y, (int)request.damage, dmgColor);
+                                health.damageNumberCooldown = config.damageNumberCooldown;
                             }
                         }
 
@@ -129,7 +130,12 @@ public class DamageSystem extends GameSystem {
                 h.hitFlashTimer -= deltaTime;
             }
 
-            // 2. corpse removal logic
+            // 2. damage number cooldown decrement
+            if (h.damageNumberCooldown > 0) {
+                h.damageNumberCooldown -= deltaTime;
+            }
+
+            // 3. corpse removal logic
             if (h.isDead && !h.corpseStayPermanent) {
                 h.deathTimer += deltaTime;
                 if (h.deathTimer >= h.corpseDuration) {

@@ -3,6 +3,7 @@ package pl.shooter.engine.ecs.components;
 import com.badlogic.gdx.graphics.Color;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+
 import pl.shooter.engine.ecs.Component;
 
 /**
@@ -23,6 +24,9 @@ public class HealthComponent implements Component {
 
     @JsonIgnore
     public float hitFlashTimer = 0f;
+
+    @JsonIgnore
+    public float damageNumberCooldown = 0f;
 
     @JsonProperty public boolean hasBlood = true;
     @JsonProperty public Color bloodColor = new Color(0.8f, 0, 0, 1); 

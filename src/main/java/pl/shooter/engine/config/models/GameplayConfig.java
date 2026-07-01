@@ -1,10 +1,11 @@
 package pl.shooter.engine.config.models;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  * High-level game rules. Loaded from data/configs/game.json.
@@ -28,6 +29,9 @@ public class GameplayConfig {
 
     @JsonProperty("showDamageNumbers")
     public boolean showDamageNumbers = true;
+
+    @JsonProperty("damageNumberCooldown")
+    public float damageNumberCooldown = 0.15f;
 
     @JsonProperty("enableHitFlash")
     public boolean enableHitFlash = true;
