@@ -1,5 +1,6 @@
 # Tools
 tools/dev/tiled-map-editor/
+logseq
 
 # Build and temporary files
 target/
@@ -32,6 +33,11 @@ logs/
 # tmp, temp
 tmp/
 temp/
+
+# Temp directories for Logseq
+docs/logseq/
+docs/pages/
+tools/dev/Logseq/
 
 # The built-in kotlin-ls LSP server writes its index database (kls_database.db) to the current working directory — wherever OpenCode was launched from. This pollutes the user's project directory and causes the file to appear as untracked in git status.
 kls_database.db

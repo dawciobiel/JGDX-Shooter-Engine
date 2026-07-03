@@ -1,5 +1,7 @@
 # Lista zadań — Silnik Gry Shooter (Architektura ECS)
 - ## Etap 16: Refactoring
+- [ ] **Rail_gun wskaźnik obrażeń** Broń wyświetla wskaźnik zadawanych obrażeń tylko w przypadku śmiertelnego trafienia. Zadawane obrażenia powinny być wyświetlane zawsze.
+  id:: 6a453763-6b53-45df-b41a-6e916fd3bd54
 - [ ] **Weryfikacja klas** `pl.shooter.util.JsonService` vs `pl.shooter.engine.config.JsonService` — dwie klasy o tej samej nazwie w różnych packageach. Potencjalny bałagan.
 - [ ] **Weryfikacja i stworzenie wspólnego pakietu utils** Być może należy zmergować te pakiety w jeden: `pl.shooter.engine.utils` i `pl.shooter.engine.utils`
 - [x] **Weryfikacja potrzeby istnienia klasy** `LegacyMapLoader.java` — czy to martwy kod? Jeśli tak, warto usunąć przed commitem.

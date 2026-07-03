@@ -20,21 +20,21 @@ repositories {
 dependencies {
     // LibGDX Core
     implementation("com.badlogicgames.gdx:gdx:1.14.0")
-    
+
     // LibGDX Desktop Backend (LWJGL3)
     implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:1.14.0")
     implementation("com.badlogicgames.gdx:gdx-platform:1.14.0:natives-desktop")
 
     // LibGDX AI
     implementation("com.badlogicgames.gdx:gdx-ai:1.8.2")
-    
+
     // LibGDX FreeType for TTF support
     implementation("com.badlogicgames.gdx:gdx-freetype:1.14.0")
     implementation("com.badlogicgames.gdx:gdx-freetype-platform:1.14.0:natives-desktop")
 
     // JSON support
     implementation("com.fasterxml.jackson.core:jackson-databind:2.15.2")
-    
+
     // night-config for unified TOML/JSON configuration
     implementation("com.electronwill.night-config:toml:3.6.7")
     implementation("com.electronwill.night-config:json:3.6.7")
@@ -70,6 +70,10 @@ tasks.register("cleanLogs") {
     }
 }
 
+tasks.shadowJar {
+    archiveFileName.set("JGDX-Shooter-Engine.jar")
+}
+
 tasks.named("run") {
     dependsOn("cleanLogs")
 }
@@ -81,4 +85,3 @@ tasks.named<JavaExec>("run") {
 tasks.test {
     useJUnitPlatform()
 }
-
