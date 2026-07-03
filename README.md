@@ -9,12 +9,14 @@ A modular 2D top-down shooter engine built with **Java 21** and **LibGDX 1.14.0*
 ## Features
 
 ### Core Architecture
+
 - **Custom ECS** — pure separation of data (Components) and logic (Systems); no Ashley dependency
 - **Data-driven entities** — all enemies, weapons, pickups, and props defined in JSON prefabs with template inheritance
 - **Event-driven communication** — decoupled systems via central `EventBus`
 - **`GameContext` DI container** — single dependency injection point across all systems
 
 ### Combat & Weapons
+
 - 12+ weapon types: pistol, shotgun, assault rifle, sniper, railgun, plasma gun, bazooka, flamethrower, lightning gun, knife, machete
 - Four attack modes: `PROJECTILE`, `RAYCAST`, `CONTINUOUS`, `LIGHTNING` (chain between targets)
 - Configurable spread, recoil, fire rate, reload time, muzzle flash, camera shake
@@ -24,6 +26,7 @@ A modular 2D top-down shooter engine built with **Java 21** and **LibGDX 1.14.0*
 - Sound debouncing (reload, empty magazine spam prevention)
 
 ### AI System
+
 - **Behavior Trees** — composable `.tree` files, multiple trees per entity via `treePaths`
 - **Dual Blackboard**: per-entity `AIBlackboard` + global `GlobalBlackboard`
 - **Gossip System**: telepathic (global) and LoS-based (visual) player position sharing between AI units
@@ -32,6 +35,7 @@ A modular 2D top-down shooter engine built with **Java 21** and **LibGDX 1.14.0*
 - Squad Tactics foundation — `AlertAlliesAction`, `GossipAlliesAction`
 
 ### Rendering
+
 - Dual renderer: `PROCEDURAL` (ShapeRenderer primitives) and `SPRITE` (TextureAtlas)
 - Z-ordering, layered rendering
 - Hit flash, damage numbers (color/scale relative to target HP), blood decals
@@ -40,12 +44,14 @@ A modular 2D top-down shooter engine built with **Java 21** and **LibGDX 1.14.0*
 - FreeType font rendering with Polish diacritics support (Noto Sans)
 
 ### World & Maps
+
 - Tiled map support — `.tmx` (Tiled Map Editor) + `config.json` (custom map parameters)
 - `GameMap` interface with walkability and area checks — implementations: `TiledGameMap`, `StaticMap`, `ProceduralMap`, `TestingMap`
 - Trigger system: music, SFX, messages, zone exits, custom events
 - Ambient soundscape — looping and randomized background audio per map
 
 ### Progression & Meta
+
 - Save/Load system (`SaveService` with `EntitySnapshot`)
 - Player stats: kills, deaths, accuracy
 - Boss entities with unique scale and attack patterns (`ENEMY_spider_robot`)
@@ -56,14 +62,14 @@ A modular 2D top-down shooter engine built with **Java 21** and **LibGDX 1.14.0*
 
 ## Tech Stack
 
-| Layer | Library |
-|-------|---------|
-| Framework | LibGDX 1.14.0 (core, LWJGL3, AI, FreeType) |
-| Language | Java 21 |
-| Build | Gradle (Kotlin DSL) |
-| Config | night-config (TOML), Jackson Databind (JSON) |
-| Logging | SLF4J + Logback (colored, leveled) |
-| Testing | JUnit 6, Mockito 5.11, AssertJ |
+| Layer     | Library                                      |
+| --------- | -------------------------------------------- |
+| Framework | LibGDX 1.14.0 (core, LWJGL3, AI, FreeType)   |
+| Language  | Java 21                                      |
+| Build     | Gradle (Kotlin DSL)                          |
+| Config    | night-config (TOML), Jackson Databind (JSON) |
+| Logging   | SLF4J + Logback (colored, leveled)           |
+| Testing   | JUnit 6, Mockito 5.11, AssertJ               |
 
 ---
 
@@ -105,15 +111,18 @@ assets/
 ## Getting Started
 
 ### Prerequisites
+
 - Java 21+
 - Gradle (wrapper included)
 
 ### Run
+
 ```bash
 ./gradlew run
 ```
 
 ### Test
+
 ```bash
 ./gradlew test
 ```
