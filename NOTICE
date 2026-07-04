@@ -1,0 +1,21 @@
+JGDX-Shooter-Engine
+Copyright (c) 2024–2026 Dawid Bielecki
+
+This product includes software developed by third parties:
+
+--- LibGDX ---
+Copyright 2011 See AUTHORS file
+Licensed under the Apache License, Version 2.0
+https://github.com/libgdx/libgdx
+
+--- [others if exist] ---
+
+Audio assets:
+- [file name/package] by [autho], [source: Freesound.org/Zapsplat/OpenGameArt]
+  License: CC-BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+- [file names ...]
+
+Visual assets:
+- [file name/package] by [author], [source: ...]
+  License: ...
+- [file names ...]
