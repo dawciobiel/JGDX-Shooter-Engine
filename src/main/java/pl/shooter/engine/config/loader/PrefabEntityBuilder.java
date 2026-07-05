@@ -1,26 +1,26 @@
 package pl.shooter.engine.config.loader;
 
-import com.electronwill.nightconfig.core.Config;
+import java.util.Map;
+
+import org.slf4j.Logger;
+
+import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.config.ConfigMapper;
-import pl.shooter.engine.config.models.EntityPrefab;
-import pl.shooter.engine.config.models.EngineConfig;
 import pl.shooter.engine.config.JsonService;
 import pl.shooter.engine.config.PrefabService;
+import pl.shooter.engine.config.models.EngineConfig;
+import pl.shooter.engine.config.models.EntityPrefab;
 import pl.shooter.engine.ecs.Component;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
-import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.ecs.components.AnimationComponent;
+import pl.shooter.engine.ecs.components.HealthComponent;
 import pl.shooter.engine.ecs.components.RendererComponent;
 import pl.shooter.engine.ecs.components.SteeringComponent;
 import pl.shooter.engine.ecs.components.TransformComponent;
 import pl.shooter.engine.ecs.components.VelocityComponent;
 import pl.shooter.engine.graphics.CharacterRendererFactory;
 import pl.shooter.engine.logging.EngineLoggers;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.slf4j.Logger;
-
-import java.util.Map;
 
 /**
  * Generic builder for entities defined by a prefab config.
@@ -84,6 +84,15 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
 
     private void postProcess(Entity entity, AssetLoader assets) {
         AssetService assetService = assets != null ? assets.getAssetService() : null;
+
+        // Initialize runtime-only fields for HealthComponent to ensure clean state
+        HealthComponent health = entityManager.getComponent(entity, HealthComponent.class);
+        if (health != null) {
+            health.damageNumberCooldown = 0f;
+            health.hitFlashTimer = 0f;
+            health.isDead = false;
+            health.deathTimer = 0f;
+        }
 
         RendererComponent rc = entityManager.getComponent(entity, RendererComponent.class);
         if (rc != null && rc.renderer == null) {

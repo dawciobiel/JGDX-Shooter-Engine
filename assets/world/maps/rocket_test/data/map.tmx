@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.1" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="32" tileheight="32" infinite="0" nextlayerid="4" nextobjectid="9">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="32" tileheight="32" infinite="0" nextlayerid="4" nextobjectid="9">
  <tileset firstgid="1" name="city" tilewidth="32" tileheight="32" tilecount="8100" columns="90">
   <image source="../tilesets/city.png" width="2904" height="2904"/>
  </tileset>
@@ -50,7 +50,7 @@
   </object>
  </objectgroup>
  <objectgroup id="3" name="entities">
-  <object id="5" name="player_start" type="spawn" x="436.287" y="482.271" width="72.9015" height="39.2546">
+  <object id="5" name="player_start" type="spawn" x="277.27" y="161.673" width="72.9015" height="39.2546">
    <properties>
     <property name="prefab" value="entities/prefabs/PLAYER_soldier/config.json"/>
     <property name="role" value="PLAYER"/>

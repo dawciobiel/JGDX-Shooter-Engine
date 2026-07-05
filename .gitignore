@@ -1,6 +1,7 @@
 # Tools
 tools/dev/tiled-map-editor/
 logseq
+Writerside/
 
 # Build and temporary files
 target/
