@@ -130,6 +130,15 @@ public class CollisionSystem extends GameSystem {
             eventBus.publish(new HitNotificationEvent(attacker, victim));
         }
 
+        // Handle landmines - trigger detonation on enemy contact
+        if (pc.tags.contains("landmine") || pc.tags.contains("trap")) {
+            // For now, just apply direct damage to the victim
+            DamageRequest landmineDamage = new DamageRequest(pc.ownerId, (int) pc.damage);
+            entityManager.addComponent(victim, landmineDamage);
+            entityManager.removeEntity(projectile);
+            return;
+        }
+
         // --- Team Check for Damage ---
         boolean attackerIsPlayer = attacker != null && entityManager.hasComponent(attacker, PlayerComponent.class);
         boolean victimIsPlayer = entityManager.hasComponent(victim, PlayerComponent.class);

@@ -1,13 +1,19 @@
 package pl.shooter.engine.ecs.systems;
 
+import java.util.List;
+
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
-import pl.shooter.engine.ecs.components.*;
+import pl.shooter.engine.ecs.components.ColliderComponent;
+import pl.shooter.engine.ecs.components.DamageRequest;
+import pl.shooter.engine.ecs.components.ProjectileComponent;
+import pl.shooter.engine.ecs.components.TransformComponent;
+import pl.shooter.engine.ecs.components.VelocityComponent;
+import pl.shooter.engine.events.DetonationEvent;
+import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.world.GameMap;
-
-import java.util.List;
 
 /**
  * Handles entity movement and wall collision.
@@ -29,11 +35,13 @@ import java.util.List;
 public class MovementSystem extends GameSystem {
     private final GameMap map;
     private final ConfigService configService;
+    private final EventBus eventBus;
 
-    public MovementSystem(EntityManager entityManager, GameMap map, ConfigService configService) {
+    public MovementSystem(EntityManager entityManager, GameMap map, ConfigService configService, EventBus eventBus) {
         super(entityManager);
         this.map = map;
         this.configService = configService;
+        this.eventBus = eventBus;
     }
 
     @Override
@@ -134,6 +142,15 @@ public class MovementSystem extends GameSystem {
         if (pc.fuseTimer > 0) {
             pc.fuseTimer -= deltaTime;
             if (pc.fuseTimer <= 0) {
+                // Emit detonation event for timed explosives (grenades, etc.)
+                if (pc.tags.contains("explosive")) {
+                    eventBus.publish(new DetonationEvent(
+                        t.x,
+                        t.y,
+                        pc.damage,
+                        pc.ownerId
+                    ));
+                }
                 killProjectile(entity, pc, v);
                 return;
             }
@@ -207,6 +224,19 @@ public class MovementSystem extends GameSystem {
         entityManager.addComponent(entity, new DamageRequest(-1, DamageSystem.FATAL_DAMAGE));
         v.vx = 0;
         v.vy = 0;
+        
+        // Emit detonation event for explosive projectiles
+        if (pc.tags.contains("explosive")) {
+            TransformComponent transform = entityManager.getComponent(entity, TransformComponent.class);
+            if (transform != null) {
+                eventBus.publish(new DetonationEvent(
+                    transform.x,
+                    transform.y,
+                    pc.damage,
+                    pc.ownerId
+                ));
+            }
+        }
     }
 
     // -------------------------------------------------------------------------
