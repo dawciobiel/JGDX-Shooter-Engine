@@ -21,6 +21,8 @@ bin/
 .project
 .classpath
 .factorypath
+.markdownlint-cli2.yaml
+docs/.markdownlint-cli2.yaml
 
 # OS files
 .DS_Store

@@ -25,13 +25,13 @@ dependencies {
     // JSON
     implementation("com.fasterxml.jackson.core:jackson-databind:2.18.2")
 
-    // LibGDX
-    implementation("com.badlogicgames.gdx:gdx:1.13.1")
+    // LibGDX (Aktualizacja do najnowszej stabilnej wersji z poprawkami pamięci)
+    implementation("com.badlogicgames.gdx:gdx:1.14.2")
     implementation("com.badlogicgames.gdx:gdx-ai:1.8.2")
-    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:1.13.1")
-    implementation("com.badlogicgames.gdx:gdx-freetype:1.13.1")
-    implementation("com.badlogicgames.gdx:gdx-freetype-platform:1.13.1:natives-desktop")
-    implementation("com.badlogicgames.gdx:gdx-platform:1.13.1:natives-desktop")
+    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:1.14.2")
+    implementation("com.badlogicgames.gdx:gdx-freetype:1.14.2")
+    implementation("com.badlogicgames.gdx:gdx-freetype-platform:1.14.2:natives-desktop")
+    implementation("com.badlogicgames.gdx:gdx-platform:1.14.2:natives-desktop")
 
     // Logging
     implementation("ch.qos.logback:logback-classic:1.5.16")
@@ -112,5 +112,3 @@ tasks.named<JavaExec>("run") {
     // 4. Optymalizacja JIT
     jvmArgs("-XX:+TieredCompilation")
 }
-
-
