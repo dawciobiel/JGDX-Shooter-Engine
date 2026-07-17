@@ -1,6 +1,6 @@
 # JGDX-Shooter-Engine
 
-A modular 2D top-down shooter engine built with **Java 21** and **LibGDX 1.13.1**. Designed around a custom ECS architecture,
+A modular 2D top-down shooter engine built with **Java 21** and **LibGDX 1.14.2**. Designed around a custom ECS architecture,
 fully data-driven entity configuration, and an advanced AI system with Behavior Trees.
 
 > Aesthetic: neon cyberpunk / Tron-inspired. Genre: top-down shooter.
@@ -65,7 +65,7 @@ fully data-driven entity configuration, and an advanced AI system with Behavior 
 
 | Layer     | Library                                      |
 | --------- | -------------------------------------------- |
-| Framework | LibGDX 1.13.1 (core, LWJGL3, AI, FreeType)   |
+| Framework | LibGDX 1.14.2 (core, LWJGL3, AI, FreeType)   |
 | Language  | Java 21                                      |
 | Build     | Gradle (Kotlin DSL)                          |
 | Config    | night-config (TOML), Jackson Databind (JSON) |
