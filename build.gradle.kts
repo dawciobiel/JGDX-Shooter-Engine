@@ -1,7 +1,7 @@
 plugins {
     id("java")
     application
-    id("com.gradleup.shadow") version "9.4.1"
+    id("com.gradleup.shadow") version "9.0.0" // Najnowsza stabilna wersja dla Gradle 8+
 }
 
 group = "io.github.dawciobiel"
@@ -19,30 +19,29 @@ repositories {
 
 dependencies {
     // Config
-    implementation("com.electronwill.night-config:json:3.6.7")
-    implementation("com.electronwill.night-config:toml:3.6.7")
+    implementation("com.electronwill.night-config:json:3.8.1")
+    implementation("com.electronwill.night-config:toml:3.8.1")
 
     // JSON
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.15.2")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.18.2")
 
     // LibGDX
-    implementation("com.badlogicgames.gdx:gdx:1.14.0")
+    implementation("com.badlogicgames.gdx:gdx:1.13.1")
     implementation("com.badlogicgames.gdx:gdx-ai:1.8.2")
-    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:1.14.0")
-    implementation("com.badlogicgames.gdx:gdx-freetype:1.14.0")
-    implementation("com.badlogicgames.gdx:gdx-freetype-platform:1.14.0:natives-desktop")
-    implementation("com.badlogicgames.gdx:gdx-platform:1.14.0:natives-desktop")
+    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:1.13.1")
+    implementation("com.badlogicgames.gdx:gdx-freetype:1.13.1")
+    implementation("com.badlogicgames.gdx:gdx-freetype-platform:1.13.1:natives-desktop")
+    implementation("com.badlogicgames.gdx:gdx-platform:1.13.1:natives-desktop")
 
     // Logging
-    implementation("ch.qos.logback:logback-classic:1.4.11")
-    implementation("org.slf4j:slf4j-api:2.0.9")
+    implementation("ch.qos.logback:logback-classic:1.5.16")
+    implementation("org.slf4j:slf4j-api:2.0.16")
 
     // Test
-    testImplementation(platform("org.junit:junit-bom:6.0.0"))
+    testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
-    testImplementation("org.mockito:mockito-core:5.11.0")
-    testImplementation("org.mockito:mockito-junit-jupiter:5.11.0")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("org.mockito:mockito-core:5.15.2")
+    testImplementation("org.mockito:mockito-junit-jupiter:5.15.2")
 }
 
 application {
@@ -100,5 +99,17 @@ tasks.named("run") {
 }
 
 tasks.named<JavaExec>("run") {
+    // 1. Zmienne środowiskowe dla audio
     environment("ALSOFT_DRIVERS", "pulse,alsa")
+
+    // 2. Optymalizacja Garbage Collectora (Generational ZGC)
+    jvmArgs("-XX:+UseZGC", "-XX:+ZGenerational")
+
+    // 3. Zarządzanie pamięcią RAM
+    jvmArgs("-Xms512m", "-Xmx2g")
+
+    // 4. Optymalizacja JIT
+    jvmArgs("-XX:+TieredCompilation")
 }
+
+
