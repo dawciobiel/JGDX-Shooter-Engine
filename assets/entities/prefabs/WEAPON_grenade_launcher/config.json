@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "templates": [
+    "entities/templates/base/weapon_default.json",
+    "entities/templates/combat/weapon_projectile_base.json"
+  ],
+  "components": {
+    "Weapon": {
+      "id": "grenade_launcher",
+      "name": "Wyrzutnia Granatów",
+      "ammoId": "grenade_40mm",
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_grenade_std/config.json"
+      },
+      "fireRate": 1.2,
+      "magazineSize": 6,
+      "reloadTime": 2.5,
+      "shootSound": "assets/audio/entities/weapons/grenade_launcher/shoot.wav",
+      "reloadSound": "assets/audio/entities/weapons/grenade_launcher/reload.wav",
+      "emptySound": "assets/audio/entities/weapons/grenade_launcher/empty_magazine.wav",
+      "iconPath": "grenade_launcher.png",
+      "crosshairPath": "crosshairs/image0001.png",
+      "muzzleOffset": { "x": 50.0, "y": 0.0 }
+    },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "data/textures/entities/weapons/grenade_launcher.atlas",
+        "regionName": "idle",
+        "width": 32,
+        "height": 16
+      }
+    }
+  }
+}

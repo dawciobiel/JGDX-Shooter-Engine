@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "type": "PROJECTILE",
+  "templates": [
+    "entities/templates/base/projectile_default.json",
+    "entities/templates/visuals/projectile_rocket.json"
+  ],
+  "components": {
+    "Name": {
+      "name": "Anti-Personnel Landmine"
+    },
+    "Projectile": {
+      "damage": 120,
+      "speed": 0,
+      "behavior": "STANDARD",
+      "lifetime": 60.0,
+      "tags": [
+        "explosive",
+        "landmine",
+        "trap"
+      ]
+    },
+    "Velocity": {
+      "baseSpeed": 0
+    },
+    "Collider": { 
+      "radius": 8, 
+      "category": "PLAYER_PROJ", 
+      "mask": ["ENEMY"] 
+    },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "data/textures/entities/projectiles/landmine/landmine.atlas",
+        "regionName": "idle",
+        "primaryColor": "#8B0000",
+        "radius": 8.0,
+        "width": 16,
+        "height": 8
+      }
+    },
+    "Health": {
+      "isIndestructible": false
+    }
+  }
+}

@@ -26,6 +26,7 @@ import pl.shooter.engine.ecs.systems.CombatSystem;
 import pl.shooter.engine.ecs.systems.DamageSystem;
 import pl.shooter.engine.ecs.systems.DecalSystem;
 import pl.shooter.engine.ecs.systems.DecisionSystem;
+import pl.shooter.engine.ecs.systems.DetonationSystem;
 import pl.shooter.engine.ecs.systems.DialogueInputSystem;
 import pl.shooter.engine.ecs.systems.DialogueSystem;
 import pl.shooter.engine.ecs.systems.HitNotificationSystem;
@@ -134,6 +135,7 @@ public class PlayState extends GameState {
         context.engine.addSystem(new SteeringSystem(context.entityManager)); 
         context.engine.addSystem(new CombatSystem(context.entityManager, context.eventBus, context.entityFactory, context.configService, context.prefabService, map, context.renderingConfig));
         context.engine.addSystem(new ProjectileSystem(context.entityManager));
+        context.engine.addSystem(new DetonationSystem(context.entityManager, inputMapper, context.eventBus));
         BehaviorTreeSystem bts = new BehaviorTreeSystem(context.entityManager, context.eventBus, context.assetService);
         bts.setMap(map);
         context.engine.addSystem(bts);
@@ -145,7 +147,7 @@ public class PlayState extends GameState {
         context.engine.addSystem(new ItemPickupSystem(context.entityManager, context.eventBus, inputMapper, context.entityFactory, context.gameplayConfig));
         context.engine.addSystem(new MapSystem(context.entityManager, map, context.eventBus));
         context.engine.addSystem(new LocalAvoidanceSystem(context.entityManager, map));
-        context.engine.addSystem(new MovementSystem(context.entityManager, map, context.configService)); 
+        context.engine.addSystem(new MovementSystem(context.entityManager, map, context.configService, context.eventBus)); 
         context.engine.addSystem(new TriggerSystem(context.engine.getEntityManager(), context.eventBus));
         context.engine.addSystem(new HitNotificationSystem(context.entityManager, context.eventBus));
         DecisionSystem decisionSystem = new DecisionSystem(context.engine.getEntityManager(), context.configService);

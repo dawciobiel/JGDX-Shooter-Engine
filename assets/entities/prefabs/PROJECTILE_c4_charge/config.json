@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "type": "PROJECTILE",
+  "templates": [
+    "entities/templates/base/projectile_default.json",
+    "entities/templates/visuals/projectile_rocket.json"
+  ],
+  "components": {
+    "Name": {
+      "name": "C4 Explosive Charge"
+    },
+    "Projectile": {
+      "damage": 150,
+      "speed": 0,
+      "behavior": "STANDARD",
+      "lifetime": 300.0,
+      "tags": [
+        "explosive",
+        "c4",
+        "remote",
+        "placeable"
+      ]
+    },
+    "Velocity": {
+      "baseSpeed": 0
+    },
+    "Collider": { 
+      "radius": 10, 
+      "category": "PLAYER_PROJ", 
+      "mask": [] 
+    },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "data/textures/entities/projectiles/c4_charge/c4_charge.atlas",
+        "regionName": "idle",
+        "primaryColor": "#FFD700",
+        "radius": 10.0,
+        "width": 20,
+        "height": 12
+      }
+    },
+    "Health": {
+      "isIndestructible": false
+    }
+  }
+}

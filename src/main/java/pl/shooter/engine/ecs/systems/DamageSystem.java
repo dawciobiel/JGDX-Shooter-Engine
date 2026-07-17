@@ -27,6 +27,7 @@ import pl.shooter.engine.ecs.components.TransformComponent;
 import pl.shooter.engine.ecs.components.VelocityComponent;
 import pl.shooter.engine.ecs.components.WeaponComponent;
 import pl.shooter.engine.events.DeathEvent;
+import pl.shooter.engine.events.DetonationEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ScoreEvent;
 import pl.shooter.events.HitEvent;
@@ -232,6 +233,60 @@ public class DamageSystem extends GameSystem {
             entityManager.removeComponent(victim, VelocityComponent.class);
             entityManager.removeComponent(victim, SteeringComponent.class);
             entityManager.removeComponent(victim, IntentComponent.class);
+        }
+    }
+
+    /**
+     * Handles explosive damage from detonation events (C4, grenades, etc.).
+     * Applies area-of-effect damage to all entities within blast radius.
+     */
+    private void handleDetonation(DetonationEvent event) {
+        final float BLAST_RADIUS = 150.0f; // Radius of explosive damage in pixels
+        final float DAMAGE_FALLOFF = 0.5f;  // Damage reduction at edge of blast radius
+        
+        // Create visual explosion effect
+        factory.createExplosion(event.x, event.y, Color.ORANGE);
+        
+        // Find all entities that can take damage
+        List<Entity> potentialTargets = entityManager.getEntitiesWithComponents(
+            HealthComponent.class, 
+            TransformComponent.class
+        );
+        
+        for (Entity target : potentialTargets) {
+            HealthComponent health = entityManager.getComponent(target, HealthComponent.class);
+            TransformComponent transform = entityManager.getComponent(target, TransformComponent.class);
+            
+            if (health == null || transform == null || health.isDead) {
+                continue;
+            }
+            
+            // Calculate distance from explosion center
+            float dx = transform.x - event.x;
+            float dy = transform.y - event.y;
+            float distance = (float) Math.sqrt(dx * dx + dy * dy);
+            
+            // Check if target is within blast radius
+            if (distance <= BLAST_RADIUS) {
+                // Calculate damage based on distance (closer = more damage)
+                float distanceFactor = 1.0f - (distance / BLAST_RADIUS);
+                float falloffDamage = event.damage * (DAMAGE_FALLOFF + (1.0f - DAMAGE_FALLOFF) * distanceFactor);
+                
+                // Apply damage
+                DamageRequest request = new DamageRequest();
+                request.damage = (int) falloffDamage;
+                request.attackerId = event.ownerId;
+                request.weaponId = "explosive";
+                
+                // Calculate knockback direction (away from explosion)
+                if (distance > 0) {
+                    float knockbackForce = 300.0f * distanceFactor;
+                    request.knockbackX = (dx / distance) * knockbackForce;
+                    request.knockbackY = (dy / distance) * knockbackForce;
+                }
+                
+                entityManager.addComponent(target, request);
+            }
         }
     }
 }

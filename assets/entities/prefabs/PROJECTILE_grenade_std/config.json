@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "type": "PROJECTILE",
+  "templates": [
+    "entities/templates/base/projectile_default.json",
+    "entities/templates/visuals/projectile_rocket.json"
+  ],
+  "components": {
+    "Name": {
+      "name": "Standard Grenade"
+    },
+    "Projectile": {
+      "damage": 80,
+      "speed": 400,
+      "behavior": "BOUNCING",
+      "maxBounces": 5,
+      "bounceDamping": 0.7,
+      "fuseTimer": 3.0,
+      "tags": [
+        "explosive",
+        "grenade"
+      ]
+    },
+    "Velocity": {
+      "baseSpeed": 400
+    },
+    "Collider": { 
+      "radius": 6, 
+      "category": "PLAYER_PROJ", 
+      "mask": ["WALL", "ENEMY"] 
+    },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "data/textures/entities/projectiles/grenade_std/grenade_std.atlas",
+        "regionName": "idle",
+        "primaryColor": "#2E8B57",
+        "radius": 6.0,
+        "width": 12,
+        "height": 12
+      }
+    },
+    "Health": {
+      "isIndestructible": false
+    }
+  }
+}

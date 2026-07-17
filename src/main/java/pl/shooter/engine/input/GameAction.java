@@ -15,6 +15,7 @@ public enum GameAction {
     INTERACT,
     PICKUP_ITEM,
     DROP_ITEM,
+    DETONATE,
     
     WEAPON_NEXT,
     WEAPON_PREV,

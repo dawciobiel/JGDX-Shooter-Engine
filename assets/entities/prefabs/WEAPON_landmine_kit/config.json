@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "type": "WEAPON",
+  "templates": [
+    "entities/templates/base/weapon_default.json",
+    "entities/templates/combat/weapon_projectile_base.json"
+  ],
+  "components": {
+    "Weapon": {
+      "id": "landmine_kit",
+      "name": "Zestaw Min Przeciwpiechotnych",
+      "ammoId": "landmine",
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_landmine/config.json"
+      },
+      "fireRate": 1.5,
+      "magazineSize": 3,
+      "reloadTime": 3.0,
+      "shootSound": "assets/audio/entities/weapons/landmine/place.wav",
+      "reloadSound": "assets/audio/entities/weapons/landmine/reload.wav",
+      "emptySound": "assets/audio/entities/weapons/landmine/empty_magazine.wav",
+      "iconPath": "landmine_kit.png",
+      "crosshairPath": "crosshairs/image0001.png",
+      "muzzleOffset": { "x": 30.0, "y": 0.0 }
+    },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "data/textures/entities/weapons/landmine_kit.atlas",
+        "regionName": "idle",
+        "width": 24,
+        "height": 16
+      }
+    }
+  }
+}

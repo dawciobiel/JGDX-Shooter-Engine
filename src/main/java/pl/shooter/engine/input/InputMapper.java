@@ -46,6 +46,7 @@ public class InputMapper {
         if (config.interactKeys != null) bindKeys(GameAction.INTERACT, config.interactKeys);
         if (config.pickupItemKeys != null) bindKeys(GameAction.PICKUP_ITEM, config.pickupItemKeys);
         if (config.dropItemKeys != null) bindKeys(GameAction.DROP_ITEM, config.dropItemKeys);
+        if (config.detonateKeys != null) bindKeys(GameAction.DETONATE, config.detonateKeys);
         if (config.pauseKeys != null) bindKeys(GameAction.PAUSE, config.pauseKeys);
         if (config.restartKeys != null) bindKeys(GameAction.RESTART, config.restartKeys);
         if (config.quickSaveKeys != null) bindKeys(GameAction.QUICK_SAVE, config.quickSaveKeys);

@@ -20,6 +20,7 @@ import pl.shooter.engine.ecs.components.SoundComponent;
 import pl.shooter.engine.ecs.components.WeaponComponent;
 import pl.shooter.engine.events.BulletFiredEvent;
 import pl.shooter.engine.events.DeathEvent;
+import pl.shooter.engine.events.DetonationEvent;
 import pl.shooter.engine.events.EmptyWeaponEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.IdleSoundEvent;
@@ -226,6 +227,14 @@ public class SoundSystem extends GameSystem {
         String sound = assetService.resolveAudioPath("pickup.wav", "sfx", null);
         if (sound != null) {
             float volume = 0.5f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+            audioService.playSound(sound, volume);
+        }
+    }
+
+    private void handleDetonation(DetonationEvent event) {
+        String sound = assetService.resolveAudioPath("explosion.wav", "sfx", null);
+        if (sound != null) {
+            float volume = 0.8f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
             audioService.playSound(sound, volume);
         }
     }
