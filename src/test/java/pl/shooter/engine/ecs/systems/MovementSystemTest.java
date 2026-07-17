@@ -6,6 +6,7 @@ import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.components.*;
+import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.world.GameMap;
 
 import java.util.Collections;
@@ -18,6 +19,7 @@ class MovementSystemTest {
     private EntityManager entityManager;
     private GameMap map;
     private ConfigService configService;
+    private EventBus eventBus;
     private MovementSystem movementSystem;
 
     @BeforeEach
@@ -25,7 +27,8 @@ class MovementSystemTest {
         entityManager = mock(EntityManager.class);
         map = mock(GameMap.class);
         configService = mock(ConfigService.class);
-        movementSystem = new MovementSystem(entityManager, map, configService);
+        eventBus = mock(EventBus.class);
+        movementSystem = new MovementSystem(entityManager, map, configService, eventBus);
         
         // Use real default implementation of isAreaWalkable (which calls isWalkable)
         when(map.isAreaWalkable(anyFloat(), anyFloat(), anyFloat())).thenCallRealMethod();

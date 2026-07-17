@@ -1,7 +1,17 @@
 package pl.shooter.engine.ecs.systems;
 
+import java.util.Collections;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.mockito.ArgumentMatchers.anyFloat;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.models.EngineConfig;
 import pl.shooter.engine.config.models.GameplayConfig;
@@ -10,14 +20,16 @@ import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.EntityRole;
-import pl.shooter.engine.ecs.components.*;
+import pl.shooter.engine.ecs.components.AIComponent;
+import pl.shooter.engine.ecs.components.ColliderComponent;
+import pl.shooter.engine.ecs.components.DamageRequest;
+import pl.shooter.engine.ecs.components.HealthComponent;
+import pl.shooter.engine.ecs.components.ProjectileComponent;
+import pl.shooter.engine.ecs.components.SpawnerComponent;
+import pl.shooter.engine.ecs.components.TransformComponent;
+import pl.shooter.engine.ecs.components.VelocityComponent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.world.GameMap;
-
-import java.util.Collections;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 /**
  * Integration test for the full combat lifecycle.
@@ -56,7 +68,7 @@ class CombatIntegrationTest {
         damageSystem = new DamageSystem(entityManager, eventBus, entityFactory, gameplayConfig, configService);
         collisionSystem = new CollisionSystem(entityManager, eventBus, entityFactory, configService);
         collisionSystem.setMap(map);
-        movementSystem = new MovementSystem(entityManager, map, configService);
+        movementSystem = new MovementSystem(entityManager, map, configService, eventBus);
         spawningSystem = new SpawningSystem(entityManager, entityFactory, map, eventBus);
     }
 
