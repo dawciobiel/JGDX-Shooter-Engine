@@ -43,8 +43,18 @@ Definiuje właściwości fizyczne pocisku w świecie gry.
 - `statusEffectType`: Typ efektu nakładanego przy trafieniu (np. `BURNING`).
 - `statusEffectValue`: Wartość efektu (np. DPS dla podpalenia).
 - `statusEffectDuration`: Czas trwania efektu w sekundach.
-- `tags`: Lista tagów (np. `["fire", "plasma"]`).
-- `behavior`: Strategia zachowania (`STANDARD`, `PIERCING`, `BOUNCING`).
+- `tags`: Lista tagów (np. `["fire", "plasma", "explosive", "remote", "c4", "landmine", "trap", "grenade"]`).
+- `behavior`: Strategia zachowania (`STANDARD`, `PIERCING`, `BOUNCING`, `EXPLODING`, `SPLITTING`).
+
+#### Parametry BOUNCING (dla granatów)
+- `maxBounces`: Maksymalna liczba odbić od ścian przed śmiercią pocisku.
+- `bounceDamping`: Mnożnik prędkości po każdym odbiciu (0=brak energii, 1=brak strat).
+- `fuseTimer`: Czas (w sekundach) do wymuszonego zniszczenia pocisku. Wartość ≤ 0 wyłącza zapalnik.
+
+#### Parametry Broni Wybuchowych
+- **Granaty**: Używają `behavior: "BOUNCING"` z `fuseTimer` do opóźnionego wybuchu po 2-3 sekundach.
+- **C4**: Używają tagi `"remote"` i `"c4"` z `speed: 0` (stacjonarne) i dużym `lifetime`. Detonowane klawiszem `J`.
+- **Miny**: Używają tagi `"landmine"` i `"trap"` z `speed: 0` (stacjonarne). Detonują przy kontakcie z wrogiem.
 
 ## 3. Rozrzut i Celność
 Każda broń posiada parametr `spread` (rozrzut). Określa on maksymalny kąt odchylenia pocisku od idealnej linii celowania (w stopniach). 
@@ -103,3 +113,35 @@ Parametr `autoEquipOnPickup` w `assets/data/configs/game.json` (`data.autoEquipO
 ```
 
 Schemat tego pola znajduje się w `docs/schemas/gameplay_config.schema.json`.
+
+## 6. System Detonacji i Broni Wybuchowe
+
+### Zdalna Detonacja
+Silnik obsługuje zdalną detonację ładunków wybuchowych (C4) przez `DetonationSystem`:
+- **Sterowanie**: Klawisz `J` (`GameAction.DETONATE`) detonuje wszystkie ładunki z tagami `"remote"` lub `"c4"`.
+- **DetonationEvent**: Event emitowany przy detonacji, zawierający pozycję, obrażenia i ID właściciela.
+- **Obrażenia obszarowe**: Eksplozje zadają obrażenia w promieniu 150px z falowaniem zależnym od odległości.
+- **Knockback**: Wszystkie eksplozje generują knockback odsyłający cele od centrum wybuchu.
+
+### Typy Broni Wybuchowych
+
+#### Wyrzutnia Granatów
+- **Pocisk**: Zachowanie `BOUNCING` z `fuseTimer: 3.0` (wybuch po 3 sekundach).
+- **Fizyka**: Odbija się od ścian do 5 razy z tłumieniem energii (`bounceDamping: 0.7`).
+- **Tagi**: `["explosive", "grenade"]`.
+
+#### Zestaw C4
+- **Pocisk**: Stacjonarny (`speed: 0`) z dużym `lifetime` (np. 300 sekund).
+- **Detonacja**: Zdalna przez klawisz `J`.
+- **Tagi**: `["explosive", "remote", "c4", "placeable"]`.
+
+#### Mina Przeciwpiechotna
+- **Pocisk**: Stacjonarna (`speed: 0`) z umiarkowanym `lifetime` (np. 60 sekund).
+- **Detonacja**: Automatyczna przy kontakcie z wrogiem (obsługiwane przez `CollisionSystem`).
+- **Tagi**: `["explosive", "landmine", "trap"]`.
+
+### Integracja z Systemami
+- **MovementSystem**: Emituje `DetonationEvent` przy wygaśnięciu `fuseTimer` (granaty).
+- **CollisionSystem**: Emituje `DetonationEvent` przy kontakcie min z wrogami.
+- **DetonationSystem**: Obsługuje zdalną detonację i aplikuje obrażenia obszarowe.
+- **DamageSystem**: Podpisuje się na `DetonationEvent` (opcjonalnie - logika zrealizowana w DetonationSystem).

@@ -23,6 +23,20 @@ Amunicja jest zarządzana przez `InventoryComponent`. Nie tworzy ona osobnych en
 ## PROJECTILE
 Fizyczny byt w świecie gry posiadający `ProjectileComponent`, prędkość oraz logikę zadawania obrażeń przy kolizji.
 
+### Zachowania Pocisków (Behavior)
+Pociski mogą mieć różne strategie zachowania zdefiniowane w `ProjectileComponent.behavior`:
+- **STANDARD**: Ginie po trafieniu w ścianę lub encję.
+- **PIERCING**: Przechodzi przez encje, ginie na ścianie.
+- **BOUNCING**: Odbija się od ścian (axis-separated reflection) do `maxBounces` razy, po czym ginie. Może mieć opcjonalny `fuseTimer` (np. granaty).
+- **EXPLODING**: Ginie zadając obszarowe obrażenia przy trafieniu.
+- **SPLITTING**: Ginie spawniąc potomne pociski przy trafieniu.
+
+### Parametry Specjalne
+- **maxBounces**: Maksymalna liczba odbić od ścian przed śmiercią pocisku (dla BOUNCING).
+- **bounceDamping**: Mnożnik prędkości po każdym odbiciu (0=brak energii, 1=brak strat).
+- **fuseTimer**: Czas (w sekundach) do wymuszonego zniszczenia pocisku. Wartość ≤ 0 wyłącza zapalnik (przydatne dla granatów).
+- **tags**: Lista tagów identyfikujących właściwości pocisku (np. `"explosive"`, `"remote"`, `"c4"`, `"landmine"`, `"trap"`, `"grenade"`).
+
 ---
 
 # 2. Model "Direct State"
@@ -62,3 +76,61 @@ W przeciwieństwie do poprzednich wersji, obecna architektura stawia na bezpośr
 1. **Pocisk**: Dodaj prefab pocisku w `assets/entities/prefabs/PROJECTILE_.../`.
 2. **Broń**: Dodaj prefab broni w `assets/entities/prefabs/WEAPON_.../`.
 3. **Mapa**: Zarejestruj broń i całkowitą ilość amunicji w `startingEquipment` w `config.json` mapy.
+
+## 5. Bronie Wybuchowe
+
+### System Detonacji
+Silnik obsługuje broń wybuchową poprzez system `DetonationSystem`:
+- **Zdalna detonacja**: Pociski z tagami `"remote"` lub `"c4"` mogą być detonowane zdalnie przez gracza klawiszem `J` (`GameAction.DETONATE`).
+- **Obrażenia obszarowe**: Eksplozje zadają obrażenia w promieniu 150px z falowaniem zależnym od odległości od centrum.
+- **Knockback**: Wszystkie eksplozje generują knockback odsyłający cele od centrum wybuchu.
+
+### Przykład: Wyrzutnia Granatów
+```json
+{
+  "type": "PROJECTILE",
+  "components": {
+    "Projectile": {
+      "damage": 80,
+      "speed": 400,
+      "behavior": "BOUNCING",
+      "maxBounces": 5,
+      "bounceDamping": 0.7,
+      "fuseTimer": 3.0,
+      "tags": ["explosive", "grenade"]
+    }
+  }
+}
+```
+
+### Przykład: Zdalnie Odpalany Ładunek C4
+```json
+{
+  "type": "PROJECTILE",
+  "components": {
+    "Projectile": {
+      "damage": 150,
+      "speed": 0,
+      "behavior": "STANDARD",
+      "lifetime": 300.0,
+      "tags": ["explosive", "remote", "c4", "placeable"]
+    }
+  }
+}
+```
+
+### Przykład: Mina Przeciwpiechotna
+```json
+{
+  "type": "PROJECTILE",
+  "components": {
+    "Projectile": {
+      "damage": 120,
+      "speed": 0,
+      "behavior": "STANDARD",
+      "lifetime": 60.0,
+      "tags": ["explosive", "landmine", "trap"]
+    }
+  }
+}
+```
