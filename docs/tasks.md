@@ -15,7 +15,9 @@
 - [ ] **Weryfikacja logiki AI dla jednostek ENEMY (Gossip System)**: Przetestowanie i zweryfikowanie działania systemu powiadamiania AI na mapach testowych:
 	- [ ] `gossip_test_los`
 	- [ ] `gossip_test_telepath`
-- [ ] **Konfigurowalny HUD (hud-layout.json)** (Zaprojektować konfigurację HUD za pomocą plików hud-layout.json zamiast sztywnych pozycji w kodzie)
+- [x] **Konfigurowalny HUD (hud-layout.json)** (Zaprojektować konfigurację HUD za pomocą plików hud-layout.json zamiast sztywnych pozycji w kodzie)
+  - Szczegółowy plan: [docs/tasks/feature-configurable-hud.md](feature-configurable-hud.md)
+  - Przewodnik użytkownika: [docs/hud-layout-guide.md](../hud-layout-guide.md)
 - [ ] **System teł animowanych (Parallax/Edge backgrounds)** (Generowanie animowanych teł poza krawędziami mapy: deszcz, woda, las, poruszająca się trawa)
 - [ ] **Rozbudowa systemu pogody/cyklu dnia i nocy**:
 	- [ ] Dynamiczne oświetlenie (cykl dzień/noc).

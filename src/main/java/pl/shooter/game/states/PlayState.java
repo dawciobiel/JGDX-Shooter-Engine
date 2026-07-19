@@ -123,6 +123,7 @@ public class PlayState extends GameState {
         context.engine.addSystem(new DialogueInputSystem(context.entityManager, dialogueSystem));
 
         UISystem uiSystem = new UISystem(context.entityManager, context.assetService, spriteBatch, shapeRenderer, context.renderingConfig, context.eventBus, dialogueSystem, context.narrativeService.getI18n());
+        uiSystem.loadHUDLayout(mapPath);
 
         AISystem aiSystem = new AISystem(context.entityManager, context.eventBus);
         aiSystem.setMap(map);
