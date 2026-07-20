@@ -3,6 +3,7 @@ package pl.shooter.engine.hud.element;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.components.WeaponComponent;
@@ -99,6 +100,7 @@ public class IconElement extends HUDElement {
         if (weapon.iconPath == null) return null;
         
         String iconPath = weapon.iconPath;
+        
         if (!iconPath.contains("assets/")) {
             iconPath = assetService.resolveUIAsset(iconPath);
             if (iconPath == null) {

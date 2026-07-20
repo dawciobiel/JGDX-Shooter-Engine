@@ -110,11 +110,11 @@
             "type": "text",
             "data_source": "player.weapon",
             "position": {
-              "x": 0,
-              "y": 0,
+              "x": 75,
+              "y": 50,
               "anchor": "top-left",
               "offset_x": 0,
-              "offset_y": 50
+              "offset_y": 0
             },
             "text": "{weapon.name}",
             "font_size": 18,
@@ -125,33 +125,33 @@
             "type": "text",
             "data_source": "player.weapon",
             "position": {
-              "x": 0,
-              "y": 0,
+              "x": 75,
+              "y": 25,
               "anchor": "top-left",
               "offset_x": 0,
-              "offset_y": 25
+              "offset_y": 0
             },
             "text": "AMMO: {weapon.magazineAmmo} / {weapon.reserveAmmo}",
             "font_size": 18,
             "color": "#FFFFFF"
-          },
-          {
-            "id": "weapon_icon",
-            "type": "icon",
-            "data_source": "player.weapon",
-            "position": {
-              "x": 0,
-              "y": 0,
-              "anchor": "top-left",
-              "offset_x": -145,
-              "offset_y": 5
-            },
-            "size": 58,
-            "default_icon": "icons/default.png",
-            "tint": "#FFFFFF",
-            "preserve_aspect_ratio": true
           }
         ]
+      },
+      {
+        "id": "weapon_icon",
+        "type": "icon",
+        "data_source": "player.weapon",
+        "position": {
+          "x": 295,
+          "y": 35,
+          "anchor": "bottom-right",
+          "offset_x": 0,
+          "offset_y": 0
+        },
+        "size": 58,
+        "default_icon": "icons/default.png",
+        "tint": "#FFFFFF",
+        "preserve_aspect_ratio": true
       },
       {
         "id": "center_message",

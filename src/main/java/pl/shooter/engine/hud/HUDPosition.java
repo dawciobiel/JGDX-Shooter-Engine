@@ -60,11 +60,6 @@ public class HUDPosition {
         float xPos = resolveX(viewportWidth, scale);
         float yPos = resolveY(viewportHeight, scale);
         
-        // Apply anchor offset
-        Vector2 anchorOffset = getAnchorOffset(viewportWidth, viewportHeight);
-        xPos += anchorOffset.x;
-        yPos += anchorOffset.y;
-        
         // Apply custom offset
         xPos += offsetX * scale;
         yPos += offsetY * scale;
@@ -73,66 +68,99 @@ public class HUDPosition {
     }
     
     private float resolveX(float viewportWidth, float scale) {
+        float baseX;
+        
         if (x instanceof Number) {
-            return ((Number) x).floatValue() * scale;
+            baseX = ((Number) x).floatValue() * scale;
         } else if (x instanceof String) {
             String xStr = ((String) x).toLowerCase();
             switch (xStr) {
                 case "left":
-                    return 0;
+                    baseX = 0;
+                    break;
                 case "right":
-                    return viewportWidth;
+                    baseX = viewportWidth;
+                    break;
                 case "center":
-                    return viewportWidth / 2f;
+                    baseX = viewportWidth / 2f;
+                    break;
                 default:
-                    return 0;
+                    baseX = 0;
             }
+        } else {
+            baseX = 0;
         }
-        return 0;
+        
+        // Apply anchor adjustment for X
+        switch (anchor) {
+            case TOP_CENTER:
+            case CENTER:
+            case BOTTOM_CENTER:
+                // Already centered, no adjustment needed
+                break;
+            case TOP_RIGHT:
+            case CENTER_RIGHT:
+            case BOTTOM_RIGHT:
+                // Offset from right edge
+                baseX = viewportWidth - baseX;
+                break;
+            case TOP_LEFT:
+            case CENTER_LEFT:
+            case BOTTOM_LEFT:
+            default:
+                // Offset from left edge (no adjustment)
+                break;
+        }
+        
+        return baseX;
     }
     
     private float resolveY(float viewportHeight, float scale) {
+        float baseY;
+        
         if (y instanceof Number) {
-            return ((Number) y).floatValue() * scale;
+            baseY = ((Number) y).floatValue() * scale;
         } else if (y instanceof String) {
             String yStr = ((String) y).toLowerCase();
             switch (yStr) {
                 case "top":
-                    return viewportHeight;
+                    baseY = viewportHeight;
+                    break;
                 case "bottom":
-                    return 0;
+                    baseY = 0;
+                    break;
                 case "center":
-                    return viewportHeight / 2f;
+                    baseY = viewportHeight / 2f;
+                    break;
                 default:
-                    return viewportHeight;
+                    baseY = viewportHeight;
             }
+        } else {
+            baseY = viewportHeight;
         }
-        return viewportHeight;
-    }
-    
-    private Vector2 getAnchorOffset(float viewportWidth, float viewportHeight) {
+        
+        // Apply anchor adjustment for Y
         switch (anchor) {
-            case TOP_LEFT:
-                return new Vector2(0, 0);
-            case TOP_CENTER:
-                return new Vector2(-viewportWidth / 2f, 0);
-            case TOP_RIGHT:
-                return new Vector2(-viewportWidth, 0);
             case CENTER_LEFT:
-                return new Vector2(0, -viewportHeight / 2f);
             case CENTER:
-                return new Vector2(-viewportWidth / 2f, -viewportHeight / 2f);
             case CENTER_RIGHT:
-                return new Vector2(-viewportWidth, -viewportHeight / 2f);
+                // Already centered vertically, no adjustment needed
+                break;
             case BOTTOM_LEFT:
-                return new Vector2(0, -viewportHeight);
             case BOTTOM_CENTER:
-                return new Vector2(-viewportWidth / 2f, -viewportHeight);
             case BOTTOM_RIGHT:
-                return new Vector2(-viewportWidth, -viewportHeight);
+                // Offset from bottom edge
+                baseY = viewportHeight - baseY;
+                break;
+            case TOP_LEFT:
+            case TOP_CENTER:
+            case TOP_RIGHT:
             default:
-                return new Vector2(0, 0);
+                // Offset from top edge (no adjustment)
+                break;
         }
+        
+        return baseY;
     }
     
     public Anchor getAnchor() {
