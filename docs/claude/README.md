@@ -376,6 +376,27 @@ When adding a new major subsystem:
 3. Update this README.
 4. Keep examples synchronized with code.
 
+---
+
+## Engine Lifecycle
+
+```
+
+architecture/engine-lifecycle.md
+
+```
+
+Covers:
+
+- startup sequence,
+- GameContext initialization,
+- configuration loading,
+- resource initialization,
+- ECS startup,
+- game loop,
+- shutdown sequence.
+
+---
 
 # Performance Architecture
 
