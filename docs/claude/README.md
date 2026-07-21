@@ -298,7 +298,6 @@ workflows/adding-new-entity.md
 ```
 
 workflows/adding-new-enemy.md
-workflows/adding-enemy.md
 
 ```
 
@@ -309,7 +308,6 @@ workflows/adding-enemy.md
 ```
 
 workflows/adding-new-weapon.md
-workflows/adding-weapon.md
 
 ```
 
@@ -320,7 +318,6 @@ workflows/adding-weapon.md
 ```
 
 workflows/adding-new-map.md
-workflows/adding-map.md
 
 ```
 
@@ -378,3 +375,8 @@ When adding a new major subsystem:
 2. Add workflow documentation if needed.
 3. Update this README.
 4. Keep examples synchronized with code.
+
+
+# Performance Architecture
+
+architecture/performance-architecture.md
