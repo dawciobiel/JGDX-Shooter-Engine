@@ -1,0 +1,172 @@
+{
+  "version": "1.0.0",
+  "layout": {
+    "elements": [
+      {
+        "id": "health_bar",
+        "type": "bar",
+        "data_source": "player.health",
+        "position": {
+          "x": 20,
+          "y": "top",
+          "anchor": "top-left",
+          "offset_y": -30
+        },
+        "size": {
+          "width": 150,
+          "height": 15
+        },
+        "colors": {
+          "background": "#333333",
+          "fill": "#00FF00",
+          "critical": "#FF0000"
+        },
+        "critical_threshold": 0.3,
+        "direction": "horizontal"
+      },
+      {
+        "id": "health_text",
+        "type": "text",
+        "data_source": "player.health",
+        "position": {
+          "x": 25,
+          "y": "top",
+          "anchor": "top-left",
+          "offset_y": -23
+        },
+        "text": "HP: {health.hp}",
+        "font_size": 18,
+        "color": "#FFFFFF"
+      },
+      {
+        "id": "player_stats",
+        "type": "text_group",
+        "data_source": "player.stats",
+        "position": {
+          "x": 25,
+          "y": "top",
+          "anchor": "top-left",
+          "offset_y": -50
+        },
+        "elements": [
+          {
+            "text": "KILLS: {stats.kills}   DEATHS: {stats.deaths}",
+            "color": "#FFFFFF",
+            "font_size": 18,
+            "offset_y": 0
+          },
+          {
+            "text": "ACCURACY: {stats.accuracy}%",
+            "color": "#FFFFFF",
+            "font_size": 18,
+            "offset_y": -25
+          }
+        ]
+      },
+      {
+        "id": "score_wave",
+        "type": "text_group",
+        "data_source": "player.score",
+        "position": {
+          "x": "right",
+          "y": "top",
+          "anchor": "top-right",
+          "offset_x": -180
+        },
+        "elements": [
+          {
+            "text": "SCORE: {score.score}",
+            "color": "#FFD700",
+            "font_size": 18,
+            "offset_y": -25
+          },
+          {
+            "text": "WAVE: {score.wave}",
+            "color": "#FF0000",
+            "font_size": 18,
+            "offset_y": -70
+          }
+        ]
+      },
+      {
+        "id": "weapon_panel",
+        "type": "panel",
+        "data_source": "player.weapon",
+        "position": {
+          "x": 10,
+          "y": 10,
+          "anchor": "top-left",
+          "offset_x": 0,
+          "offset_y": 0
+        },
+        "size": {
+          "width": 210,
+          "height": 70
+        },
+        "background_color": "#333333AA",
+        "elements": [
+          {
+            "id": "weapon_icon",
+            "type": "icon",
+            "data_source": "player.weapon",
+            "position": {
+              "x": 10,
+              "y": 5,
+              "anchor": "top-left",
+              "offset_x": 0,
+              "offset_y": 0
+            },
+            "size": 58,
+            "default_icon": "icons/default.png",
+            "tint": "#FFFFFF",
+            "preserve_aspect_ratio": true
+          },
+          {
+            "id": "weapon_name",
+            "type": "text",
+            "data_source": "player.weapon",
+            "position": {
+              "x": 75,
+              "y": 50,
+              "anchor": "top-left",
+              "offset_x": 0,
+              "offset_y": 0
+            },
+            "text": "{weapon.name}",
+            "font_size": 18,
+            "color": "#00FFFF"
+          },
+          {
+            "id": "ammo_text",
+            "type": "text",
+            "data_source": "player.weapon",
+            "position": {
+              "x": 75,
+              "y": 25,
+              "anchor": "top-left",
+              "offset_x": 0,
+              "offset_y": 0
+            },
+            "text": "AMMO: {weapon.magazineAmmo} / {weapon.reserveAmmo}",
+            "font_size": 18,
+            "color": "#FFFFFF"
+          }
+        ]
+      },
+      {
+        "id": "center_message",
+        "type": "text",
+        "data_source": "system",
+        "position": {
+          "x": "center",
+          "y": "center",
+          "anchor": "center",
+          "offset_y": 75
+        },
+        "text": "{message}",
+        "font_size": 18,
+        "color": "#FFFF00"
+      }
+    ]
+  }
+}

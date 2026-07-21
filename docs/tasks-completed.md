@@ -1,5 +1,15 @@
 # Lista Zadań Zrealizowanych — Silnik Gry Shooter (Architektura ECS)
 
+## Etap 12: Mechaniki Zaawansowane i Content (W TRAKCIE)
+- [x] **Konfigurowalny HUD (hud-layout.json)** - Zaimplementowano system konfiguracji HUD za pomocą plików JSON zamiast sztywnych pozycji w kodzie.
+  - System obsługuje różne typy elementów: text, text_group, bar, panel, icon
+  - Zaimplementowano system pozycjonowania z kotwicami (anchors)
+  - Silnik template do przetwarzania placeholderów ({health.hp}, {weapon.name}, itp.)
+  - Hierarchia ładowania: map-specific → global → fallback
+  - Pełna integracja z UISystem przy zachowaniu backwards compatibility
+  - Dokumentacja: [docs/hud-layout-guide.md](../hud-layout-guide.md)
+  - Plan implementacji: [docs/tasks/feature-configurable-hud.md](feature-configurable-hud.md)
+
 ## Etap 17: Dokumentacja
 - [x] **Aktualizacja dokumentacji broni wybuchowych** — Dodano opis zachowania BOUNCING, systemu detonacji, DetonationSystem i nowych typów broni wybuchowych.
 - [x] **Implementacja nowych broni wybuchowych** — Zrealizowano ładunek C4 (zdalnie odpalany), wyrzutnię granatów (granaty odbijające się, wybuch czasowy 2-3s) i minę przeciwpiechotną.

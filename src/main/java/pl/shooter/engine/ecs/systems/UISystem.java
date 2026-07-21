@@ -27,6 +27,7 @@ import pl.shooter.engine.ecs.components.PlayerComponent;
 import pl.shooter.engine.ecs.components.PlayerStatsComponent;
 import pl.shooter.engine.ecs.components.ScoreComponent;
 import pl.shooter.engine.ecs.components.WeaponComponent;
+import pl.shooter.engine.hud.HUDLayoutManager;
 import pl.shooter.engine.narrative.ui.DialogueRenderer;
 import pl.shooter.engine.narrative.ui.DialogueUIStyle;
 
@@ -44,6 +45,7 @@ public class UISystem extends GameSystem {
     private final GlyphLayout layout = new GlyphLayout();
     
     private final DialogueRenderer dialogueRenderer;
+    private final HUDLayoutManager hudLayoutManager;
     
     private String activeMessage;
     private float messageTimer;
@@ -51,6 +53,7 @@ public class UISystem extends GameSystem {
     private String lastWeaponId;
     private Texture cachedCrosshair;
     private String lastCrosshairProfile;
+    private boolean useNewHUDSystem = true;
 
     public UISystem(EntityManager entityManager, AssetService assetService, SpriteBatch batch, ShapeRenderer shapeRenderer, RenderingConfig renderingConfig, pl.shooter.engine.events.EventBus eventBus, pl.shooter.engine.ecs.systems.DialogueSystem dialogueSystem, pl.shooter.engine.narrative.I18nService i18nService) {
         super(entityManager);
@@ -74,17 +77,55 @@ public class UISystem extends GameSystem {
         
         this.dialogueRenderer = new DialogueRenderer(dialogueSystem, i18nService, assetService, new DialogueUIStyle(), renderingConfig);
         
+        // Initialize HUD Layout Manager
+        this.hudLayoutManager = new HUDLayoutManager(entityManager, assetService);
+        
         eventBus.subscribe(pl.shooter.engine.events.MessageEvent.class, event -> {
             this.activeMessage = event.text;
             this.messageTimer = event.duration;
+            // Update HUD manager with message
+            if (hudLayoutManager != null) {
+                hudLayoutManager.setGlobalValue("message", event.text);
+            }
         });
+    }
+    
+    /**
+     * Load HUD layout for a specific map.
+     * Call this when loading a new map.
+     */
+    public void loadHUDLayout(String mapPath) {
+        if (hudLayoutManager != null) {
+            hudLayoutManager.loadLayout(mapPath);
+            System.out.println("HUD layout loaded for map: " + mapPath + ", using fallback: " + hudLayoutManager.isUsingFallback());
+        }
+    }
+    
+    /**
+     * Enable or disable the new HUD system.
+     * Use this for testing or fallback to old system.
+     */
+    public void setUseNewHUDSystem(boolean use) {
+        this.useNewHUDSystem = use;
+    }
+    
+    /**
+     * Check if new HUD system is being used.
+     */
+    public boolean isUsingNewHUDSystem() {
+        return useNewHUDSystem && hudLayoutManager != null && hudLayoutManager.isInitialized();
     }
 
     @Override
     public void update(float deltaTime) {
         if (messageTimer > 0) {
             messageTimer -= deltaTime;
-            if (messageTimer <= 0) activeMessage = null;
+            if (messageTimer <= 0) {
+                activeMessage = null;
+                if (hudLayoutManager != null) {
+                    hudLayoutManager.setGlobalValue("message", null);
+                }
+            }
         }
 
         List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class);
@@ -98,7 +139,68 @@ public class UISystem extends GameSystem {
         WeaponComponent weapon = (inv != null) ? inv.getActiveWeapon() : null;
         AimProfileComponent aim = entityManager.getComponent(player, AimProfileComponent.class);
         
-        // Update Weapon Icon Cache
+        // Use new HUD system if enabled and initialized
+        if (useNewHUDSystem && hudLayoutManager != null && hudLayoutManager.isInitialized()) {
+            renderNewHUD(player, deltaTime);
+            return;
+        }
+        
+        // Fallback to old HUD system
+        renderOldHUD(player, health, score, stats, weapon, inv, aim, deltaTime);
+    }
+    
+    private void renderNewHUD(Entity player, float deltaTime) {
+        // Update weapon icon cache (still needed for crosshair)
+        updateWeaponIconCache(player);
+        updateCrosshairCache(player);
+        
+        viewport.apply();
+        
+        // Render HUD using new layout manager
+        hudLayoutManager.render(batch, font, shapeRenderer, viewport.getWorldWidth(), viewport.getWorldHeight());
+        
+        // Render crosshair separately (still using old system)
+        batch.setProjectionMatrix(viewport.getCamera().combined);
+        batch.begin();
+        if (cachedCrosshair != null) {
+            renderCrosshair();
+        }
+        batch.end();
+        
+        // Render dialogue
+        dialogueRenderer.render(batch, shapeRenderer, viewport);
+    }
+    
+    private void renderOldHUD(Entity player, HealthComponent health, ScoreComponent score, 
+                             PlayerStatsComponent stats, WeaponComponent weapon, InventoryComponent inv,
+                             AimProfileComponent aim, float deltaTime) {
+        // Old HUD rendering logic (keep for backwards compatibility)
+        updateWeaponIconCache(player);
+        updateCrosshairCache(player);
+
+        viewport.apply();
+        shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        renderHUDBackgrounds(health);
+        shapeRenderer.end();
+
+        batch.setProjectionMatrix(viewport.getCamera().combined);
+        batch.begin();
+        renderHUDText(player, health, score, stats, weapon, inv);
+        
+        // RENDER CROSSHAIR
+        if (cachedCrosshair != null) {
+            renderCrosshair();
+        }
+        batch.end();
+
+        dialogueRenderer.render(batch, shapeRenderer, viewport);
+    }
+    
+    private void updateWeaponIconCache(Entity player) {
+        InventoryComponent inv = entityManager.getComponent(player, InventoryComponent.class);
+        WeaponComponent weapon = (inv != null) ? inv.getActiveWeapon() : null;
+        
         if (weapon != null && (lastWeaponId == null || !lastWeaponId.equals(weapon.id))) {
             lastWeaponId = weapon.id;
             String resolvedIcon = null;
@@ -116,8 +218,13 @@ public class UISystem extends GameSystem {
                 cachedWeaponIcon = assetService.getTexture(resolvedDefault);
             }
         }
-
-        // Update Crosshair Cache
+    }
+    
+    private void updateCrosshairCache(Entity player) {
+        InventoryComponent inv = entityManager.getComponent(player, InventoryComponent.class);
+        WeaponComponent weapon = (inv != null) ? inv.getActiveWeapon() : null;
+        AimProfileComponent aim = entityManager.getComponent(player, AimProfileComponent.class);
+        
         if (renderingConfig != null) {
             String path = null;
             
@@ -142,24 +249,6 @@ public class UISystem extends GameSystem {
                 }
             }
         }
-
-        viewport.apply();
-        shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-        renderHUDBackgrounds(health);
-        shapeRenderer.end();
-
-        batch.setProjectionMatrix(viewport.getCamera().combined);
-        batch.begin();
-        renderHUDText(player, health, score, stats, weapon, inv);
-        
-        // RENDER CROSSHAIR
-        if (cachedCrosshair != null) {
-            renderCrosshair();
-        }
-        batch.end();
-
-        dialogueRenderer.render(batch, shapeRenderer, viewport);
     }
 
     private void renderHUDBackgrounds(HealthComponent health) {
