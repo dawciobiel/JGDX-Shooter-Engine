@@ -1,8 +1,6 @@
 package pl.shooter.tools.inspector;
 
-import pl.shooter.tools.inspector.generator.ComponentIndexGenerator;
-import pl.shooter.tools.inspector.generator.EventIndexGenerator;
-import pl.shooter.tools.inspector.generator.SystemIndexGenerator;
+import pl.shooter.tools.inspector.generator.IndexGenerator;
 import pl.shooter.tools.inspector.model.ProjectInfo;
 import pl.shooter.tools.inspector.scanner.JavaSourceScanner;
 import pl.shooter.tools.inspector.scanner.ProjectRootFinder;
@@ -57,25 +55,35 @@ public final class Main {
                );
 
 
-        var componentGenerator = new ComponentIndexGenerator();
+        var indexGenerator = new IndexGenerator();
 
-        componentGenerator.generate(
+        indexGenerator.generate(
             classes,
-            projectRoot
+            "component",
+            "components",
+            projectRoot.resolve(
+                "docs/metadata/component-index.yaml"
+            )
         );
 
-        var systemGenerator = new SystemIndexGenerator();
 
-        systemGenerator.generate(
+        indexGenerator.generate(
             classes,
-            projectRoot
+            "system",
+            "systems",
+            projectRoot.resolve(
+                "docs/metadata/system-index.yaml"
+            )
         );
 
-        var eventGenerator = new EventIndexGenerator();
 
-        eventGenerator.generate(
+        indexGenerator.generate(
             classes,
-            projectRoot
+            "event",
+            "events",
+            projectRoot.resolve(
+                "docs/metadata/event-index.yaml"
+            )
         );
 
 

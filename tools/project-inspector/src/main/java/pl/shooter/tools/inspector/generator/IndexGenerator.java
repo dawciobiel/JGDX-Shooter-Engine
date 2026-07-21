@@ -7,22 +7,24 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
-public final class SystemIndexGenerator {
+public final class IndexGenerator {
 
     private final YamlWriter writer;
 
-    public SystemIndexGenerator() {
+    public IndexGenerator() {
         this.writer = new YamlWriter();
     }
 
 
     public void generate(
         List<JavaClassInfo> classes,
-        Path projectRoot
+        String type,
+        String yamlRootName,
+        Path output
     ) {
 
-        var systems = classes.stream()
-                             .filter(c -> c.getType().equals("system"))
+        var entries = classes.stream()
+                             .filter(c -> c.getType().equals(type))
                              .map(c -> Map.of(
                                  "name", c.getName(),
                                  "package", c.getPackageName()
@@ -31,23 +33,19 @@ public final class SystemIndexGenerator {
 
 
         var yamlData = Map.of(
-            "systems",
-            systems
+            yamlRootName,
+            entries
         );
 
 
         writer.write(
             yamlData,
-            projectRoot.resolve(
-                "docs/metadata/system-index.yaml"
-            )
+            output
         );
 
 
         System.out.println();
         System.out.println("Generated:");
-        System.out.println(
-            "docs/metadata/system-index.yaml"
-        );
+        System.out.println(output);
     }
 }
