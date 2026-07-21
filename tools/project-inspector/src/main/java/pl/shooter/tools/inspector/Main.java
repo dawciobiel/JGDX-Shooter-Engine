@@ -1,6 +1,7 @@
 package pl.shooter.tools.inspector;
 
 import pl.shooter.tools.inspector.generator.IndexGenerator;
+import pl.shooter.tools.inspector.generator.PackageIndexGenerator;
 import pl.shooter.tools.inspector.model.ProjectInfo;
 import pl.shooter.tools.inspector.scanner.JavaSourceScanner;
 import pl.shooter.tools.inspector.scanner.ProjectRootFinder;
@@ -22,6 +23,7 @@ public final class Main {
         System.out.println("Project Inspector started");
         System.out.println();
 
+
         var scanner = new ProjectScanner(projectRoot);
 
         ProjectInfo info = scanner.scan();
@@ -40,12 +42,12 @@ public final class Main {
 
         var classes = javaScanner.scan();
 
+
         System.out.println();
         System.out.println("Detected classes:");
 
         classes.stream()
-               .filter(c -> !c.getType()
-                              .equals("class"))
+               .filter(c -> !c.getType().equals("class"))
                .forEach(c ->
                    System.out.println(
                        c.getType()
@@ -56,6 +58,7 @@ public final class Main {
 
 
         var indexGenerator = new IndexGenerator();
+
 
         indexGenerator.generate(
             classes,
@@ -87,5 +90,13 @@ public final class Main {
         );
 
 
+        var packageGenerator = new PackageIndexGenerator();
+
+        packageGenerator.generate(
+            classes,
+            projectRoot.resolve(
+                "docs/metadata/package-index.yaml"
+            )
+        );
     }
 }

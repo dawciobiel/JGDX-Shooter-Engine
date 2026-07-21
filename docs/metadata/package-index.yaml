@@ -1,0 +1,10 @@
+packages: [pl.shooter.engine, pl.shooter.engine.ai.btree, pl.shooter.engine.ai.btree.actions,
+  pl.shooter.engine.ai.btree.conditions, pl.shooter.engine.ai.pathfinding, pl.shooter.engine.assets,
+  pl.shooter.engine.config, pl.shooter.engine.config.loader, pl.shooter.engine.config.models,
+  pl.shooter.engine.config.models.dialogue, pl.shooter.engine.config.models.hud, pl.shooter.engine.context,
+  pl.shooter.engine.ecs, pl.shooter.engine.ecs.components, pl.shooter.engine.ecs.components.ai,
+  pl.shooter.engine.ecs.systems, pl.shooter.engine.events, pl.shooter.engine.graphics,
+  pl.shooter.engine.hud, pl.shooter.engine.hud.element, pl.shooter.engine.input, pl.shooter.engine.logging,
+  pl.shooter.engine.narrative, pl.shooter.engine.narrative.ui, pl.shooter.engine.save,
+  pl.shooter.engine.state, pl.shooter.engine.util, pl.shooter.engine.utils, pl.shooter.engine.world,
+  pl.shooter.engine.world.tmj, pl.shooter.events, pl.shooter.game, pl.shooter.game.states]
