@@ -49,6 +49,8 @@ public class PanelElement extends HUDElement {
         float scaledWidth = width * scale;
         float scaledHeight = height * scale;
         
+        System.out.println("Panel " + id + ": Position (" + pos.x + ", " + pos.y + ") size: " + scaledWidth + "x" + scaledHeight + " viewport: " + viewportWidth + "x" + viewportHeight);
+        
         // Render background with alpha blending
         boolean wasBatchActive = batch.isDrawing();
         if (wasBatchActive) {
@@ -71,15 +73,17 @@ public class PanelElement extends HUDElement {
             batch.begin();
         }
         
-        // Render child elements
+        // Render child elements with relative positioning
         for (HUDElement child : childElements) {
             if (child instanceof TextElement) {
-                ((TextElement) child).render(player, templateEngine, scale, batch, font, viewportWidth, viewportHeight);
+                ((TextElement) child).render(player, templateEngine, scale, batch, font, 
+                                              viewportWidth, viewportHeight, pos.x, pos.y);
             } else if (child instanceof TextGroupElement) {
                 ((TextGroupElement) child).render(player, templateEngine, scale, batch, font,
-                                                  viewportWidth, viewportHeight);
+                                                  viewportWidth, viewportHeight, pos.x, pos.y);
             } else if (child instanceof IconElement) {
-                ((IconElement) child).render(player, templateEngine, scale, batch, viewportWidth, viewportHeight);
+                ((IconElement) child).render(player, templateEngine, scale, batch, 
+                                              viewportWidth, viewportHeight, pos.x, pos.y);
             }
             // Add other element types as needed
         }

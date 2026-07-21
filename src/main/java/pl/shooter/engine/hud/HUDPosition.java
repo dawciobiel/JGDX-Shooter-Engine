@@ -67,6 +67,53 @@ public class HUDPosition {
         return new Vector2(xPos, yPos);
     }
     
+    /**
+     * Calculate relative position within a container (like a panel).
+     * This ignores viewport dimensions and anchor adjustments for container-relative positioning.
+     */
+    public Vector2 calculatePositionRelative(float scale) {
+        float xPos;
+        float yPos;
+        
+        if (x instanceof Number) {
+            xPos = ((Number) x).floatValue() * scale;
+        } else {
+            // For relative positioning, treat "left" as 0, "right" as ignored, "center" as ignored
+            String xStr = ((String) x).toLowerCase();
+            switch (xStr) {
+                case "left":
+                    xPos = 0;
+                    break;
+                case "right":
+                case "center":
+                default:
+                    xPos = 0; // Default to left for relative positioning
+            }
+        }
+        
+        if (y instanceof Number) {
+            yPos = ((Number) y).floatValue() * scale;
+        } else {
+            // For relative positioning, treat "top" as ignored, "bottom" as 0, "center" as ignored
+            String yStr = ((String) y).toLowerCase();
+            switch (yStr) {
+                case "bottom":
+                    yPos = 0;
+                    break;
+                case "top":
+                case "center":
+                default:
+                    yPos = 0; // Default to bottom for relative positioning
+            }
+        }
+        
+        // Apply custom offset
+        xPos += offsetX * scale;
+        yPos += offsetY * scale;
+        
+        return new Vector2(xPos, yPos);
+    }
+    
     private float resolveX(float viewportWidth, float scale) {
         float baseX;
         
@@ -96,19 +143,19 @@ public class HUDPosition {
             case TOP_CENTER:
             case CENTER:
             case BOTTOM_CENTER:
-                // Already centered, no adjustment needed
+                // Offset from center - baseX is already centered
                 break;
             case TOP_RIGHT:
             case CENTER_RIGHT:
             case BOTTOM_RIGHT:
-                // Offset from right edge
+                // Offset from right edge - baseX is distance from right
                 baseX = viewportWidth - baseX;
                 break;
             case TOP_LEFT:
             case CENTER_LEFT:
             case BOTTOM_LEFT:
             default:
-                // Offset from left edge (no adjustment)
+                // Offset from left edge - baseX is distance from left
                 break;
         }
         

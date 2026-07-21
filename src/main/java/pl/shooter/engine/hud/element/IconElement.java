@@ -96,6 +96,52 @@ public class IconElement extends HUDElement {
         batch.setColor(Color.WHITE);
     }
     
+    public void render(Entity player, HUDTemplateEngine templateEngine, float scale,
+                      SpriteBatch batch, float viewportWidth, float viewportHeight,
+                      float panelX, float panelY) {
+        if (!visible) return;
+        
+        // Use cached texture or default
+        Texture texture = cachedTexture;
+        if (texture == null && defaultIcon != null) {
+            texture = assetService.getTexture(defaultIcon);
+        }
+        
+        if (texture == null) return;
+        
+        var pos = position.calculatePositionRelative(scale);
+        float scaledSize = size * scale;
+        
+        // Calculate absolute position by adding panel position
+        float absoluteX = panelX + pos.x;
+        float absoluteY = panelY + pos.y;
+        
+        System.out.println("Icon " + id + ": Relative pos (" + pos.x + ", " + pos.y + ") Absolute pos (" + absoluteX + ", " + absoluteY + ") Panel pos (" + panelX + ", " + panelY + ")");
+        
+        // Calculate dimensions with aspect ratio preservation
+        float drawWidth = scaledSize;
+        float drawHeight = scaledSize;
+        
+        if (preserveAspectRatio) {
+            float aspect = (float) texture.getWidth() / texture.getHeight();
+            if (aspect > 1f) {
+                drawWidth = scaledSize;
+                drawHeight = scaledSize / aspect;
+            } else {
+                drawWidth = scaledSize * aspect;
+                drawHeight = scaledSize;
+            }
+        }
+        
+        // Center the icon at the position
+        float x = absoluteX - drawWidth / 2f;
+        float y = absoluteY - drawHeight / 2f;
+        
+        batch.setColor(tint);
+        batch.draw(texture, x, y, drawWidth, drawHeight);
+        batch.setColor(Color.WHITE);
+    }
+    
     private Texture loadWeaponTexture(WeaponComponent weapon) {
         if (weapon.iconPath == null) return null;
         

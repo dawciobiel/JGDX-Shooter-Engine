@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.hud.HUDPosition;
 import pl.shooter.engine.hud.HUDTemplateEngine;
@@ -67,6 +68,42 @@ public class TextElement extends HUDElement {
         
         float x = pos.x;
         float y = pos.y;
+        
+        // Render shadow if enabled
+        if (shadow) {
+            font.setColor(shadowColor);
+            font.draw(batch, text, x + shadowOffsetX, y + shadowOffsetY);
+        }
+        
+        // Render main text
+        font.setColor(color);
+        font.draw(batch, text, x, y);
+        
+        // Reset font scale
+        font.getData().setScale(1f);
+    }
+    
+    /**
+     * Render method with relative positioning within a panel.
+     */
+    public void render(Entity player, HUDTemplateEngine templateEngine, float scale,
+                      SpriteBatch batch, BitmapFont font, float viewportWidth, float viewportHeight,
+                      float panelX, float panelY) {
+        if (!visible) return;
+        
+        String text = templateEngine.processTemplate(template, player);
+        if (text.isEmpty()) return;
+        
+        // Calculate relative position within panel
+        var pos = position.calculatePositionRelative(scale);
+        
+        // Calculate absolute position by adding panel position
+        float x = panelX + pos.x;
+        float y = panelY + pos.y;
+        
+        // Calculate text layout
+        font.getData().setScale(fontSize / 18f);
+        layout.setText(font, text);
         
         // Render shadow if enabled
         if (shadow) {
