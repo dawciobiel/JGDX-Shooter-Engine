@@ -1,0 +1,46 @@
+package pl.shooter.tools.inspector.scanner;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+
+public final class ConfigurationScanner {
+
+    private ConfigurationScanner() {
+    }
+
+
+    public static List<Path> scan(Path projectRoot) {
+
+        Path configRoot = projectRoot.resolve(
+                "assets/data/configs"
+        );
+
+        if (!Files.exists(configRoot)) {
+            return List.of();
+        }
+
+
+        try {
+            return Files.walk(configRoot)
+                    .filter(Files::isRegularFile)
+                    .filter(ConfigurationScanner::isConfigFile)
+                    .toList();
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
+    private static boolean isConfigFile(Path path) {
+
+        String name = path.toString();
+
+        return name.endsWith(".toml")
+                || name.endsWith(".json")
+                || name.endsWith(".yaml")
+                || name.endsWith(".yml");
+    }
+}
