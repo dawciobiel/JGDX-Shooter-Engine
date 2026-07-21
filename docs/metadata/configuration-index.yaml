@@ -1,0 +1,9 @@
+configurations:
+- {type: toml, file: assets/data/configs/session.toml}
+- {type: toml, file: assets/data/configs/physics.toml}
+- {type: toml, file: assets/data/configs/rendering.toml}
+- {type: json, file: assets/data/configs/game.json}
+- {type: toml, file: assets/data/configs/input.toml}
+- {type: json, file: assets/data/configs/input.json}
+- {type: toml, file: assets/data/configs/engine.toml}
+- {type: json, file: assets/data/configs/hud-layout.json}
