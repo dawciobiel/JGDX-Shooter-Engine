@@ -2,6 +2,25 @@
 
 > **Archiwum zrealizowanych zadań**: Zobacz [tasks-completed.md](tasks-completed.md) dla listy wszystkich zrealizowanych etapów i zadań.
 
+## Etap 18: Jakość kodu i wydajność silnika
+
+### Wydajność
+- [ ] **Wydajność zapytań ECS** — `EntityManager.getEntitiesWithComponents(...)` robi liniowy skan po wszystkich encjach i alokuje nowy `ArrayList` na każde wywołanie; w gorących ścieżkach daje O(n²) (`CombatSystem.performRaycast`, `handleMeleeAttack`, `findNearestValidTarget`). Rozważyć indeks encji per typ komponentu (bitset/archetyp), cache zapytań i reużycie list. Sprzeczne z zasadą „bez alokacji w update()".
+- [ ] **`EntityManager.getEntityById(int)` w O(1)** — zamienić liniowy skan na lookup po mapie `id → Entity`.
+- [ ] **Alokacje w gorących ścieżkach walki** — `CombatSystem.getMuzzleWorldPos` tworzy `new Vector2` na każdy strzał, `fireLightning` `new HashSet` na strzał; rozważyć pooling/reużycie.
+
+### Higiena kodu
+- [ ] **Martwy/pusty kod** — puste metody `EntityFactory.createShellEjection/createHealthPickup/createAmmoBox` oraz nieużywana prywatna `ConfigService.loadExternalConfig`. Usunąć albo zaimplementować.
+- [ ] **`CONTINUOUS` — pusty `case` w `CombatSystem.handleShoot`** — udokumentować (dźwięk sterowany przez `isSustained`) lub zrefaktorować, by wartość enuma nie myliła.
+- [ ] **Konsolidacja pakietu eventów** — przenieść `HitEvent` i `HitNotificationEvent` z `pl.shooter.events` do `pl.shooter.engine.events` (spójność z pozostałymi 20 eventami).
+
+### CI / Proces
+- [ ] **CI: testy `project-inspector`** — dodać krok `./gradlew -p tools/project-inspector test` (standalone build jest dziś pomijany w `tests.yml`).
+- [ ] **CI: guard na metadane** — regenerować metadane w CI i failować, gdy `docs/metadata` różni się od kodu.
+
+### Dokumentacja
+- [ ] **Konsolidacja `ARCHITECTURE.md` / `AI_CONTEXT.md`** — jeden dokument kanoniczny, drugi ma na niego wskazywać; rozważyć spójny angielski dla reużywalnego silnika.
+
 ## Etap 12: Mechaniki Zaawansowane i Content (W TRAKCIE)
 - [ ] **Weryfikacja logiki AI dla jednostek ENEMY (Gossip System)**: Przetestowanie i zweryfikowanie działania systemu powiadamiania AI na mapach testowych:
 	- [ ] `gossip_test_los`
