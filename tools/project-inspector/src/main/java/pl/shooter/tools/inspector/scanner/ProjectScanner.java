@@ -1,6 +1,7 @@
 package pl.shooter.tools.inspector.scanner;
 
 import pl.shooter.tools.inspector.model.ProjectInfo;
+import pl.shooter.tools.inspector.util.PathFormat;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -54,8 +55,7 @@ public final class ProjectScanner {
             return paths
                         .filter(Files::isDirectory)
                         .map(javaRoot::relativize)
-                        .map(Path::toString)
-                        .map(path -> path.replace("/", "."))
+                        .map(PathFormat::toPackageName)
                         .filter(path -> path.split("\\.").length >= 2)
                         .findFirst()
                         .orElse("unknown");

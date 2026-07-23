@@ -1,5 +1,7 @@
 package pl.shooter.tools.inspector.scanner;
 
+import pl.shooter.tools.inspector.util.PathFormat;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -48,7 +50,7 @@ public final class SchemaScanner {
 
         Map<String, String> entry = new LinkedHashMap<>();
         entry.put("name", name);
-        entry.put("file", projectRoot.relativize(path).toString());
+        entry.put("file", PathFormat.toSlashPath(projectRoot.relativize(path)));
 
         return entry;
     }

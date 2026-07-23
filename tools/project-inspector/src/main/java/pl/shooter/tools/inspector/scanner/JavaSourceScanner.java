@@ -1,6 +1,7 @@
 package pl.shooter.tools.inspector.scanner;
 
 import pl.shooter.tools.inspector.model.JavaClassInfo;
+import pl.shooter.tools.inspector.util.PathFormat;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -46,10 +47,8 @@ public final class JavaSourceScanner {
                 .toString()
                 .replace(".java", "");
 
-        String packageName = sourceRoot
-                .relativize(file.getParent())
-                .toString()
-                .replace("/", ".");
+        String packageName = PathFormat.toPackageName(
+                sourceRoot.relativize(file.getParent()));
 
         String type = detectType(className);
 

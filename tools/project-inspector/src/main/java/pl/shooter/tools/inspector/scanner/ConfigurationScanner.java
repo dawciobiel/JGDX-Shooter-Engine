@@ -1,5 +1,7 @@
 package pl.shooter.tools.inspector.scanner;
 
+import pl.shooter.tools.inspector.util.PathFormat;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -26,7 +28,7 @@ public final class ConfigurationScanner {
             return paths
                     .filter(Files::isRegularFile)
                     .filter(ConfigurationScanner::isConfigFile)
-                    .map(path -> projectRoot.relativize(path).toString())
+                    .map(path -> PathFormat.toSlashPath(projectRoot.relativize(path)))
                     .sorted()
                     .toList();
 
