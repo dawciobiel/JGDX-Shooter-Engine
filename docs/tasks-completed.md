@@ -16,6 +16,8 @@
 - [x] **Uzupełnienie `docs/ARCHITECTURE.md`** — Wypełniono wszystkie placeholdery `[...]` na podstawie kodu: uzasadnienie własnego ECS, ładowanie i kompozycja prefabów (`templates`/`parent`), dual Blackboard + Gossip, dispatch broni (enum switch na `ShootEvent`), wybór renderera (global → komponent → debug), tabela serwisów, schemat map `config.json` (`MapMetadata`), przepływ danych i realna kolejność systemów z `PlayState`.
 
 ## Etap 16: Refactoring
+- [x] **Deduplikacja `JsonService`** — Usunięto nieużywaną klasę `pl.shooter.engine.util.JsonService` (jej `ObjectMapper` nigdy nie był wołany; jedyne odwołanie to kotwica classpath w `I18nService`, przełączona na `I18nService.class`). Pozostał jeden serwis: `pl.shooter.engine.config.JsonService`.
+- [x] **Ujednolicenie pakietów util/utils** — Po usunięciu `JsonService` pakiet `pl.shooter.engine.util` stał się pusty i został usunięty; pozostał tylko `pl.shooter.engine.utils` (`CursorUtils`).
 - [x] **Rail_gun wskaźnik obrażeń** Broń wyświetla wskaźnik zadawanych obrażeń tylko w przypadku śmiertelnego trafienia. Zadawane obrażenia powinny być wyświetlane zawsze.
   id:: 6a453763-6b53-45df-b41a-6e916fd3bd54
 - [x] **Weryfikacja potrzeby istnienia klasy** `LegacyMapLoader.java` — czy to martwy kod? Jeśli tak, warto usunąć przed commitem.

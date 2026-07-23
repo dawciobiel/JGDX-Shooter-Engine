@@ -25,7 +25,6 @@ packages:
 - pl.shooter.engine.narrative.ui
 - pl.shooter.engine.save
 - pl.shooter.engine.state
-- pl.shooter.engine.util
 - pl.shooter.engine.utils
 - pl.shooter.engine.world
 - pl.shooter.engine.world.tmj
