@@ -2,6 +2,7 @@
 
 ## Etap 18: Jakość kodu i wydajność silnika
 - [x] **Logowanie błędu ładowania Behavior Tree przez SLF4J** — `BehaviorTreeSystem.initializeTree` używał `System.err.println` w bloku catch; zamieniono na `EngineLoggers.ENGINE.error(...)` z przekazaniem wyjątku (stack trace), spójnie z resztą silnika.
+- [x] **Konsolidacja `ARCHITECTURE.md` / `AI_CONTEXT.md`** — `ARCHITECTURE.md` uczyniono dokumentem kanonicznym; `AI_CONTEXT.md` przerobiono na krótki primer (po angielsku) wskazujący na `ARCHITECTURE.md` (architektura), `docs/metadata/` (auto-generowany inwentarz kodu), `tasks.md` (zadania) i `CLAUDE.md` (workflow). Usunięto zduplikowane/nieaktualne treści (wersja LibGDX, uproszczona kolejność systemów, lista zadań Etap 12).
 
 ## Etap 12: Mechaniki Zaawansowane i Content (W TRAKCIE)
 - [x] **Konfigurowalny HUD (hud-layout.json)** - Zaimplementowano system konfiguracji HUD za pomocą plików JSON zamiast sztywnych pozycji w kodzie.

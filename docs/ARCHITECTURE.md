@@ -230,8 +230,7 @@ field on `GameContext`.
 mutating components and via the `EventBus`.
 
 **Actual per-frame system order** (as registered in `PlayState`, which *is* the
-execution order — note this differs from the simplified pipeline in
-`AI_CONTEXT.md`):
+execution order):
 
 ```
 Dialogue → DialogueInput → Input → Pathfinding → AI → Steering →
