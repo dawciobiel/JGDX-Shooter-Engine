@@ -33,7 +33,7 @@ public class I18nService {
             if (!file.exists()) {
                 // Try classpath/assets
                 Map<String, String> newTranslations = mapper.readValue(
-                    pl.shooter.engine.util.JsonService.class.getResourceAsStream("/" + langFilePath), 
+                    I18nService.class.getResourceAsStream("/" + langFilePath), 
                     new TypeReference<Map<String, String>>() {}
                 );
                 translations.putAll(newTranslations);
