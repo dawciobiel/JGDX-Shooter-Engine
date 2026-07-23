@@ -1,5 +1,7 @@
 package pl.shooter.tools.inspector.scanner;
 
+import pl.shooter.tools.inspector.util.PathFormat;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -11,7 +13,7 @@ public final class ConfigurationScanner {
     }
 
 
-    public static List<Path> scan(Path projectRoot) {
+    public static List<String> scan(Path projectRoot) {
 
         Path configRoot = projectRoot.resolve(
                 "assets/data/configs"
@@ -22,10 +24,12 @@ public final class ConfigurationScanner {
         }
 
 
-        try {
-            return Files.walk(configRoot)
+        try (var paths = Files.walk(configRoot)) {
+            return paths
                     .filter(Files::isRegularFile)
                     .filter(ConfigurationScanner::isConfigFile)
+                    .map(path -> PathFormat.toSlashPath(projectRoot.relativize(path)))
+                    .sorted()
                     .toList();
 
         } catch (IOException e) {

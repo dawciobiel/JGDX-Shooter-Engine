@@ -1,0 +1,19 @@
+{
+  "project" : {
+    "name" : "JGDX-Shooter-Engine",
+    "rootPackage" : "pl.shooter.engine",
+    "sourceDirectories" : [ "src/main/java" ],
+    "resourceDirectories" : [ "src/main/resources" ],
+    "assetDirectories" : [ "assets" ],
+    "buildFiles" : [ "build.gradle.kts", "settings.gradle.kts" ]
+  },
+  "statistics" : {
+    "classes" : 240,
+    "components" : 47,
+    "systems" : 37,
+    "events" : 22,
+    "packages" : 33,
+    "configurations" : 8,
+    "schemas" : 11
+  }
+}

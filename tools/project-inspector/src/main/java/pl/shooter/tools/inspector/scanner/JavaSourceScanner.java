@@ -1,11 +1,13 @@
 package pl.shooter.tools.inspector.scanner;
 
 import pl.shooter.tools.inspector.model.JavaClassInfo;
+import pl.shooter.tools.inspector.util.PathFormat;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public final class JavaSourceScanner {
@@ -20,15 +22,20 @@ public final class JavaSourceScanner {
 
         List<JavaClassInfo> result = new ArrayList<>();
 
-        try {
+        try (var paths = Files.walk(sourceRoot)) {
 
-            Files.walk(sourceRoot)
-                    .filter(path -> path.toString().endsWith(".java"))
+            paths.filter(path -> path.toString().endsWith(".java"))
                     .forEach(path -> result.add(analyze(path)));
 
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
+        // Sort for deterministic output regardless of filesystem walk order.
+        result.sort(
+                Comparator.comparing(JavaClassInfo::getPackageName)
+                        .thenComparing(JavaClassInfo::getName)
+        );
 
         return result;
     }
@@ -40,10 +47,8 @@ public final class JavaSourceScanner {
                 .toString()
                 .replace(".java", "");
 
-        String packageName = sourceRoot
-                .relativize(file.getParent())
-                .toString()
-                .replace("/", ".");
+        String packageName = PathFormat.toPackageName(
+                sourceRoot.relativize(file.getParent()));
 
         String type = detectType(className);
 

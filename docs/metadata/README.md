@@ -4,6 +4,11 @@ This directory contains automatically generated project metadata created by `pro
 
 These files are generated from the Java source tree and provide a structural overview of the engine architecture.
 
+> **Note:** every `*.yaml` and `*.json` file in this directory is generated
+> automatically by `project-inspector` and is overwritten on each run — do not
+> edit them by hand. This `README.md` is the only hand-maintained file here and
+> is never touched by the tool.
+
 ## Generated Files
 
 ### component-index.yaml
@@ -79,12 +84,83 @@ Used for:
 * module discovery
 * project navigation
 
+### configuration-index.yaml
+
+Contains all configuration files detected under `assets/data/configs`.
+
+Example:
+
+```yaml
+configurations:
+  - assets/data/configs/engine.toml
+  - assets/data/configs/game.json
+```
+
+Used for:
+
+* configuration discovery
+* data-driven feature analysis
+* AI-assisted configuration lookup
+
+### schema-index.yaml
+
+Contains all JSON schemas detected under `docs/schemas`.
+
+Example:
+
+```yaml
+schemas:
+  - name: weapon
+    file: docs/schemas/weapon.schema.json
+```
+
+Used for:
+
+* schema discovery
+* configuration contract validation
+* AI-assisted schema lookup
+
+### project-metadata.json
+
+Contains a high-level structural summary of the project.
+
+Example:
+
+```json
+{
+  "project": {
+    "name": "JGDX-Shooter-Engine",
+    "rootPackage": "pl.shooter.engine",
+    "sourceDirectories": ["src/main/java"],
+    "resourceDirectories": ["src/main/resources"],
+    "assetDirectories": ["assets"],
+    "buildFiles": ["build.gradle.kts", "settings.gradle.kts"]
+  },
+  "statistics": {
+    "classes": 240,
+    "components": 47,
+    "systems": 37,
+    "events": 22,
+    "packages": 33,
+    "configurations": 8,
+    "schemas": 11
+  }
+}
+```
+
+Used for:
+
+* project overview
+* architecture dashboards
+* AI-assisted orientation
+
 ## Regeneration
 
-Metadata can be regenerated with:
+`project-inspector` is a standalone Gradle project. Regenerate the metadata with:
 
 ```bash
-./gradlew :tools:project-inspector:run
+cd tools/project-inspector
+./gradlew run
 ```
 
 Generated files should not be edited manually.

@@ -1,23 +1,45 @@
 events:
-- {package: pl.shooter.engine.events, name: Event}
-- {package: pl.shooter.engine.events, name: ScoreEvent}
-- {package: pl.shooter.engine.events, name: EmptyWeaponEvent}
-- {package: pl.shooter.engine.events, name: BulletFiredEvent}
-- {package: pl.shooter.engine.events, name: PickupEvent}
-- {package: pl.shooter.engine.events, name: TauntEvent}
-- {package: pl.shooter.engine.events, name: TerrainChangeEvent}
-- {package: pl.shooter.engine.events, name: InteractionEvent}
-- {package: pl.shooter.engine.events, name: MessageEvent}
-- {package: pl.shooter.engine.events, name: DeathEvent}
-- {package: pl.shooter.engine.events, name: ReloadEvent}
-- {package: pl.shooter.engine.events, name: CameraShakeEvent}
-- {package: pl.shooter.engine.events, name: DialogueEvent}
-- {package: pl.shooter.engine.events, name: RaycastEvent}
-- {package: pl.shooter.engine.events, name: IdleSoundEvent}
-- {package: pl.shooter.engine.events, name: SustainedSoundEvent}
-- {package: pl.shooter.engine.events, name: MapCompletedEvent}
-- {package: pl.shooter.engine.events, name: TriggerEvent}
-- {package: pl.shooter.engine.events, name: ShootEvent}
-- {package: pl.shooter.engine.events, name: DetonationEvent}
-- {package: pl.shooter.events, name: HitNotificationEvent}
-- {package: pl.shooter.events, name: HitEvent}
+- name: BulletFiredEvent
+  package: pl.shooter.engine.events
+- name: CameraShakeEvent
+  package: pl.shooter.engine.events
+- name: DeathEvent
+  package: pl.shooter.engine.events
+- name: DetonationEvent
+  package: pl.shooter.engine.events
+- name: DialogueEvent
+  package: pl.shooter.engine.events
+- name: EmptyWeaponEvent
+  package: pl.shooter.engine.events
+- name: Event
+  package: pl.shooter.engine.events
+- name: IdleSoundEvent
+  package: pl.shooter.engine.events
+- name: InteractionEvent
+  package: pl.shooter.engine.events
+- name: MapCompletedEvent
+  package: pl.shooter.engine.events
+- name: MessageEvent
+  package: pl.shooter.engine.events
+- name: PickupEvent
+  package: pl.shooter.engine.events
+- name: RaycastEvent
+  package: pl.shooter.engine.events
+- name: ReloadEvent
+  package: pl.shooter.engine.events
+- name: ScoreEvent
+  package: pl.shooter.engine.events
+- name: ShootEvent
+  package: pl.shooter.engine.events
+- name: SustainedSoundEvent
+  package: pl.shooter.engine.events
+- name: TauntEvent
+  package: pl.shooter.engine.events
+- name: TerrainChangeEvent
+  package: pl.shooter.engine.events
+- name: TriggerEvent
+  package: pl.shooter.engine.events
+- name: HitEvent
+  package: pl.shooter.events
+- name: HitNotificationEvent
+  package: pl.shooter.events

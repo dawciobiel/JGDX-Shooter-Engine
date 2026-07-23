@@ -1,0 +1,23 @@
+schemas:
+- name: ammo
+  file: docs/schemas/ammo.schema.json
+- name: character
+  file: docs/schemas/character.schema.json
+- name: config_wrapper
+  file: docs/schemas/config_wrapper.schema.json
+- name: dialogue
+  file: docs/schemas/dialogue.schema.json
+- name: engine_config
+  file: docs/schemas/engine_config.schema.json
+- name: entity
+  file: docs/schemas/entity.schema.json
+- name: gameplay_config
+  file: docs/schemas/gameplay_config.schema.json
+- name: i18n
+  file: docs/schemas/i18n.schema.json
+- name: map_completion
+  file: docs/schemas/map_completion.schema.json
+- name: projectile
+  file: docs/schemas/projectile.schema.json
+- name: weapon
+  file: docs/schemas/weapon.schema.json

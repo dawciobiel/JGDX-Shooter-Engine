@@ -1,0 +1,9 @@
+configurations:
+- assets/data/configs/engine.toml
+- assets/data/configs/game.json
+- assets/data/configs/hud-layout.json
+- assets/data/configs/input.json
+- assets/data/configs/input.toml
+- assets/data/configs/physics.toml
+- assets/data/configs/rendering.toml
+- assets/data/configs/session.toml
