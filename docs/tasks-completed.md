@@ -13,6 +13,7 @@
 ## Etap 17: Dokumentacja
 - [x] **Aktualizacja dokumentacji broni wybuchowych** — Dodano opis zachowania BOUNCING, systemu detonacji, DetonationSystem i nowych typów broni wybuchowych.
 - [x] **Implementacja nowych broni wybuchowych** — Zrealizowano ładunek C4 (zdalnie odpalany), wyrzutnię granatów (granaty odbijające się, wybuch czasowy 2-3s) i minę przeciwpiechotną.
+- [x] **Uzupełnienie `docs/ARCHITECTURE.md`** — Wypełniono wszystkie placeholdery `[...]` na podstawie kodu: uzasadnienie własnego ECS, ładowanie i kompozycja prefabów (`templates`/`parent`), dual Blackboard + Gossip, dispatch broni (enum switch na `ShootEvent`), wybór renderera (global → komponent → debug), tabela serwisów, schemat map `config.json` (`MapMetadata`), przepływ danych i realna kolejność systemów z `PlayState`.
 
 ## Etap 16: Refactoring
 - [x] **Rail_gun wskaźnik obrażeń** Broń wyświetla wskaźnik zadawanych obrażeń tylko w przypadku śmiertelnego trafienia. Zadawane obrażenia powinny być wyświetlane zawsze.

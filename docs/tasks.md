@@ -2,11 +2,6 @@
 
 > **Archiwum zrealizowanych zadań**: Zobacz [tasks-completed.md](tasks-completed.md) dla listy wszystkich zrealizowanych etapów i zadań.
 
-## Etap 17: Dokumentacja
-- [ ] Uzupełnić placeholdery `[...]` w `docs/ARCHITECTURE.md` (sekcje: ECS rationale, 
-      Blackboard/Gossip, weapon dispatch strategy, rendering selection, service wiring, 
-      map config.json schema, data flow, AI decision loop)
-
 ## Etap 16: Refactoring
 - [ ] **Weryfikacja klas** `pl.shooter.util.JsonService` vs `pl.shooter.engine.config.JsonService` — dwie klasy o tej samej nazwie w różnych packageach. Potencjalny bałagan.
 - [ ] **Weryfikacja i stworzenie wspólnego pakietu utils** Być może należy zmergować te pakiety w jeden: `pl.shooter.engine.utils` i `pl.shooter.engine.utils`
