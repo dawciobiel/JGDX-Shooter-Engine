@@ -339,13 +339,33 @@ Contains:
 
 Metadata should not be edited manually.
 
-Regenerate metadata after significant code changes:
+Regenerate metadata after significant code changes.
+
+`project-inspector` is a standalone Gradle build (it is not part of the root
+project), so it is run with its own Gradle wrapper.
+
+From the tool directory:
 
 ```
 
-./gradlew :tools:project-inspector:run
+cd tools/project-inspector
+./gradlew run
 
 ```
+
+Or from the repository root, without changing directory:
+
+```
+
+./gradlew -p tools/project-inspector run
+
+```
+
+Both invocations write the generated files to `docs/metadata/` and locate the
+repository root automatically, so the current working directory does not matter.
+
+Note: `./gradlew :tools:project-inspector:run` does not work — the tool is not
+included in the root Gradle build.
 
 Metadata complements architecture documentation:
 
