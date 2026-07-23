@@ -54,6 +54,7 @@ asset_todo-file-segregation/
 download/
 
 # AI chats
+launch_claudie.fish
 .geminiignore
 tools/dev/gemini-with-log-history.sh
 tools/dev/gemini-with-compressed-log-history.sh
