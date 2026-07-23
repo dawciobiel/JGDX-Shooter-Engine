@@ -49,9 +49,9 @@ public final class ProjectScanner {
         }
 
 
-        try {
+        try (var paths = Files.walk(javaRoot)) {
 
-            return Files.walk(javaRoot)
+            return paths
                         .filter(Files::isDirectory)
                         .map(javaRoot::relativize)
                         .map(Path::toString)

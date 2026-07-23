@@ -21,10 +21,9 @@ public final class JavaSourceScanner {
 
         List<JavaClassInfo> result = new ArrayList<>();
 
-        try {
+        try (var paths = Files.walk(sourceRoot)) {
 
-            Files.walk(sourceRoot)
-                    .filter(path -> path.toString().endsWith(".java"))
+            paths.filter(path -> path.toString().endsWith(".java"))
                     .forEach(path -> result.add(analyze(path)));
 
         } catch (IOException e) {

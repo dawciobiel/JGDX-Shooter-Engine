@@ -23,8 +23,8 @@ public final class SchemaScanner {
         }
 
 
-        try {
-            return Files.walk(schemaRoot)
+        try (var paths = Files.walk(schemaRoot)) {
+            return paths
                     .filter(Files::isRegularFile)
                     .filter(path -> path.getFileName().toString().endsWith(SUFFIX))
                     .sorted(Comparator.comparing(Path::toString))

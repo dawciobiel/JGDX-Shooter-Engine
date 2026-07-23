@@ -22,8 +22,8 @@ public final class ConfigurationScanner {
         }
 
 
-        try {
-            return Files.walk(configRoot)
+        try (var paths = Files.walk(configRoot)) {
+            return paths
                     .filter(Files::isRegularFile)
                     .filter(ConfigurationScanner::isConfigFile)
                     .map(path -> projectRoot.relativize(path).toString())
