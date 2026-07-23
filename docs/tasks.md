@@ -2,10 +2,6 @@
 
 > **Archiwum zrealizowanych zadań**: Zobacz [tasks-completed.md](tasks-completed.md) dla listy wszystkich zrealizowanych etapów i zadań.
 
-## Etap 16: Refactoring
-- [ ] **Weryfikacja klas** `pl.shooter.util.JsonService` vs `pl.shooter.engine.config.JsonService` — dwie klasy o tej samej nazwie w różnych packageach. Potencjalny bałagan.
-- [ ] **Weryfikacja i stworzenie wspólnego pakietu utils** Być może należy zmergować te pakiety w jeden: `pl.shooter.engine.utils` i `pl.shooter.engine.utils`
-
 ## Etap 12: Mechaniki Zaawansowane i Content (W TRAKCIE)
 - [ ] **Weryfikacja logiki AI dla jednostek ENEMY (Gossip System)**: Przetestowanie i zweryfikowanie działania systemu powiadamiania AI na mapach testowych:
 	- [ ] `gossip_test_los`
