@@ -1,5 +1,8 @@
 # Lista Zadań Zrealizowanych — Silnik Gry Shooter (Architektura ECS)
 
+## Etap 18: Jakość kodu i wydajność silnika
+- [x] **Logowanie błędu ładowania Behavior Tree przez SLF4J** — `BehaviorTreeSystem.initializeTree` używał `System.err.println` w bloku catch; zamieniono na `EngineLoggers.ENGINE.error(...)` z przekazaniem wyjątku (stack trace), spójnie z resztą silnika.
+
 ## Etap 12: Mechaniki Zaawansowane i Content (W TRAKCIE)
 - [x] **Konfigurowalny HUD (hud-layout.json)** - Zaimplementowano system konfiguracji HUD za pomocą plików JSON zamiast sztywnych pozycji w kodzie.
   - System obsługuje różne typy elementów: text, text_group, bar, panel, icon

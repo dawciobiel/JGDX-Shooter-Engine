@@ -12,6 +12,8 @@ import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.ai.BehaviorTreeComponent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.world.GameMap;
+import pl.shooter.engine.logging.EngineLoggers;
+import org.slf4j.Logger;
 
 import java.util.List;
 
@@ -19,6 +21,7 @@ import java.util.List;
  * System that executes Behavior Trees for entities.
  */
 public class BehaviorTreeSystem extends GameSystem {
+    private static final Logger logger = EngineLoggers.ENGINE;
     private final EventBus eventBus;
     private final AssetService assetService;
     private final BehaviorTreeParser<AIBlackboard> parser;
@@ -86,7 +89,7 @@ public class BehaviorTreeSystem extends GameSystem {
             
             btc.tree = new BehaviorTree<>(rootSelector, new AIBlackboard(entity, entityManager, eventBus, globalBlackboard, map));
         } catch (Exception e) {
-            System.err.println("Failed to load and compose Behavior Trees: " + btc.treePaths + ". Error: " + e.getMessage());
+            logger.error("Failed to load and compose Behavior Trees: {}", btc.treePaths, e);
             btc.treePaths.clear(); // Prevent retrying every frame
         }
     }
