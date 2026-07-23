@@ -2,79 +2,275 @@
 
 ## Overview
 
-2D top-down shooter engine, Java 21 + LibGDX. Custom ECS (not Ashley)
+2D top-down shooter engine, Java 21 + LibGDX 1.14.2. A custom, hand-rolled ECS
+(not Ashley), data-driven JSON prefabs with template inheritance, and
+Behavior-Tree AI built on GDX-AI.
 
-- data-driven JSON prefabs + Behavior Tree AI.
+Package split:
+
+- `pl.shooter.engine` — reusable, game-agnostic engine
+- `pl.shooter.game` — game entry point and state machine
+
+Services are wired manually (plain constructor injection) and bundled into a
+single `GameContext` holder that is handed to states and systems.
 
 ## Core Systems
 
 ### ECS
 
-- Entity: opaque ID, no logic
-- Component: pure data (record/POJO)
-- System: logic, iterates component sets
-  performance / integracja z prefab inheritance / cokolwiek było realnym powodem]
-- [uzasadnienie custom vs Ashley — 1-2 zdania: kontrola nad query
-  performance / integracja z prefab inheritance / cokolwiek było realnym powodem]
+- **Entity** — an opaque `int` id wrapped in an immutable `Entity`
+  (equals/hashCode by id). No logic, no component references.
+- **Component** (`pl.shooter.engine.ecs.Component`) — base type for pure data
+  (POJOs); 47 concrete components, incl. an `ecs.components.ai` sub-package.
+- **System** (`GameSystem`) — abstract base holding an `EntityManager` ref;
+  implements `update(deltaTime)`, optionally `dispose()` / `resize()`.
+  37 systems total.
+- **EntityManager** — the registry. Storage is a nested map
+  `Map<Integer entityId, Map<Class<? extends Component>, Component>>` plus a
+  `Set<Entity>`. Ids come from an `AtomicInteger` starting at 1;
+  `restoreEntity(id)` / `setNextEntityId(id)` exist for save-load.
+- **Queries** — `getEntitiesWithComponents(Class...)` is a **linear scan** over
+  all entities calling `hasComponent` for each. There is no archetype/bitset
+  indexing and no query caching.
+- **Engine** — orchestrator owning the `EntityManager`, `EventBus` and an
+  ordered `List<GameSystem>`. `addSystem` appends; `update` iterates systems
+  **in registration order**, timing each with `System.nanoTime()` for the
+  in-engine profiler (`getPerformanceData`). When a dialogue is active, `update`
+  skips every system except `UISystem`, `RenderSystem` and `DialogueInputSystem`
+  (pause gating).
+
+**Why custom, not Ashley:** the engine deliberately ships a minimal ECS with no
+third-party ECS dependency. Component storage is plain `HashMap`s and queries
+are linear scans — simple and dependency-free, at the cost of O(entities ×
+components) per query with no caching. This is adequate for the entity counts
+the engine targets and keeps the data model transparent for the JSON-prefab
+loader (component-class ↔ alias mapping, see below).
 
 ### Prefab System
 
-- JSON-based, template inheritance (parent/child override rules)
-- Location: `assets/entities/prefabs/`
-- Loading: PrefabService — [eager/lazy, cache strategy]
-- Schema: [link do JSON schema albo przykładowy prefab]
+- JSON-based, resolved and cached by `PrefabService`.
+- **Location / path resolution:**
+  `assets/entities/prefabs/<PREFIX>_<name>/data/config.json`. The path is built
+  from `engine.toml` (`paths.assetsRoot`, `paths.entities`, and the
+  `entityRoles` role→directory map). A `.json` path may also be given directly.
+- **Two composition mechanisms**, merged in this order:
+  1. `parent` — legacy single-parent inheritance
+  2. `templates` — modern list-based composition
+     (`assets/entities/templates/…`)
+  3. the prefab's own `components` on top
+  Merging is a recursive **deep merge** (`mergePrefabs` / `deepMerge`): nested
+  maps merge key-by-key; for lists, primitives, or type mismatches the overlay
+  wins.
+- **Loading strategy:** lazy, on first `getPrefab(prefabId, role)`. The
+  fully-merged prefab is cached in an in-memory `prefabCache` (`HashMap`).
+  A `ThreadLocal` loading stack detects and rejects circular dependencies.
+- **Component registry:** `PrefabService` maps JSON component aliases (e.g.
+  `"Health"`, `"Weapon"`, `"BehaviorTree"`) to component classes
+  (~35 defaults registered in `registerDefaultComponents`). This is how JSON
+  component names bind to Java types.
+- **Actual entity construction** goes through `ConfigService.get(path)` →
+  `ConfigRegistry` → `EntityBuilderRegistry` (`PrefabEntityBuilder` per role) →
+  components created in the `EntityManager`; referenced assets are enqueued
+  `LAZY` via `AssetLoader`. `EntityFactory.instantiate` wraps this, sets the
+  spawn transform, and records the source prefab on dropped/ground weapons.
+- **Schema:** `docs/schemas/entity.schema.json` (plus `weapon`, `ammo`,
+  `projectile`, `character` schemas). Example prefabs live under
+  `assets/entities/prefabs/`.
 
 ### AI — Behavior Tree
 
-- Dual Blackboard: [local per-entity] + [shared/global]
-- Gossip mechanics: [jednym zdaniem mechanizm propagacji info między agentami]
-- Node types supported: Sequence, Selector, [custom nodes...]
+- **Engine:** GDX-AI's `BehaviorTreeParser<AIBlackboard>` parses `.tree` text
+  files from `assets/entities/ai/`.
+- **Composition:** `BehaviorTreeComponent.treePaths` is a list. Each path is
+  parsed into a sub-tree and every sub-tree's root is added as a child of one
+  root `Selector`, so multiple `.tree` files compose into a single tree
+  (evaluated as fallbacks, first to last). Initialization is lazy in
+  `BehaviorTreeSystem.update`; on parse failure the paths are cleared to avoid
+  re-trying every frame. Each frame the tree is `step()`-ed and the entity is
+  faced along its velocity.
+- **Node types:** standard GDX-AI branches/decorators (`Selector`, `Sequence`,
+  `Parallel`, `Invert`, `Repeat`, …) referenced from the `.tree` files, plus
+  the engine's **custom leaf tasks**:
+  - Actions (`ai.btree.actions`): `ChasePlayer`, `WanderAction`, `FleeAction`,
+    `DodgeAction`, `KiteAction`, `ShootAction`, `MeleeAction`,
+    `InvestigateAction`, `SpottedPlayerAction`, `AlertAlliesAction`,
+    `GossipAlliesAction`, `SyncGlobalBlackboardAction`
+  - Conditions (`ai.btree.conditions`): `CanSeePlayer`, `IsHealthLow`,
+    `IsWithinRange`, `HasInvestigationPos`
+- **Dual Blackboard:**
+  - `AIBlackboard` — per-entity, passed to every task. Holds `entity`,
+    `entityManager`, `eventBus`, `map`, current `target`, `lastSeenTargetTime`,
+    `investigationPos`, and a reference to the global board.
+  - `GlobalBlackboard` — process-wide singleton backed by a
+    `ConcurrentHashMap`; shared keys such as `player_last_pos` and
+    `player_spotted_time`.
+- **Gossip mechanics:** AI units share the player's last-known position through
+  the global board. `SyncGlobalBlackboardAction` is *telepathic* (writes/reads
+  the global board instantly, engine-wide); `GossipAlliesAction` /
+  `AlertAlliesAction` are *line-of-sight* based (propagate only to allies that
+  can see the sender). Steering, navigation and decisions are handled by
+  `AISystem`, `SteeringSystem`, `PathfindingSystem` (A* over a
+  `NavigationGraph` / `EntityAwareGraph`) and `DecisionSystem`.
 
 ### Weapon System
 
-- 12+ typów, 4 attack modes: PROJECTILE, RAYCAST, CONTINUOUS, LIGHTNING
-- Dispatch: [jak attack mode mapuje się na implementację — strategy pattern? enum switch?]
-- Config: JSON per-weapon, `assets/entities/prefabs/WEAPON_*/`
+- Fully config-driven via `WeaponComponent` (attack type, `fireRate`, magazine,
+  `reloadTime`, `spread`, `maxRange`, `chainRadius`/`maxChainTargets`,
+  `beamWidth`, `fireModes` map, `muzzleOffset`, camera-shake, sounds,
+  `isSustained`, `autoReload`, …). 12+ weapons under
+  `assets/entities/prefabs/WEAPON_*/`.
+- **Dispatch is event-driven + an enum switch**, not a strategy-object
+  hierarchy:
+  1. `IntentComponent` (`wantsToShoot` / `wantsToReload` / `wantsToMelee` +
+     `targetX/Y`) is set by `InputSystem` (player) or the AI
+     (`DecisionSystem` / BT actions).
+  2. `CombatSystem.update` consumes intents, enforces fire-rate / magazine /
+     reload timers and debounced empty-clicks, then publishes a `ShootEvent`.
+  3. `CombatSystem.handleShoot` switches on `weapon.attackType`:
+     - `PROJECTILE` → `fireProjectile`: spawns a projectile entity via
+       `EntityFactory.createProjectile` (+ muzzle flash, camera shake).
+     - `RAYCAST` → `fireRaycast`: stepped hitscan against the map and colliders,
+       applies a `DamageRequest`, publishes a `RaycastEvent` for the beam
+       visual.
+     - `LIGHTNING` → `fireLightning`: raycast to the primary target, then chains
+       to the nearest valid, line-of-sight-clear targets within `chainRadius`
+       up to `maxChainTargets`.
+     - `CONTINUOUS` → no-op in the shoot handler. Sustained-fire audio is driven
+       independently by the `isSustained` flag and `SustainedSoundEvent`.
+- **Damage:** raycast/lightning add a `DamageRequest` component to the victim;
+  projectiles produce one on collision (`CollisionSystem`). `DamageSystem`
+  applies damage and triggers death, blood decals and floating damage numbers.
+- **Collision filtering** uses bitmasks (`CollisionLayers`: `PLAYER`, `ENEMY`,
+  `PLAYER_PROJ`, `ENEMY_PROJ`, `WALL`, `PICKUP`). A projectile's category/mask
+  is assigned at spawn: player projectiles hit `WALL | ENEMY`, enemy projectiles
+  hit `WALL | PLAYER` — so friendly projectiles never collide with each other.
 
 ### Rendering
 
-- Dual renderer: ShapeRenderer (procedural) + SpriteBatch (sprite-based)
-- Selection strategy: [per-entity flag? per-asset-availability fallback?]
-- Render order / layering: [z-index strategy]
+- **Dual renderer, per entity.** `RendererComponent.mode` selects
+  `PROCEDURAL` (`ProceduralCharacterRenderer`, `ShapeRenderer` primitives) or
+  `SPRITE` (`SpriteCharacterRenderer`, `TextureAtlas` region).
+- **Selection strategy** (`CharacterRendererFactory.create`): a global
+  `engineConfig.rendererMode` override, if set, wins; otherwise the per-entity
+  `RendererComponent.mode` is used; `debug.forceRendererMode` overrides
+  everything (debug switch).
+- **Render order / layering:** there is **no per-entity z-sort**. `RenderSystem`
+  runs a fixed multi-pass pipeline into an offscreen FBO (`sceneFbo`), then
+  composites it through `LightSystem` in `renderFinalPass`. Pass order:
+  1. map — `TiledMapRenderer` / `JsonMap` / legacy shapes
+  2. decals (blood, bullet holes) — filled shapes
+  3. primitive + procedural-hybrid entities + health bars — filled shapes
+  4. raycast beams — lines
+  5. textured + animated + sprite-hybrid entities + damage numbers + unit
+     names — `SpriteBatch`
+  6. raycast sprites
+  then the lighting composite and finally debug overlays (paths, hitboxes,
+  enemy sight). Per-entity `ADDITIVE` blend is supported in the hybrid pass.
+- Four render-component families coexist: `TextureComponent` (static),
+  `AnimationComponent` (state-based animation), `ObjectRendererComponent`
+  (procedural primitives — particles, muzzle flash, sparks) and
+  `RendererComponent` (the hybrid character renderer).
 
-### Services (DI or manual wiring?)
+### Services
 
-| Service       | Responsibility           |
-| ------------- | ------------------------ |
-| ConfigService | ...                      |
-| PrefabService | ...                      |
-| AudioService  | ...                      |
-| MapService    | .tmx + config.json merge |
-| SaveService   | ...                      |
+Wiring is manual; every service is constructed once and exposed as a public
+field on `GameContext`.
+
+| Service            | Responsibility                                                                                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ConfigService`    | Facade over `ConfigLoader` / `ConfigRegistry` / `EntityBuilderRegistry` / `AssetLoader`. Loads TOML (NightConfig) + JSON (Jackson) configs wrapped under a `data` key, validated by `ConfigValidator` specs; `get(path)` builds entities from prefab configs, `loadAssetConfig(path, Class)` maps a config file to a POJO. Caches core config objects. |
+| `PrefabService`    | Loads and merges prefabs (templates + parent inheritance), caches merged prefabs, owns the component-alias registry.                                    |
+| `AssetService`     | Wraps LibGDX `AssetManager` (textures, atlases, fonts) and does category-based path resolution (`resolvePath(path, category)`). `PreloadService` handles eager preloads. |
+| `AudioService`     | Wraps `Gdx.audio` — `Sound`/`Music` creation and instance management, including sustained/looping playback.                                            |
+| `MapService`       | Loads Tiled maps (`TiledMapLoader`), spawns map entities, enumerates maps under `assets/world/maps`, and caches `MapInfo` for the menu. (`MapServiceV2` is the V2 loader path; `MapService` already routes everything through the Tiled/V2 loader.) |
+| `SaveService`      | Snapshots entity state (`EntitySnapshot` / `SaveSnapshot`) to `saves/` and restores it (via `EntityManager.restoreEntity` / `setNextEntityId`).        |
+| `NarrativeService` | Dialogues (`DialogueService`) + internationalization (`I18nService`).                                                                                  |
+| `EventBus`         | Publish/subscribe messaging between systems (22 event types).                                                                                          |
+| `EntityFactory`    | Creates entities from prefabs (via `ConfigService`/`PrefabService`); also spawns projectiles, muzzle flashes, decals, damage indicators and explosions.|
 
 ### Maps
 
-- Format: Tiled `.tmx` + custom `config.json` (co dokładnie jest w config.json
-  czego nie ma w tmx — to jest kluczowe do udokumentowania, bo to niestandardowe)
+- **Format:** Tiled `.tmx` (XML) + a sibling `data/config.json`. Layout:
+  `assets/world/maps/<mapId>/data/{map.tmx, config.json}` (plus optional per-map
+  `audio/`, `backgrounds/`, `nav/`, `scripts/`, `tilesets/`).
+- **TMX holds** the tile layers (rendered and collision-checked via
+  `TiledMapRenderer`) and an **object layer named `entities`** whose rectangle
+  objects carry `role` + `prefab` (and arbitrary properties, e.g. spawner
+  `type` / `interval` / `enemyPool`). `TiledMapLoader` parses these into
+  `MapConfig.EntityEntry` records that `EntityFactory` then spawns.
+- **`config.json` (deserialized to `MapMetadata`, `version 2.0.0`) holds the
+  engine-side data Tiled can't express:**
+  - `displayName`, `description`
+  - `render`: `ambientColor` (+ `brightness`), `lightingEnabled`,
+    `shadowsEnabled`
+  - `audio`: `backgroundMusic`, `ambientSounds`, and a `soundscape`
+    (looping + randomized ambient events)
+  - `gameplay`: `maxPlayers`, `characterPrefab`, `startingEquipment`
+    (`weapons` + `ammo`)
+  - `completion`: exit-zone id → next map
+  A legacy path (`MapConfig` / `JsonMap`) is still supported.
+- **`GameMap` interface:** `isWalkable(tileX, tileY)`,
+  `isAreaWalkable(worldX, worldY, radius)`, tile dimensions, `getTileSize()`.
+  Implementations: `TiledGameMap`, `StaticMap`, `ProceduralMap`, `TestingMap`.
 
 ## Data Flow
 
-[diagram lub opis: input → ECS update loop → render loop,
-gdzie AI/physics/collision się wpinają w game loop]
+**Startup.** `DesktopLauncher` → `ShooterGame.create` builds a
+`GameStateManager`, reads `engine.toml`'s `debug.startMap`, and pushes either
+`LoadingState(startMap)` or `MenuState`. `LoadingState` assembles the
+`GameContext` (services, configs, `Engine`), loads the map
+(`MapService.loadMap` → `TiledMapLoader`), and pushes `PlayState`.
+`PlayState.initializeSystems` constructs and registers all systems on the
+`Engine` in a fixed order, then calls `MapService.spawnEntities`.
+
+**Per frame.** `ShooterGame.render` → `gsm.update(dt)` + `gsm.render()`.
+`PlayState.update` handles pause / quick-save / quick-load input, then calls
+`Engine.update(dt)`, which runs every system **in registration order**
+(skipping most while a dialogue pause is active). Systems communicate only by
+mutating components and via the `EventBus`.
+
+**Actual per-frame system order** (as registered in `PlayState`, which *is* the
+execution order — note this differs from the simplified pipeline in
+`AI_CONTEXT.md`):
+
+```
+Dialogue → DialogueInput → Input → Pathfinding → AI → Steering →
+Combat → Projectile → Detonation → BehaviorTree → Decal → ParticleUpdate →
+Attachment → Pushing → Interaction → ItemPickup → Map → LocalAvoidance →
+Movement → Trigger → HitNotification → Decision → Collision → Burning →
+Damage → PlayerStats → Sound → AmbientSound → MultiKill → Animation →
+Spawning → Wave → (MapCompletion) → Render → UI
+```
+
+Rendering (`RenderSystem`) and HUD (`UISystem`) run last;
+`MapCompletionSystem` is registered only when the map defines an exit zone.
 
 ## Memory Model
 
-- Heap: ZGC, Xms512m/Xmx2g
-- Native memory dominant cost: OpenGL textures, LWJGL buffers (poza JVM heap)
-- Practical minimum: ~380-420MB/map, peak ~464MB podczas przejść
+- GC: Generational ZGC (`-XX:+UseZGC -XX:+ZGenerational`), tiered JIT.
+- Heap: `-Xms512m` / `-Xmx2g` (set in the `run` task in `build.gradle.kts`).
+- The dominant cost is native memory (OpenGL textures, LWJGL buffers), outside
+  the JVM heap.
+- Observed footprint: ~380–420 MB per map, peaking ~464 MB during transitions.
+- Hot-path discipline: avoid per-frame allocations and streams in
+  `update()`/`render()`; reuse objects and cache values (see the project rules).
 
 ## Testing Strategy
 
-- JUnit 5 + Mockito + AssertJ
-- Coverage target: 70%+ core modules
-- Priorytet: physics, collision, entity lifecycle, pathfinding, state transitions
+- JUnit 5 (`junit-bom 5.11.4`) + Mockito 5.15.2, run on the JUnit Platform.
+- Tests mirror the production package layout under `src/test/java/pl/shooter`.
+- Priority areas: physics/movement, collision, entity lifecycle, pathfinding,
+  and AI state transitions.
+- No coverage gate is configured in the build (no JaCoCo); coverage is a
+  practice, not an enforced threshold.
 
 ## Build & CI
 
-- Gradle Shadow plugin → fat JAR
-- GitHub Actions: test (JUnit + test-reporter) → build (shadowJar), gated
+- Gradle (Kotlin DSL), Java 21 toolchain.
+- Packaging: Shadow plugin (`shadowJar` → `JGDX-Shooter-Engine.jar`); a
+  `packageDistTar` task bundles the fat JAR + `assets/` + `scripts/` + README +
+  LICENSE into a `TAR.GZ`.
+- CI: GitHub Actions (`.github/workflows/tests.yml`) on push / PR to
+  `main`/`master`. A `test` job runs `./gradlew test` and publishes a JUnit
+  report (`dorny/test-reporter`); a `build` job (gated on `test`) runs
+  `./gradlew shadowJar` and uploads the JAR as an artifact.

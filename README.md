@@ -104,7 +104,7 @@ assets/
 │   ├── templates/          # Reusable JSON templates (base, stats, visuals, ai)
 │   └── ai/                 # Behavior Tree definitions (*.tree)
 ├── audio/weapons/          # PCM WAV 16-bit 44.1kHz per weapon
-└── maps/                   # TMJ maps + per-map assets
+└── world/maps/             # TMX maps + per-map assets
 ```
 
 ---

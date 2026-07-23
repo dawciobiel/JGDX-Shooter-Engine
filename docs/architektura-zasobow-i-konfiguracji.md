@@ -1,98 +1,121 @@
-# Architektura Zasobów i Konfiguracji (Wizja)
+# Architektura Zasobów i Konfiguracji
 
-Niniejszy dokument opisuje nową, modułową strukturę katalogów oraz hierarchię konfiguracji silnika JGDX-Shooter-Engine. Celem jest całkowita separacja warstwy silnika, logiki gry oraz danych poziomów.
+Dokument opisuje realną strukturę katalogów zasobów oraz system konfiguracji
+silnika JGDX-Shooter-Engine — zgodnie z kodem (`ConfigService`, `ConfigLoader`,
+`AssetService`, `engine.toml`).
 
-## 1. Struktura Katalogów Projektu
+## 1. Struktura katalogów `assets/`
+
+Wszystkie zasoby i konfiguracje są **wewnętrzne** (ładowane przez
+`Gdx.files.internal` z katalogu `assets/`). Nie istnieje zewnętrzny katalog
+`config/` ani `assets/global/`.
 
 ```text
-project-root/
-│
-├── config/                 # KONFIGURACJA SILNIKA I UŻYTKOWNIKA (zewnętrzna względem assets/)
-│   ├── engine.json         # Główne parametry silnika (ścieżki, limity encji, debug)
-│   ├── rendering.json      # Parametry renderowania (FBO, shadery, oświetlenie globalne)
-│   ├── physics.json        # Fizyka (kolizje, współczynniki tarcia, stabilność)
-│   └── input.json          # Ustawienia sprzętowe użytkownika (czułość myszy, rebindy klawiszy)
-│
-├── assets/                 # ZASOBY I DANE GRY (runtime assets)
-│   │
-│   ├── global/             # Dane współdzielone przez wszystkie mapy
-│   │   ├── textures/       # Tekstury bazowe, atlasy
-│   │   ├── audio/          # Dźwięki sfx, muzyka
-│   │   ├── fonts/          # Czcionki
-│   │   ├── shaders/        # Kod GLSL shaderów
-│   │   ├── ui/             # Skórki (skins), ikony HUD
-│   │   ├── materials/      # Definicje materiałów (oświetlenie, właściwości powierzchni)
-│   │   ├── particles/      # Systemy cząsteczek (eksplozje, dym, krew)
-│   │   ├── prefabs/        # Szablony encji ECS (reusable game objects)
-│   │   └── config/         # Konfiguracja Gameplayu i Gry (domyślne mapowania)
-│   │       ├── game.json   # Zasady gry, progi punktowe, balans
-│   │       └── input.json  # Domyślne mapowanie akcji (np. SHOOT -> LMB)
-│   │
-│   ├── maps/               # Dane poziomów
-│   │   ├── map_name/
-│   │   │   ├── map.json    # Dane kafelków, warstw i geometria (Tilemap)
-│   │   │   ├── entities.json # Specyficzna dla mapy lista instancji encji i triggerów
-│   │   │   ├── config.json # Parametry poziomu (oświetlenie, atmosfera, balans mapy)
-│   │   │   └── local/      # Zasoby binarne unikalne dla mapy (nadpisują globalne)
-│   │   │       ├── textures/
-│   │   │       └── audio/
-│   │   └── ...
-│   │
-│   └── dev/                # Zasoby testowe i deweloperskie (wykluczane z builda)
-│
-├── src/                    # KOD ŹRÓDŁOWY
-│   ├── engine/             # Logika silnika (framework)
-│   └── game/               # Logika konkretnej gry (content)
-│
-└── build.gradle.kts
+assets/
+├── audio/                  # Dźwięki i muzyka (ambience, music, sfx, entities)
+├── data/
+│   ├── configs/            # Konfiguracje silnika i gry (TOML + JSON)
+│   │   ├── engine.toml     # Ścieżki, role encji, debug, wydajność, combat
+│   │   ├── rendering.toml  # Renderowanie (rozmiar, ambient, HUD, kursor)
+│   │   ├── physics.toml    # Fizyka / kolizje
+│   │   ├── input.toml      # Mapowanie akcji użytkownika
+│   │   ├── input.json      # Domyślne mapowanie akcji
+│   │   ├── game.json       # Reguły rozgrywki (patrz 5.1)
+│   │   ├── session.toml    # Konfiguracja gracza / sesji
+│   │   └── hud-layout.json # Układ elementów HUD
+│   ├── dialogues/          # Dialogi
+│   ├── fonts/              # Czcionki (Noto_Sans, Roboto)
+│   ├── materials/          # Definicje materiałów
+│   ├── particles/          # Definicje cząsteczek
+│   ├── prefabs/            # Dane pomocnicze prefabów
+│   └── textures/           # Tekstury (entities, environment, particles, weapons)
+├── dev/                    # Zasoby deweloperskie / testowe
+├── entities/
+│   ├── prefabs/            # Prefaby encji (WEAPON_*, ENEMY_*, PLAYER_*, ...)
+│   ├── templates/          # Szablony kompozycyjne (base, stats, visuals, ai)
+│   └── ai/                 # Drzewa zachowań (*.tree)
+├── lang/                   # Lokalizacja (i18n)
+├── shaders/                # Shadery GLSL
+├── ui/                     # Zasoby HUD / UI (ikony, celowniki)
+└── world/
+    ├── maps/               # Mapy (patrz architektura-map.md)
+    └── tilesets/           # Współdzielone tilesety (city.png, city.tsx)
 ```
 
-## 2. Standard Plików JSON (Data Versioning)
+> Runtime'owe prefaby encji leżą w `assets/entities/prefabs/`, a nie w
+> `assets/data/prefabs/`.
 
-Wszystkie pliki konfiguracyjne i dane (w tym mapy i prefaby) muszą stosować ujednolicony schemat wersjonowania oparty na formacie **SemVer** (tekstowy).
+## 2. Standard plików (Data Versioning)
 
-**Schemat:**
+Pliki konfiguracyjne i dane używają koperty wersjonującej (SemVer):
+
 ```json
-{
-  "version": "1.0.0",
-  "data": { 
-    "param1": "value",
-    "param2": 123
-  }
-}
+{ "version": "1.0.0", "data": { "param1": "value", "param2": 123 } }
 ```
 
-*   `version`: Ciąg znaków (String) określający wersję schematu danych (np. `"1.0.0"`, `"2.1.0"`).
-*   `data`: Obiekt zawierający właściwą konfigurację/dane. W nowszych formatach (v2+) dopuszczalna jest płaska struktura (bez klucza `"data"`), o ile `version` wskazuje na kompatybilność.
+- `version` — wersja schematu danych (np. `"1.0.0"`, `"2.0.0"`).
+- `data` — właściwa treść. `ConfigService` czyta zawartość spod klucza `data`,
+  a gdy go brak — traktuje strukturę jako płaską (dopuszczalne w formatach
+  v2+). W plikach TOML odpowiednikiem jest sekcja `[data]`
+  (np. `engine.toml`).
 
-## 3. Hierarchia Konfiguracji
+## 3. Ładowanie konfiguracji
 
-System konfiguracji zostaje rozbity na trzy niezależne warstwy ładowania:
+Konfiguracją zarządza `ConfigService` — fasada nad `ConfigLoader`,
+`ConfigRegistry`, `EntityBuilderRegistry` i `AssetLoader`. `ConfigLoader`
+dobiera parser po rozszerzeniu pliku (`JsonConfigParser` /
+`TomlConfigParser`) i wczytuje plik przez `Gdx.files.internal("assets/" +
+ścieżka)`. Sekcje `[data]` walidowane są przez `ConfigValidator`.
 
-### A. Poziom Silnika i Użytkownika (Engine/User Level)
-* **Lokalizacja**: `config/*.json`
-* **Metoda ładowania**: `Gdx.files.local()` (zewnętrzne pliki systemu plików).
+Wszystkie konfiguracje silnika i gry znajdują się w `assets/data/configs/`:
 
-### B. Poziom Gry i Gameplayu (Game Level)
-* **Lokalizacja**: `assets/global/config/*.json`
-* **Metoda ładowania**: `Gdx.files.internal()`.
+| Plik                      | Zawartość                                                                        |
+| :------------------------ | :------------------------------------------------------------------------------- |
+| `engine.toml`             | `[data.paths]`, `[data.entityRoles]`, `[data.debug]`, `[data.performance]`, `[data.combat]` |
+| `rendering.toml`          | Rozdzielczość, kolor ambient, HUD, kursor                                        |
+| `physics.toml`            | Parametry fizyki / kolizji                                                       |
+| `input.toml` / `input.json` | Mapowanie akcji (użytkownika / domyślne)                                       |
+| `game.json`               | Reguły rozgrywki (patrz 5.1)                                                     |
+| `session.toml`            | Konfiguracja gracza                                                              |
+| `hud-layout.json`         | Układ elementów HUD                                                              |
 
-### C. Poziom Mapy (Map Level)
-* **Lokalizacja**: `assets/maps/map_name/*.json`
-* **Metoda ładowania**: `Gdx.files.internal()`.
+Konfiguracja mapy jest osobna i leży przy samej mapie:
+`assets/world/maps/<id>/data/config.json` (model `MapMetadata`).
 
-## 4. System Rozwiązywania Zasobów (Asset Resolver)
+### `engine.toml` → `[data.paths]` i `[data.entityRoles]`
 
-Mechanizm wyszukiwania zasobów binarnych (tekstur, dźwięków) w `AssetService` działa kaskadowo:
-1. **Lokalny folder mapy**: `assets/maps/map_name/local/textures/name.png`
-2. **Globalny folder zasobów**: `assets/global/textures/name.png` (Fallback)
+- **paths**: `assetsRoot="assets"`, `entities="entities"`, `world="world"`,
+  `ui="ui"`, `audio="audio"`, `shaders="shaders"`, `fonts="fonts"`,
+  `configs="data/configs"`.
+- **entityRoles** (rola → podkatalog w `entities/`): `PLAYER→characters`,
+  `ENEMY→enemies`, `NEUTRAL→neutrals`, `OBJECT→props`,
+  `AMMUNITION→ammunitions`, `PROJECTILE→projectiles`, `WEAPON→weapons`.
+
+## 4. Rozwiązywanie zasobów binarnych (AssetService)
+
+`AssetService` rozwiązuje ścieżki kaskadowo (map-local → współdzielone →
+globalne):
+
+1. **Map-local**: `world/maps/<id>/local/...`
+2. **Współdzielona encja**: `assets/entities/<id>/<type>/<file>`
+3. **Wspólne dla świata**: `world/<type>/common/<file>`
+4. **Globalne kategorie**: `ui/`, `audio/` itd.
+
+Audio: `audio/<kategoria>/maps/<mapId>/<file>` → fallback
+`audio/<kategoria>/global/<file>`.
 
 ## 5. Korzyści
 
-1. **Industry Standards**: Zastosowanie folderów `prefabs/` i `materials/` przybliża silnik do standardów rynkowych.
-2. **Modular Content**: Mapy nie przechowują logiki, a jedynie dane o układzie świata.
-3. **Robust Data**: Wersjonowanie pozwala na bezpieczną ewolucję formatów plików.
+1. **Modular Content**: mapy nie przechowują logiki, a jedynie dane o układzie
+   świata (Tiled) i metadane (`config.json`).
+2. **Robust Data**: koperta `version` / `data` pozwala bezpiecznie rozwijać
+   formaty plików.
+3. **Convention over Configuration**: stałe kategorie ścieżek (`entities/`,
+   `world/`, `ui/`, `audio/`) upraszczają rozwiązywanie zasobów.
 
-### 3.1 Główne parametry Gameplayu (game.json)
-*   `friendlyFire` (boolean): Określa, czy pociski i ataki wręcz zadają obrażenia jednostkom z tej samej frakcji (np. AI -> AI).
-*   `cleanShotOnly` (boolean): Jeśli `true`, AI sprawdza linię ognia przed strzałem. Nie odda strzału, jeśli na drodze znajduje się ściana lub sojusznik.
+### 5.1 Główne parametry rozgrywki (`game.json`)
+
+- `friendlyFire` (boolean): czy pociski i ataki wręcz zadają obrażenia
+  jednostkom z tej samej frakcji (np. AI → AI).
+- `cleanShotOnly` (boolean): jeśli `true`, AI sprawdza linię ognia przed
+  strzałem — nie odda strzału, gdy na drodze jest ściana lub sojusznik.
