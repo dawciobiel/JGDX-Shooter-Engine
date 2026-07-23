@@ -6,6 +6,7 @@ public record InspectorConfig(
         Path projectRoot,
         Path sourcePath,
         Path configPath,
+        Path schemaPath,
         Path metadataPath
 ) {
 
@@ -15,6 +16,7 @@ public record InspectorConfig(
                 projectRoot,
                 projectRoot.resolve("src/main/java"),
                 projectRoot.resolve("assets/data/configs"),
+                projectRoot.resolve("docs/schemas"),
                 projectRoot.resolve("docs/metadata")
         );
     }

@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public final class JavaSourceScanner {
@@ -29,6 +30,12 @@ public final class JavaSourceScanner {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
+        // Sort for deterministic output regardless of filesystem walk order.
+        result.sort(
+                Comparator.comparing(JavaClassInfo::getPackageName)
+                        .thenComparing(JavaClassInfo::getName)
+        );
 
         return result;
     }

@@ -1,51 +1,54 @@
 package pl.shooter.tools.inspector.generator;
 
+import pl.shooter.tools.inspector.app.InspectorContext;
 import pl.shooter.tools.inspector.model.JavaClassInfo;
+import pl.shooter.tools.inspector.model.ProjectModel;
 import pl.shooter.tools.inspector.writer.YamlWriter;
 
-import java.nio.file.Path;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
-public final class IndexGenerator {
+public final class IndexGenerator implements MetadataGenerator {
 
-    private final YamlWriter writer;
+    private final String rootName;
+    private final String outputFile;
+    private final Function<ProjectModel, List<JavaClassInfo>> selector;
 
-    public IndexGenerator() {
-        this.writer = new YamlWriter();
+    private final YamlWriter writer = new YamlWriter();
+
+    public IndexGenerator(
+            String rootName,
+            String outputFile,
+            Function<ProjectModel, List<JavaClassInfo>> selector
+    ) {
+        this.rootName = rootName;
+        this.outputFile = outputFile;
+        this.selector = selector;
     }
 
+    @Override
+    public void generate(InspectorContext context) {
 
-    public void generate(
-        List<JavaClassInfo> classes,
-        String type,
-        String yamlRootName,
-        Path output
-    ) {
+        List<JavaClassInfo> classes = selector.apply(context.model());
 
-        var entries = classes.stream()
-                             .filter(c -> c.getType().equals(type))
-                             .map(c -> Map.of(
-                                 "name", c.getName(),
-                                 "package", c.getPackageName()
-                             ))
-                             .toList();
-
-
-        var yamlData = Map.of(
-            yamlRootName,
-            entries
-        );
-
+        List<Map<String, String>> entries = classes.stream()
+                .map(c -> {
+                    Map<String, String> entry = new LinkedHashMap<>();
+                    entry.put("name", c.getName());
+                    entry.put("package", c.getPackageName());
+                    return entry;
+                })
+                .toList();
 
         writer.write(
-            yamlData,
-            output
+                Map.of(rootName, entries),
+                context.metadataPath().resolve(outputFile)
         );
-
 
         System.out.println();
         System.out.println("Generated:");
-        System.out.println(output);
+        System.out.println(context.metadataPath().resolve(outputFile));
     }
 }

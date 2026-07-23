@@ -11,7 +11,7 @@ public final class ConfigurationScanner {
     }
 
 
-    public static List<Path> scan(Path projectRoot) {
+    public static List<String> scan(Path projectRoot) {
 
         Path configRoot = projectRoot.resolve(
                 "assets/data/configs"
@@ -26,6 +26,8 @@ public final class ConfigurationScanner {
             return Files.walk(configRoot)
                     .filter(Files::isRegularFile)
                     .filter(ConfigurationScanner::isConfigFile)
+                    .map(path -> projectRoot.relativize(path).toString())
+                    .sorted()
                     .toList();
 
         } catch (IOException e) {

@@ -1,48 +1,41 @@
 package pl.shooter.tools.inspector.generator;
 
+import pl.shooter.tools.inspector.app.InspectorContext;
 import pl.shooter.tools.inspector.model.JavaClassInfo;
 import pl.shooter.tools.inspector.writer.YamlWriter;
 
-import java.nio.file.Path;
-import java.util.List;
 import java.util.Map;
 
-public final class PackageIndexGenerator {
+public final class PackageIndexGenerator implements MetadataGenerator {
 
-    private final YamlWriter writer;
+    private final YamlWriter writer = new YamlWriter();
 
-    public PackageIndexGenerator() {
-        this.writer = new YamlWriter();
-    }
+    @Override
+    public void generate(InspectorContext context) {
 
-
-    public void generate(
-        List<JavaClassInfo> classes,
-        Path output
-    ) {
-
-        var packages = classes.stream()
+        var packages = context.model()
+                              .classes()
+                              .stream()
                               .map(JavaClassInfo::getPackageName)
                               .filter(pkg -> pkg != null && !pkg.isBlank())
                               .distinct()
                               .sorted()
                               .toList();
 
-
-        var yamlData = Map.of(
-            "packages",
-            packages
-        );
-
-
         writer.write(
-            yamlData,
-            output
+                Map.of(
+                        "packages",
+                        packages
+                ),
+                context.metadataPath()
+                       .resolve("package-index.yaml")
         );
-
 
         System.out.println();
         System.out.println("Generated:");
-        System.out.println(output);
+        System.out.println(
+                context.metadataPath()
+                       .resolve("package-index.yaml")
+        );
     }
 }

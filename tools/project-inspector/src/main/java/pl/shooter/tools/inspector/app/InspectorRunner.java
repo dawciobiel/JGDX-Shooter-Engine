@@ -1,12 +1,19 @@
 package pl.shooter.tools.inspector.app;
 
+import pl.shooter.tools.inspector.analyzer.ComponentAnalyzer;
+import pl.shooter.tools.inspector.analyzer.EventAnalyzer;
+import pl.shooter.tools.inspector.analyzer.SystemAnalyzer;
 import pl.shooter.tools.inspector.generator.ConfigurationIndexGenerator;
 import pl.shooter.tools.inspector.generator.IndexGenerator;
+import pl.shooter.tools.inspector.generator.MetadataGenerator;
 import pl.shooter.tools.inspector.generator.PackageIndexGenerator;
-import pl.shooter.tools.inspector.model.ProjectInfo;
-import pl.shooter.tools.inspector.scanner.ConfigurationScanner;
+import pl.shooter.tools.inspector.generator.ProjectMetadataGenerator;
+import pl.shooter.tools.inspector.generator.SchemaIndexGenerator;
+import pl.shooter.tools.inspector.model.ProjectModel;
 import pl.shooter.tools.inspector.scanner.JavaSourceScanner;
 import pl.shooter.tools.inspector.scanner.ProjectScanner;
+
+import java.util.List;
 
 public final class InspectorRunner {
 
@@ -21,47 +28,50 @@ public final class InspectorRunner {
         System.out.println("Project Inspector started");
         System.out.println();
 
-        ProjectInfo info = new ProjectScanner(config.projectRoot())
-                .scan();
+        var projectInfo = new ProjectScanner(
+                config.projectRoot()
+        ).scan();
 
-        System.out.println("Project: " + info.name());
-        System.out.println("Package: " + info.rootPackage());
+        var classes = new JavaSourceScanner(
+                config.sourcePath()
+        ).scan();
 
-        var classes = new JavaSourceScanner(config.sourcePath())
-                .scan();
+        var model = new ProjectModel(
+                projectInfo,
+                classes
+        );
 
-        var indexGenerator = new IndexGenerator();
+        var context = new InspectorContext(
+                config,
+                model
+        );
 
-        indexGenerator.generate(
-                classes,
-                "component",
-                "components",
-                config.metadataPath()
-                        .resolve("component-index.yaml"));
+        System.out.println("Project: " + model.projectInfo().name());
+        System.out.println("Package: " + model.projectInfo().rootPackage());
+        System.out.println();
 
-        indexGenerator.generate(
-                classes,
-                "system",
-                "systems",
-                config.metadataPath()
-                        .resolve("system-index.yaml"));
+        List<MetadataGenerator> generators = List.of(
+                new IndexGenerator(
+                        "components",
+                        "component-index.yaml",
+                        m -> new ComponentAnalyzer(m).analyze()
+                ),
+                new IndexGenerator(
+                        "systems",
+                        "system-index.yaml",
+                        m -> new SystemAnalyzer(m).analyze()
+                ),
+                new IndexGenerator(
+                        "events",
+                        "event-index.yaml",
+                        m -> new EventAnalyzer(m).analyze()
+                ),
+                new PackageIndexGenerator(),
+                new ConfigurationIndexGenerator(),
+                new SchemaIndexGenerator(),
+                new ProjectMetadataGenerator()
+        );
 
-        indexGenerator.generate(
-                classes,
-                "event",
-                "events",
-                config.metadataPath()
-                        .resolve("event-index.yaml"));
-
-        new PackageIndexGenerator()
-                .generate(
-                        classes,
-                        config.metadataPath()
-                                .resolve("package-index.yaml"));
-
-        new ConfigurationIndexGenerator()
-                .generate(
-                        ConfigurationScanner.scan(config.projectRoot()),
-                        config.projectRoot());
+        generators.forEach(generator -> generator.generate(context));
     }
 }
