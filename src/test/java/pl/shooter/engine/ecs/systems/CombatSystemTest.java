@@ -98,6 +98,52 @@ class CombatSystemTest {
     }
 
     @Test
+    void testLightningScratchIsResetBetweenShots() {
+        // Guards the reused already-hit scratch set in fireLightning: a second shot must
+        // not inherit the first shot's set, or the chain would skip previously-hit targets.
+        Entity shooter = entityManager.createEntity();
+        entityManager.addComponent(shooter, new PlayerComponent());
+        entityManager.addComponent(shooter, new TransformComponent(0, 0));
+        WeaponComponent weapon = new WeaponComponent();
+        weapon.attackType = WeaponComponent.AttackType.LIGHTNING;
+        weapon.maxRange = 100f;
+        weapon.chainRadius = 100f;
+        weapon.maxChainTargets = 2;
+        weapon.fireModes = new HashMap<>(Map.of("damage", "10"));
+        entityManager.addComponent(shooter, weapon);
+
+        Entity enemy1 = entityManager.createEntity();
+        entityManager.addComponent(enemy1, new AIComponent());
+        entityManager.addComponent(enemy1, new HealthComponent(100));
+        entityManager.addComponent(enemy1, new TransformComponent(50, 0));
+        entityManager.addComponent(enemy1, new ColliderComponent(10));
+
+        Entity enemy2 = entityManager.createEntity();
+        entityManager.addComponent(enemy2, new AIComponent());
+        entityManager.addComponent(enemy2, new HealthComponent(100));
+        entityManager.addComponent(enemy2, new TransformComponent(100, 0));
+        entityManager.addComponent(enemy2, new ColliderComponent(10));
+
+        when(map.isWalkable(anyFloat(), anyFloat())).thenReturn(true);
+
+        // First shot: primary hits enemy1, chain reaches enemy2.
+        eventBus.publish(new ShootEvent(shooter, 50, 0, "lightning_gun"));
+        assertTrue(entityManager.hasComponent(enemy1, DamageRequest.class));
+        assertTrue(entityManager.hasComponent(enemy2, DamageRequest.class));
+
+        // Simulate DamageSystem consuming the requests.
+        entityManager.removeComponent(enemy1, DamageRequest.class);
+        entityManager.removeComponent(enemy2, DamageRequest.class);
+
+        // Second shot must hit both again — the chain only reaches enemy2 if the
+        // already-hit scratch was cleared for this shot.
+        eventBus.publish(new ShootEvent(shooter, 50, 0, "lightning_gun"));
+        assertTrue(entityManager.hasComponent(enemy1, DamageRequest.class));
+        assertTrue(entityManager.hasComponent(enemy2, DamageRequest.class),
+                "Chain target must be hit again on the second shot (scratch set must reset between shots)");
+    }
+
+    @Test
     void testLightningGunWallObstacle() {
         Entity shooter = entityManager.createEntity();
         entityManager.addComponent(shooter, new PlayerComponent());

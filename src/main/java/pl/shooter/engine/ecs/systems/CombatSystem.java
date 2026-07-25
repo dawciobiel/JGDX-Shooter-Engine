@@ -48,6 +48,12 @@ public class CombatSystem extends GameSystem {
     private final RenderingConfig renderingConfig;
     private float totalTime = 0;
 
+    // Scratch objects reused across shots to avoid per-shot allocations in the combat hot path.
+    // Safe because handleShoot dispatches one non-reentrant shot per ShootEvent (single-threaded update()).
+    private final Vector2 muzzleScratch = new Vector2();
+    private final Vector2 hitPointScratch = new Vector2();
+    private final java.util.Set<Entity> lightningHitScratch = new java.util.HashSet<>();
+
     public CombatSystem(EntityManager entityManager, EventBus eventBus, EntityFactory entityFactory,
             ConfigService configService, PrefabService prefabService, GameMap map, RenderingConfig renderingConfig) {
         super(entityManager);
@@ -231,12 +237,13 @@ public class CombatSystem extends GameSystem {
         if (shooterTransform == null) return;
 
         Vector2 muzzlePos = getMuzzleWorldPos(shooter, weapon);
-        Vector2 hitPoint = new Vector2();
+        Vector2 hitPoint = hitPointScratch;
         Entity hitEntity = performRaycast(muzzlePos.x, muzzlePos.y, event.targetX, event.targetY, shooter, weapon.maxRange, hitPoint);
         float visualEndX = hitPoint.x;
         float visualEndY = hitPoint.y;
 
-        java.util.Set<Entity> alreadyHit = new java.util.HashSet<>();
+        java.util.Set<Entity> alreadyHit = lightningHitScratch;
+        alreadyHit.clear();
         alreadyHit.add(shooter);
 
         // Primary Target
@@ -357,7 +364,7 @@ public class CombatSystem extends GameSystem {
         if (shooterTransform == null) return;
 
         Vector2 muzzlePos = getMuzzleWorldPos(shooter, weapon);
-        Vector2 hitPoint = new Vector2();
+        Vector2 hitPoint = hitPointScratch;
         Entity hitEntity = performRaycast(muzzlePos.x, muzzlePos.y, event.targetX, event.targetY, shooter, weapon.maxRange, hitPoint);
         float visualEndX = hitPoint.x;
         float visualEndY = hitPoint.y;
@@ -438,6 +445,6 @@ public class CombatSystem extends GameSystem {
         float rotatedX = (float) (totalOffsetX * Math.cos(rad) - totalOffsetY * Math.sin(rad));
         float rotatedY = (float) (totalOffsetX * Math.sin(rad) + totalOffsetY * Math.cos(rad));
 
-        return new Vector2(t.x + rotatedX, t.y + rotatedY);
+        return muzzleScratch.set(t.x + rotatedX, t.y + rotatedY);
     }
 }

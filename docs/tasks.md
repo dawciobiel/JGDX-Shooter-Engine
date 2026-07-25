@@ -8,7 +8,6 @@
 
 ### Wydajność
 - [ ] **Wydajność zapytań ECS** — `EntityManager.getEntitiesWithComponents(...)` robi liniowy skan po wszystkich encjach i alokuje nowy `ArrayList` na każde wywołanie; w gorących ścieżkach daje O(n²) (`CombatSystem.performRaycast`, `handleMeleeAttack`, `findNearestValidTarget`). Rozważyć indeks encji per typ komponentu (bitset/archetyp), cache zapytań i reużycie list. Sprzeczne z zasadą „bez alokacji w update()".
-- [ ] **Alokacje w gorących ścieżkach walki** — `CombatSystem.getMuzzleWorldPos` tworzy `new Vector2` na każdy strzał, `fireLightning` `new HashSet` na strzał; rozważyć pooling/reużycie.
 
 ### Higiena kodu
 - [ ] **`CONTINUOUS` empty `case` in `CombatSystem.handleShoot`** — now documented in code; do NOT "clean it up". It is a deliberately kept leftover of the `fireContinuous()` path removed in `8df908b6`; sustained fire uses `PROJECTILE` + `isSustained`. Open decision: the long-term fate of the vestigial `CONTINUOUS` enum value (remove it, or implement a real continuous attack type). No weapon prefab currently uses it.
