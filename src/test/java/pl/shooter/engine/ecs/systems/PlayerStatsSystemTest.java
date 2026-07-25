@@ -18,7 +18,7 @@ import pl.shooter.engine.ecs.components.TransformComponent;
 import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ShootEvent;
-import pl.shooter.events.HitEvent;
+import pl.shooter.engine.events.HitEvent;
 
 class PlayerStatsSystemTest {
     private EntityManager entityManager;

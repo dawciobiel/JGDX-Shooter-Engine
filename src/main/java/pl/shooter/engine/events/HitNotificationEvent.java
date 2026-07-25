@@ -1,7 +1,6 @@
-package pl.shooter.events;
+package pl.shooter.engine.events;
 
 import pl.shooter.engine.ecs.Entity;
-import pl.shooter.engine.events.Event;
 
 /**
  * Event fired when a target is hit, used for hit notifications and counters.

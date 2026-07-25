@@ -21,7 +21,7 @@ import pl.shooter.engine.ecs.components.TriggerComponent;
 import pl.shooter.engine.ecs.components.VelocityComponent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.world.GameMap;
-import pl.shooter.events.HitNotificationEvent;
+import pl.shooter.engine.events.HitNotificationEvent;
 
 /**
  * Handles physical collisions between entities.

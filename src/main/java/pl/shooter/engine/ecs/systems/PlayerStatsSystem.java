@@ -14,7 +14,7 @@ import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ShootEvent;
 import pl.shooter.engine.logging.EngineLoggers;
-import pl.shooter.events.HitEvent;
+import pl.shooter.engine.events.HitEvent;
 
 /**
  * Aggregates player progression stats (kills, deaths and accuracy) per weapon

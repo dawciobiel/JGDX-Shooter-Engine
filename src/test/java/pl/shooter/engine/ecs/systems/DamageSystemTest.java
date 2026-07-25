@@ -13,7 +13,7 @@ import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ScoreEvent;
-import pl.shooter.events.HitEvent;
+import pl.shooter.engine.events.HitEvent;
 
 import java.util.Arrays;
 import java.util.Collections;

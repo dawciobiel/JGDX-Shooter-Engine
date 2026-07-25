@@ -7,7 +7,7 @@ import pl.shooter.engine.ecs.components.AIComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.MessageEvent;
-import pl.shooter.events.HitNotificationEvent;
+import pl.shooter.engine.events.HitNotificationEvent;
 
 /**
  * Handles hit notifications. Publishes a message if a player hits an enemy.

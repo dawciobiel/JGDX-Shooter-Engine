@@ -13,7 +13,7 @@ import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.world.GameMap;
-import pl.shooter.events.HitNotificationEvent;
+import pl.shooter.engine.events.HitNotificationEvent;
 
 import java.util.Arrays;
 import java.util.List;

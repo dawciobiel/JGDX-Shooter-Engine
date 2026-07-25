@@ -30,7 +30,7 @@ import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.DetonationEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.ScoreEvent;
-import pl.shooter.events.HitEvent;
+import pl.shooter.engine.events.HitEvent;
 
 /**
  * Handles health reduction, death, scoring, item drops, and corpse/blood system.

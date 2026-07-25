@@ -29,7 +29,7 @@ import pl.shooter.engine.events.ReloadEvent;
 import pl.shooter.engine.events.SustainedSoundEvent;
 import pl.shooter.engine.events.TauntEvent;
 import pl.shooter.engine.logging.EngineLoggers;
-import pl.shooter.events.HitEvent;
+import pl.shooter.engine.events.HitEvent;
 
 /**
  * Listens to game events and plays specific sounds.

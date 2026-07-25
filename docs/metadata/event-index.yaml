@@ -13,6 +13,10 @@ events:
   package: pl.shooter.engine.events
 - name: Event
   package: pl.shooter.engine.events
+- name: HitEvent
+  package: pl.shooter.engine.events
+- name: HitNotificationEvent
+  package: pl.shooter.engine.events
 - name: IdleSoundEvent
   package: pl.shooter.engine.events
 - name: InteractionEvent
@@ -39,7 +43,3 @@ events:
   package: pl.shooter.engine.events
 - name: TriggerEvent
   package: pl.shooter.engine.events
-- name: HitEvent
-  package: pl.shooter.events
-- name: HitNotificationEvent
-  package: pl.shooter.events

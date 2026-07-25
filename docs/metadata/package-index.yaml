@@ -28,6 +28,5 @@ packages:
 - pl.shooter.engine.utils
 - pl.shooter.engine.world
 - pl.shooter.engine.world.tmj
-- pl.shooter.events
 - pl.shooter.game
 - pl.shooter.game.states
