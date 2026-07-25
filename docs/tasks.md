@@ -14,7 +14,6 @@
 
 ### CI / Proces
 - [ ] **CI: testy `project-inspector`** — dodać krok `./gradlew -p tools/project-inspector test` (standalone build jest dziś pomijany w `tests.yml`).
-- [ ] **CI: guard na metadane** — regenerować metadane w CI i failować, gdy `docs/metadata` różni się od kodu.
 
 ## Etap 12: Mechaniki Zaawansowane i Content (W TRAKCIE)
 - [ ] **Weryfikacja logiki AI dla jednostek ENEMY (Gossip System)**: Przetestowanie i zweryfikowanie działania systemu powiadamiania AI na mapach testowych:
