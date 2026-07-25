@@ -1,0 +1,46 @@
+# Znane ograniczenia i zaakceptowane brzegi
+
+> Rzeczy, których świadomie **nie** naprawiamy teraz — zaakceptowane brzegi,
+> jednoklatkowe przypadki, utajone footguny. To **nie** jest backlog: gdy
+> wyzwalacz danego wpisu się ziści, przenieś pozycję do
+> [`tasks.md`](tasks.md) jako normalne zadanie do zrobienia.
+
+Czego tu **nie** wpisywać:
+
+- zadań do zrobienia → [`tasks.md`](tasks.md),
+- rzeczy już zrobionych → [`tasks-completed.md`](tasks-completed.md),
+- footgunów, które już są zaplanowane jako zadanie (np. obronne kopiowanie
+  współdzielonych stałych `Color`) — one żyją w `tasks.md`, żeby się nie
+  dublować.
+
+Format wpisu:
+
+- **Objaw** — co widać w grze / kiedy się ujawnia.
+- **Status** — `zaakceptowane` (świadomie zostawione) lub `obserwowane`.
+- **Wyzwalacz rewizji** — konkretny warunek, po którym wracamy do tematu.
+- **Kod** — gdzie to siedzi.
+- **Commit** — powiązany commit (kontekst).
+- **Plan naprawy** — co zrobimy, jeśli wyzwalacz się ziści.
+
+---
+
+## Rozgrywka / walka
+
+### Zaliczenie zabójstwa w klatce śmierci gracza
+
+- **Objaw**: dokładnie w klatce, w której gracz ginie, może się jeszcze
+  doliczyć +1/+2 zabójstwa lub przedłużyć seria „UNSTOPPABLE" — od trafień
+  pociskami, które gracz wystrzelił tuż przed śmiercią.
+- **Status**: zaakceptowane (brzeg jednoklatkowy).
+- **Wyzwalacz rewizji**: realnie widoczne resztkowe +1/+2 na HUD w momencie
+  zgonu podczas gry.
+- **Kod**: bramka `isDead(attacker)` w konsumentach `DeathEvent` —
+  `PlayerStatsSystem.onDeath`, blok score/kills w `DamageSystem`,
+  licznik serii w `MultiKillSystem`. Bramka w pełni chroni klatki **po**
+  śmierci; sama klatka zgonu zależy od kolejności przetwarzania
+  `DamageRequest` w jednym przebiegu `DamageSystem` (iteracja po `HashSet`,
+  nieuporządkowana).
+- **Commit**: `9fd9e3b`.
+- **Plan naprawy**: wersja deterministyczna — przetwarzać obrażenia gracza
+  jako pierwsze albo odraczać zaliczanie zabójstw do końca przebiegu, po
+  ustaleniu, kto w tej klatce faktycznie żyje.

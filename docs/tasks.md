@@ -1,6 +1,8 @@
 # Lista zadań — Silnik Gry Shooter (Architektura ECS)
 
 > **Archiwum zrealizowanych zadań**: Zobacz [tasks-completed.md](tasks-completed.md) dla listy wszystkich zrealizowanych etapów i zadań.
+>
+> **Znane ograniczenia / zaakceptowane brzegi**: Zobacz [known-issues.md](known-issues.md) — rzeczy świadomie nienaprawiane teraz, wraz z warunkiem powrotu do tematu.
 
 ## Etap 18: Jakość kodu i wydajność silnika
 
