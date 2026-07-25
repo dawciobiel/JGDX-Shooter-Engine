@@ -85,7 +85,10 @@ public class PlayerStatsSystem extends GameSystem {
         Entity attacker = entityManager.getEntityById(event.attackerId);
         PlayerStatsComponent killerStats = playerStats(attacker);
         if (killerStats == null) return;
-        
+
+        // Don't credit kills to a dead player — in-flight projectiles keep landing after death.
+        if (isDead(attacker)) return;
+
         // For kills, we need to track which weapon was used.
         // Since DeathEvent doesn't have weaponId, we'll track kills globally for now
         // and can be enhanced later if needed.
@@ -127,5 +130,11 @@ public class PlayerStatsSystem extends GameSystem {
     private boolean isProp(Entity entity) {
         return entityManager.hasComponent(entity, ProjectileComponent.class)
                 || entityManager.hasComponent(entity, DestructibleComponent.class);
+    }
+
+    private boolean isDead(Entity entity) {
+        if (entity == null) return false;
+        HealthComponent health = entityManager.getComponent(entity, HealthComponent.class);
+        return health != null && health.isDead;
     }
 }

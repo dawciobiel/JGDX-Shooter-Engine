@@ -37,7 +37,9 @@ public class MultiKillSystem extends GameSystem {
 
     private void handleDeath(DeathEvent event) {
         Entity attacker = entityManager.getEntityById(event.attackerId);
-        if (attacker != null && entityManager.hasComponent(attacker, pl.shooter.engine.ecs.components.PlayerComponent.class)) {
+        if (attacker != null
+                && entityManager.hasComponent(attacker, pl.shooter.engine.ecs.components.PlayerComponent.class)
+                && !isDead(attacker)) {
             killCount++;
             killTimer = config.multiKillWindow;
 
@@ -55,5 +57,11 @@ public class MultiKillSystem extends GameSystem {
             case 5 -> "MONSTER KILL!";
             default -> "UNSTOPPABLE! (" + count + ")";
         };
+    }
+
+    private boolean isDead(Entity entity) {
+        if (entity == null) return false;
+        var health = entityManager.getComponent(entity, pl.shooter.engine.ecs.components.HealthComponent.class);
+        return health != null && health.isDead;
     }
 }

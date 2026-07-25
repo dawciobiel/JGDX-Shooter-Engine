@@ -146,6 +146,12 @@ public class DamageSystem extends GameSystem {
         }
     }
 
+    private boolean isDead(Entity entity) {
+        if (entity == null) return false;
+        HealthComponent health = entityManager.getComponent(entity, HealthComponent.class);
+        return health != null && health.isDead;
+    }
+
     private boolean isInvincible(Entity entity) {
         if (configService != null && configService.getEngineConfig().debug.invinciblePlayer) {
             if (entityManager.hasComponent(entity, PlayerComponent.class)) return true;
@@ -206,7 +212,7 @@ public class DamageSystem extends GameSystem {
         if (isVictimPlayer) {
             factory.createExplosion(x, y, Color.RED);
         } else {
-            if (isAttackerPlayer) {
+            if (isAttackerPlayer && !isDead(attacker)) {
                 List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class, ScoreComponent.class);
                 if (!players.isEmpty()) {
                     Entity player = players.get(0);
