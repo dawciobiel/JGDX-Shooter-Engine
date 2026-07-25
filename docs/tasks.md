@@ -4,11 +4,6 @@
 >
 > **Znane ograniczenia / zaakceptowane brzegi**: Zobacz [known-issues.md](known-issues.md) — rzeczy świadomie nienaprawiane teraz, wraz z warunkiem powrotu do tematu.
 
-## Etap 18: Jakość kodu i wydajność silnika
-
-### Wydajność
-- [ ] **Wydajność zapytań ECS** — `EntityManager.getEntitiesWithComponents(...)` robi liniowy skan po wszystkich encjach i alokuje nowy `ArrayList` na każde wywołanie; w gorących ścieżkach daje O(n²) (`CombatSystem.performRaycast`, `handleMeleeAttack`, `findNearestValidTarget`). Rozważyć indeks encji per typ komponentu (bitset/archetyp), cache zapytań i reużycie list. Sprzeczne z zasadą „bez alokacji w update()".
-
 ## Etap 12: Mechaniki Zaawansowane i Content (W TRAKCIE)
 - [ ] **Weryfikacja logiki AI dla jednostek ENEMY (Gossip System)**: Przetestowanie i zweryfikowanie działania systemu powiadamiania AI na mapach testowych:
 	- [ ] `gossip_test_los`
