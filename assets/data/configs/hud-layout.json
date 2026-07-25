@@ -67,11 +67,12 @@
         "id": "score_wave",
         "type": "text_group",
         "data_source": "player.score",
+        "visible": false,
         "position": {
-          "x": "right",
+          "x": 180,
           "y": "top",
           "anchor": "top-right",
-          "offset_x": -180
+          "offset_x": 0
         },
         "elements": [
           {
@@ -93,9 +94,9 @@
         "type": "panel",
         "data_source": "player.weapon",
         "position": {
-          "x": 10,
+          "x": 220,
           "y": 10,
-          "anchor": "top-left",
+          "anchor": "top-right",
           "offset_x": 0,
           "offset_y": 0
         },

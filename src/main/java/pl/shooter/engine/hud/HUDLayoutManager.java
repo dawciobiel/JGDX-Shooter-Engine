@@ -117,19 +117,24 @@ public class HUDLayoutManager {
             config.position.offsetY
         );
         
+        HUDElement element = null;
         if (config instanceof TextElementConfig) {
-            return createTextElement((TextElementConfig) config, position);
+            element = createTextElement((TextElementConfig) config, position);
         } else if (config instanceof TextGroupElementConfig) {
-            return createTextGroupElement((TextGroupElementConfig) config, position);
+            element = createTextGroupElement((TextGroupElementConfig) config, position);
         } else if (config instanceof BarElementConfig) {
-            return createBarElement((BarElementConfig) config, position);
+            element = createBarElement((BarElementConfig) config, position);
         } else if (config instanceof PanelElementConfig) {
-            return createPanelElement((PanelElementConfig) config, position);
+            element = createPanelElement((PanelElementConfig) config, position);
         } else if (config instanceof IconElementConfig) {
-            return createIconElement((IconElementConfig) config, position);
+            element = createIconElement((IconElementConfig) config, position);
         }
-        
-        return null;
+
+        // Honor the config `visible` flag (applies to top-level elements and panel children).
+        if (element != null) {
+            element.setVisible(config.visible);
+        }
+        return element;
     }
     
     private TextElement createTextElement(TextElementConfig config, HUDPosition position) {
