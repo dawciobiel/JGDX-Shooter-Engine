@@ -224,10 +224,14 @@ public class CombatSystem extends GameSystem {
             case PROJECTILE -> fireProjectile(shooter, event, weapon, inv);
             case RAYCAST -> fireRaycast(shooter, event, weapon, inv);
             case LIGHTNING -> fireLightning(shooter, event, weapon, inv);
-            // CONTINUOUS has no dedicated fire path on purpose: sustained-fire weapons
-            // (e.g. the flamethrower) use PROJECTILE + the isSustained flag for looping
-            // audio. The former fireContinuous() method was removed in 8df908b6; this empty
-            // case is kept intentionally. No weapon prefab currently declares CONTINUOUS.
+            // CONTINUOUS has no dedicated fire path on purpose. It is a reserved AttackType
+            // slot for a never-built continuous-beam weapon: introduced with the AttackType
+            // strategy pattern in 7059fb1, its fireContinuous() body was ALWAYS an empty stub
+            // ("// Implementation for CONTINUOUS (e.g. Beam)"), so CONTINUOUS never had any
+            // behaviour. The empty stub method was deleted in 8df908b6, leaving this no-op
+            // case; the enum value is kept as a placeholder. Sustained fire that actually
+            // exists (the flamethrower) uses PROJECTILE + the isSustained flag for looping
+            // audio. No weapon prefab declares CONTINUOUS. See docs/known-issues.md.
             case CONTINUOUS -> {}
         }
     }

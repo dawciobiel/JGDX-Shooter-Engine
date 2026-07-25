@@ -44,3 +44,32 @@ Format wpisu:
 - **Plan naprawy**: wersja deterministyczna — przetwarzać obrażenia gracza
   jako pierwsze albo odraczać zaliczanie zabójstw do końca przebiegu, po
   ustaleniu, kto w tej klatce faktycznie żyje.
+
+---
+
+## Kod / API
+
+### Szczątkowa wartość enuma `WeaponComponent.AttackType.CONTINUOUS`
+
+- **Objaw**: ustawienie broni na `attackType: "CONTINUOUS"` (dozwolone przez
+  `weapon.schema.json`) cicho **nic nie robi** — `CombatSystem.handleShoot` ma
+  dla niej pusty `case CONTINUOUS -> {}`.
+- **Status**: zaakceptowane (świadomie zachowany placeholder).
+- **Kontekst**: `CONTINUOUS` był zaplanowanym typem ataku dla broni z ciągłą
+  wiązką („e.g. Beam"), wprowadzonym wraz z wzorcem strategii `AttackType` w
+  `7059fb1`. `fireContinuous()` **od początku był pustym stubem** — mechaniki
+  nigdy nie zaimplementowano. Pusty stub usunięto w `8df908b6`, zostawiając
+  samą wartość enuma (w enumie + `weapon.schema.json`) jako placeholder na
+  przyszłą wiązkę. Ciągły ogień, który realnie istnieje (miotacz ognia), używa
+  `PROJECTILE` + flagi `isSustained`. Żaden prefab nie deklaruje `CONTINUOUS`.
+- **Wyzwalacz rewizji**: (a) ktoś chce realnej broni-wiązki → zaimplementować
+  `case CONTINUOUS`; albo (b) porządki w enumach/schematach → usunąć wartość
+  z `AttackType` i `weapon.schema.json` (bezpieczne — nic jej nie używa).
+- **Kod**: `WeaponComponent.AttackType` (definicja enuma),
+  `CombatSystem.handleShoot` (pusty `case`), `docs/schemas/weapon.schema.json`
+  (lista enuma `attackType`).
+- **Commit**: `7059fb1` (wprowadzenie), `8df908b6` (usunięcie stubu),
+  `1787825` (dokumentacja w kodzie).
+- **Plan naprawy**: usunąć (z enuma, `case`, schematu oraz wzmianki w
+  `ARCHITECTURE.md`) albo zaimplementować realny ciągły atak — zależnie od
+  tego, który wyzwalacz zajdzie.
