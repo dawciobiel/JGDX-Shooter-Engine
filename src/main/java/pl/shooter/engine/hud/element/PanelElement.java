@@ -48,9 +48,7 @@ public class PanelElement extends HUDElement {
         var pos = position.calculatePosition(viewportWidth, viewportHeight, scale);
         float scaledWidth = width * scale;
         float scaledHeight = height * scale;
-        
-        System.out.println("Panel " + id + ": Position (" + pos.x + ", " + pos.y + ") size: " + scaledWidth + "x" + scaledHeight + " viewport: " + viewportWidth + "x" + viewportHeight);
-        
+
         // Render background with alpha blending
         boolean wasBatchActive = batch.isDrawing();
         if (wasBatchActive) {

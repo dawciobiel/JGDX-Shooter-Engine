@@ -11,7 +11,7 @@
       "name": "Railgun X1",
       "ammoId": "energy_cell",
       "fireModes": {
-        "damage": "80",
+        "damage": "60",
         "laserColor": "#F0FF30"
       },
       "beamWidth": 4.0,

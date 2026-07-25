@@ -278,8 +278,11 @@ public class EntityFactory {
             ParticleComponent spc = new ParticleComponent(fadeSpeed, 0f);
             entityManager.addComponent(spark, spc);
             
+            // Copy the shared Color constant — ParticleUpdateSystem fades the component's
+            // color alpha in place, which would otherwise permanently mutate Color.YELLOW/ORANGE
+            // (making every later use, e.g. yellow damage numbers, render fully transparent).
             Color sparkColor = com.badlogic.gdx.math.MathUtils.randomBoolean() ? Color.YELLOW : Color.ORANGE;
-            entityManager.addComponent(spark, new ObjectRendererComponent(sparkColor, 2f, true));
+            entityManager.addComponent(spark, new ObjectRendererComponent(new Color(sparkColor), 2f, true));
         }
     }
 
@@ -291,7 +294,8 @@ public class EntityFactory {
         vc.vx = 0f;
         vc.vy = 50f;
         entityManager.addComponent(indicator, vc);
-        entityManager.addComponent(indicator, new TextComponent(String.valueOf(damage), color, 1.5f, 0.8f));
+        // Copy the colour so the indicator never shares a global Color constant (defensive).
+        entityManager.addComponent(indicator, new TextComponent(String.valueOf(damage), new Color(color), 1.5f, 0.8f));
     }
 
     public void createExplosion(float x, float y, Color c) {

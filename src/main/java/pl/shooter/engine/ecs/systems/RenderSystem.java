@@ -559,7 +559,7 @@ public class RenderSystem extends GameSystem {
             TextComponent tc = entityManager.getComponent(entity, TextComponent.class);
             TransformComponent t = entityManager.getComponent(entity, TransformComponent.class);
             VelocityComponent v = entityManager.getComponent(entity, VelocityComponent.class);
-            
+
             tc.lifetime -= deltaTime;
             if (tc.lifetime <= 0) {
                 entityManager.removeEntity(entity);
@@ -571,9 +571,21 @@ public class RenderSystem extends GameSystem {
                 t.y += v.vy * deltaTime;
             }
 
-            nameFont.setColor(tc.color);
             nameFont.getData().setScale(tc.size);
+
+            // Dark outline so the number stays readable on any background and in any colour.
+            // Non-lethal hits are white / yellow and were washing out against bright maps and
+            // the (light) boss sprite, so only the red lethal number was clearly visible.
+            nameFont.setColor(0f, 0f, 0f, tc.color.a);
+            float outline = 1.5f;
+            nameFont.draw(spriteBatch, tc.text, t.x - outline, t.y);
+            nameFont.draw(spriteBatch, tc.text, t.x + outline, t.y);
+            nameFont.draw(spriteBatch, tc.text, t.x, t.y - outline);
+            nameFont.draw(spriteBatch, tc.text, t.x, t.y + outline);
+
+            nameFont.setColor(tc.color);
             nameFont.draw(spriteBatch, tc.text, t.x, t.y);
+
             nameFont.getData().setScale(0.8f);
             nameFont.setColor(Color.WHITE);
         }

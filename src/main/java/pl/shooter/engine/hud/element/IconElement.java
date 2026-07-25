@@ -115,9 +115,7 @@ public class IconElement extends HUDElement {
         // Calculate absolute position by adding panel position
         float absoluteX = panelX + pos.x;
         float absoluteY = panelY + pos.y;
-        
-        System.out.println("Icon " + id + ": Relative pos (" + pos.x + ", " + pos.y + ") Absolute pos (" + absoluteX + ", " + absoluteY + ") Panel pos (" + panelX + ", " + panelY + ")");
-        
+
         // Calculate dimensions with aspect ratio preservation
         float drawWidth = scaledSize;
         float drawHeight = scaledSize;
