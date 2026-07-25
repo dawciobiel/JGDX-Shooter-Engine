@@ -24,6 +24,27 @@ jobs:
           path: '**/build/test-results/test/*.xml'
           reporter: java-junit
 
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Regenerate project metadata
+        run: ./gradlew -p tools/project-inspector run --no-daemon
+      - name: Fail if docs/metadata is out of date
+        run: |
+          if [ -n "$(git status --porcelain docs/metadata/)" ]; then
+            echo "::error::docs/metadata is out of date with the code. Run './gradlew -p tools/project-inspector run' locally and commit the result."
+            git --no-pager diff -- docs/metadata/
+            git status --porcelain docs/metadata/
+            exit 1
+          fi
+          echo "docs/metadata is in sync with the code."
+
   build:
     needs: test
     runs-on: ubuntu-latest
