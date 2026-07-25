@@ -18,7 +18,9 @@
 - [ ] **System przedmiotów i ekwipunku**:
 	- [ ] Ekwipunek gracza (inventory UI)
 	- [ ] System przedmiotów (pickup, drop, use)
-	- [ ] Drop lootu przez wrogów po śmierci — dropowanie pickupów amunicji/HP z istniejących prefabów `PICKUP_*` przez `EntityFactory.instantiate(...)`, z config-driven szansami dropu (`GameplayConfig`) i mapowaniem typu amunicji → prefab `PICKUP_`. Strona zbierania (`ItemPickupSystem` + prefaby) już działa. (Poprzednia, martwa próba usunięta: puste stuby `createAmmoBox`/`createHealthPickup` + nieosiągalna gałąź `else if (roll < 0.10)`.)
+	- [x] Drop lootu przez wrogów po śmierci — **zrobione (Hybryda 3+4)**: domyślnie ammo pasujące do broni, którą gracz zabił wroga (mapa `ammoPickups` w `GameplayConfig`), z override per-wróg przez komponent `LootDropComponent`. Config-driven `enemyLootDrop`/`enemyDropChance`; spawn przez `EntityFactory.instantiate(EntityRole.PICKUP, …)`. Szczegóły: [tasks-completed.md](tasks-completed.md).
+	- [ ] **Stworzyć prefab `PICKUP_health`** — brakuje jakiegokolwiek pickupa zdrowia (`HealthPickupComponent` jest zdefiniowany i zarejestrowany, ale żaden prefab go nie używa). Bardzo ważny pickup; potrzebny m.in. do dropu health przez wrogów i do ręcznego rozmieszczania na mapach. Wzorować na `PICKUP_9mm_std` (templates `pickup_default`/`pickup_box`, komponent `HealthPickup`, `Renderer` z atlasem).
+	- [ ] **Pickupy power-up** — nowe prefaby (wg konwencji `PICKUP_<nazwa>`): `PICKUP_movement_speed`, `PICKUP_immortality`, `PICKUP_quad_damage`, `PICKUP_invisibility`. Każdy to osobna mini-mechanika: wymaga nowego komponentu efektu (czasowy buff z timerem) + systemu stosującego i wygaszającego efekt (np. mnożnik prędkości, nietykalność, mnożnik obrażeń, niewidzialność dla AI). Data-driven czas trwania/siła w prefabie.
 - [ ] **Zaawansowane zachowania AI**:
 	- [ ] Flanking manewry (objechanie przeciwnika)
 	- [ ] Retreat/Regroup (wycofanie się i regrupacja)

@@ -33,6 +33,19 @@
           "type": "boolean",
           "description": "If true, a weapon picked up from the ground becomes the player's active weapon immediately."
         },
+        "enemyLootDrop": {
+          "type": "boolean",
+          "description": "Master switch for enemies dropping loot when killed by the player."
+        },
+        "enemyDropChance": {
+          "type": "number",
+          "description": "Probability [0..1] that a player kill drops ammo via the default path (when the enemy has no LootDrop override)."
+        },
+        "ammoPickups": {
+          "type": "object",
+          "description": "Maps a weapon's ammoId to the pickup prefab that replenishes it (default enemy-loot-drop path).",
+          "additionalProperties": { "type": "string" }
+        },
         "spawnInterval": { "type": "number" },
         "maxEnemiesBase": { "type": "integer" },
         "killsPerWave": { "type": "integer" },

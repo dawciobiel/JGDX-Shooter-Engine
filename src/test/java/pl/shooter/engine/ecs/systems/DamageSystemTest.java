@@ -9,6 +9,7 @@ import pl.shooter.engine.config.models.GameplayConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.EntityManager;
+import pl.shooter.engine.ecs.EntityRole;
 import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.EventBus;
@@ -141,5 +142,89 @@ class DamageSystemTest {
         assertEquals(100, score.score);
         assertEquals(1, score.kills);
         verify(eventBus).publish(any(ScoreEvent.class));
+    }
+
+    @Test
+    void testLootDropDefaultAmmoMatchesKillingWeapon() {
+        Entity victim = new Entity(1);
+        Entity attacker = new Entity(99);
+        HealthComponent victimHealth = new HealthComponent(10f);
+        DamageRequest request = new DamageRequest(99, 20);
+        TransformComponent t = new TransformComponent(100, 100);
+
+        WeaponComponent weapon = new WeaponComponent();
+        weapon.ammoId = "9mm_regular";
+
+        gameplayConfig.enemyDropChance = 1.0f; // always drop (random() < 1.0 is always true)
+
+        when(entityManager.getEntitiesWithComponents(DamageRequest.class))
+                .thenReturn(Collections.singletonList(victim));
+        when(entityManager.getComponent(victim, HealthComponent.class)).thenReturn(victimHealth);
+        when(entityManager.getComponent(victim, DamageRequest.class)).thenReturn(request);
+        when(entityManager.getComponent(victim, TransformComponent.class)).thenReturn(t);
+        when(entityManager.getEntityById(99)).thenReturn(attacker);
+        when(entityManager.hasComponent(attacker, PlayerComponent.class)).thenReturn(true);
+        when(entityManager.getComponent(attacker, WeaponComponent.class)).thenReturn(weapon);
+
+        damageSystem.update(0.016f);
+
+        verify(entityFactory).instantiate(EntityRole.PICKUP,
+                "entities/prefabs/PICKUP_9mm_std/config.json", 100f, 100f);
+    }
+
+    @Test
+    void testLootDropPerEnemyOverrideTakesPrecedence() {
+        Entity victim = new Entity(1);
+        Entity attacker = new Entity(99);
+        HealthComponent victimHealth = new HealthComponent(10f);
+        DamageRequest request = new DamageRequest(99, 20);
+        TransformComponent t = new TransformComponent(50, 60);
+
+        LootDropComponent drop = new LootDropComponent();
+        drop.prefab = "entities/prefabs/PICKUP_energy_std/config.json";
+        drop.chance = 1.0f;
+
+        when(entityManager.getEntitiesWithComponents(DamageRequest.class))
+                .thenReturn(Collections.singletonList(victim));
+        when(entityManager.getComponent(victim, HealthComponent.class)).thenReturn(victimHealth);
+        when(entityManager.getComponent(victim, DamageRequest.class)).thenReturn(request);
+        when(entityManager.getComponent(victim, TransformComponent.class)).thenReturn(t);
+        when(entityManager.getComponent(victim, LootDropComponent.class)).thenReturn(drop);
+        when(entityManager.getEntityById(99)).thenReturn(attacker);
+        when(entityManager.hasComponent(attacker, PlayerComponent.class)).thenReturn(true);
+
+        damageSystem.update(0.016f);
+
+        verify(entityFactory).instantiate(EntityRole.PICKUP,
+                "entities/prefabs/PICKUP_energy_std/config.json", 50f, 60f);
+        // Override path must not fall through to the killer's weapon.
+        verify(entityManager, never()).getComponent(attacker, WeaponComponent.class);
+    }
+
+    @Test
+    void testLootDropDisabledDropsNothing() {
+        Entity victim = new Entity(1);
+        Entity attacker = new Entity(99);
+        HealthComponent victimHealth = new HealthComponent(10f);
+        DamageRequest request = new DamageRequest(99, 20);
+        TransformComponent t = new TransformComponent(100, 100);
+
+        WeaponComponent weapon = new WeaponComponent();
+        weapon.ammoId = "9mm_regular";
+
+        gameplayConfig.enemyLootDrop = false; // feature off
+
+        when(entityManager.getEntitiesWithComponents(DamageRequest.class))
+                .thenReturn(Collections.singletonList(victim));
+        when(entityManager.getComponent(victim, HealthComponent.class)).thenReturn(victimHealth);
+        when(entityManager.getComponent(victim, DamageRequest.class)).thenReturn(request);
+        when(entityManager.getComponent(victim, TransformComponent.class)).thenReturn(t);
+        when(entityManager.getEntityById(99)).thenReturn(attacker);
+        when(entityManager.hasComponent(attacker, PlayerComponent.class)).thenReturn(true);
+        when(entityManager.getComponent(attacker, WeaponComponent.class)).thenReturn(weapon);
+
+        damageSystem.update(0.016f);
+
+        verify(entityFactory, never()).instantiate(eq(EntityRole.PICKUP), anyString(), anyFloat(), anyFloat());
     }
 }
