@@ -8,7 +8,6 @@
 
 ### Wydajność
 - [ ] **Wydajność zapytań ECS** — `EntityManager.getEntitiesWithComponents(...)` robi liniowy skan po wszystkich encjach i alokuje nowy `ArrayList` na każde wywołanie; w gorących ścieżkach daje O(n²) (`CombatSystem.performRaycast`, `handleMeleeAttack`, `findNearestValidTarget`). Rozważyć indeks encji per typ komponentu (bitset/archetyp), cache zapytań i reużycie list. Sprzeczne z zasadą „bez alokacji w update()".
-- [ ] **`EntityManager.getEntityById(int)` w O(1)** — zamienić liniowy skan na lookup po mapie `id → Entity`.
 - [ ] **Alokacje w gorących ścieżkach walki** — `CombatSystem.getMuzzleWorldPos` tworzy `new Vector2` na każdy strzał, `fireLightning` `new HashSet` na strzał; rozważyć pooling/reużycie.
 
 ### Higiena kodu

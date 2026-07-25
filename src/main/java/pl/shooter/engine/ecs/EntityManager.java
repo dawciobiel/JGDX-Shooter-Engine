@@ -9,6 +9,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class EntityManager {
     private final AtomicInteger nextEntityId = new AtomicInteger(1);
     private final Set<Entity> entities = new HashSet<>();
+    // O(1) id -> Entity lookup, kept in lockstep with `entities` in every lifecycle method.
+    private final Map<Integer, Entity> entitiesById = new HashMap<>();
     private final Map<Integer, Map<Class<? extends Component>, Component>> componentsByEntity = new HashMap<>();
 
     /**
@@ -17,6 +19,7 @@ public class EntityManager {
     public Entity createEntity() {
         Entity entity = new Entity(nextEntityId.getAndIncrement());
         entities.add(entity);
+        entitiesById.put(entity.getId(), entity);
         componentsByEntity.put(entity.getId(), new HashMap<>());
         return entity;
     }
@@ -27,6 +30,7 @@ public class EntityManager {
     public Entity restoreEntity(int id) {
         Entity entity = new Entity(id);
         entities.add(entity);
+        entitiesById.put(id, entity);
         componentsByEntity.put(id, new HashMap<>());
         return entity;
     }
@@ -43,6 +47,7 @@ public class EntityManager {
      */
     public void clear() {
         entities.clear();
+        entitiesById.clear();
         componentsByEntity.clear();
         nextEntityId.set(1);
     }
@@ -63,10 +68,7 @@ public class EntityManager {
     }
 
     public Entity getEntityById(int id) {
-        for (Entity e : entities) {
-            if (e.getId() == id) return e;
-        }
-        return null;
+        return entitiesById.get(id);
     }
 
     /**
@@ -111,6 +113,7 @@ public class EntityManager {
      */
     public void removeEntity(Entity entity) {
         entities.remove(entity);
+        entitiesById.remove(entity.getId());
         componentsByEntity.remove(entity.getId());
     }
 
