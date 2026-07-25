@@ -91,11 +91,12 @@ public class HUDTemplateEngine {
         
         switch (field) {
             case "hp":
-                return String.valueOf((int) health.hp);
+                // Never display negative HP — overkill damage drives health.hp below 0.
+                return String.valueOf(Math.max(0, (int) health.hp));
             case "maxHp":
                 return String.valueOf((int) health.maxHp);
             case "percent":
-                return String.valueOf((int) ((health.hp / health.maxHp) * 100));
+                return String.valueOf(Math.max(0, (int) ((health.hp / health.maxHp) * 100)));
             default:
                 return "";
         }
