@@ -3,7 +3,6 @@ package pl.shooter.engine.ecs.systems;
 import java.util.List;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.math.MathUtils;
 
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.models.GameplayConfig;
@@ -25,7 +24,6 @@ import pl.shooter.engine.ecs.components.ScoreComponent;
 import pl.shooter.engine.ecs.components.SteeringComponent;
 import pl.shooter.engine.ecs.components.TransformComponent;
 import pl.shooter.engine.ecs.components.VelocityComponent;
-import pl.shooter.engine.ecs.components.WeaponComponent;
 import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.DetonationEvent;
 import pl.shooter.engine.events.EventBus;
@@ -220,17 +218,6 @@ public class DamageSystem extends GameSystem {
                     score.score += 100;
                     score.kills += 1;
                     eventBus.publish(new ScoreEvent(100));
-                    
-                    float roll = MathUtils.random();
-                    if (roll < 0.20f) {
-                        WeaponComponent weapon = entityManager.getComponent(player, WeaponComponent.class);
-                        String ammoType = "AMMUNITION_9mm_regular";
-                        if (weapon != null && weapon.ammoId != null) ammoType = weapon.ammoId;
-                        String prefabName = ammoType.startsWith("AMMUNITION_") ? ammoType : "AMMUNITION_" + ammoType;
-                        factory.createAmmoBox("entities/prefabs/" + prefabName + "/config.json", 15, x, y);
-                    } else if (roll < 0.10f) {
-                        factory.createHealthPickup(x, y, 20f);
-                    }
                 }
             }
             

@@ -11,7 +11,6 @@
 - [ ] **Alokacje w gorących ścieżkach walki** — `CombatSystem.getMuzzleWorldPos` tworzy `new Vector2` na każdy strzał, `fireLightning` `new HashSet` na strzał; rozważyć pooling/reużycie.
 
 ### Higiena kodu
-- [ ] **Martwy/pusty kod** — puste metody `EntityFactory.createShellEjection/createHealthPickup/createAmmoBox` oraz nieużywana prywatna `ConfigService.loadExternalConfig`. Usunąć albo zaimplementować.
 - [ ] **`CONTINUOUS` empty `case` in `CombatSystem.handleShoot`** — now documented in code; do NOT "clean it up". It is a deliberately kept leftover of the `fireContinuous()` path removed in `8df908b6`; sustained fire uses `PROJECTILE` + `isSustained`. Open decision: the long-term fate of the vestigial `CONTINUOUS` enum value (remove it, or implement a real continuous attack type). No weapon prefab currently uses it.
 
 ### CI / Proces
@@ -32,6 +31,7 @@
 - [ ] **System przedmiotów i ekwipunku**:
 	- [ ] Ekwipunek gracza (inventory UI)
 	- [ ] System przedmiotów (pickup, drop, use)
+	- [ ] Drop lootu przez wrogów po śmierci — dropowanie pickupów amunicji/HP z istniejących prefabów `PICKUP_*` przez `EntityFactory.instantiate(...)`, z config-driven szansami dropu (`GameplayConfig`) i mapowaniem typu amunicji → prefab `PICKUP_`. Strona zbierania (`ItemPickupSystem` + prefaby) już działa. (Poprzednia, martwa próba usunięta: puste stuby `createAmmoBox`/`createHealthPickup` + nieosiągalna gałąź `else if (roll < 0.10)`.)
 - [ ] **Zaawansowane zachowania AI**:
 	- [ ] Flanking manewry (objechanie przeciwnika)
 	- [ ] Retreat/Regroup (wycofanie się i regrupacja)

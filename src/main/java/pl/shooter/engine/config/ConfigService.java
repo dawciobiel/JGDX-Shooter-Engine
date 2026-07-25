@@ -181,22 +181,4 @@ public class ConfigService {
         }
         return defaultInputConfig;
     }
-
-    private <T> T loadExternalConfig(String fileName, Class<T> dataClass) {
-        // This method is now effectively replaced by specific getters with validation
-        // but kept for generic external loads if needed (without validation).
-        String fullPath = "assets/data/configs/" + fileName;
-        EngineLoggers.ENGINE.debug("Attempting to load external config: {}", fullPath);
-        try {
-            ConfigNode node = loader.load(fullPath);
-            Object data = node.getConfig().get("data");
-            if (data != null) {
-                return mapper.map(data, dataClass);
-            }
-            return mapper.map(node.getConfig(), dataClass);
-        } catch (Exception e) {
-            EngineLoggers.ENGINE.error("Error loading external config {}: {}", fullPath, e.getMessage());
-            return null;
-        }
-    }
 }

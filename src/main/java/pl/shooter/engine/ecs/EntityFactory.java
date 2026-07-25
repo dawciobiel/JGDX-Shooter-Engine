@@ -328,13 +328,4 @@ public class EntityFactory {
         entityManager.addComponent(decal, new TransformComponent(x, y));
         entityManager.addComponent(decal, new DecalComponent(DecalComponent.Type.BULLET_HOLE, 10f, new Color(0.1f, 0.1f, 0.1f, 0.6f), 1.5f));
     }
-
-    public void createShellEjection(float x, float y, float a) {
-    }
-
-    public void createHealthPickup(float x, float y, float a) {
-    }
-
-    public void createAmmoBox(String p, int q, float x, float y) {
-    }
 }
