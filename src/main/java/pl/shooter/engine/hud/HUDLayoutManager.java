@@ -284,6 +284,8 @@ public class HUDLayoutManager {
         for (HUDElement element : elements) {
             if (element instanceof IconElement && "player.weapon".equals(element.getDataSource())) {
                 ((IconElement) element).updateTexture(weapon);
+            } else if (element instanceof PanelElement) {
+                ((PanelElement) element).updateChildWeaponTextures(weapon);
             }
         }
         

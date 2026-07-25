@@ -64,7 +64,7 @@ public class IconElement extends HUDElement {
         // Use cached texture or default
         Texture texture = cachedTexture;
         if (texture == null && defaultIcon != null) {
-            texture = assetService.getTexture(defaultIcon);
+            texture = assetService.getTexture(resolveDefaultIcon());
         }
         
         if (texture == null) return;
@@ -104,7 +104,7 @@ public class IconElement extends HUDElement {
         // Use cached texture or default
         Texture texture = cachedTexture;
         if (texture == null && defaultIcon != null) {
-            texture = assetService.getTexture(defaultIcon);
+            texture = assetService.getTexture(resolveDefaultIcon());
         }
         
         if (texture == null) return;
@@ -131,9 +131,9 @@ public class IconElement extends HUDElement {
             }
         }
         
-        // Center the icon at the position
-        float x = absoluteX - drawWidth / 2f;
-        float y = absoluteY - drawHeight / 2f;
+        // Panel children are anchored by their corner (not centered), so draw from the position.
+        float x = absoluteX;
+        float y = absoluteY;
         
         batch.setColor(tint);
         batch.draw(texture, x, y, drawWidth, drawHeight);
@@ -155,10 +155,18 @@ public class IconElement extends HUDElement {
         if (iconPath != null) {
             return assetService.getTexture(iconPath);
         }
-        
+
         return null;
     }
-    
+
+    /** Resolve the default-icon path via the UI resolver ("icons/default.png" -> "assets/ui/icons/default.png"). */
+    private String resolveDefaultIcon() {
+        if (defaultIcon == null) return null;
+        if (defaultIcon.contains("assets/")) return defaultIcon;
+        String resolved = assetService.resolveUIAsset(defaultIcon);
+        return resolved != null ? resolved : defaultIcon;
+    }
+
     public void clearCache() {
         cachedTexture = null;
         lastWeaponId = null;

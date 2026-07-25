@@ -45,8 +45,11 @@ public class BarElement extends HUDElement {
         float scaledWidth = width * scale;
         float scaledHeight = height * scale;
         
-        // Get fill percentage from data source
-        float fillPercent = templateEngine.getNumericValue(dataSource + ".percent", player);
+        // Get fill percentage from data source. dataSource is like "player.health", but the
+        // template-engine keys are "<component>.<field>" (e.g. "health.percent"), so strip the
+        // leading "player." segment — otherwise getNumericValue sees component "player" and returns 0.
+        String component = dataSource.substring(dataSource.lastIndexOf('.') + 1);
+        float fillPercent = templateEngine.getNumericValue(component + ".percent", player);
         fillPercent = MathUtils.clamp(fillPercent, 0f, 1f);
         
         // Determine fill color based on critical threshold

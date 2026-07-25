@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 import pl.shooter.engine.ecs.Entity;
+import pl.shooter.engine.ecs.components.WeaponComponent;
 import pl.shooter.engine.hud.HUDPosition;
 import pl.shooter.engine.hud.HUDTemplateEngine;
 
@@ -33,6 +34,19 @@ public class PanelElement extends HUDElement {
     
     public void addChild(HUDElement element) {
         childElements.add(element);
+    }
+
+    /**
+     * Propagate the active weapon to child weapon-icon elements. Needed because the
+     * top-level HUD update loop does not recurse into panels, so icons nested inside a
+     * panel would otherwise never get their texture set.
+     */
+    public void updateChildWeaponTextures(WeaponComponent weapon) {
+        for (HUDElement child : childElements) {
+            if (child instanceof IconElement icon && "player.weapon".equals(icon.getDataSource())) {
+                icon.updateTexture(weapon);
+            }
+        }
     }
     
     @Override
