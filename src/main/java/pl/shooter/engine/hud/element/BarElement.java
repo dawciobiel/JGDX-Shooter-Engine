@@ -15,20 +15,20 @@ public class BarElement extends HUDElement {
     private final float height;
     private final Color backgroundColor;
     private final Color fillColor;
+    private final Color warningColor;
     private final Color criticalColor;
-    private final float criticalThreshold;
     private final String direction; // "horizontal" or "vertical"
     
-    public BarElement(String id, String dataSource, HUDPosition position, 
+    public BarElement(String id, String dataSource, HUDPosition position,
                      float width, float height, String backgroundColor, String fillColor,
-                     String criticalColor, float criticalThreshold, String direction) {
+                     String warningColor, String criticalColor, String direction) {
         super(id, dataSource, position);
         this.width = width;
         this.height = height;
         this.backgroundColor = Color.valueOf(backgroundColor);
         this.fillColor = Color.valueOf(fillColor);
+        this.warningColor = Color.valueOf(warningColor);
         this.criticalColor = Color.valueOf(criticalColor);
-        this.criticalThreshold = criticalThreshold;
         this.direction = direction;
     }
     
@@ -52,8 +52,8 @@ public class BarElement extends HUDElement {
         float fillPercent = templateEngine.getNumericValue(component + ".percent", player);
         fillPercent = MathUtils.clamp(fillPercent, 0f, 1f);
         
-        // Determine fill color based on critical threshold
-        Color actualFillColor = (fillPercent <= criticalThreshold) ? criticalColor : fillColor;
+        // Determine fill colour proportionally to the fill fraction (no hard thresholds)
+        Color actualFillColor = computeFillColor(fillPercent);
         
         // Render background
         shapeRenderer.setColor(backgroundColor);
@@ -68,5 +68,19 @@ public class BarElement extends HUDElement {
             // Vertical fill from bottom
             shapeRenderer.rect(pos.x, pos.y, scaledWidth, scaledHeight * fillPercent);
         }
+    }
+
+    /**
+     * Fill colour chosen proportionally to the fill fraction (0..1), interpolated smoothly with
+     * no hard thresholds: critical (0%) -> warning (50%) -> fill (100%). All colours come from config.
+     * Uses a copy per call so the shared colour fields are never mutated.
+     */
+    private Color computeFillColor(float percent) {
+        if (percent >= 0.5f) {
+            float t = (percent - 0.5f) / 0.5f;              // 0..1 across the upper half
+            return new Color(warningColor).lerp(fillColor, t);
+        }
+        float t = percent / 0.5f;                           // 0..1 across the lower half
+        return new Color(criticalColor).lerp(warningColor, t);
     }
 }

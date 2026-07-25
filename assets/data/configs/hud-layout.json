@@ -19,9 +19,9 @@
         "colors": {
           "background": "#333333",
           "fill": "#00FF00",
+          "warning": "#FFFF00",
           "critical": "#FF0000"
         },
-        "critical_threshold": 0.3,
         "direction": "horizontal"
       },
       {

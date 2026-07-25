@@ -1,0 +1,185 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HUD Layout",
+  "description": "Configurable HUD layout (hud-layout.json). Global default lives in assets/data/configs/hud-layout.json; a per-map override may live in assets/world/maps/<map>/data/hud-layout.json. See docs/hud-layout-guide.md.",
+  "type": "object",
+  "required": ["layout"],
+  "properties": {
+    "version": { "type": "string" },
+    "layout": {
+      "type": "object",
+      "required": ["elements"],
+      "properties": {
+        "elements": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/element" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "color": {
+      "type": "string",
+      "description": "Hex colour, #RRGGBB or #RRGGBBAA (alpha optional).",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+    },
+    "size": {
+      "type": "object",
+      "properties": {
+        "width": { "type": "number" },
+        "height": { "type": "number" }
+      }
+    },
+    "position": {
+      "type": "object",
+      "description": "Anchor + coordinates. Numeric values are pixels from the anchored edge; string values are edge keywords.",
+      "properties": {
+        "x": {
+          "oneOf": [
+            { "type": "number" },
+            { "enum": ["left", "right", "center"] }
+          ]
+        },
+        "y": {
+          "oneOf": [
+            { "type": "number" },
+            { "enum": ["top", "bottom", "center"] }
+          ]
+        },
+        "anchor": {
+          "enum": [
+            "top-left", "top-center", "top-right",
+            "center-left", "center", "center-right",
+            "bottom-left", "bottom-center", "bottom-right"
+          ]
+        },
+        "offset_x": { "type": "number" },
+        "offset_y": { "type": "number" }
+      }
+    },
+    "baseElement": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "data_source": { "type": "string" },
+        "visible": { "type": "boolean" },
+        "position": { "$ref": "#/definitions/position" }
+      }
+    },
+    "element": {
+      "oneOf": [
+        { "$ref": "#/definitions/textElement" },
+        { "$ref": "#/definitions/textGroupElement" },
+        { "$ref": "#/definitions/barElement" },
+        { "$ref": "#/definitions/panelElement" },
+        { "$ref": "#/definitions/iconElement" }
+      ]
+    },
+    "textElement": {
+      "allOf": [
+        { "$ref": "#/definitions/baseElement" },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "text" },
+            "text": { "type": "string" },
+            "font_size": { "type": "integer" },
+            "color": { "$ref": "#/definitions/color" },
+            "shadow": { "type": "boolean" },
+            "shadow_color": { "$ref": "#/definitions/color" },
+            "shadow_offset_x": { "type": "number" },
+            "shadow_offset_y": { "type": "number" }
+          }
+        }
+      ]
+    },
+    "textGroupElement": {
+      "allOf": [
+        { "$ref": "#/definitions/baseElement" },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "text_group" },
+            "elements": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": { "type": "string" },
+                  "color": { "$ref": "#/definitions/color" },
+                  "font_size": { "type": "integer" },
+                  "offset_x": { "type": "number" },
+                  "offset_y": { "type": "number" },
+                  "shadow": { "type": "boolean" },
+                  "shadow_color": { "$ref": "#/definitions/color" },
+                  "shadow_offset_x": { "type": "number" },
+                  "shadow_offset_y": { "type": "number" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "barElement": {
+      "allOf": [
+        { "$ref": "#/definitions/baseElement" },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "bar" },
+            "size": { "$ref": "#/definitions/size" },
+            "colors": {
+              "type": "object",
+              "description": "Fill colour is interpolated proportionally to the value fraction: critical (0%) -> warning (50%) -> fill (100%).",
+              "properties": {
+                "background": { "$ref": "#/definitions/color" },
+                "fill": { "$ref": "#/definitions/color" },
+                "warning": { "$ref": "#/definitions/color" },
+                "critical": { "$ref": "#/definitions/color" }
+              }
+            },
+            "direction": { "enum": ["horizontal", "vertical"] }
+          }
+        }
+      ]
+    },
+    "panelElement": {
+      "allOf": [
+        { "$ref": "#/definitions/baseElement" },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "panel" },
+            "size": { "$ref": "#/definitions/size" },
+            "background_color": { "$ref": "#/definitions/color" },
+            "elements": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/element" }
+            }
+          }
+        }
+      ]
+    },
+    "iconElement": {
+      "allOf": [
+        { "$ref": "#/definitions/baseElement" },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "icon" },
+            "size": { "type": "number" },
+            "default_icon": { "type": "string" },
+            "tint": { "$ref": "#/definitions/color" },
+            "preserve_aspect_ratio": { "type": "boolean" }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -109,12 +109,20 @@ Pasek postępu (np. pasek zdrowia).
   "colors": {
     "background": "#333333",
     "fill": "#00FF00",
+    "warning": "#FFFF00",
     "critical": "#FF0000"
   },
-  "critical_threshold": 0.3,
   "direction": "horizontal"
 }
 ```
+
+**Kolor wypełnienia** dobierany jest **proporcjonalnie** do wartości (`{data_source}.percent`, zakres 0–1), przez płynną interpolację między trzema kolorami z `colors`:
+
+- `fill` przy 100%,
+- `warning` przy 50%,
+- `critical` przy 0%.
+
+Nie ma twardych progów — barwa przechodzi gładko (np. ~75% → zielono-żółty, ~25% → pomarańczowo-czerwony). Interpolacja liniowa: `critical → warning` w dolnej połowie i `warning → fill` w górnej. (Pole `critical_threshold` zostało usunięte — nie jest już potrzebne.)
 
 ### 4. Panel (Panel)
 
@@ -314,9 +322,9 @@ Kompletny przykład konfiguracji HUD odpowiadający domyślnemu układowi:
         "colors": {
           "background": "#333333",
           "fill": "#00FF00",
+          "warning": "#FFFF00",
           "critical": "#FF0000"
         },
-        "critical_threshold": 0.3,
         "direction": "horizontal"
       },
       {

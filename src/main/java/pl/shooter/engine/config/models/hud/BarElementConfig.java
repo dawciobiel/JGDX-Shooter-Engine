@@ -14,9 +14,6 @@ public class BarElementConfig extends HUDElementConfig {
     @JsonProperty("colors")
     public BarColorsConfig colors = new BarColorsConfig();
     
-    @JsonProperty("critical_threshold")
-    public float criticalThreshold = 0.3f;
-    
     @JsonProperty("direction")
     public String direction = "horizontal"; // "horizontal" or "vertical"
     
@@ -34,7 +31,10 @@ public class BarElementConfig extends HUDElementConfig {
         
         @JsonProperty("fill")
         public String fill = "#00FF00";
-        
+
+        @JsonProperty("warning")
+        public String warning = "#FFFF00";
+
         @JsonProperty("critical")
         public String critical = "#FF0000";
     }

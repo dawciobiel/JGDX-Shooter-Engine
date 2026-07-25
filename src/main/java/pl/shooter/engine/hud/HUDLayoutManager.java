@@ -178,8 +178,8 @@ public class HUDLayoutManager {
             config.size.height,
             config.colors.background,
             config.colors.fill,
+            config.colors.warning,
             config.colors.critical,
-            config.criticalThreshold,
             config.direction
         );
     }
@@ -230,8 +230,8 @@ public class HUDLayoutManager {
             "player.health",
             healthBarPos,
             150, 15,
-            "#333333", "#00FF00", "#FF0000",
-            0.3f, "horizontal"
+            "#333333", "#00FF00", "#FFFF00", "#FF0000",
+            "horizontal"
         );
         elements.add(healthBar);
         
