@@ -13,7 +13,6 @@
 - [ ] **`CONTINUOUS` empty `case` in `CombatSystem.handleShoot`** — now documented in code; do NOT "clean it up". It is a deliberately kept leftover of the `fireContinuous()` path removed in `8df908b6`; sustained fire uses `PROJECTILE` + `isSustained`. Open decision: the long-term fate of the vestigial `CONTINUOUS` enum value (remove it, or implement a real continuous attack type). No weapon prefab currently uses it.
 
 ### CI / Proces
-- [ ] **CI: testy `project-inspector`** — dodać krok `./gradlew -p tools/project-inspector test` (standalone build jest dziś pomijany w `tests.yml`).
 
 ## Etap 12: Mechaniki Zaawansowane i Content (W TRAKCIE)
 - [ ] **Weryfikacja logiki AI dla jednostek ENEMY (Gossip System)**: Przetestowanie i zweryfikowanie działania systemu powiadamiania AI na mapach testowych:
