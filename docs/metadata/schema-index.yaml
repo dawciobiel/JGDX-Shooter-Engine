@@ -13,6 +13,8 @@ schemas:
   file: docs/schemas/entity.schema.json
 - name: gameplay_config
   file: docs/schemas/gameplay_config.schema.json
+- name: hud-layout
+  file: docs/schemas/hud-layout.schema.json
 - name: i18n
   file: docs/schemas/i18n.schema.json
 - name: map_completion
