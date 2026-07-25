@@ -428,6 +428,9 @@ public class CombatSystem extends GameSystem {
         return null;
     }
 
+    // Returns the SHARED muzzleScratch, valid only until the next getMuzzleWorldPos call.
+    // Read it immediately; never store it across shots (see the scratch-object pattern in
+    // docs/ARCHITECTURE.md "Memory Model").
     private Vector2 getMuzzleWorldPos(Entity shooter, WeaponComponent weapon) {
         TransformComponent t = entityManager.getComponent(shooter, TransformComponent.class);
         WeaponMountComponent mount = entityManager.getComponent(shooter, WeaponMountComponent.class);

@@ -253,6 +253,17 @@ Rendering (`RenderSystem`) and HUD (`UISystem`) run last;
 - Observed footprint: ~380–420 MB per map, peaking ~464 MB during transitions.
 - Hot-path discipline: avoid per-frame allocations and streams in
   `update()`/`render()`; reuse objects and cache values (see the project rules).
+  - **Scratch-object pattern**: systems on hot paths keep pre-allocated scratch
+    fields and reuse them instead of allocating per event. Canonical example:
+    `CombatSystem` reuses `muzzleScratch` / `hitPointScratch` /
+    `lightningHitScratch` across shots — `getMuzzleWorldPos` fills and returns a
+    shared `Vector2`, and the lightning hit-set is `clear()`-ed rather than
+    re-`new`-ed each shot. **Invariant**: this is only safe because a system's
+    logic runs single-threaded and non-reentrantly within one event dispatch
+    (`handleShoot` handles exactly one shot per `ShootEvent`). A scratch field
+    must not be retained across dispatches nor shared between two overlapping
+    operations; breaking that (re-entrant firing, or storing the returned
+    `Vector2`) makes concurrent shots corrupt each other's state.
 
 ## Testing Strategy
 
