@@ -18,14 +18,15 @@ public class ProceduralCharacterRenderer implements CharacterRenderer {
 
     public ProceduralCharacterRenderer(CharacterRendererFactory.ProceduralSettings config) {
         if (config != null) {
-            this.primaryColor = config.primaryColor != null ? Color.valueOf(config.primaryColor) : Color.WHITE;
-            this.accentColor = config.accentColor != null ? Color.valueOf(config.accentColor) : Color.RED;
+            // Copy shared Color constants (Color.valueOf already returns a fresh instance).
+            this.primaryColor = config.primaryColor != null ? Color.valueOf(config.primaryColor) : new Color(Color.WHITE);
+            this.accentColor = config.accentColor != null ? Color.valueOf(config.accentColor) : new Color(Color.RED);
             this.baseRadius = config.radius > 0 ? config.radius : 16f;
             this.isCircle = config.isCircle;
             this.useWeaponGraphic = config.useWeaponGraphic;
         } else {
-            this.primaryColor = Color.WHITE;
-            this.accentColor = Color.RED;
+            this.primaryColor = new Color(Color.WHITE);
+            this.accentColor = new Color(Color.RED);
             this.baseRadius = 16f;
             this.isCircle = true;
             this.useWeaponGraphic = true;

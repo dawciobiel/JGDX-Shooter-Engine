@@ -31,7 +31,8 @@ public class GdxModule extends SimpleModule {
         @Override
         public Color deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
             String hex = p.getValueAsString();
-            if (hex == null || hex.isEmpty()) return Color.WHITE;
+            // Return a fresh instance so a config-model field never aliases the shared Color.WHITE constant.
+            if (hex == null || hex.isEmpty()) return new Color(Color.WHITE);
             if (hex.startsWith("#")) hex = hex.substring(1);
             return Color.valueOf(hex);
         }

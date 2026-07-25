@@ -15,7 +15,6 @@
 - [ ] **Martwy/pusty kod** — puste metody `EntityFactory.createShellEjection/createHealthPickup/createAmmoBox` oraz nieużywana prywatna `ConfigService.loadExternalConfig`. Usunąć albo zaimplementować.
 - [ ] **`CONTINUOUS` empty `case` in `CombatSystem.handleShoot`** — now documented in code; do NOT "clean it up". It is a deliberately kept leftover of the `fireContinuous()` path removed in `8df908b6`; sustained fire uses `PROJECTILE` + `isSustained`. Open decision: the long-term fate of the vestigial `CONTINUOUS` enum value (remove it, or implement a real continuous attack type). No weapon prefab currently uses it.
 - [ ] **Konsolidacja pakietu eventów** — przenieść `HitEvent` i `HitNotificationEvent` z `pl.shooter.events` do `pl.shooter.engine.events` (spójność z pozostałymi 20 eventami).
-- [ ] **Obronne kopiowanie współdzielonych stałych `Color`** — ten sam wzorzec, który spowodował znikanie żółtych numerów obrażeń (mutacja `Color.YELLOW` przez iskrę muzzle flash, naprawione w `528ae2c`), tkwi jeszcze utajony: `ProceduralCharacterRenderer` trzyma w polach `primaryColor`/`accentColor` fallback `Color.WHITE`/`Color.RED` (linie 21–28), a `DialogueUIStyle.textColor = Color.WHITE` (linia 11). Dziś tylko odczytywane (nie wybuchają), ale to ten sam footgun. Skopiować (`new Color(...)`) przy przypisaniu i przejrzeć kod pod kątem innych `= Color.<STAŁA>` trzymanych w polach.
 
 ### CI / Proces
 - [ ] **CI: testy `project-inspector`** — dodać krok `./gradlew -p tools/project-inspector test` (standalone build jest dziś pomijany w `tests.yml`).
