@@ -2,7 +2,9 @@ package pl.shooter.engine.config.models;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -56,6 +58,22 @@ public class GameplayConfig {
 
     @JsonProperty("autoEquipOnPickup")
     public boolean autoEquipOnPickup = true;
+
+    // Enemy loot drop
+    @JsonProperty("enemyLootDrop")
+    public boolean enemyLootDrop = true;
+
+    /** Chance [0..1] that a player kill drops ammo (default path; when the enemy has no LootDrop override). */
+    @JsonProperty("enemyDropChance")
+    public float enemyDropChance = 0.25f;
+
+    /** Maps a weapon's ammoId to the pickup prefab that replenishes it (used by the default drop path). */
+    @JsonProperty("ammoPickups")
+    public Map<String, String> ammoPickups = new HashMap<>(Map.of(
+        "9mm_regular", "entities/prefabs/PICKUP_9mm_std/config.json",
+        "energy_cell", "entities/prefabs/PICKUP_energy_std/config.json",
+        "napalm_fuel", "entities/prefabs/PICKUP_napalm_std/config.json"
+    ));
 
     // Wave settings
     @JsonProperty("spawnInterval")

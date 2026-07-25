@@ -39,6 +39,8 @@ components:
   package: pl.shooter.engine.ecs.components
 - name: LightComponent
   package: pl.shooter.engine.ecs.components
+- name: LootDropComponent
+  package: pl.shooter.engine.ecs.components
 - name: MetadataComponent
   package: pl.shooter.engine.ecs.components
 - name: NameComponent

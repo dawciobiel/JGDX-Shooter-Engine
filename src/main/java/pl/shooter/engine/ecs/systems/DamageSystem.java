@@ -3,12 +3,14 @@ package pl.shooter.engine.ecs.systems;
 import java.util.List;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.math.MathUtils;
 
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.models.GameplayConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityFactory;
 import pl.shooter.engine.ecs.EntityManager;
+import pl.shooter.engine.ecs.EntityRole;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.AIComponent;
 import pl.shooter.engine.ecs.components.AnimationComponent;
@@ -17,6 +19,7 @@ import pl.shooter.engine.ecs.components.DamageRequest;
 import pl.shooter.engine.ecs.components.DestructibleComponent;
 import pl.shooter.engine.ecs.components.HealthComponent;
 import pl.shooter.engine.ecs.components.IntentComponent;
+import pl.shooter.engine.ecs.components.LootDropComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
 import pl.shooter.engine.ecs.components.ProjectileComponent;
 import pl.shooter.engine.ecs.components.RendererComponent;
@@ -24,6 +27,7 @@ import pl.shooter.engine.ecs.components.ScoreComponent;
 import pl.shooter.engine.ecs.components.SteeringComponent;
 import pl.shooter.engine.ecs.components.TransformComponent;
 import pl.shooter.engine.ecs.components.VelocityComponent;
+import pl.shooter.engine.ecs.components.WeaponComponent;
 import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.DetonationEvent;
 import pl.shooter.engine.events.EventBus;
@@ -219,13 +223,42 @@ public class DamageSystem extends GameSystem {
                     score.kills += 1;
                     eventBus.publish(new ScoreEvent(100));
                 }
+                spawnEnemyLoot(victim, attacker, x, y);
             }
-            
+
             entityManager.removeComponent(victim, AIComponent.class);
             entityManager.removeComponent(victim, ColliderComponent.class);
             entityManager.removeComponent(victim, VelocityComponent.class);
             entityManager.removeComponent(victim, SteeringComponent.class);
             entityManager.removeComponent(victim, IntentComponent.class);
+        }
+    }
+
+    /**
+     * Spawns loot when the player kills a unit. A {@link LootDropComponent} on the victim takes
+     * precedence (drop its prefab with its chance); otherwise the default path drops ammo matching
+     * the weapon the player killed with, resolved via {@code GameplayConfig.ammoPickups} and gated
+     * by {@code enemyDropChance}. Weapons whose ammo has no configured pickup drop nothing.
+     */
+    private void spawnEnemyLoot(Entity victim, Entity killer, float x, float y) {
+        if (!config.enemyLootDrop) return;
+
+        // Per-unit override (Option 4).
+        LootDropComponent drop = entityManager.getComponent(victim, LootDropComponent.class);
+        if (drop != null && drop.prefab != null) {
+            if (MathUtils.random() < drop.chance) {
+                factory.instantiate(EntityRole.PICKUP, drop.prefab, x, y);
+            }
+            return;
+        }
+
+        // Default (Option 3): ammo matching the killing weapon.
+        WeaponComponent weapon = entityManager.getComponent(killer, WeaponComponent.class);
+        if (weapon == null || weapon.ammoId == null) return;
+        String pickupPrefab = config.ammoPickups.get(weapon.ammoId);
+        if (pickupPrefab == null) return;
+        if (MathUtils.random() < config.enemyDropChance) {
+            factory.instantiate(EntityRole.PICKUP, pickupPrefab, x, y);
         }
     }
 
