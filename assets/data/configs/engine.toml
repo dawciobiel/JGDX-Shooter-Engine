@@ -22,7 +22,7 @@ PROJECTILE = "projectiles"
 WEAPON = "weapons"
 
 [data.debug]
-startMap = "dodger_test"
+startMap = "spawning_test"
 showHitboxes = false
 showFps = false
 showPaths = false
