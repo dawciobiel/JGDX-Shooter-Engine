@@ -71,6 +71,10 @@ public class GameplayConfig {
     @JsonProperty("hitScore")
     public int hitScore = 10;
 
+    /** When true, a floating "+score" popup is shown at the victim on a kill. */
+    @JsonProperty("showScorePopup")
+    public boolean showScorePopup = true;
+
     // Enemy loot drop
     @JsonProperty("enemyLootDrop")
     public boolean enemyLootDrop = true;

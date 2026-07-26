@@ -10,8 +10,19 @@ import java.util.Stack;
 public class GameStateManager {
     private final Stack<GameState> states;
 
+    // Session-wide progression, persisted across map transitions. The gsm outlives the per-map
+    // GameContext/EntityManager (a fresh one is built for each map), so it is the session store.
+    public int sessionScore = 0;
+    public int sessionKills = 0;
+
     public GameStateManager() {
         this.states = new Stack<>();
+    }
+
+    /** Reset session progression. Call when starting a new game (not on map-to-map transitions). */
+    public void resetSession() {
+        sessionScore = 0;
+        sessionKills = 0;
     }
 
     /**

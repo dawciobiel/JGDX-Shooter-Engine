@@ -128,6 +128,7 @@ public class MenuState extends GameState {
             mapBtn.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
+                    gsm.resetSession(); // starting a new game: reset session score
                     gsm.setAbsoluteState(new LoadingState(gsm, mapId));
                 }
 
