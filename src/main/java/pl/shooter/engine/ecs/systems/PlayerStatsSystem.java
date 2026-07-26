@@ -1,6 +1,7 @@
 package pl.shooter.engine.ecs.systems;
 
 import pl.shooter.engine.config.ConfigService;
+import pl.shooter.engine.config.models.GameplayConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
@@ -9,6 +10,7 @@ import pl.shooter.engine.ecs.components.HealthComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
 import pl.shooter.engine.ecs.components.PlayerStatsComponent;
 import pl.shooter.engine.ecs.components.ProjectileComponent;
+import pl.shooter.engine.ecs.components.ScoreComponent;
 import pl.shooter.engine.ecs.components.WeaponStats;
 import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.EventBus;
@@ -65,6 +67,15 @@ public class PlayerStatsSystem extends GameSystem {
         WeaponStats weaponStats = stats.getWeaponStats(event.weaponId);
         if (weaponStats.shotsHit < weaponStats.shotsFired) {
             weaponStats.shotsHit++;
+        }
+
+        // Optional score for landing a hit (opt-in, game-specific — see GameplayConfig.scoreOnHit).
+        GameplayConfig gameplay = (configService != null) ? configService.getGameplayConfig() : null;
+        if (gameplay != null && gameplay.scoreOnHit) {
+            ScoreComponent score = entityManager.getComponent(attacker, ScoreComponent.class);
+            if (score != null) {
+                score.score += gameplay.hitScore;
+            }
         }
     }
 

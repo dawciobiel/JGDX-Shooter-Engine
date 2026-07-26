@@ -33,6 +33,18 @@
           "type": "boolean",
           "description": "If true, a weapon picked up from the ground becomes the player's active weapon immediately."
         },
+        "defaultKillScore": {
+          "type": "integer",
+          "description": "Score granted for a player kill when the victim has no ScoreValue component (fallback)."
+        },
+        "scoreOnHit": {
+          "type": "boolean",
+          "description": "When true, landing a hit on an enemy (not only killing) awards hitScore points."
+        },
+        "hitScore": {
+          "type": "integer",
+          "description": "Points awarded per player hit on an enemy when scoreOnHit is enabled."
+        },
         "enemyLootDrop": {
           "type": "boolean",
           "description": "Master switch for enemies dropping loot when killed by the player."
@@ -53,6 +65,10 @@
         "healthPickup": {
           "type": "string",
           "description": "Pickup prefab used by the health-drop path."
+        },
+        "waveMode": {
+          "type": "boolean",
+          "description": "When true, WaveSystem spawns survival waves of enemies around the player (off by default; scoring works independently)."
         },
         "spawnInterval": { "type": "number" },
         "maxEnemiesBase": { "type": "integer" },

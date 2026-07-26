@@ -145,6 +145,36 @@ class DamageSystemTest {
     }
 
     @Test
+    void testScoringUsesPerEnemyScoreValue() {
+        Entity victim = new Entity(1);
+        Entity attacker = new Entity(99);
+        HealthComponent victimHealth = new HealthComponent(10f);
+        DamageRequest request = new DamageRequest(99, 20);
+
+        ScoreValueComponent bounty = new ScoreValueComponent();
+        bounty.value = 250;
+
+        when(entityManager.getEntitiesWithComponents(DamageRequest.class))
+                .thenReturn(Collections.singletonList(victim));
+        when(entityManager.getComponent(victim, HealthComponent.class)).thenReturn(victimHealth);
+        when(entityManager.getComponent(victim, DamageRequest.class)).thenReturn(request);
+        when(entityManager.getComponent(victim, ScoreValueComponent.class)).thenReturn(bounty);
+        when(entityManager.getEntityById(99)).thenReturn(attacker);
+        when(entityManager.hasComponent(attacker, PlayerComponent.class)).thenReturn(true);
+
+        Entity player = attacker;
+        ScoreComponent score = new ScoreComponent();
+        when(entityManager.getEntitiesWithComponents(PlayerComponent.class, ScoreComponent.class))
+                .thenReturn(Collections.singletonList(player));
+        when(entityManager.getComponent(player, ScoreComponent.class)).thenReturn(score);
+
+        damageSystem.update(0.016f);
+
+        assertEquals(250, score.score, "Kill should award the victim's ScoreValue, not the default");
+        assertEquals(1, score.kills);
+    }
+
+    @Test
     void testLootDropDefaultAmmoMatchesKillingWeapon() {
         Entity victim = new Entity(1);
         Entity attacker = new Entity(99);

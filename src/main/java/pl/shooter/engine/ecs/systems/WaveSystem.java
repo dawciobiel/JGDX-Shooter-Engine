@@ -34,6 +34,10 @@ public class WaveSystem extends GameSystem {
 
     @Override
     public void update(float deltaTime) {
+        // Wave mode is opt-in. Attaching ScoreComponent to the player (for scoring) must not,
+        // on its own, start spawning survival waves — this system only runs when explicitly enabled.
+        if (!config.waveMode) return;
+
         spawnTimer += deltaTime;
 
         List<Entity> players = entityManager.getEntitiesWithComponents(PlayerComponent.class, ScoreComponent.class);

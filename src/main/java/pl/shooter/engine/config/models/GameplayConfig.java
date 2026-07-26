@@ -59,6 +59,18 @@ public class GameplayConfig {
     @JsonProperty("autoEquipOnPickup")
     public boolean autoEquipOnPickup = true;
 
+    /** Score granted for a player kill when the victim has no ScoreValue component (fallback). */
+    @JsonProperty("defaultKillScore")
+    public int defaultKillScore = 100;
+
+    /** When true, landing a hit on an enemy (not only killing it) awards {@link #hitScore} points. */
+    @JsonProperty("scoreOnHit")
+    public boolean scoreOnHit = true;
+
+    /** Points awarded per player hit on an enemy when {@link #scoreOnHit} is enabled. */
+    @JsonProperty("hitScore")
+    public int hitScore = 10;
+
     // Enemy loot drop
     @JsonProperty("enemyLootDrop")
     public boolean enemyLootDrop = true;
@@ -84,6 +96,11 @@ public class GameplayConfig {
     public String healthPickup = "entities/prefabs/PICKUP_health/config.json";
 
     // Wave settings
+    /** When true, WaveSystem spawns survival waves of enemies around the player. Off by default;
+     *  scoring (points/kills) works independently of this. */
+    @JsonProperty("waveMode")
+    public boolean waveMode = false;
+
     @JsonProperty("spawnInterval")
     public float spawnInterval = 5.0f;
     

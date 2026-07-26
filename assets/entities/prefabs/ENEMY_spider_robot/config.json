@@ -12,6 +12,7 @@
   "components": {
     "Name": { "name": "Spider Robot" },
     "Health": { "hp": 300, "maxHp": 300, "bloodColor": "#4A4A4A" },
+    "ScoreValue": { "value": 300 },
     "BehaviorTree": {
       "treePaths": ["entities/ai/spider_robot.tree"]
     },

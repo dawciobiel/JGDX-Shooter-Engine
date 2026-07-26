@@ -28,6 +28,6 @@
 	- [ ] Cover system (korzystanie z osłon)
 - [ ] **System progresji gracza**:
 	- [ ] Statystyki postaci (XP, poziomy, umiejętności)
-	- [ ] **System punktowania (scoring) — WAŻNE**: podpiąć `ScoreComponent` do gracza (jest zarejestrowany w `PrefabService` jako „Score", ale nigdy niedołączany), aby `score.score`/`kills` były śledzone i pokazywane na HUD (element `score_wave`, obecnie ukryty przez `visible: false`). **Odsprzęgnąć od trybu fal**: dziś `WaveSystem` jest bramkowany samą obecnością `ScoreComponent`, więc naiwne podpięcie włączyłoby spawn fal na każdej mapie — scoring musi działać niezależnie (np. osobna flaga trybu fal / bramka per-mapa). Przy włączaniu elementu HUD rozdzielić **SCORE** (teraz) od **WAVE** (później).
-	- [ ] **Tryb fal (Wave mode / `WaveSystem`)** — *późniejszy etap tworzenia silnika*. Cykliczny spawn wrogów (survival) włączany per-mapa/config, nie globalnie. Wymaga wcześniejszego odsprzężenia od scoringu (patrz wyżej).
+	- [x] **System punktowania (scoring)** — `ScoreComponent` podpięty do gracza w `EntityFactory.createPlayer`; `score.score`/`kills` liczone przez `DamageSystem` i pokazywane na HUD (`score_wave` odsłonięty, tylko linia `SCORE`). Odsprzęgnięto od trybu fal — `WaveSystem` bramkowany flagą `GameplayConfig.waveMode` (domyślnie `false`) zamiast samą obecnością `ScoreComponent`.
+	- [ ] **Tryb fal (Wave mode / `WaveSystem`)** — *późniejszy etap*. Bramka `GameplayConfig.waveMode` już istnieje (domyślnie `false`). Do zrobienia: włączanie per-mapa/config (nie globalnie), przywrócenie linii `WAVE` na HUD (`score_wave`), balans i testy trybu.
 	- [ ] Podsumowanie po zakończeniu mapy (end-of-map stats)

@@ -12,6 +12,7 @@
   "components": {
     "Name": { "name": "Zombie Runner" },
     "Health": { "hp": 60, "maxHp": 60, "bloodColor": "#800000" },
+    "ScoreValue": { "value": 60 },
     "AI": {
       "behavior": "WANDER",
       "detectRange": 400
