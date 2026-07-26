@@ -4,7 +4,9 @@
   "components": {
     "Transform": {},
     "Collider": {
-      "radius": 12
+      "radius": 12,
+      "category": "PICKUP",
+      "mask": "NONE"
     }
   }
 }
