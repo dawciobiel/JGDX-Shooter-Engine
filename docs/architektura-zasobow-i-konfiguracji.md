@@ -115,13 +115,43 @@ Audio: `audio/<kategoria>/maps/<mapId>/<file>` → fallback
 
 ### 5.1 Główne parametry rozgrywki (`game.json`)
 
+Wszystkie pola żyją pod kluczem `data`. Poniżej pełny katalog; wartości domyślne
+pochodzą z modelu `GameplayConfig` (i można je nadpisać w `game.json`).
+
+#### Wyświetlanie / HUD
+
+- `showUnitNames` (boolean): pokazuj nazwy jednostek nad postaciami.
+- `showPlayerName` (boolean): pokazuj nazwę gracza.
+- `showProjectileNames` (boolean): pokazuj nazwy pocisków (diagnostyka).
+- `showProjectileHealthBars` (boolean): paski życia pocisków (diagnostyka).
+- `showHealthBars` (boolean): paski życia jednostek.
+- `showDamageNumbers` (boolean): pływające liczby obrażeń przy trafieniu.
+- `damageNumberCooldown` (number, sekundy): minimalny odstęp między liczbami
+  obrażeń na tej samej jednostce.
+
+#### Efekty
+
+- `enableHitFlash` (boolean): błysk trafionej jednostki.
+- `enableCameraShake` (boolean): trzęsienie kamery (strzały/wybuchy).
+
+#### Walka i AI
+
 - `friendlyFire` (boolean): czy pociski i ataki wręcz zadają obrażenia
   jednostkom z tej samej frakcji (np. AI → AI).
 - `cleanShotOnly` (boolean): jeśli `true`, AI sprawdza linię ognia przed
   strzałem — nie odda strzału, gdy na drodze jest ściana lub sojusznik.
-- `waveMode` (boolean, domyślnie `false`): tryb fal — gdy `true`, `WaveSystem`
-  spawnuje fale wrogów wokół gracza (survival). Scoring (punkty/zabójstwa)
-  działa niezależnie od tego trybu.
+- `difficulty` (enum: `EASY` / `NORMAL` / `HARD` / `NIGHTMARE`): poziom trudności.
+- `multiKillThreshold` (integer): liczba szybkich zabójstw uruchamiająca
+  komunikat multi-kill.
+- `multiKillWindow` (number, sekundy): okno czasowe liczenia serii zabójstw.
+
+#### Ekwipunek
+
+- `autoEquipOnPickup` (boolean): podniesiona z ziemi broń staje się od razu
+  aktywną bronią gracza.
+
+#### Punktacja
+
 - `defaultKillScore` (integer, domyślnie `100`): punkty za zabicie wroga, który
   **nie** ma komponentu `ScoreValue` (wartość bazowa/fallback). Punktacja
   **per typ wroga**: komponent `ScoreValue` w prefabie wroga
@@ -157,3 +187,13 @@ przy starcie nowej gry oraz restarcie po śmierci. Save/load zachowuje wynik
 Nadpisanie **per-typ-wroga** deklaruje się nie w `game.json`, lecz komponentem
 `LootDrop` w prefabie wroga (`"LootDrop": { "prefab": "...", "chance": ... }`) —
 ma pierwszeństwo nad ścieżką domyślną i dropi wskazany pickup zamiast amunicji.
+
+#### Tryb fal (survival)
+
+- `waveMode` (boolean, domyślnie `false`): włącza `WaveSystem` — cykliczny spawn
+  fal wrogów wokół gracza. Scoring działa niezależnie od tego trybu.
+- `spawnInterval` (number, sekundy): bazowy odstęp między spawnami; skracany wraz
+  z numerem fali.
+- `maxEnemiesBase` (integer): bazowy limit jednoczesnych wrogów; rośnie z numerem fali.
+- `killsPerWave` (integer): liczba spawnów potrzebnych do przejścia do kolejnej fali.
+- `enemyPool` (lista ścieżek prefabów/postaci): typy wrogów losowane przy spawnie fal.
