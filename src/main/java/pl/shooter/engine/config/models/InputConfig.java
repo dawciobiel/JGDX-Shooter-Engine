@@ -57,6 +57,9 @@ public class InputConfig {
     @JsonProperty("quickSaveKeys")
     public int[] quickSaveKeys = {Input.Keys.F5};
 
+    @JsonProperty("helpKeys")
+    public int[] helpKeys = {Input.Keys.F1};
+
     @JsonProperty("quickLoadKeys")
     public int[] quickLoadKeys = {Input.Keys.F9};
     

@@ -16,6 +16,7 @@
     "detonateKeys": [37],
     "pauseKeys": [111],
     "restartKeys": [62, 46],
+    "helpKeys": [131],
     "weapon1Keys": [8],
     "weapon2Keys": [9],
     "weapon3Keys": [10],

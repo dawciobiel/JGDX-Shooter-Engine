@@ -35,5 +35,6 @@ public enum GameAction {
     PAUSE,
     RESTART,
     QUICK_SAVE,
-    QUICK_LOAD
+    QUICK_LOAD,
+    HELP
 }

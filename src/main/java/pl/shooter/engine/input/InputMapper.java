@@ -53,6 +53,7 @@ public class InputMapper {
         if (config.restartKeys != null) bindKeys(GameAction.RESTART, config.restartKeys);
         if (config.quickSaveKeys != null) bindKeys(GameAction.QUICK_SAVE, config.quickSaveKeys);
         if (config.quickLoadKeys != null) bindKeys(GameAction.QUICK_LOAD, config.quickLoadKeys);
+        if (config.helpKeys != null) bindKeys(GameAction.HELP, config.helpKeys);
         
         if (config.weapon1Keys != null) bindKeys(GameAction.WEAPON_1, config.weapon1Keys);
         if (config.weapon2Keys != null) bindKeys(GameAction.WEAPON_2, config.weapon2Keys);
@@ -79,6 +80,16 @@ public class InputMapper {
         List<Integer> list = mouseButtonMap.computeIfAbsent(action, k -> new ArrayList<>());
         list.clear();
         for (int button : buttons) list.add(button);
+    }
+
+    /** Keyboard keys currently bound to the action (empty if none). Read-only. */
+    public List<Integer> getKeysFor(GameAction action) {
+        return keyMap.getOrDefault(action, java.util.Collections.emptyList());
+    }
+
+    /** Mouse buttons currently bound to the action (empty if none). Read-only. */
+    public List<Integer> getMouseButtonsFor(GameAction action) {
+        return mouseButtonMap.getOrDefault(action, java.util.Collections.emptyList());
     }
 
     public boolean isPressed(GameAction action) {

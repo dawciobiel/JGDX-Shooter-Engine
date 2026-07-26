@@ -36,6 +36,7 @@ import pl.shooter.engine.ecs.systems.InputSystem;
 import pl.shooter.engine.ecs.systems.InteractionSystem;
 import pl.shooter.engine.ecs.systems.ItemPickupSystem;
 import pl.shooter.engine.ecs.systems.UsableItemSystem;
+import pl.shooter.engine.input.ControlsLegend;
 import pl.shooter.engine.ecs.systems.LightSystem;
 import pl.shooter.engine.ecs.systems.LocalAvoidanceSystem;
 import pl.shooter.engine.ecs.systems.MapCompletionSystem;
@@ -78,6 +79,7 @@ public class PlayState extends GameState {
     private final String mapPath;
     private boolean isGameOver = false;
     private boolean awaitingSummaryContinue = false;
+    private boolean helpOpen = false;
     private String summaryNextMap = null;
 
     public PlayState(GameStateManager gsm, String mapPath, GameContext context, MapData mapData) {
@@ -280,6 +282,41 @@ public class PlayState extends GameState {
                 + "\n\nPress SPACE to continue";
     }
 
+    private void setHelpOpen(boolean open) {
+        this.helpOpen = open;
+        context.engine.setPaused(open);
+        context.eventBus.publish(open ? buildHelp() : pl.shooter.engine.events.HelpEvent.hide());
+    }
+
+    /** Builds the controls legend (key | action rows) from the real key bindings. */
+    private pl.shooter.engine.events.HelpEvent buildHelp() {
+        java.util.List<String[]> rows = new java.util.ArrayList<>();
+        rows.add(new String[]{"KLAWISZ", "AKCJA"});
+        rows.add(new String[]{ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_UP), "Ruch w górę"});
+        rows.add(new String[]{ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_DOWN), "Ruch w dół"});
+        rows.add(new String[]{ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_LEFT), "Ruch w lewo"});
+        rows.add(new String[]{ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_RIGHT), "Ruch w prawo"});
+        rows.add(new String[]{ControlsLegend.mouse(inputMapper, pl.shooter.engine.input.GameAction.SHOOT), "Strzał"});
+        addRow(rows, "Przeładuj", pl.shooter.engine.input.GameAction.RELOAD);
+        addRow(rows, "Interakcja", pl.shooter.engine.input.GameAction.INTERACT);
+        addRow(rows, "Podnieś przedmiot", pl.shooter.engine.input.GameAction.PICKUP_ITEM);
+        addRow(rows, "Upuść broń", pl.shooter.engine.input.GameAction.DROP_ITEM);
+        addRow(rows, "Użyj przedmiotu", pl.shooter.engine.input.GameAction.USE_ITEM);
+        addRow(rows, "Następny przedmiot", pl.shooter.engine.input.GameAction.ITEM_NEXT);
+        addRow(rows, "Poprzednia broń", pl.shooter.engine.input.GameAction.WEAPON_PREV);
+        addRow(rows, "Następna broń", pl.shooter.engine.input.GameAction.WEAPON_NEXT);
+        addRow(rows, "Detonacja", pl.shooter.engine.input.GameAction.DETONATE);
+        addRow(rows, "Szybki zapis", pl.shooter.engine.input.GameAction.QUICK_SAVE);
+        addRow(rows, "Szybki odczyt", pl.shooter.engine.input.GameAction.QUICK_LOAD);
+        addRow(rows, "Pauza / menu", pl.shooter.engine.input.GameAction.PAUSE);
+        addRow(rows, "Pomoc", pl.shooter.engine.input.GameAction.HELP);
+        return new pl.shooter.engine.events.HelpEvent("STEROWANIE", rows, "F1 / ESC — zamknij");
+    }
+
+    private void addRow(java.util.List<String[]> rows, String label, pl.shooter.engine.input.GameAction action) {
+        rows.add(new String[]{ControlsLegend.keys(inputMapper, action), label});
+    }
+
     @Override
     public void update(float deltaTime) {
         // Retrieve dialogue system to check pause state
@@ -291,7 +328,20 @@ public class PlayState extends GameState {
             }
         }
 
-        if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.PAUSE) && !isGameOver && (dialogueSystem == null || !dialogueSystem.isPaused())) {
+        // Controls-help overlay: F1 toggles it; while open, ESC (PAUSE) closes it instead of
+        // opening the pause menu. Handled before the PAUSE block so ESC is consumed here.
+        boolean helpConsumedInput = false;
+        if (!isGameOver && !awaitingSummaryContinue && (dialogueSystem == null || !dialogueSystem.isPaused())) {
+            if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.HELP)) {
+                setHelpOpen(!helpOpen);
+                helpConsumedInput = true;
+            } else if (helpOpen && inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.PAUSE)) {
+                setHelpOpen(false);
+                helpConsumedInput = true;
+            }
+        }
+
+        if (!helpConsumedInput && inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.PAUSE) && !isGameOver && (dialogueSystem == null || !dialogueSystem.isPaused())) {
             pl.shooter.engine.utils.CursorUtils.showSystemCursor();
             gsm.push(new PauseState(gsm));
             return;

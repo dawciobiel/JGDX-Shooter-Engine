@@ -13,6 +13,8 @@ events:
   package: pl.shooter.engine.events
 - name: Event
   package: pl.shooter.engine.events
+- name: HelpEvent
+  package: pl.shooter.engine.events
 - name: HitEvent
   package: pl.shooter.engine.events
 - name: HitNotificationEvent
