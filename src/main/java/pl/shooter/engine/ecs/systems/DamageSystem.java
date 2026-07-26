@@ -24,6 +24,7 @@ import pl.shooter.engine.ecs.components.PlayerComponent;
 import pl.shooter.engine.ecs.components.ProjectileComponent;
 import pl.shooter.engine.ecs.components.RendererComponent;
 import pl.shooter.engine.ecs.components.ScoreComponent;
+import pl.shooter.engine.ecs.components.ScoreValueComponent;
 import pl.shooter.engine.ecs.components.SteeringComponent;
 import pl.shooter.engine.ecs.components.TransformComponent;
 import pl.shooter.engine.ecs.components.VelocityComponent;
@@ -219,9 +220,11 @@ public class DamageSystem extends GameSystem {
                 if (!players.isEmpty()) {
                     Entity player = players.get(0);
                     ScoreComponent score = entityManager.getComponent(player, ScoreComponent.class);
-                    score.score += 100;
+                    ScoreValueComponent bounty = entityManager.getComponent(victim, ScoreValueComponent.class);
+                    int killScore = (bounty != null) ? bounty.value : config.defaultKillScore;
+                    score.score += killScore;
                     score.kills += 1;
-                    eventBus.publish(new ScoreEvent(100));
+                    eventBus.publish(new ScoreEvent(killScore));
                 }
                 spawnEnemyLoot(victim, attacker, x, y);
             }

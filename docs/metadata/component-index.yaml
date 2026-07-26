@@ -63,6 +63,8 @@ components:
   package: pl.shooter.engine.ecs.components
 - name: ScoreComponent
   package: pl.shooter.engine.ecs.components
+- name: ScoreValueComponent
+  package: pl.shooter.engine.ecs.components
 - name: SoundComponent
   package: pl.shooter.engine.ecs.components
 - name: SpawnerComponent

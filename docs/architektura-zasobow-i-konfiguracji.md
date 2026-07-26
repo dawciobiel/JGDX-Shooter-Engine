@@ -122,6 +122,14 @@ Audio: `audio/<kategoria>/maps/<mapId>/<file>` → fallback
 - `waveMode` (boolean, domyślnie `false`): tryb fal — gdy `true`, `WaveSystem`
   spawnuje fale wrogów wokół gracza (survival). Scoring (punkty/zabójstwa)
   działa niezależnie od tego trybu.
+- `defaultKillScore` (integer, domyślnie `100`): punkty za zabicie wroga, który
+  **nie** ma komponentu `ScoreValue` (wartość bazowa/fallback). Punktacja
+  **per typ wroga**: komponent `ScoreValue` w prefabie wroga
+  (`"ScoreValue": { "value": 300 }`) nadpisuje tę wartość dla danego typu.
+- `scoreOnHit` (boolean, domyślnie `true`): czy trafienie wroga (nie tylko
+  zabicie) dodaje punkty. Zależne od gry — można wyłączyć w `game.json`.
+- `hitScore` (integer, domyślnie `10`): punkty za pojedyncze trafienie wroga,
+  gdy `scoreOnHit` jest włączone.
 
 #### Drop lootu przez wrogów
 

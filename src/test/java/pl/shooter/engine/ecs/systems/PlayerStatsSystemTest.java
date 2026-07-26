@@ -8,12 +8,14 @@ import static org.mockito.Mockito.when;
 
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.models.EngineConfig;
+import pl.shooter.engine.config.models.GameplayConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.components.AIComponent;
 import pl.shooter.engine.ecs.components.HealthComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
 import pl.shooter.engine.ecs.components.PlayerStatsComponent;
+import pl.shooter.engine.ecs.components.ScoreComponent;
 import pl.shooter.engine.ecs.components.TransformComponent;
 import pl.shooter.engine.events.DeathEvent;
 import pl.shooter.engine.events.EventBus;
@@ -25,6 +27,7 @@ class PlayerStatsSystemTest {
     private EventBus eventBus;
     private Entity player;
     private PlayerStatsComponent stats;
+    private GameplayConfig gameplayConfig;
 
     @BeforeEach
     void setUp() {
@@ -33,7 +36,9 @@ class PlayerStatsSystemTest {
         ConfigService configService = mock(ConfigService.class);
         EngineConfig engineConfig = new EngineConfig();
         engineConfig.debug.showPlayerStats = false;
+        gameplayConfig = new GameplayConfig();
         when(configService.getEngineConfig()).thenReturn(engineConfig);
+        when(configService.getGameplayConfig()).thenReturn(gameplayConfig);
         new PlayerStatsSystem(entityManager, eventBus, configService);
 
         player = entityManager.createEntity();
@@ -136,5 +141,29 @@ class PlayerStatsSystemTest {
     @Test
     void accuracyIsZeroWithoutShots() {
         assertEquals(0f, stats.getAccuracy(), 0.001f);
+    }
+
+    @Test
+    void hitOnEnemyAwardsScoreWhenEnabled() {
+        // scoreOnHit defaults to true.
+        Entity enemy = createEnemy();
+        ScoreComponent score = new ScoreComponent();
+        entityManager.addComponent(player, score);
+
+        eventBus.publish(new HitEvent(enemy, player.getId(), 10, "pistol"));
+
+        assertEquals(gameplayConfig.hitScore, score.score);
+    }
+
+    @Test
+    void hitDoesNotAwardScoreWhenDisabled() {
+        gameplayConfig.scoreOnHit = false;
+        Entity enemy = createEnemy();
+        ScoreComponent score = new ScoreComponent();
+        entityManager.addComponent(player, score);
+
+        eventBus.publish(new HitEvent(enemy, player.getId(), 10, "pistol"));
+
+        assertEquals(0, score.score);
     }
 }
