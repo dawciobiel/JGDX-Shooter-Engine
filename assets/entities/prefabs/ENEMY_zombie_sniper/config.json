@@ -10,6 +10,7 @@
   ],
   "components": {
     "Name": { "name": "Zombie Sniper" },
+    "ScoreValue": { "value": 150 },
     "Health": { "hp": 80, "maxHp": 80, "bloodColor": "#8B4513" },
     "Renderer": { "properties": { "primaryColor": "#2196F3" } },
     "BehaviorTree": {

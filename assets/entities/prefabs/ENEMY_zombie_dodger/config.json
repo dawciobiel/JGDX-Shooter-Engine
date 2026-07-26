@@ -10,6 +10,7 @@
   ],
   "components": {
     "Name": { "name": "Zombie Dodger" },
+    "ScoreValue": { "value": 120 },
     "Health": { "hp": 100, "maxHp": 100, "bloodColor": "#8B0000" },
     "Renderer": { "properties": { "primaryColor": "#00FF00" } },
     "BehaviorTree": {

@@ -11,6 +11,7 @@
   ],
   "components": {
     "Name": { "name": "Zombie Telepath" },
+    "ScoreValue": { "value": 110 },
     "Health": { "bloodColor": "#8B4513" },
     "AI": {
       "behavior": "WANDER",

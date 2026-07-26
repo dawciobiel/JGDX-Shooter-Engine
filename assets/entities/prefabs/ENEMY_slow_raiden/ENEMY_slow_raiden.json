@@ -10,6 +10,7 @@
   ],
   "components": {
     "Name": { "name": "Slow Raiden" },
+    "ScoreValue": { "value": 80 },
     "Velocity": {
       "baseSpeed": 100
     },

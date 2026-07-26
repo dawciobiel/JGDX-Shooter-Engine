@@ -11,6 +11,7 @@
   ],
   "components": {
     "Name": { "name": "Zombie Shouter" },
+    "ScoreValue": { "value": 90 },
     "Health": { "bloodColor": "#8B4513" },
     "AI": {
       "behavior": "WANDER",

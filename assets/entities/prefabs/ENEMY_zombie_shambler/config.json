@@ -11,6 +11,7 @@
   ],
   "components": {
     "Name": { "name": "Zombie Shambler" },
+    "ScoreValue": { "value": 50 },
     "Health": { "bloodColor": "#8B4513" },
     "AI": {
       "behavior": "WANDER",
