@@ -56,7 +56,17 @@ public class EntityFactory {
     }
 
     public Entity instantiate(EntityRole role, String prefabPath, float x, float y) {
-        Entity entity = configService.get(prefabPath);
+        return instantiate(role, prefabPath, x, y, null);
+    }
+
+    /**
+     * Instantiates a prefab with per-instance component overrides applied on top of it.
+     *
+     * @param componentOverrides component alias &rarr; field values (e.g. parsed from a Tiled
+     *        object's {@code comp.*} properties); {@code null} or empty means "prefab as-is"
+     */
+    public Entity instantiate(EntityRole role, String prefabPath, float x, float y, Map<String, Object> componentOverrides) {
+        Entity entity = configService.get(prefabPath, componentOverrides);
         if (entity == null) return null;
 
         // Logic for Player initialization
@@ -91,9 +101,16 @@ public class EntityFactory {
 
     public Entity createPlayer(float x, float y, String configPath, String characterPrefab,
             pl.shooter.engine.world.MapConfig.LevelSettings.StartingEquipment equipment) {
+        return createPlayer(x, y, configPath, characterPrefab, equipment, null);
+    }
+
+    /** @see #instantiate(EntityRole, String, float, float, Map) for {@code componentOverrides}. */
+    public Entity createPlayer(float x, float y, String configPath, String characterPrefab,
+            pl.shooter.engine.world.MapConfig.LevelSettings.StartingEquipment equipment,
+            Map<String, Object> componentOverrides) {
         PlayerConfig playerConfig = configService.loadAssetConfig(configPath, PlayerConfig.class);
 
-        Entity entity = instantiate(EntityRole.PLAYER, characterPrefab, x, y);
+        Entity entity = instantiate(EntityRole.PLAYER, characterPrefab, x, y, componentOverrides);
         if (entity == null)
             return null;
 

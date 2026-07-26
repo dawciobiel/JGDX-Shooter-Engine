@@ -190,8 +190,30 @@ public class PrefabService {
         return base;
     }
 
+    /**
+     * Returns a copy of {@code components} with {@code overrides} deep-merged on top, using the
+     * same precedence rules as prefab composition (overlay wins for lists and scalars).
+     *
+     * <p>Neither argument is modified: prefabs resolved by {@link #getPrefab} are cached and
+     * shared by every instance, so per-instance overrides must never mutate them.</p>
+     *
+     * @param components resolved prefab components (may be {@code null})
+     * @param overrides  component alias &rarr; field values (may be {@code null} or empty)
+     */
+    public static Map<String, Object> withOverrides(Map<String, Object> components, Map<String, Object> overrides) {
+        Map<String, Object> merged = components != null ? new HashMap<>(components) : new HashMap<>();
+        if (overrides == null || overrides.isEmpty()) return merged;
+
+        for (Map.Entry<String, Object> entry : overrides.entrySet()) {
+            String alias = entry.getKey();
+            Object base = merged.get(alias);
+            merged.put(alias, base != null ? deepMerge(base, entry.getValue()) : entry.getValue());
+        }
+        return merged;
+    }
+
     @SuppressWarnings("unchecked")
-    private Object deepMerge(Object base, Object overlay) {
+    private static Object deepMerge(Object base, Object overlay) {
         if (base instanceof Map && overlay instanceof Map) {
             Map<String, Object> baseMap = (Map<String, Object>) base;
             Map<String, Object> overlayMap = (Map<String, Object>) overlay;

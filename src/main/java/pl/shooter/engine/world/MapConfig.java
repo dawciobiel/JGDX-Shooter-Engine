@@ -73,6 +73,12 @@ public class MapConfig {
         public float x, y;
         public float width, height;
         public java.util.Map<String, Object> properties = new java.util.HashMap<>();
+        /**
+         * Per-instance component overrides (component alias &rarr; field values), deep-merged on
+         * top of the prefab when this entry is spawned. Parsed from the {@code comp.*} properties
+         * of the Tiled object — see {@link ComponentOverrideParser}.
+         */
+        public java.util.Map<String, Object> componentOverrides = new java.util.HashMap<>();
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)

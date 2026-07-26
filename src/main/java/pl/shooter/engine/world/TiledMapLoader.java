@@ -60,7 +60,14 @@ public class TiledMapLoader implements MapLoader {
                         String key = keys.next();
                         entry.properties.put(key, props.get(key));
                     }
-                    
+
+                    // 'comp.<Component>.<field>' properties become per-instance component overrides.
+                    entry.componentOverrides = ComponentOverrideParser.parse(entry.properties);
+                    if (!entry.componentOverrides.isEmpty()) {
+                        pl.shooter.engine.logging.EngineLoggers.ENGINE.debug(
+                                "Map object '{}' overrides components {}", object.getName(), entry.componentOverrides.keySet());
+                    }
+
                     entities.add(entry);
                 }
             }
@@ -85,16 +92,24 @@ public class TiledMapLoader implements MapLoader {
 
             if (role == EntityRole.PLAYER) {
                 String characterPrefab = entry.prefabPath != null ? entry.prefabPath : config.settings.characterPrefab;
-                entityFactory.createPlayer(entry.x, entry.y, "assets/data/configs/session.toml", characterPrefab, config.settings.startingEquipment);
+                entityFactory.createPlayer(entry.x, entry.y, "assets/data/configs/session.toml", characterPrefab,
+                        config.settings.startingEquipment, entry.componentOverrides);
             } else if (roleStr.equals("SPAWNER")) {
                 createSpawner(entry);
             } else if (entry.prefabPath != null) {
-                entityFactory.instantiate(role, entry.prefabPath, entry.x, entry.y);
+                entityFactory.instantiate(role, entry.prefabPath, entry.x, entry.y, entry.componentOverrides);
             }
         }
     }
 
     private void createSpawner(MapConfig.EntityEntry entry) {
+        if (entry.componentOverrides != null && !entry.componentOverrides.isEmpty()) {
+            // A spawner builds its units at runtime from its pool, so it has no prefab to override.
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.warn(
+                    "Ignoring '{}' component overrides {} on a SPAWNER object — overrides only apply to prefab-instantiated entities.",
+                    ComponentOverrideParser.PREFIX, entry.componentOverrides.keySet());
+        }
+
         pl.shooter.engine.ecs.EntityManager em = entityFactory.getEntityManager();
         pl.shooter.engine.ecs.Entity spawner = em.createEntity();
         em.addComponent(spawner, new pl.shooter.engine.ecs.components.TransformComponent(entry.x, entry.y));
@@ -107,6 +122,10 @@ public class TiledMapLoader implements MapLoader {
         }
         if (entry.properties.containsKey("interval")) {
             sc.interval = Float.parseFloat(entry.properties.get("interval").toString());
+            // SpawningSystem toggles interval between alertInterval and originalInterval once it
+            // knows where the player is, so the map's value has to become the new resting value —
+            // otherwise it is silently replaced by the component default after the first frame.
+            sc.originalInterval = sc.interval;
         }
         if (entry.properties.containsKey("maxActive")) {
             sc.maxActive = Integer.parseInt(entry.properties.get("maxActive").toString());
