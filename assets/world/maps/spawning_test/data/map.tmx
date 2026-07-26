@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.1" orientation="orthogonal" renderorder="right-down" width="60" height="40" tilewidth="32" tileheight="32" infinite="0" nextlayerid="3" nextobjectid="36">
+<map version="1.10" tiledversion="1.12.1" orientation="orthogonal" renderorder="right-down" width="60" height="40" tilewidth="32" tileheight="32" infinite="0" nextlayerid="3" nextobjectid="38">
  <tileset firstgid="1" name="environment-city" tilewidth="32" tileheight="32" tilecount="8100" columns="90">
   <image source="../../../../data/textures/environment/city/city.png" width="2904" height="2904"/>
  </tileset>
@@ -88,6 +88,18 @@
    </properties>
   </object>
   <object id="35" name="medkit" type="pickup" x="380" y="1034" width="32" height="32">
+   <properties>
+    <property name="prefab" value="entities/prefabs/PICKUP_medkit/config.json"/>
+    <property name="role" value="PICKUP"/>
+   </properties>
+  </object>
+  <object id="36" name="medkit" type="pickup" x="440" y="1034" width="32" height="32">
+   <properties>
+    <property name="prefab" value="entities/prefabs/PICKUP_medkit/config.json"/>
+    <property name="role" value="PICKUP"/>
+   </properties>
+  </object>
+  <object id="37" name="medkit" type="pickup" x="500" y="1034" width="32" height="32">
    <properties>
     <property name="prefab" value="entities/prefabs/PICKUP_medkit/config.json"/>
     <property name="role" value="PICKUP"/>

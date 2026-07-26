@@ -119,6 +119,24 @@ class SlotListElementTest {
     }
 
     @Test
+    void testItemSlotReappearsAfterConsumeAndRepickup() {
+        Entity player = playerWithInventory();
+        InventoryComponent inv = entityManager.getComponent(player, InventoryComponent.class);
+
+        inv.addUsable(medkit("medkit", "#33CC33"));
+        assertEquals(1, element("player.items", 0).buildSlots(player).size());
+
+        inv.consumeActive();
+        assertTrue(element("player.items", 0).buildSlots(player).isEmpty(),
+                "Slot gone after consuming the last unit");
+
+        inv.addUsable(medkit("medkit", "#33CC33"));
+        List<HUDSlot> slots = element("player.items", 0).buildSlots(player);
+        assertEquals(1, slots.size(), "Slot must reappear after re-pickup");
+        assertNotNull(slots.get(0).fallbackColor, "Re-picked item still renders its colour");
+    }
+
+    @Test
     void testNoInventoryYieldsNoSlots() {
         Entity bare = entityManager.createEntity();
         assertTrue(element("player.weapons", 0).buildSlots(bare).isEmpty());

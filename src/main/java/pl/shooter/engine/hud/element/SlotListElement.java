@@ -164,7 +164,7 @@ public class SlotListElement extends HUDElement {
 
             if (showCount && slot.count > 0) {
                 String c = "x" + slot.count;
-                font.getData().setScale(fontScale * 2f); // count is emphasised over index/label
+                font.getData().setScale(fontScale * 4f); // count is emphasised over index/label
                 glyph.setText(font, c);
                 font.setColor(Color.WHITE);
                 font.draw(batch, c, x + s - pad - glyph.width, y + glyph.height + pad);
