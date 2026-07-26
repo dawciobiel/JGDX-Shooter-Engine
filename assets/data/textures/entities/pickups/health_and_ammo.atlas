@@ -1,0 +1,69 @@
+
+health_and_ammo.png
+size: 256, 32
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+ammo-pistol
+  rotate: false
+  xy: 154, 8
+  size: 20, 15
+  orig: 32, 32
+  offset: 6, 8
+  index: -1
+ammo-pistol-alt
+  rotate: false
+  xy: 176, 8
+  size: 20, 15
+  orig: 32, 32
+  offset: 6, 8
+  index: -1
+ammo-rifle
+  rotate: false
+  xy: 2, 2
+  size: 20, 21
+  orig: 32, 32
+  offset: 6, 5
+  index: -1
+ammo-rifle-alt
+  rotate: false
+  xy: 24, 2
+  size: 20, 21
+  orig: 32, 32
+  offset: 6, 5
+  index: -1
+ammo-shotgun
+  rotate: false
+  xy: 46, 2
+  size: 20, 21
+  orig: 32, 32
+  offset: 6, 5
+  index: -1
+ammo-shotgun-alt
+  rotate: false
+  xy: 68, 2
+  size: 20, 21
+  orig: 32, 32
+  offset: 6, 5
+  index: -1
+health-armor
+  rotate: false
+  xy: 134, 2
+  size: 18, 21
+  orig: 32, 32
+  offset: 7, 5
+  index: -1
+health-green
+  rotate: false
+  xy: 90, 3
+  size: 20, 20
+  orig: 32, 32
+  offset: 6, 6
+  index: -1
+health-red
+  rotate: false
+  xy: 112, 3
+  size: 20, 20
+  orig: 32, 32
+  offset: 6, 6
+  index: -1

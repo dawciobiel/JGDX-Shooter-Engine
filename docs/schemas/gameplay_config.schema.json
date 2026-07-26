@@ -46,6 +46,14 @@
           "description": "Maps a weapon's ammoId to the pickup prefab that replenishes it (default enemy-loot-drop path).",
           "additionalProperties": { "type": "string" }
         },
+        "healthDropChance": {
+          "type": "number",
+          "description": "Probability [0..1] that a player kill drops a health pickup (checked before the ammo drop)."
+        },
+        "healthPickup": {
+          "type": "string",
+          "description": "Pickup prefab used by the health-drop path."
+        },
         "spawnInterval": { "type": "number" },
         "maxEnemiesBase": { "type": "integer" },
         "killsPerWave": { "type": "integer" },
