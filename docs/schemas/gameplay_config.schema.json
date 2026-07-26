@@ -13,6 +13,10 @@
         "showProjectileHealthBars": { "type": "boolean" },
         "showHealthBars": { "type": "boolean" },
         "showDamageNumbers": { "type": "boolean" },
+        "damageNumberCooldown": {
+          "type": "number",
+          "description": "Minimum seconds between floating damage numbers on the same entity."
+        },
         "enableHitFlash": { "type": "boolean" },
         "enableCameraShake": { "type": "boolean" },
         "multiKillThreshold": { "type": "integer" },
@@ -44,6 +48,10 @@
         "hitScore": {
           "type": "integer",
           "description": "Points awarded per player hit on an enemy when scoreOnHit is enabled."
+        },
+        "showScorePopup": {
+          "type": "boolean",
+          "description": "When true, a floating \"+score\" popup is shown at the victim on a kill."
         },
         "enemyLootDrop": {
           "type": "boolean",

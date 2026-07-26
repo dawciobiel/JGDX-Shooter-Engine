@@ -166,4 +166,17 @@ class PlayerStatsSystemTest {
 
         assertEquals(0, score.score);
     }
+
+    @Test
+    void hitOnNonEnemyDoesNotAwardScore() {
+        // A damageable non-enemy (has Health, no AIComponent) must not score, even with scoreOnHit on.
+        Entity prop = entityManager.createEntity();
+        entityManager.addComponent(prop, new HealthComponent());
+        ScoreComponent score = new ScoreComponent();
+        entityManager.addComponent(player, score);
+
+        eventBus.publish(new HitEvent(prop, player.getId(), 10, "pistol"));
+
+        assertEquals(0, score.score);
+    }
 }

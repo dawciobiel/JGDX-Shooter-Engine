@@ -3,6 +3,7 @@ package pl.shooter.engine.ecs.systems;
 import pl.shooter.engine.config.ConfigService;
 import pl.shooter.engine.config.models.GameplayConfig;
 import pl.shooter.engine.ecs.Entity;
+import pl.shooter.engine.ecs.components.AIComponent;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.DestructibleComponent;
@@ -69,9 +70,11 @@ public class PlayerStatsSystem extends GameSystem {
             weaponStats.shotsHit++;
         }
 
-        // Optional score for landing a hit (opt-in, game-specific — see GameplayConfig.scoreOnHit).
+        // Optional score for landing a hit on an ENEMY (opt-in, game-specific — GameplayConfig.scoreOnHit).
+        // Restricted to enemies (AIComponent) so hitting destructible props/NPCs with health never scores.
         GameplayConfig gameplay = (configService != null) ? configService.getGameplayConfig() : null;
-        if (gameplay != null && gameplay.scoreOnHit) {
+        if (gameplay != null && gameplay.scoreOnHit
+                && entityManager.hasComponent(victim, AIComponent.class)) {
             ScoreComponent score = entityManager.getComponent(attacker, ScoreComponent.class);
             if (score != null) {
                 score.score += gameplay.hitScore;

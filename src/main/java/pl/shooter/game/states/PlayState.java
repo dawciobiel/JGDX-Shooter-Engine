@@ -15,6 +15,7 @@ import pl.shooter.engine.context.GameContext;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.components.HealthComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
+import pl.shooter.engine.ecs.components.ScoreComponent;
 import pl.shooter.engine.ecs.systems.AISystem;
 import pl.shooter.engine.ecs.systems.AmbientSoundSystem;
 import pl.shooter.engine.ecs.systems.AnimationSystem;
@@ -184,6 +185,8 @@ public class PlayState extends GameState {
 
         if (shouldSpawnEntities) {
             context.mapService.spawnEntities(mapData);
+            // Fresh map: apply the running session score onto the new player (carried across maps).
+            restoreSessionScore();
         }
 
         // Subscribe to map completion
@@ -226,6 +229,30 @@ public class PlayState extends GameState {
             isGameOver = true;
             context.eventBus.publish(new MessageEvent("GAME OVER! Press SPACE to restart", 9999f));
         }
+    }
+
+    /** Apply the running session score/kills (carried across maps) onto the freshly-spawned player. */
+    private void restoreSessionScore() {
+        Entity player = firstPlayerWithScore();
+        if (player == null) return;
+        ScoreComponent score = context.entityManager.getComponent(player, ScoreComponent.class);
+        score.score = gsm.sessionScore;
+        score.kills = gsm.sessionKills;
+    }
+
+    /** Snapshot the player's score/kills into the session so the next map keeps them. */
+    private void captureSessionScore() {
+        Entity player = firstPlayerWithScore();
+        if (player == null) return;
+        ScoreComponent score = context.entityManager.getComponent(player, ScoreComponent.class);
+        gsm.sessionScore = score.score;
+        gsm.sessionKills = score.kills;
+    }
+
+    private Entity firstPlayerWithScore() {
+        List<Entity> players = context.entityManager
+                .getEntitiesWithComponents(PlayerComponent.class, ScoreComponent.class);
+        return players.isEmpty() ? null : players.getFirst();
     }
 
     @Override
@@ -272,6 +299,7 @@ public class PlayState extends GameState {
 
         // Handle map transition triggered by MapCompletionSystem
         if (pendingMapTransition != null) {
+            captureSessionScore(); // keep score across the map transition
             gsm.setAbsoluteState(new LoadingState(gsm, pendingMapTransition));
             return;
         }
@@ -279,6 +307,7 @@ public class PlayState extends GameState {
         if (isGameOver) {
             pl.shooter.engine.utils.CursorUtils.showSystemCursor();
             if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.RESTART)) {
+                gsm.resetSession(); // game over → restart is a fresh run: reset session score
                 gsm.setAbsoluteState(new LoadingState(gsm, mapPath));
                 return;
             }

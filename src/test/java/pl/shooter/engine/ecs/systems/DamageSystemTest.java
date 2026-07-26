@@ -175,6 +175,63 @@ class DamageSystemTest {
     }
 
     @Test
+    void testScorePopupShownOnKillWhenEnabled() {
+        Entity victim = new Entity(1);
+        Entity attacker = new Entity(99);
+        HealthComponent victimHealth = new HealthComponent(10f);
+        DamageRequest request = new DamageRequest(99, 20);
+        TransformComponent t = new TransformComponent(100, 100);
+
+        gameplayConfig.showScorePopup = true;
+
+        when(entityManager.getEntitiesWithComponents(DamageRequest.class))
+                .thenReturn(Collections.singletonList(victim));
+        when(entityManager.getComponent(victim, HealthComponent.class)).thenReturn(victimHealth);
+        when(entityManager.getComponent(victim, DamageRequest.class)).thenReturn(request);
+        when(entityManager.getComponent(victim, TransformComponent.class)).thenReturn(t);
+        when(entityManager.getEntityById(99)).thenReturn(attacker);
+        when(entityManager.hasComponent(attacker, PlayerComponent.class)).thenReturn(true);
+        Entity player = attacker;
+        ScoreComponent score = new ScoreComponent();
+        when(entityManager.getEntitiesWithComponents(PlayerComponent.class, ScoreComponent.class))
+                .thenReturn(Collections.singletonList(player));
+        when(entityManager.getComponent(player, ScoreComponent.class)).thenReturn(score);
+
+        damageSystem.update(0.016f);
+
+        // killScore = defaultKillScore (100), popup at the victim position.
+        verify(entityFactory).createScorePopup(eq(100f), eq(100f), eq(100), any());
+    }
+
+    @Test
+    void testScorePopupNotShownWhenDisabled() {
+        Entity victim = new Entity(1);
+        Entity attacker = new Entity(99);
+        HealthComponent victimHealth = new HealthComponent(10f);
+        DamageRequest request = new DamageRequest(99, 20);
+        TransformComponent t = new TransformComponent(100, 100);
+
+        gameplayConfig.showScorePopup = false;
+
+        when(entityManager.getEntitiesWithComponents(DamageRequest.class))
+                .thenReturn(Collections.singletonList(victim));
+        when(entityManager.getComponent(victim, HealthComponent.class)).thenReturn(victimHealth);
+        when(entityManager.getComponent(victim, DamageRequest.class)).thenReturn(request);
+        when(entityManager.getComponent(victim, TransformComponent.class)).thenReturn(t);
+        when(entityManager.getEntityById(99)).thenReturn(attacker);
+        when(entityManager.hasComponent(attacker, PlayerComponent.class)).thenReturn(true);
+        Entity player = attacker;
+        ScoreComponent score = new ScoreComponent();
+        when(entityManager.getEntitiesWithComponents(PlayerComponent.class, ScoreComponent.class))
+                .thenReturn(Collections.singletonList(player));
+        when(entityManager.getComponent(player, ScoreComponent.class)).thenReturn(score);
+
+        damageSystem.update(0.016f);
+
+        verify(entityFactory, never()).createScorePopup(anyFloat(), anyFloat(), anyInt(), any());
+    }
+
+    @Test
     void testLootDropDefaultAmmoMatchesKillingWeapon() {
         Entity victim = new Entity(1);
         Entity attacker = new Entity(99);

@@ -305,6 +305,18 @@ public class EntityFactory {
         entityManager.addComponent(indicator, new TextComponent(String.valueOf(damage), new Color(color), 1.5f, 0.8f));
     }
 
+    /** Floating "+score" popup shown on a kill (see GameplayConfig.showScorePopup). */
+    public void createScorePopup(float x, float y, int score, Color color) {
+        Entity popup = entityManager.createEntity();
+        entityManager.addComponent(popup, new TransformComponent(x, y + 20f));
+        VelocityComponent vc = new VelocityComponent();
+        vc.vx = 0f;
+        vc.vy = 60f;
+        entityManager.addComponent(popup, vc);
+        // Copy the colour (defensive — never retain a shared Color constant).
+        entityManager.addComponent(popup, new TextComponent("+" + score, new Color(color), 1.6f, 1.0f));
+    }
+
     public void createExplosion(float x, float y, Color c) {
         Entity particle = entityManager.createEntity();
         entityManager.addComponent(particle, new TransformComponent(x, y));

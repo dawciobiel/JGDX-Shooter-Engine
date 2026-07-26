@@ -128,8 +128,16 @@ Audio: `audio/<kategoria>/maps/<mapId>/<file>` → fallback
   (`"ScoreValue": { "value": 300 }`) nadpisuje tę wartość dla danego typu.
 - `scoreOnHit` (boolean, domyślnie `true`): czy trafienie wroga (nie tylko
   zabicie) dodaje punkty. Zależne od gry — można wyłączyć w `game.json`.
-- `hitScore` (integer, domyślnie `10`): punkty za pojedyncze trafienie wroga,
-  gdy `scoreOnHit` jest włączone.
+- `hitScore` (integer, domyślnie `10`): punkty za pojedyncze trafienie **wroga**
+  (encji z `AIComponent`), gdy `scoreOnHit` jest włączone. Trafienia w niszczalne
+  obiekty/propy nie punktują.
+- `showScorePopup` (boolean, domyślnie `true`): czy przy zabiciu pokazać pływający
+  „+punkty" (niebieski) nad ofiarą.
+
+Wynik jest **per sesja**: przenosi się między mapami (nośnik w `GameStateManager`,
+bo `GameContext`/`EntityManager` są tworzone od nowa na każdą mapę) i resetuje się
+przy starcie nowej gry oraz restarcie po śmierci. Save/load zachowuje wynik
+(`ScoreComponent` jest serializowany).
 
 #### Drop lootu przez wrogów
 

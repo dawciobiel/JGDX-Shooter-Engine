@@ -225,6 +225,9 @@ public class DamageSystem extends GameSystem {
                     score.score += killScore;
                     score.kills += 1;
                     eventBus.publish(new ScoreEvent(killScore));
+                    if (config.showScorePopup) {
+                        factory.createScorePopup(x, y, killScore, new Color(0.3f, 0.6f, 1f, 1f));
+                    }
                 }
                 spawnEnemyLoot(victim, attacker, x, y);
             }
