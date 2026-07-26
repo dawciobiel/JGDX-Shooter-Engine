@@ -98,7 +98,8 @@ public class ItemPickupSystem extends GameSystem {
 
         return entityManager.hasComponent(item, WeaponComponent.class)
                 || entityManager.hasComponent(item, AmmoPickupComponent.class)
-                || entityManager.hasComponent(item, HealthPickupComponent.class);
+                || entityManager.hasComponent(item, HealthPickupComponent.class)
+                || entityManager.hasComponent(item, UsableItemComponent.class);
     }
 
     private void collect(Entity player, Entity item) {
@@ -113,6 +114,15 @@ public class ItemPickupSystem extends GameSystem {
                 entityManager.addComponent(player, inv.getActiveWeapon());
             }
             logger.debug("Player picked up weapon {} (autoEquip={})", weapon.id, gameplayConfig.autoEquipOnPickup);
+            entityManager.removeEntity(item);
+            eventBus.publish(new PickupEvent(player));
+            return;
+        }
+
+        UsableItemComponent usable = entityManager.getComponent(item, UsableItemComponent.class);
+        if (usable != null) {
+            InventoryComponent inv = entityManager.getComponent(player, InventoryComponent.class);
+            if (inv != null) inv.addUsable(usable);
             entityManager.removeEntity(item);
             eventBus.publish(new PickupEvent(player));
             return;

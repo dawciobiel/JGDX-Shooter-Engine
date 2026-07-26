@@ -81,6 +81,8 @@ components:
   package: pl.shooter.engine.ecs.components
 - name: TriggerComponent
   package: pl.shooter.engine.ecs.components
+- name: UsableItemComponent
+  package: pl.shooter.engine.ecs.components
 - name: VelocityComponent
   package: pl.shooter.engine.ecs.components
 - name: WeaponComponent

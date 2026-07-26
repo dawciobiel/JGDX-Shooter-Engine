@@ -35,6 +35,7 @@ import pl.shooter.engine.ecs.systems.HitNotificationSystem;
 import pl.shooter.engine.ecs.systems.InputSystem;
 import pl.shooter.engine.ecs.systems.InteractionSystem;
 import pl.shooter.engine.ecs.systems.ItemPickupSystem;
+import pl.shooter.engine.ecs.systems.UsableItemSystem;
 import pl.shooter.engine.ecs.systems.LightSystem;
 import pl.shooter.engine.ecs.systems.LocalAvoidanceSystem;
 import pl.shooter.engine.ecs.systems.MapCompletionSystem;
@@ -149,6 +150,7 @@ public class PlayState extends GameState {
         context.engine.addSystem(new PushingSystem(context.entityManager, map));
         context.engine.addSystem(new InteractionSystem(context.entityManager, context.eventBus));
         context.engine.addSystem(new ItemPickupSystem(context.entityManager, context.eventBus, inputMapper, context.entityFactory, context.gameplayConfig));
+        context.engine.addSystem(new UsableItemSystem(context.entityManager, inputMapper));
         context.engine.addSystem(new MapSystem(context.entityManager, map, context.eventBus));
         context.engine.addSystem(new LocalAvoidanceSystem(context.entityManager, map));
         context.engine.addSystem(new MovementSystem(context.entityManager, map, context.configService, context.eventBus)); 

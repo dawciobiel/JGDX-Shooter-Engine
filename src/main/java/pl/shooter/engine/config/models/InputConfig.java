@@ -39,6 +39,12 @@ public class InputConfig {
     @JsonProperty("dropItemKeys")
     public int[] dropItemKeys = {Input.Keys.H};
 
+    @JsonProperty("useItemKeys")
+    public int[] useItemKeys = {Input.Keys.C};
+
+    @JsonProperty("itemNextKeys")
+    public int[] itemNextKeys = {Input.Keys.X};
+
     @JsonProperty("detonateKeys")
     public int[] detonateKeys = {Input.Keys.J};
 
