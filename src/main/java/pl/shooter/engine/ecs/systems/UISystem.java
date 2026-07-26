@@ -73,7 +73,7 @@ public class UISystem extends GameSystem {
         com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator generator = new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator(Gdx.files.internal("assets/" + fontPath));
         com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter parameter = new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter();
         parameter.size = 19;
-        parameter.characters = com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.DEFAULT_CHARS + "ąĄćĆęĘłŁńŃóÓśŚźŹżŻ˂˃˄˅";
+        parameter.characters = com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.DEFAULT_CHARS + "ąĄćĆęĘłŁńŃóÓśŚźŹżŻ";
         this.font = generator.generateFont(parameter);
         generator.dispose();
         
@@ -256,11 +256,19 @@ public class UISystem extends GameSystem {
             y -= lineH * 2f;
         }
 
-        for (String[] r : rows) {
-            font.setColor(Color.YELLOW);
-            drawBold(r[0], x, y, scale);                  // keys column (bold, yellow)
-            font.setColor(Color.WHITE);
-            font.draw(batch, r[1], x + keyColW + gap, y); // action column
+        for (int i = 0; i < rows.size(); i++) {
+            String[] r = rows.get(i);
+            if (i == 0) {
+                // Header row: both columns in a single colour.
+                font.setColor(Color.SKY);
+                drawBold(r[0], x, y, scale);
+                drawBold(r[1], x + keyColW + gap, y, scale);
+            } else {
+                font.setColor(Color.YELLOW);
+                drawBold(r[0], x, y, scale);                  // keys column (bold, yellow)
+                font.setColor(Color.WHITE);
+                font.draw(batch, r[1], x + keyColW + gap, y); // action column
+            }
             y -= lineH;
         }
 

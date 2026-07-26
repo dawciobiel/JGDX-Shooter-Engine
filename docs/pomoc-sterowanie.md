@@ -12,12 +12,11 @@ więc po zmianie klawisza legenda pokazuje aktualny — nic nie jest zaszyte na 
 
 ## Formatowanie legendy
 
-- Dwie wyrównane kolumny: **KLAWISZ** (pogrubiony, żółty) i **AKCJA** (biały). Kolumny mają stałą
-  szerokość (renderowane na stałych pozycjach X, nie przez dopełnianie spacjami — dzięki temu są
-  wyrównane niezależnie od czcionki proporcjonalnej).
+- Nagłówek kolumn (**Klawisz** / **Akcja**) w jednym kolorze (niebieski).
+- Wiersze danych: kolumna **KLAWISZ** pogrubiona, żółta; kolumna **AKCJA** biała.
+- Dwie wyrównane kolumny renderowane na stałych pozycjach X (wyrównane niezależnie od czcionki proporcjonalnej, bez dopełniania spacjami).
 - Wiele klawiszy jednej akcji rozdzielonych `, ` (przecinek + spacja).
-- Klawisze strzałek pokazywane jako arrowheady `˄ ˅ ˂ ˃` (glify z bundlowanego `.ttf`, więc
-  identyczne na Windows/Linux/macOS — nie zależą od fontów systemowych).
+- Klawisze strzałek jako proste ASCII: `<-` `^` `->` `\/` — renderują się w każdej czcionce i na każdym OS, bez zależności od specjalnych glifów.
 - Legenda auto-skaluje się do wysokości/szerokości ekranu.
 
 ## Konfiguracja klawisza

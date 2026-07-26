@@ -29,15 +29,15 @@ public final class ControlsLegend {
     }
 
     /**
-     * Human key name; arrow keys become directional arrowheads (˄ ˅ ˂ ˃) that the bundled font
-     * renders, so they show as arrows on every OS (the glyph comes from the .ttf, not the OS).
+     * Human key name; arrow keys become plain ASCII arrows ({@code <-}, {@code ^}, {@code ->},
+     * {@code \/}) so they render in any font on any OS, with no special-glyph dependency.
      */
     private static String keyName(int code) {
         return switch (code) {
-            case Input.Keys.UP -> "˄";
-            case Input.Keys.DOWN -> "˅";
-            case Input.Keys.LEFT -> "˂";
-            case Input.Keys.RIGHT -> "˃";
+            case Input.Keys.UP -> "^";
+            case Input.Keys.DOWN -> "\\/";
+            case Input.Keys.LEFT -> "<-";
+            case Input.Keys.RIGHT -> "->";
             default -> Input.Keys.toString(code);
         };
     }
