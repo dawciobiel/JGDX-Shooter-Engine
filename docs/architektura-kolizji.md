@@ -63,7 +63,10 @@ Kolizja następuje tylko wtedy, gdy:
 - **Pocisk Gracza**: `category: PLAYER_PROJ`, `mask: ["ENEMY", "WALL"]`. 
     - *Efekt*: Przenika przez gracza i inne pociski gracza.
 - **Gracz**: `category: PLAYER`, `mask: ["WALL", "ENEMY", "ENEMY_PROJ", "PICKUP"]`.
-    - *Efekt*: Nie koliduje z własnymi pociskami, ale zbiera przedmioty i uderza w ściany.
+    - *Efekt*: Nie koliduje z własnymi pociskami, ale uderza w ściany.
+- **Pickup**: `category: PICKUP`, `mask: NONE` (ustawione w szablonie `entities/templates/base/pickup_default.json`).
+    - *Efekt*: Pickup **nie ma kolizji fizycznej z niczym** — gracz i wrogowie go nie przepychają po mapie, a pociski przez niego przelatują (nie zatrzymują się). Ponieważ maska jest bidirectional, `mask: NONE` po stronie pickupa pomija każdą parę z jego udziałem, niezależnie od maski drugiego obiektu.
+    - *Podnoszenie*: odbywa się przez **proximity** (`ItemPickupSystem`, promień `PICKUP_RADIUS = 48`), a **nie** przez kolizję collidera — dlatego wyłączenie kolizji nie wpływa na zbieranie przedmiotów. Bit `PICKUP` obecny w maskach innych obiektów (np. gracza) jest w praktyce nieużywany i pozostaje jedynie jako ślad wcześniejszego podejścia.
 
 ### C. Konfiguracja w JSON
 

@@ -1959,6 +1959,41 @@ Never add undocumented JSON fields.
 
 ---
 
+# MANDATORY — Config ↔ Schema ↔ Docs Must Stay In Sync
+
+This is a hard rule, not a suggestion.
+
+Whenever you **add a new config value** OR **modify an existing config key**
+(rename, change type, change default, change semantics) in ANY configuration
+source — including:
+
+```
+assets/data/configs/game.json          (GameplayConfig)
+assets/data/configs/engine.toml         (EngineConfig)
+assets/data/configs/hud-layout.json     (HUDLayoutConfig)
+assets/entities/prefabs/**              (prefabs)
+assets/entities/templates/**            (templates)
+```
+
+you MUST, as part of the SAME change, also:
+
+1. update the corresponding JSON Schema in `docs/schemas/`,
+2. update the corresponding documentation in `docs/`.
+
+A config change that updates only the model class or the JSON file — leaving
+the schema or the documentation stale — is INCOMPLETE and must not be
+committed.
+
+Before finishing any config-touching task, verify three-way parity:
+
+```
+Model class  ⟷  JSON Schema  ⟷  Documentation
+```
+
+If any of the three is out of sync, the task is not done.
+
+---
+
 # JSON Schema Rules
 
 Schemas are contracts.
