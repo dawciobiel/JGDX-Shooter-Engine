@@ -20,6 +20,11 @@ System konfigurowalnego HUD pozwala na definiowanie układu interfejsu użytkown
 ```json
 {
   "version": "1.0.0",
+  "messageBackdrop": {
+    "enabled": true,
+    "color": "#000000",
+    "opacity": 0.6
+  },
   "layout": {
     "elements": [
       // Elementy HUD
@@ -27,6 +32,19 @@ System konfigurowalnego HUD pozwala na definiowanie układu interfejsu użytkown
   }
 }
 ```
+
+### `messageBackdrop` (przyciemnienie pod komunikatem)
+
+Opcjonalna sekcja sterująca **przyciemnieniem całego ekranu** rysowanym pod
+**trwałymi** komunikatami środkowymi (podsumowanie po mapie, „GAME OVER") —
+komunikaty krótkie (np. „GAME SAVED", multikill) nie są przyciemniane.
+
+- `enabled` (boolean, domyślnie `true`): włącza/wyłącza przyciemnienie.
+- `color` (hex, domyślnie `#000000`): kolor przyciemnienia.
+- `opacity` (number 0–1, domyślnie `0.6`): krycie.
+
+Jak reszta HUD, `messageBackdrop` może być nadpisany **per-mapa**
+(`assets/world/maps/<map>/data/hud-layout.json`).
 
 ## Typy Elementów
 

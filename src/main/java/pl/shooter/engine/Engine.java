@@ -22,7 +22,9 @@ public class Engine {
     private final EventBus eventBus;
     private final List<GameSystem> systems;
     private pl.shooter.engine.ecs.systems.DialogueSystem dialogueSystem;
-    
+    // When true, only UI/render/dialogue-input systems run (world frozen) — e.g. the end-of-map summary.
+    private boolean paused = false;
+
     // Performance profiling
     private final Map<String, Long> systemExecutionTimes = new LinkedHashMap<>();
 
@@ -34,6 +36,11 @@ public class Engine {
 
     public void setDialogueSystem(pl.shooter.engine.ecs.systems.DialogueSystem dialogueSystem) {
         this.dialogueSystem = dialogueSystem;
+    }
+
+    /** Freeze the game world (skip all but UI/render/dialogue-input systems) without stopping rendering. */
+    public void setPaused(boolean paused) {
+        this.paused = paused;
     }
 
     /**
@@ -50,11 +57,11 @@ public class Engine {
      * @param deltaTime Time elapsed since the last frame in seconds.
      */
     public void update(float deltaTime) {
-        boolean paused = (dialogueSystem != null && dialogueSystem.isPaused());
-        
+        boolean frozen = paused || (dialogueSystem != null && dialogueSystem.isPaused());
+
         for (GameSystem system : systems) {
-            if (paused && !(system instanceof pl.shooter.engine.ecs.systems.UISystem || 
-                            system instanceof pl.shooter.engine.ecs.systems.RenderSystem || 
+            if (frozen && !(system instanceof pl.shooter.engine.ecs.systems.UISystem ||
+                            system instanceof pl.shooter.engine.ecs.systems.RenderSystem ||
                             system instanceof pl.shooter.engine.ecs.systems.DialogueInputSystem)) {
                 continue;
             }

@@ -49,6 +49,7 @@ public class UISystem extends GameSystem {
     
     private String activeMessage;
     private float messageTimer;
+    private boolean showMessageBackdrop; // dim the screen behind persistent messages (summary/game-over)
     private Texture cachedWeaponIcon;
     private String lastWeaponId;
     private Texture cachedCrosshair;
@@ -83,6 +84,9 @@ public class UISystem extends GameSystem {
         eventBus.subscribe(pl.shooter.engine.events.MessageEvent.class, event -> {
             this.activeMessage = event.text;
             this.messageTimer = event.duration;
+            // Dim the screen behind persistent messages (end-of-map summary, game over) — not the
+            // short transient ones (saved / loaded / multi-kill).
+            this.showMessageBackdrop = event.duration > 100f;
             // Update HUD manager with message
             if (hudLayoutManager != null) {
                 hudLayoutManager.setGlobalValue("message", event.text);
@@ -122,6 +126,7 @@ public class UISystem extends GameSystem {
             messageTimer -= deltaTime;
             if (messageTimer <= 0) {
                 activeMessage = null;
+                showMessageBackdrop = false;
                 if (hudLayoutManager != null) {
                     hudLayoutManager.setGlobalValue("message", null);
                 }
@@ -155,7 +160,25 @@ public class UISystem extends GameSystem {
         updateCrosshairCache(player);
         
         viewport.apply();
-        
+
+        // Dim the whole screen behind a persistent message (summary / game over) so the text pops.
+        // Appearance (enabled / colour / opacity) is configurable via the HUD layout, per map.
+        if (showMessageBackdrop) {
+            var backdrop = hudLayoutManager.getMessageBackdrop();
+            if (backdrop.enabled) {
+                com.badlogic.gdx.graphics.Color c = com.badlogic.gdx.graphics.Color.valueOf(backdrop.color);
+                com.badlogic.gdx.Gdx.gl.glEnable(com.badlogic.gdx.graphics.GL20.GL_BLEND);
+                com.badlogic.gdx.Gdx.gl.glBlendFunc(com.badlogic.gdx.graphics.GL20.GL_SRC_ALPHA,
+                        com.badlogic.gdx.graphics.GL20.GL_ONE_MINUS_SRC_ALPHA);
+                shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);
+                shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+                shapeRenderer.setColor(c.r, c.g, c.b, backdrop.opacity);
+                shapeRenderer.rect(0, 0, viewport.getWorldWidth(), viewport.getWorldHeight());
+                shapeRenderer.end();
+                com.badlogic.gdx.Gdx.gl.glDisable(com.badlogic.gdx.graphics.GL20.GL_BLEND);
+            }
+        }
+
         // Render HUD using new layout manager
         hudLayoutManager.render(batch, font, shapeRenderer, viewport.getWorldWidth(), viewport.getWorldHeight());
         

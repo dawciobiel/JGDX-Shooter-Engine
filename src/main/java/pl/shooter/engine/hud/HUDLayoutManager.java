@@ -260,6 +260,12 @@ public class HUDLayoutManager {
     public void setGlobalValue(String key, Object value) {
         templateEngine.setGlobalValue(key, value);
     }
+
+    /** Configured dim drawn behind persistent center messages; returns defaults when unset. */
+    public HUDLayoutConfig.MessageBackdropConfig getMessageBackdrop() {
+        return (config != null && config.messageBackdrop != null)
+                ? config.messageBackdrop : new HUDLayoutConfig.MessageBackdropConfig();
+    }
     
     /**
      * Render all HUD elements.
