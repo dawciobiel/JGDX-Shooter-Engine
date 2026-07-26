@@ -155,7 +155,8 @@ class DamageSystemTest {
         WeaponComponent weapon = new WeaponComponent();
         weapon.ammoId = "9mm_regular";
 
-        gameplayConfig.enemyDropChance = 1.0f; // always drop (random() < 1.0 is always true)
+        gameplayConfig.enemyDropChance = 1.0f;  // always drop (random() < 1.0 is always true)
+        gameplayConfig.healthDropChance = 0.0f; // isolate the ammo path (no health interference)
 
         when(entityManager.getEntitiesWithComponents(DamageRequest.class))
                 .thenReturn(Collections.singletonList(victim));
@@ -169,6 +170,38 @@ class DamageSystemTest {
         damageSystem.update(0.016f);
 
         verify(entityFactory).instantiate(EntityRole.PICKUP,
+                "entities/prefabs/PICKUP_9mm_std/config.json", 100f, 100f);
+    }
+
+    @Test
+    void testLootDropHealthChanceTakesPriorityOverAmmo() {
+        Entity victim = new Entity(1);
+        Entity attacker = new Entity(99);
+        HealthComponent victimHealth = new HealthComponent(10f);
+        DamageRequest request = new DamageRequest(99, 20);
+        TransformComponent t = new TransformComponent(100, 100);
+
+        WeaponComponent weapon = new WeaponComponent();
+        weapon.ammoId = "9mm_regular";
+
+        gameplayConfig.healthDropChance = 1.0f; // always drop health
+        gameplayConfig.enemyDropChance = 1.0f;  // ammo would also drop, but health is checked first
+
+        when(entityManager.getEntitiesWithComponents(DamageRequest.class))
+                .thenReturn(Collections.singletonList(victim));
+        when(entityManager.getComponent(victim, HealthComponent.class)).thenReturn(victimHealth);
+        when(entityManager.getComponent(victim, DamageRequest.class)).thenReturn(request);
+        when(entityManager.getComponent(victim, TransformComponent.class)).thenReturn(t);
+        when(entityManager.getEntityById(99)).thenReturn(attacker);
+        when(entityManager.hasComponent(attacker, PlayerComponent.class)).thenReturn(true);
+        when(entityManager.getComponent(attacker, WeaponComponent.class)).thenReturn(weapon);
+
+        damageSystem.update(0.016f);
+
+        // Health drops; ammo path is skipped (single pickup per kill).
+        verify(entityFactory).instantiate(EntityRole.PICKUP,
+                "entities/prefabs/PICKUP_health/config.json", 100f, 100f);
+        verify(entityFactory, never()).instantiate(EntityRole.PICKUP,
                 "entities/prefabs/PICKUP_9mm_std/config.json", 100f, 100f);
     }
 

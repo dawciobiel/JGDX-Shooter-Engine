@@ -252,6 +252,13 @@ public class DamageSystem extends GameSystem {
             return;
         }
 
+        // Health drop (chance-based, checked before ammo so a kill yields at most one pickup).
+        if (config.healthPickup != null && !config.healthPickup.isEmpty()
+                && MathUtils.random() < config.healthDropChance) {
+            factory.instantiate(EntityRole.PICKUP, config.healthPickup, x, y);
+            return;
+        }
+
         // Default (Option 3): ammo matching the killing weapon.
         WeaponComponent weapon = entityManager.getComponent(killer, WeaponComponent.class);
         if (weapon == null || weapon.ammoId == null) return;

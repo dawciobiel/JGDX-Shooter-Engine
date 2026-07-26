@@ -75,6 +75,14 @@ public class GameplayConfig {
         "napalm_fuel", "entities/prefabs/PICKUP_napalm_std/config.json"
     ));
 
+    /** Chance [0..1] that a player kill drops a health pickup, checked before the ammo drop. */
+    @JsonProperty("healthDropChance")
+    public float healthDropChance = 0.1f;
+
+    /** Pickup prefab used by the health-drop path. */
+    @JsonProperty("healthPickup")
+    public String healthPickup = "entities/prefabs/PICKUP_health/config.json";
+
     // Wave settings
     @JsonProperty("spawnInterval")
     public float spawnInterval = 5.0f;

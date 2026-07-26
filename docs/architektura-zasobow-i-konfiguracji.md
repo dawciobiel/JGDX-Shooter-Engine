@@ -119,3 +119,22 @@ Audio: `audio/<kategoria>/maps/<mapId>/<file>` → fallback
   jednostkom z tej samej frakcji (np. AI → AI).
 - `cleanShotOnly` (boolean): jeśli `true`, AI sprawdza linię ognia przed
   strzałem — nie odda strzału, gdy na drodze jest ściana lub sojusznik.
+
+#### Drop lootu przez wrogów
+
+- `enemyLootDrop` (boolean, domyślnie `true`): globalny włącznik dropu lootu
+  przez wrogów zabitych przez gracza.
+- `enemyDropChance` (number 0–1, domyślnie `0.25`): szansa, że zabójstwo
+  upuści amunicję (ścieżka domyślna, gdy wróg nie ma nadpisania `LootDrop`).
+- `healthDropChance` (number 0–1, domyślnie `0.1`): szansa, że zabójstwo
+  upuści pickup zdrowia (`healthPickup`). Sprawdzana **przed** dropem amunicji,
+  więc jedno zabójstwo daje najwyżej jeden pickup.
+- `healthPickup` (string): ścieżka prefaba pickupa zdrowia dla ścieżki
+  `healthDropChance` (domyślnie `entities/prefabs/PICKUP_health/config.json`).
+- `ammoPickups` (obiekt: `ammoId` → ścieżka prefaba `PICKUP_`): mapowanie typu
+  amunicji broni gracza na prefab pickupa dla ścieżki domyślnej. Bronie, których
+  `ammoId` nie ma tu wpisu, nie dropią amunicji.
+
+Nadpisanie **per-typ-wroga** deklaruje się nie w `game.json`, lecz komponentem
+`LootDrop` w prefabie wroga (`"LootDrop": { "prefab": "...", "chance": ... }`) —
+ma pierwszeństwo nad ścieżką domyślną i dropi wskazany pickup zamiast amunicji.

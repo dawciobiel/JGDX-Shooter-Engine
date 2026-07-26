@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "type": "AMMUNITION",
+  "templates": [
+    "entities/templates/base/pickup_default.json",
+    "entities/templates/visuals/pickup_box.json"
+  ],
+  "components": {
+    "Name": { "name": "Health Pack" },
+    "HealthPickup": { "amount": 25 },
+    "Renderer": {
+      "properties": {
+        "atlasPath": "data/textures/entities/pickups/health_and_ammo.atlas",
+        "regionName": "health-red"
+      }
+    }
+  }
+}
