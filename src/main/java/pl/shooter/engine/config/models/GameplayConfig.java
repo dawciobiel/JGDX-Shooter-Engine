@@ -84,6 +84,11 @@ public class GameplayConfig {
     public String healthPickup = "entities/prefabs/PICKUP_health/config.json";
 
     // Wave settings
+    /** When true, WaveSystem spawns survival waves of enemies around the player. Off by default;
+     *  scoring (points/kills) works independently of this. */
+    @JsonProperty("waveMode")
+    public boolean waveMode = false;
+
     @JsonProperty("spawnInterval")
     public float spawnInterval = 5.0f;
     

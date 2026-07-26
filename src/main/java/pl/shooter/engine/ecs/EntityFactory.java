@@ -23,6 +23,7 @@ import pl.shooter.engine.ecs.components.ObjectRendererComponent;
 import pl.shooter.engine.ecs.components.ParticleComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
 import pl.shooter.engine.ecs.components.PlayerStatsComponent;
+import pl.shooter.engine.ecs.components.ScoreComponent;
 import pl.shooter.engine.ecs.components.ProjectileComponent;
 import pl.shooter.engine.ecs.components.TextComponent;
 import pl.shooter.engine.ecs.components.TransformComponent;
@@ -113,6 +114,12 @@ public class EntityFactory {
 
         if (entityManager.getComponent(entity, PlayerStatsComponent.class) == null) {
             entityManager.addComponent(entity, new PlayerStatsComponent());
+        }
+
+        // Score/kills tracking (drives the HUD SCORE panel). The wave counter stays at its
+        // default until wave mode is enabled (see GameplayConfig.waveMode).
+        if (entityManager.getComponent(entity, ScoreComponent.class) == null) {
+            entityManager.addComponent(entity, new ScoreComponent());
         }
 
         entityManager.addComponent(entity, new NameComponent(playerConfig.nickname));

@@ -119,6 +119,9 @@ Audio: `audio/<kategoria>/maps/<mapId>/<file>` → fallback
   jednostkom z tej samej frakcji (np. AI → AI).
 - `cleanShotOnly` (boolean): jeśli `true`, AI sprawdza linię ognia przed
   strzałem — nie odda strzału, gdy na drodze jest ściana lub sojusznik.
+- `waveMode` (boolean, domyślnie `false`): tryb fal — gdy `true`, `WaveSystem`
+  spawnuje fale wrogów wokół gracza (survival). Scoring (punkty/zabójstwa)
+  działa niezależnie od tego trybu.
 
 #### Drop lootu przez wrogów
 
