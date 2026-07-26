@@ -71,5 +71,7 @@ systems:
   package: pl.shooter.engine.ecs.systems
 - name: UISystem
   package: pl.shooter.engine.ecs.systems
+- name: UsableItemSystem
+  package: pl.shooter.engine.ecs.systems
 - name: WaveSystem
   package: pl.shooter.engine.ecs.systems

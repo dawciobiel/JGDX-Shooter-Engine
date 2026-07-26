@@ -11,6 +11,8 @@
     "interactKeys": [34],
     "pickupItemKeys": [35],
     "dropItemKeys": [36],
+    "useItemKeys": [31],
+    "itemNextKeys": [52],
     "detonateKeys": [37],
     "pauseKeys": [111],
     "restartKeys": [62, 46],

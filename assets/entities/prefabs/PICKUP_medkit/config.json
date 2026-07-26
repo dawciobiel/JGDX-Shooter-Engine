@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "type": "AMMUNITION",
+  "templates": [
+    "entities/templates/base/pickup_default.json"
+  ],
+  "components": {
+    "Name": { "name": "Medkit" },
+    "UsableItem": { "itemId": "medkit", "name": "Medkit", "effect": "HEAL", "magnitude": 25 },
+    "ObjectRenderer": { "color": "#33CC33", "radius": 10, "isCircle": false }
+  }
+}
