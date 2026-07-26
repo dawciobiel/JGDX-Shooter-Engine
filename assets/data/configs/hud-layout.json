@@ -1,5 +1,10 @@
 {
   "version": "1.0.0",
+  "messageBackdrop": {
+    "enabled": true,
+    "color": "#000000",
+    "opacity": 0.6
+  },
   "layout": {
     "elements": [
       {
@@ -155,10 +160,11 @@
           "x": "center",
           "y": "center",
           "anchor": "center",
-          "offset_y": 75
+          "offset_x": -100,
+          "offset_y": 200
         },
         "text": "{message}",
-        "font_size": 18,
+        "font_size": 28,
         "color": "#FFFF00"
       }
     ]

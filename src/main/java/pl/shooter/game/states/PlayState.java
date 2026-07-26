@@ -15,6 +15,7 @@ import pl.shooter.engine.context.GameContext;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.components.HealthComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
+import pl.shooter.engine.ecs.components.PlayerStatsComponent;
 import pl.shooter.engine.ecs.components.ScoreComponent;
 import pl.shooter.engine.ecs.systems.AISystem;
 import pl.shooter.engine.ecs.systems.AmbientSoundSystem;
@@ -75,7 +76,8 @@ public class PlayState extends GameState {
     private final Viewport uiViewport;
     private final String mapPath;
     private boolean isGameOver = false;
-    private String pendingMapTransition = null;
+    private boolean awaitingSummaryContinue = false;
+    private String summaryNextMap = null;
 
     public PlayState(GameStateManager gsm, String mapPath, GameContext context, MapData mapData) {
         this(gsm, mapPath, context, mapData, true);
@@ -207,13 +209,13 @@ public class PlayState extends GameState {
     }
 
     private void onMapCompleted(MapCompletedEvent event) {
-        if (event.nextMap != null) {
-            pendingMapTransition = event.nextMap;
-        } else {
-            // Final map — show victory message
-            context.eventBus.publish(new MessageEvent("LEVEL COMPLETE!", 9999f));
-            isGameOver = true;
-        }
+        // Show an end-of-map summary, freeze the whole world, and wait for the player to continue.
+        // Freezing (instead of only disabling damage) prevents odd states like enemies swarming
+        // the player, and blocks item pickups / any interaction while the summary is up.
+        context.eventBus.publish(new MessageEvent(buildMapSummary(event.nextMap == null), 9999f));
+        context.engine.setPaused(true);
+        awaitingSummaryContinue = true;
+        summaryNextMap = event.nextMap;
     }
 
     private void checkGameOver() {
@@ -253,6 +255,27 @@ public class PlayState extends GameState {
         List<Entity> players = context.entityManager
                 .getEntitiesWithComponents(PlayerComponent.class, ScoreComponent.class);
         return players.isEmpty() ? null : players.getFirst();
+    }
+
+    /** End-of-map summary text: total session score plus this map's kills and accuracy. */
+    private String buildMapSummary(boolean finalMap) {
+        int score = 0;
+        int kills = 0;
+        int accuracy = 0;
+        Entity player = firstPlayerWithScore();
+        if (player != null) {
+            ScoreComponent sc = context.entityManager.getComponent(player, ScoreComponent.class);
+            if (sc != null) score = sc.score;
+            PlayerStatsComponent ps = context.entityManager.getComponent(player, PlayerStatsComponent.class);
+            if (ps != null) {
+                kills = ps.getKills();
+                accuracy = Math.round(ps.getAccuracy() * 100f);
+            }
+        }
+        String header = finalMap ? "GAME COMPLETE!" : "MAP COMPLETE!";
+        return header + "\n\nScore: " + score
+                + "\nKills: " + kills + "   Accuracy: " + accuracy + "%"
+                + "\n\nPress SPACE to continue";
     }
 
     @Override
@@ -297,10 +320,17 @@ public class PlayState extends GameState {
 
         context.engine.update(deltaTime);
 
-        // Handle map transition triggered by MapCompletionSystem
-        if (pendingMapTransition != null) {
-            captureSessionScore(); // keep score across the map transition
-            gsm.setAbsoluteState(new LoadingState(gsm, pendingMapTransition));
+        // End-of-map summary is showing: wait for the player to continue, then transition.
+        if (awaitingSummaryContinue) {
+            if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.RESTART)) {
+                captureSessionScore(); // keep score across the map transition
+                if (summaryNextMap != null) {
+                    gsm.setAbsoluteState(new LoadingState(gsm, summaryNextMap));
+                } else {
+                    gsm.resetSession(); // whole run finished → back to menu, fresh session next time
+                    gsm.setAbsoluteState(new MenuState(gsm));
+                }
+            }
             return;
         }
 

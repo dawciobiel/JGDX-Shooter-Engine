@@ -6,6 +6,15 @@
   "required": ["layout"],
   "properties": {
     "version": { "type": "string" },
+    "messageBackdrop": {
+      "type": "object",
+      "description": "Screen dim drawn behind persistent center messages (end-of-map summary, game over).",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "color": { "$ref": "#/definitions/color" },
+        "opacity": { "type": "number" }
+      }
+    },
     "layout": {
       "type": "object",
       "required": ["elements"],

@@ -30,4 +30,4 @@
 	- [ ] Statystyki postaci (XP, poziomy, umiejętności)
 	- [x] **System punktowania (scoring)** — `ScoreComponent` podpięty do gracza w `EntityFactory.createPlayer`; `score.score`/`kills` liczone przez `DamageSystem` i pokazywane na HUD (`score_wave` odsłonięty, tylko linia `SCORE`). Odsprzęgnięto od trybu fal — `WaveSystem` bramkowany flagą `GameplayConfig.waveMode` (domyślnie `false`) zamiast samą obecnością `ScoreComponent`.
 	- [ ] **Tryb fal (Wave mode / `WaveSystem`)** — *późniejszy etap*. Bramka `GameplayConfig.waveMode` już istnieje (domyślnie `false`). Do zrobienia: włączanie per-mapa/config (nie globalnie), przywrócenie linii `WAVE` na HUD (`score_wave`), balans i testy trybu.
-	- [ ] Podsumowanie po zakończeniu mapy (end-of-map stats)
+	- [x] **Podsumowanie po zakończeniu mapy** — po ukończeniu mapy panel: łączny `SCORE` (sesja) + `KILLS`/`ACCURACY` z tej mapy, „Press SPACE to continue" → następna mapa (lub menu przy ostatniej).

@@ -15,9 +15,25 @@ public class HUDLayoutConfig {
     
     @JsonProperty("layout")
     public LayoutConfig layout = new LayoutConfig();
-    
+
+    /** Screen dim drawn behind persistent center messages (end-of-map summary, game over). */
+    @JsonProperty("messageBackdrop")
+    public MessageBackdropConfig messageBackdrop = new MessageBackdropConfig();
+
     public static class LayoutConfig {
         @JsonProperty("elements")
         public List<HUDElementConfig> elements;
+    }
+
+    public static class MessageBackdropConfig {
+        @JsonProperty("enabled")
+        public boolean enabled = true;
+
+        @JsonProperty("color")
+        public String color = "#000000";
+
+        /** Alpha [0..1] of the dim. */
+        @JsonProperty("opacity")
+        public float opacity = 0.6f;
     }
 }
