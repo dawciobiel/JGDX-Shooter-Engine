@@ -65,6 +65,8 @@
   </object>
   <object id="20" name="zombie_standard" type="spawn" x="608" y="549" width="64" height="64">
    <properties>
+    <property name="comp.LootDrop.chance" type="float" value="1"/>
+    <property name="comp.LootDrop.prefab" value="entities/prefabs/PICKUP_medkit/config.json"/>
     <property name="prefab" value="entities/prefabs/ENEMY_zombie_dodger/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
@@ -74,7 +76,7 @@
     <property name="enemyPool" value="entities/prefabs/ENEMY_zombie_dodger/config.json"/>
     <property name="interval" type="float" value="5"/>
     <property name="maxActive" type="int" value="2"/>
-    <property name="requiresSighting" type="bool" value="true"/>
+    <property name="requiresSighting" type="bool" value="false"/>
     <property name="role" value="SPAWNER"/>
     <property name="type" value="POINT"/>
    </properties>

@@ -13,15 +13,19 @@ public class EntityBuilderRegistry {
         builders.put(builder.type().toUpperCase(), builder);
     }
 
-    @SuppressWarnings("unchecked")
     public <T> T build(ConfigNode node, AssetLoader assets) {
+        return build(node, assets, null);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T> T build(ConfigNode node, AssetLoader assets, Map<String, Object> componentOverrides) {
         String type = node.getString("type", "UNKNOWN").toUpperCase();
         EntityBuilder<?> builder = builders.get(type);
-        
+
         if (builder == null) {
             throw new RuntimeException("No builder registered for entity type: " + type);
         }
-        
-        return (T) builder.build(node, assets);
+
+        return (T) builder.build(node, assets, componentOverrides);
     }
 }

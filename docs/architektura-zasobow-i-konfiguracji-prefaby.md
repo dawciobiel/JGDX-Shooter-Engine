@@ -9,6 +9,15 @@ Instead of deep inheritance trees, we use **Composition over Inheritance**. Enti
 ### How it works
 1. **Templates**: Small, domain-specific files defining one or more components.
 2. **Merging Logic**: Templates are applied in the order they appear in the `templates` array. Each subsequent template (and finally the main prefab) can overwrite properties from previous ones (**Deep Merge** for maps, **Overwrite** for primitives and lists).
+3. **Per-instance overrides**: The last layer of the merge. A single entity placed on a map can override any component field via `comp.*` properties on its Tiled object, without touching the prefab shared by every other instance of that type. Same merge rules as above; see [architektura-map.md](architektura-map.md#per-instancyjne-overridey-komponentów-comp).
+
+The resulting precedence chain:
+
+```text
+parent → templates (in order) → prefab → per-instance overrides (TMX comp.*)
+```
+
+Resolved prefabs are cached and shared, so `PrefabService.withOverrides` merges into a copy and never mutates them.
 
 ---
 

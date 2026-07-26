@@ -74,9 +74,17 @@ public class ConfigService {
     }
 
     public <T> T get(String path) {
+        return get(path, null);
+    }
+
+    /**
+     * Builds the configured object, applying per-instance component overrides
+     * (component alias &rarr; field values) on top of the prefab.
+     */
+    public <T> T get(String path, java.util.Map<String, Object> componentOverrides) {
         ConfigNode node = registry.getOrLoad(path, loader);
         if (assetLoader != null) assetLoader.enqueue(node, LoadStrategy.LAZY);
-        return builders.build(node, assetLoader);
+        return builders.build(node, assetLoader, componentOverrides);
     }
 
     public <T> T loadAssetConfig(String path, Class<T> dataClass) {

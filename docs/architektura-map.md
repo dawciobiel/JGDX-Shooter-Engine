@@ -48,6 +48,7 @@ Plik `.tmx` (XML z edytora Tiled) dostarcza:
   wprost z prostokąta w Tiled, a właściwości obiektu to:
   - `role` — rola encji (patrz niżej),
   - `prefab` — ścieżka do prefabu (`entities/prefabs/.../config.json`),
+  - `comp.*` — per-instancyjne override'y komponentów (patrz niżej),
   - dowolne dodatkowe właściwości (kopiowane do `EntityEntry.properties`).
 
 ### Role encji
@@ -61,7 +62,67 @@ wartość specjalna `SPAWNER`.
 - `SPAWNER` → encja ze `SpawnerComponent`; właściwości obiektu:
   `type`, `interval`, `maxActive`, `totalToSpawn`, `minWave`,
   `requiresSighting`, `enemyPool` (lista prefabów rozdzielona przecinkami).
-- pozostałe role → `EntityFactory.instantiate(role, prefab, x, y)`.
+- pozostałe role → `EntityFactory.instantiate(role, prefab, x, y, overrides)`.
+
+### Per-instancyjne override'y komponentów (`comp.*`)
+
+Prefab opisuje **typ** encji, więc zmiana w nim dotyczy wszystkich jej
+egzemplarzy. Aby zmienić pojedynczą jednostkę postawioną na mapie
+(„ten konkretny zombie dropi apteczkę"), dodaje się do obiektu w Tiled
+właściwości z prefiksem `comp.`:
+
+```text
+comp.<Komponent>.<pole>[.<pole zagnieżdżone>...] = wartość
+```
+
+`<Komponent>` to alias zarejestrowany w `PrefabService`
+(np. `Health`, `LootDrop`, `AI`, `Renderer`) — ten sam, którego używa się
+w sekcji `components` prefabu.
+
+Przykład obiektu w `map.tmx`:
+
+```xml
+<object id="21" name="zombie_boss" type="spawn" x="608" y="549" width="64" height="64">
+ <properties>
+  <property name="prefab" value="entities/prefabs/ENEMY_zombie_dodger/config.json"/>
+  <property name="role" value="ENEMY"/>
+  <property name="comp.Health.hp" type="float" value="250"/>
+  <property name="comp.Health.maxHp" type="float" value="250"/>
+  <property name="comp.LootDrop.prefab" value="entities/prefabs/PICKUP_medkit_std/config.json"/>
+  <property name="comp.LootDrop.chance" type="float" value="0.5"/>
+ </properties>
+</object>
+```
+
+Zasady:
+
+- **Deep merge na wierzch prefabu** — nadpisywane są tylko wypisane pola;
+  reszta komponentu (i pozostałe komponenty) pochodzi z prefabu. Reguły
+  scalania są identyczne jak przy kompozycji szablonów: mapy scalane
+  głęboko, listy i wartości proste nadpisywane w całości
+  (`PrefabService.withOverrides`).
+- **Można dodać komponent, którego prefab nie ma** — jak `LootDrop`
+  w przykładzie wyżej.
+- **Właściwość bez pola** (`comp.Obstacle`) dodaje komponent z wartościami
+  domyślnymi; wartość właściwości jest wtedy ignorowana.
+- **Usunięcie komponentu nie jest wspierane** — override potrafi tylko
+  dodać lub zmienić dane.
+- Override'y są scalane **przed** zbudowaniem komponentów, więc widzą je
+  też etapy `postProcess` (np. tworzenie renderera z `Renderer`).
+- Typy właściwości Tiled (`int`, `float`, `bool`, string) są mapowane przez
+  Jackson na pola komponentu; niedopasowany typ kończy się błędem w logu
+  i pominięciem komponentu.
+- Nieznany alias komponentu jest logowany jako ostrzeżenie
+  (`Unknown component alias`) i pomijany.
+- **`SPAWNER` ich nie obsługuje** — spawner tworzy jednostki w runtime
+  z własnej puli prefabów, więc `comp.*` na obiekcie spawnera jest
+  ignorowane (z ostrzeżeniem w logu).
+
+Parsowanie realizuje `ComponentOverrideParser` (płaskie właściwości Tiled →
+zagnieżdżona mapa), wynik trafia do `EntityEntry.componentOverrides`,
+a stamtąd przez `EntityFactory.instantiate(...)` / `ConfigService.get(...)`
+do `PrefabEntityBuilder`. Override'y zapisują się do save'ów normalnie —
+`SaveService` serializuje faktyczne instancje komponentów, nie prefab.
 
 ---
 

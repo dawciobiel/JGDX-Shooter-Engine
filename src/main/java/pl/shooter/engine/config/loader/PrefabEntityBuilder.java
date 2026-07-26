@@ -44,6 +44,11 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
 
     @Override
     public Entity build(ConfigNode node, AssetLoader assets) {
+        return build(node, assets, null);
+    }
+
+    @Override
+    public Entity build(ConfigNode node, AssetLoader assets, Map<String, Object> componentOverrides) {
         // Get the fully resolved prefab from PrefabService using the node's path
         EntityPrefab config = prefabService.getPrefab(node.getPath(), role);
         
@@ -58,8 +63,16 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
 
         Entity entity = entityManager.createEntity();
 
-        if (config.components != null) {
-            for (Map.Entry<String, Object> entry : config.components.entrySet()) {
+        // Per-instance overrides (e.g. from a Tiled object) win over the resolved prefab. They are
+        // merged into a copy here, before the components are built, so postProcess() and every
+        // system downstream only ever see the final values.
+        boolean hasOverrides = componentOverrides != null && !componentOverrides.isEmpty();
+        Map<String, Object> components = hasOverrides
+                ? PrefabService.withOverrides(config.components, componentOverrides)
+                : config.components;
+
+        if (components != null) {
+            for (Map.Entry<String, Object> entry : components.entrySet()) {
                 String alias = entry.getKey();
 
                 Class<? extends Component> compClass = prefabService.getComponentClass(alias);
