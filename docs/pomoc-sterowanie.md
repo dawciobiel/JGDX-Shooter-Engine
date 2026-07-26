@@ -10,6 +10,16 @@ Overlay czyta **realne bindy** z konfiguracji (`assets/data/configs/input.toml` 
 więc po zmianie klawisza legenda pokazuje aktualny — nic nie jest zaszyte na sztywno. Wygląd
 (przyciemnienie tła) korzysta z `messageBackdrop` z `hud-layout.json`, tak jak podsumowanie mapy.
 
+## Formatowanie legendy
+
+- Dwie wyrównane kolumny: **KLAWISZ** (pogrubiony, żółty) i **AKCJA** (biały). Kolumny mają stałą
+  szerokość (renderowane na stałych pozycjach X, nie przez dopełnianie spacjami — dzięki temu są
+  wyrównane niezależnie od czcionki proporcjonalnej).
+- Wiele klawiszy jednej akcji rozdzielonych `, ` (przecinek + spacja).
+- Klawisze strzałek pokazywane jako arrowheady `˄ ˅ ˂ ˃` (glify z bundlowanego `.ttf`, więc
+  identyczne na Windows/Linux/macOS — nie zależą od fontów systemowych).
+- Legenda auto-skaluje się do wysokości/szerokości ekranu.
+
 ## Konfiguracja klawisza
 
 ```toml

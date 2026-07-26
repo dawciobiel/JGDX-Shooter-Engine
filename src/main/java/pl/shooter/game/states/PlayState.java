@@ -285,37 +285,36 @@ public class PlayState extends GameState {
     private void setHelpOpen(boolean open) {
         this.helpOpen = open;
         context.engine.setPaused(open);
-        context.eventBus.publish(new pl.shooter.engine.events.HelpEvent(open ? buildHelpText() : null));
+        context.eventBus.publish(open ? buildHelp() : pl.shooter.engine.events.HelpEvent.hide());
     }
 
-    /** Builds the controls legend from the real key bindings (configurable in input.toml). */
-    private String buildHelpText() {
-        StringBuilder sb = new StringBuilder("STEROWANIE\n\n");
-        sb.append("Ruch:  ")
-          .append(ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_UP)).append(" / ")
-          .append(ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_LEFT)).append(" / ")
-          .append(ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_DOWN)).append(" / ")
-          .append(ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_RIGHT)).append("\n");
-        sb.append("Strzał:  ").append(ControlsLegend.mouse(inputMapper, pl.shooter.engine.input.GameAction.SHOOT)).append("\n");
-        appendControl(sb, "Przeładuj", pl.shooter.engine.input.GameAction.RELOAD);
-        appendControl(sb, "Interakcja", pl.shooter.engine.input.GameAction.INTERACT);
-        appendControl(sb, "Podnieś przedmiot", pl.shooter.engine.input.GameAction.PICKUP_ITEM);
-        appendControl(sb, "Upuść broń", pl.shooter.engine.input.GameAction.DROP_ITEM);
-        appendControl(sb, "Użyj przedmiotu", pl.shooter.engine.input.GameAction.USE_ITEM);
-        appendControl(sb, "Następny przedmiot", pl.shooter.engine.input.GameAction.ITEM_NEXT);
-        appendControl(sb, "Poprzednia broń", pl.shooter.engine.input.GameAction.WEAPON_PREV);
-        appendControl(sb, "Następna broń", pl.shooter.engine.input.GameAction.WEAPON_NEXT);
-        appendControl(sb, "Detonacja", pl.shooter.engine.input.GameAction.DETONATE);
-        appendControl(sb, "Szybki zapis", pl.shooter.engine.input.GameAction.QUICK_SAVE);
-        appendControl(sb, "Szybki odczyt", pl.shooter.engine.input.GameAction.QUICK_LOAD);
-        appendControl(sb, "Pauza / menu", pl.shooter.engine.input.GameAction.PAUSE);
-        appendControl(sb, "Pomoc", pl.shooter.engine.input.GameAction.HELP);
-        sb.append("\nF1 / ESC — zamknij");
-        return sb.toString();
+    /** Builds the controls legend (key | action rows) from the real key bindings. */
+    private pl.shooter.engine.events.HelpEvent buildHelp() {
+        java.util.List<String[]> rows = new java.util.ArrayList<>();
+        rows.add(new String[]{"KLAWISZ", "AKCJA"});
+        rows.add(new String[]{ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_UP), "Ruch w górę"});
+        rows.add(new String[]{ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_DOWN), "Ruch w dół"});
+        rows.add(new String[]{ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_LEFT), "Ruch w lewo"});
+        rows.add(new String[]{ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_RIGHT), "Ruch w prawo"});
+        rows.add(new String[]{ControlsLegend.mouse(inputMapper, pl.shooter.engine.input.GameAction.SHOOT), "Strzał"});
+        addRow(rows, "Przeładuj", pl.shooter.engine.input.GameAction.RELOAD);
+        addRow(rows, "Interakcja", pl.shooter.engine.input.GameAction.INTERACT);
+        addRow(rows, "Podnieś przedmiot", pl.shooter.engine.input.GameAction.PICKUP_ITEM);
+        addRow(rows, "Upuść broń", pl.shooter.engine.input.GameAction.DROP_ITEM);
+        addRow(rows, "Użyj przedmiotu", pl.shooter.engine.input.GameAction.USE_ITEM);
+        addRow(rows, "Następny przedmiot", pl.shooter.engine.input.GameAction.ITEM_NEXT);
+        addRow(rows, "Poprzednia broń", pl.shooter.engine.input.GameAction.WEAPON_PREV);
+        addRow(rows, "Następna broń", pl.shooter.engine.input.GameAction.WEAPON_NEXT);
+        addRow(rows, "Detonacja", pl.shooter.engine.input.GameAction.DETONATE);
+        addRow(rows, "Szybki zapis", pl.shooter.engine.input.GameAction.QUICK_SAVE);
+        addRow(rows, "Szybki odczyt", pl.shooter.engine.input.GameAction.QUICK_LOAD);
+        addRow(rows, "Pauza / menu", pl.shooter.engine.input.GameAction.PAUSE);
+        addRow(rows, "Pomoc", pl.shooter.engine.input.GameAction.HELP);
+        return new pl.shooter.engine.events.HelpEvent("STEROWANIE", rows, "F1 / ESC — zamknij");
     }
 
-    private void appendControl(StringBuilder sb, String label, pl.shooter.engine.input.GameAction action) {
-        sb.append(label).append(":  ").append(ControlsLegend.keys(inputMapper, action)).append("\n");
+    private void addRow(java.util.List<String[]> rows, String label, pl.shooter.engine.input.GameAction action) {
+        rows.add(new String[]{ControlsLegend.keys(inputMapper, action), label});
     }
 
     @Override

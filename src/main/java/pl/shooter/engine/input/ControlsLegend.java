@@ -18,14 +18,28 @@ public final class ControlsLegend {
     public static String keys(InputMapper mapper, GameAction action) {
         List<Integer> codes = mapper.getKeysFor(action);
         if (codes.isEmpty()) return "—";
-        return codes.stream().map(Input.Keys::toString).collect(Collectors.joining("/"));
+        return codes.stream().map(ControlsLegend::keyName).collect(Collectors.joining(", "));
     }
 
     /** Bound mouse buttons for the action as an "LPM/PPM"-style string, or "—" when unbound. */
     public static String mouse(InputMapper mapper, GameAction action) {
         List<Integer> buttons = mapper.getMouseButtonsFor(action);
         if (buttons.isEmpty()) return "—";
-        return buttons.stream().map(ControlsLegend::mouseName).collect(Collectors.joining("/"));
+        return buttons.stream().map(ControlsLegend::mouseName).collect(Collectors.joining(", "));
+    }
+
+    /**
+     * Human key name; arrow keys become directional arrowheads (˄ ˅ ˂ ˃) that the bundled font
+     * renders, so they show as arrows on every OS (the glyph comes from the .ttf, not the OS).
+     */
+    private static String keyName(int code) {
+        return switch (code) {
+            case Input.Keys.UP -> "˄";
+            case Input.Keys.DOWN -> "˅";
+            case Input.Keys.LEFT -> "˂";
+            case Input.Keys.RIGHT -> "˃";
+            default -> Input.Keys.toString(code);
+        };
     }
 
     private static String mouseName(int button) {

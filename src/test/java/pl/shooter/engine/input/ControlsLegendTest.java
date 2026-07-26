@@ -25,8 +25,8 @@ class ControlsLegendTest {
     void testKeysFormatsRealBindings() {
         InputMapper mapper = defaultMapper();
         assertEquals("F1", ControlsLegend.keys(mapper, GameAction.HELP));
-        assertTrue(ControlsLegend.keys(mapper, GameAction.MOVE_UP).contains("W"),
-                "Movement legend reflects the real WASD binding");
+        // MOVE_UP is bound to W + the Up arrow key; the arrow becomes the ˄ arrowhead, joined with ", ".
+        assertEquals("W, ˄", ControlsLegend.keys(mapper, GameAction.MOVE_UP));
     }
 
     @Test

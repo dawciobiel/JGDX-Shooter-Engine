@@ -50,7 +50,7 @@ public class UISystem extends GameSystem {
     private String activeMessage;
     private float messageTimer;
     private boolean showMessageBackdrop; // dim the screen behind persistent messages (summary/game-over)
-    private String helpText; // controls-help overlay content; null = hidden
+    private pl.shooter.engine.events.HelpEvent helpModel; // controls-help overlay model; null/rows==null = hidden
     private Texture cachedWeaponIcon;
     private String lastWeaponId;
     private Texture cachedCrosshair;
@@ -72,8 +72,8 @@ public class UISystem extends GameSystem {
         
         com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator generator = new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator(Gdx.files.internal("assets/" + fontPath));
         com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter parameter = new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter();
-        parameter.size = 18;
-        parameter.characters = com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.DEFAULT_CHARS + "ąĄćĆęĘłŁńŃóÓśŚźŹżŻ";
+        parameter.size = 19;
+        parameter.characters = com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.DEFAULT_CHARS + "ąĄćĆęĘłŁńŃóÓśŚźŹżŻ˂˃˄˅";
         this.font = generator.generateFont(parameter);
         generator.dispose();
         
@@ -94,7 +94,7 @@ public class UISystem extends GameSystem {
             }
         });
 
-        eventBus.subscribe(pl.shooter.engine.events.HelpEvent.class, event -> this.helpText = event.text);
+        eventBus.subscribe(pl.shooter.engine.events.HelpEvent.class, event -> this.helpModel = event);
     }
     
     /**
@@ -199,38 +199,87 @@ public class UISystem extends GameSystem {
         renderHelpOverlay();
     }
 
-    /** Draws the controls-help overlay (dim + centred, auto-fitted legend) when toggled on. */
+    /** Draws the controls-help overlay: dim + centred two-column table (bold yellow keys | actions). */
     private void renderHelpOverlay() {
-        if (helpText == null) return;
+        if (helpModel == null || helpModel.rows == null) return;
 
         float vw = viewport.getWorldWidth();
         float vh = viewport.getWorldHeight();
+        java.util.List<String[]> rows = helpModel.rows;
 
+        // Dim (reuses the summary backdrop config).
         var backdrop = hudLayoutManager.getMessageBackdrop();
-        Color dim = backdrop.enabled ? Color.valueOf(backdrop.color) : Color.BLACK;
+        Color dimC = backdrop.enabled ? Color.valueOf(backdrop.color) : Color.BLACK;
         float opacity = backdrop.enabled ? backdrop.opacity : 0.6f;
-
         com.badlogic.gdx.Gdx.gl.glEnable(com.badlogic.gdx.graphics.GL20.GL_BLEND);
         com.badlogic.gdx.Gdx.gl.glBlendFunc(com.badlogic.gdx.graphics.GL20.GL_SRC_ALPHA, com.badlogic.gdx.graphics.GL20.GL_ONE_MINUS_SRC_ALPHA);
         shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-        shapeRenderer.setColor(dim.r, dim.g, dim.b, opacity);
+        shapeRenderer.setColor(dimC.r, dimC.g, dimC.b, opacity);
         shapeRenderer.rect(0, 0, vw, vh);
         shapeRenderer.end();
         com.badlogic.gdx.Gdx.gl.glDisable(com.badlogic.gdx.graphics.GL20.GL_BLEND);
 
+        // Measure columns at scale 1, then auto-fit to the screen.
+        font.getData().setScale(1f);
+        float keyColW = 0f, actColW = 0f;
+        for (String[] r : rows) {
+            layout.setText(font, r[0]); keyColW = Math.max(keyColW, layout.width);
+            layout.setText(font, r[1]); actColW = Math.max(actColW, layout.width);
+        }
+        float lineH = font.getLineHeight();
+        float gap = lineH;
+        boolean hasTitle = helpModel.title != null;
+        boolean hasFooter = helpModel.footer != null;
+        int extra = (hasTitle ? 2 : 0) + (hasFooter ? 2 : 0);
+        float blockW = keyColW + gap + actColW;
+        float blockH = (rows.size() + extra) * lineH;
+
+        float scale = 1f;
+        if (blockH > vh * 0.9f) scale = Math.min(scale, vh * 0.9f / blockH);
+        if (blockW > vw * 0.9f) scale = Math.min(scale, vw * 0.9f / blockW);
+        if (scale != 1f) {
+            font.getData().setScale(scale);
+            keyColW *= scale; actColW *= scale; gap *= scale; lineH *= scale; blockW *= scale; blockH *= scale;
+        }
+
+        float x = (vw - blockW) / 2f;
+        float y = (vh + blockH) / 2f;
+
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
-        font.getData().setScale(1f);
-        layout.setText(font, helpText);
-        if (layout.height > vh * 0.85f) {
-            font.getData().setScale(vh * 0.85f / layout.height);
-            layout.setText(font, helpText);
+
+        if (hasTitle) {
+            layout.setText(font, helpModel.title);
+            font.setColor(Color.YELLOW);
+            drawBold(helpModel.title, (vw - layout.width) / 2f, y, scale);
+            y -= lineH * 2f;
         }
-        font.setColor(Color.WHITE);
-        font.draw(batch, helpText, (vw - layout.width) / 2f, (vh + layout.height) / 2f);
+
+        for (String[] r : rows) {
+            font.setColor(Color.YELLOW);
+            drawBold(r[0], x, y, scale);                  // keys column (bold, yellow)
+            font.setColor(Color.WHITE);
+            font.draw(batch, r[1], x + keyColW + gap, y); // action column
+            y -= lineH;
+        }
+
+        if (hasFooter) {
+            y -= lineH;
+            layout.setText(font, helpModel.footer);
+            font.setColor(Color.LIGHT_GRAY);
+            font.draw(batch, helpModel.footer, (vw - layout.width) / 2f, y);
+        }
+
         font.getData().setScale(1f);
+        font.setColor(Color.WHITE);
         batch.end();
+    }
+
+    /** Faux-bold (the font has no bold face): draw twice with a small horizontal offset. */
+    private void drawBold(String text, float x, float y, float scale) {
+        font.draw(batch, text, x, y);
+        font.draw(batch, text, x + Math.max(0.6f, scale), y);
     }
     
     private void renderOldHUD(Entity player, HealthComponent health, ScoreComponent score, 
