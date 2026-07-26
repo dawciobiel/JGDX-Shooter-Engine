@@ -27,5 +27,10 @@ public class UsableItemComponent implements Component {
     /** Whether one unit is removed from the stack on use. */
     public boolean consumedOnUse = true;
 
+    /** Optional inventory-slot icon (UI atlas region / texture path); falls back to {@link #color}. */
+    public String icon;
+    /** Optional inventory-slot fallback colour (hex) when there is no icon. */
+    public String color;
+
     public UsableItemComponent() {}
 }

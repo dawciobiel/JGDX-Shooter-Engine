@@ -42,6 +42,8 @@ Deklarowany data-driven na prefabie pickupa:
 | `effect` | string (enum) | Efekt użycia. Obecnie: `HEAL`. |
 | `magnitude` | number | Siła efektu (dla `HEAL` — ilość przywracanego HP). |
 | `consumedOnUse` | boolean | Czy użycie zdejmuje jedną sztukę (domyślnie `true`). |
+| `icon` | string | (opcjonalne) Ikona slotu w HUD (region atlasu UI / ścieżka tekstury). |
+| `color` | string | (opcjonalne) Kolor slotu (hex), gdy brak ikony. |
 
 ### Model ekwipunku
 
@@ -66,7 +68,14 @@ przedmiotu i zdejmuje jedną sztukę (przy zerze slot znika). Użycie przy pełn
 Nowe efekty dodaje się przez rozszerzenie enuma `UsableItemComponent.Effect` oraz
 gałęzi `applyEffect` w `UsableItemSystem`.
 
+## HUD
+
+Konsumpcyjne (oraz bronie i amunicja) pokazuje konfigurowalny hotbar — element `slot_list`
+w `hud-layout.json` (`data_source`: `player.items` / `player.weapons` / `player.ammo`).
+Ikonę slotu bierze z `UsableItem.icon`, a przy jej braku z `UsableItem.color`
+(fallback: kolorowy box). Szczegóły: [hud-layout-guide.md](hud-layout-guide.md).
+
 ## Follow-up
 
-- Linia HUD z aktywnym przedmiotem i liczbą sztuk (nie zrealizowane).
-- Dźwięk / feedback przy użyciu.
+- Dźwięk / feedback przy użyciu przedmiotu.
+- Docelowe ikony przedmiotów (dziś medkit ma tylko kolor).

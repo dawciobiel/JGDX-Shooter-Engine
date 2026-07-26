@@ -166,6 +166,46 @@
         "text": "{message}",
         "font_size": 28,
         "color": "#FFFF00"
+      },
+      {
+        "id": "weapon_hotbar",
+        "type": "slot_list",
+        "data_source": "player.weapons",
+        "position": { "x": "center", "y": 16, "anchor": "top-center" },
+        "direction": "horizontal",
+        "slot_size": 48,
+        "spacing": 6,
+        "max_slots": 9,
+        "active_highlight_color": "#FFCC00",
+        "background_color": "#000000AA",
+        "show_count": true,
+        "show_index": true,
+        "default_icon": "icons/default.png"
+      },
+      {
+        "id": "consumable_hotbar",
+        "type": "slot_list",
+        "data_source": "player.items",
+        "position": { "x": "center", "y": 72, "anchor": "top-center" },
+        "direction": "horizontal",
+        "slot_size": 40,
+        "spacing": 6,
+        "active_highlight_color": "#00FFCC",
+        "background_color": "#000000AA",
+        "show_count": true,
+        "show_index": false
+      },
+      {
+        "id": "ammo_list",
+        "type": "slot_list",
+        "data_source": "player.ammo",
+        "position": { "x": 16, "y": 16, "anchor": "top-right" },
+        "direction": "horizontal",
+        "slot_size": 40,
+        "spacing": 6,
+        "background_color": "#000000AA",
+        "show_count": true,
+        "show_index": false
       }
     ]
   }

@@ -197,7 +197,9 @@
             "name": { "type": "string" },
             "effect": { "type": "string", "enum": ["HEAL"] },
             "magnitude": { "type": "number" },
-            "consumedOnUse": { "type": "boolean" }
+            "consumedOnUse": { "type": "boolean" },
+            "icon": { "type": "string" },
+            "color": { "type": "string" }
           },
           "required": ["effect"]
         }
