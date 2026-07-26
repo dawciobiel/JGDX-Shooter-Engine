@@ -11,8 +11,8 @@
     "Renderer": {
       "properties": {
         "primaryColor": "#00FFFF",
-        "atlasPath": "data/textures/entities/pickups/9mm_regular.atlas",
-        "regionName": "idle"
+        "atlasPath": "data/textures/entities/pickups/health_and_ammo.atlas",
+        "regionName": "ammo-shotgun-alt"
       }
     }
   }

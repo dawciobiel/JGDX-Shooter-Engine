@@ -11,8 +11,8 @@
     "Renderer": {
       "properties": {
         "primaryColor": "#FF5722",
-        "atlasPath": "data/textures/entities/pickups/60mm_warhead.atlas",
-        "regionName": "idle"
+        "atlasPath": "data/textures/entities/pickups/health_and_ammo.atlas",
+        "regionName": "ammo-rifle"
       }
     }
   }
