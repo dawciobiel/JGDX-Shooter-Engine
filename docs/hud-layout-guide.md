@@ -192,6 +192,40 @@ Element graficzny (np. ikona broni).
 }
 ```
 
+### 6. Slot List (Sloty Ekwipunku)
+
+Rząd (lub kolumna) slotów ekwipunku związany z kolekcją. Renderuje jeden slot na wpis: ikona lub kolor, numer, licznik oraz podświetlenie aktywnego slotu.
+
+```json
+{
+  "id": "weapon_hotbar",
+  "type": "slot_list",
+  "data_source": "player.weapons",
+  "position": { "x": "center", "y": 16, "anchor": "top-center" },
+  "direction": "horizontal",
+  "slot_size": 48,
+  "spacing": 6,
+  "max_slots": 9,
+  "active_highlight_color": "#FFCC00",
+  "background_color": "#000000AA",
+  "show_count": true,
+  "show_index": true,
+  "default_icon": "icons/default.png"
+}
+```
+
+Pola:
+- `data_source` — kolekcja: `player.weapons`, `player.items` (konsumpcyjne) lub `player.ammo`.
+- `direction` — `horizontal` | `vertical`.
+- `slot_size`, `spacing`, `max_slots` (`0` = bez limitu).
+- `active_highlight_color` — ramka aktywnego slotu.
+- `background_color` — tło slotu (obsługuje `#RRGGBBAA`).
+- `show_count` — licznik (magazynek broni / liczba konsumpcyjnych / ilość amunicji).
+- `show_index` — numer `1–9` (mapuje się na klawisze `WEAPON_1..9`).
+- `default_icon` — ikona zastępcza dla wpisów bez własnej.
+
+Ikony slotów: bronie z `WeaponComponent.iconPath`, konsumpcyjne z `UsableItem.icon` (fallback `UsableItem.color`), amunicja pokazuje skróconą etykietę `ammoId` + liczbę.
+
 ## System Pozycjonowania
 
 ### Kotwice (Anchors)

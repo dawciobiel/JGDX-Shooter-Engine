@@ -20,7 +20,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
     @JsonSubTypes.Type(value = TextGroupElementConfig.class, name = "text_group"),
     @JsonSubTypes.Type(value = BarElementConfig.class, name = "bar"),
     @JsonSubTypes.Type(value = PanelElementConfig.class, name = "panel"),
-    @JsonSubTypes.Type(value = IconElementConfig.class, name = "icon")
+    @JsonSubTypes.Type(value = IconElementConfig.class, name = "icon"),
+    @JsonSubTypes.Type(value = SlotListElementConfig.class, name = "slot_list")
 })
 public class HUDElementConfig {
     @JsonProperty("id")

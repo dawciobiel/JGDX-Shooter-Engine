@@ -6,7 +6,7 @@
   ],
   "components": {
     "Name": { "name": "Medkit" },
-    "UsableItem": { "itemId": "medkit", "name": "Medkit", "effect": "HEAL", "magnitude": 25 },
+    "UsableItem": { "itemId": "medkit", "name": "Medkit", "effect": "HEAL", "magnitude": 25, "color": "#33CC33" },
     "ObjectRenderer": { "color": "#33CC33", "radius": 10, "isCircle": false }
   }
 }

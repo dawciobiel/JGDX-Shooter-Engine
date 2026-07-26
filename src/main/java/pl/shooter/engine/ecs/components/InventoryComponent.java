@@ -66,6 +66,11 @@ public class InventoryComponent implements Component {
         return ammoCounts.getOrDefault(ammoId, 0);
     }
 
+    /** Count of the given usable item currently held (by its stacking key). */
+    public int usableCountFor(UsableItemComponent item) {
+        return item == null ? 0 : itemCounts.getOrDefault(usableKey(item), 0);
+    }
+
     private static String usableKey(UsableItemComponent item) {
         if (item.itemId != null && !item.itemId.isEmpty()) return item.itemId;
         if (item.name != null && !item.name.isEmpty()) return item.name;

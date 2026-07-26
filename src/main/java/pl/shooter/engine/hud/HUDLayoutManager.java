@@ -14,6 +14,7 @@ import pl.shooter.engine.config.models.hud.HUDLayoutConfig;
 import pl.shooter.engine.config.models.hud.IconElementConfig;
 import pl.shooter.engine.config.models.hud.PanelElementConfig;
 import pl.shooter.engine.config.models.hud.TextElementConfig;
+import pl.shooter.engine.config.models.hud.SlotListElementConfig;
 import pl.shooter.engine.config.models.hud.TextGroupElementConfig;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.hud.element.BarElement;
@@ -21,6 +22,7 @@ import pl.shooter.engine.hud.element.HUDElement;
 import pl.shooter.engine.hud.element.IconElement;
 import pl.shooter.engine.hud.element.PanelElement;
 import pl.shooter.engine.hud.element.TextElement;
+import pl.shooter.engine.hud.element.SlotListElement;
 import pl.shooter.engine.hud.element.TextGroupElement;
 
 /**
@@ -128,6 +130,8 @@ public class HUDLayoutManager {
             element = createPanelElement((PanelElementConfig) config, position);
         } else if (config instanceof IconElementConfig) {
             element = createIconElement((IconElementConfig) config, position);
+        } else if (config instanceof SlotListElementConfig) {
+            element = createSlotListElement((SlotListElementConfig) config, position);
         }
 
         // Honor the config `visible` flag (applies to top-level elements and panel children).
@@ -222,6 +226,15 @@ public class HUDLayoutManager {
             config.preserveAspectRatio,
             assetService
         );
+    }
+
+    private SlotListElement createSlotListElement(SlotListElementConfig config, HUDPosition position) {
+        return new SlotListElement(
+            config.id, config.dataSource, position,
+            config.direction, config.slotSize, config.spacing, config.maxSlots,
+            config.activeHighlightColor, config.backgroundColor,
+            config.showCount, config.showIndex, config.defaultIcon, config.iconTint,
+            entityManager, assetService);
     }
     
     private void createFallbackLayout() {
@@ -325,9 +338,11 @@ public class HUDLayoutManager {
                 ((PanelElement) element).render(player, templateEngine, scale, batch, font, shapeRenderer, viewportWidth, viewportHeight);
             } else if (element instanceof IconElement) {
                 ((IconElement) element).render(player, templateEngine, scale, batch, viewportWidth, viewportHeight);
+            } else if (element instanceof SlotListElement) {
+                ((SlotListElement) element).render(player, templateEngine, scale, batch, font, shapeRenderer, viewportWidth, viewportHeight);
             }
         }
-        
+
         batch.end();
     }
     

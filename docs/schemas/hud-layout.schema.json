@@ -81,7 +81,8 @@
         { "$ref": "#/definitions/textGroupElement" },
         { "$ref": "#/definitions/barElement" },
         { "$ref": "#/definitions/panelElement" },
-        { "$ref": "#/definitions/iconElement" }
+        { "$ref": "#/definitions/iconElement" },
+        { "$ref": "#/definitions/slotListElement" }
       ]
     },
     "textElement": {
@@ -186,6 +187,28 @@
             "default_icon": { "type": "string" },
             "tint": { "$ref": "#/definitions/color" },
             "preserve_aspect_ratio": { "type": "boolean" }
+          }
+        }
+      ]
+    },
+    "slotListElement": {
+      "allOf": [
+        { "$ref": "#/definitions/baseElement" },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "slot_list" },
+            "direction": { "enum": ["horizontal", "vertical"] },
+            "slot_size": { "type": "number" },
+            "spacing": { "type": "number" },
+            "max_slots": { "type": "integer" },
+            "active_highlight_color": { "$ref": "#/definitions/color" },
+            "background_color": { "$ref": "#/definitions/color" },
+            "show_count": { "type": "boolean" },
+            "show_index": { "type": "boolean" },
+            "default_icon": { "type": "string" },
+            "icon_tint": { "$ref": "#/definitions/color" }
           }
         }
       ]
