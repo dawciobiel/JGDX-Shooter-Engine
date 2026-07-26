@@ -16,7 +16,7 @@ więc po zmianie klawisza legenda pokazuje aktualny — nic nie jest zaszyte na 
 - Wiersze danych: kolumna **KLAWISZ** pogrubiona, żółta; kolumna **AKCJA** biała.
 - Dwie wyrównane kolumny renderowane na stałych pozycjach X (wyrównane niezależnie od czcionki proporcjonalnej, bez dopełniania spacjami).
 - Wiele klawiszy jednej akcji rozdzielonych `, ` (przecinek + spacja).
-- Klawisze strzałek jako proste ASCII: `<-` `^` `->` `\/` — renderują się w każdej czcionce i na każdym OS, bez zależności od specjalnych glifów.
+- Klawisze strzałek jako proste ASCII: `<-` `^` `->` `v` — renderują się w każdej czcionce i na każdym OS, bez zależności od specjalnych glifów.
 - Legenda auto-skaluje się do wysokości/szerokości ekranu.
 
 ## Konfiguracja klawisza

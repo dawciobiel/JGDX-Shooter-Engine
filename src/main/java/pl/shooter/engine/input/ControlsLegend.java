@@ -30,12 +30,12 @@ public final class ControlsLegend {
 
     /**
      * Human key name; arrow keys become plain ASCII arrows ({@code <-}, {@code ^}, {@code ->},
-     * {@code \/}) so they render in any font on any OS, with no special-glyph dependency.
+     * {@code v}) so they render in any font on any OS, with no special-glyph dependency.
      */
     private static String keyName(int code) {
         return switch (code) {
             case Input.Keys.UP -> "^";
-            case Input.Keys.DOWN -> "\\/";
+            case Input.Keys.DOWN -> "v";
             case Input.Keys.LEFT -> "<-";
             case Input.Keys.RIGHT -> "->";
             default -> Input.Keys.toString(code);
