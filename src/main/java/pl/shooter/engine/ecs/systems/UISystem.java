@@ -50,6 +50,7 @@ public class UISystem extends GameSystem {
     private String activeMessage;
     private float messageTimer;
     private boolean showMessageBackdrop; // dim the screen behind persistent messages (summary/game-over)
+    private String helpText; // controls-help overlay content; null = hidden
     private Texture cachedWeaponIcon;
     private String lastWeaponId;
     private Texture cachedCrosshair;
@@ -92,6 +93,8 @@ public class UISystem extends GameSystem {
                 hudLayoutManager.setGlobalValue("message", event.text);
             }
         });
+
+        eventBus.subscribe(pl.shooter.engine.events.HelpEvent.class, event -> this.helpText = event.text);
     }
     
     /**
@@ -192,6 +195,42 @@ public class UISystem extends GameSystem {
         
         // Render dialogue
         dialogueRenderer.render(batch, shapeRenderer, viewport);
+
+        renderHelpOverlay();
+    }
+
+    /** Draws the controls-help overlay (dim + centred, auto-fitted legend) when toggled on. */
+    private void renderHelpOverlay() {
+        if (helpText == null) return;
+
+        float vw = viewport.getWorldWidth();
+        float vh = viewport.getWorldHeight();
+
+        var backdrop = hudLayoutManager.getMessageBackdrop();
+        Color dim = backdrop.enabled ? Color.valueOf(backdrop.color) : Color.BLACK;
+        float opacity = backdrop.enabled ? backdrop.opacity : 0.6f;
+
+        com.badlogic.gdx.Gdx.gl.glEnable(com.badlogic.gdx.graphics.GL20.GL_BLEND);
+        com.badlogic.gdx.Gdx.gl.glBlendFunc(com.badlogic.gdx.graphics.GL20.GL_SRC_ALPHA, com.badlogic.gdx.graphics.GL20.GL_ONE_MINUS_SRC_ALPHA);
+        shapeRenderer.setProjectionMatrix(viewport.getCamera().combined);
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        shapeRenderer.setColor(dim.r, dim.g, dim.b, opacity);
+        shapeRenderer.rect(0, 0, vw, vh);
+        shapeRenderer.end();
+        com.badlogic.gdx.Gdx.gl.glDisable(com.badlogic.gdx.graphics.GL20.GL_BLEND);
+
+        batch.setProjectionMatrix(viewport.getCamera().combined);
+        batch.begin();
+        font.getData().setScale(1f);
+        layout.setText(font, helpText);
+        if (layout.height > vh * 0.85f) {
+            font.getData().setScale(vh * 0.85f / layout.height);
+            layout.setText(font, helpText);
+        }
+        font.setColor(Color.WHITE);
+        font.draw(batch, helpText, (vw - layout.width) / 2f, (vh + layout.height) / 2f);
+        font.getData().setScale(1f);
+        batch.end();
     }
     
     private void renderOldHUD(Entity player, HealthComponent health, ScoreComponent score, 

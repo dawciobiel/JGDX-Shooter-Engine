@@ -36,6 +36,7 @@ import pl.shooter.engine.ecs.systems.InputSystem;
 import pl.shooter.engine.ecs.systems.InteractionSystem;
 import pl.shooter.engine.ecs.systems.ItemPickupSystem;
 import pl.shooter.engine.ecs.systems.UsableItemSystem;
+import pl.shooter.engine.input.ControlsLegend;
 import pl.shooter.engine.ecs.systems.LightSystem;
 import pl.shooter.engine.ecs.systems.LocalAvoidanceSystem;
 import pl.shooter.engine.ecs.systems.MapCompletionSystem;
@@ -78,6 +79,7 @@ public class PlayState extends GameState {
     private final String mapPath;
     private boolean isGameOver = false;
     private boolean awaitingSummaryContinue = false;
+    private boolean helpOpen = false;
     private String summaryNextMap = null;
 
     public PlayState(GameStateManager gsm, String mapPath, GameContext context, MapData mapData) {
@@ -280,6 +282,42 @@ public class PlayState extends GameState {
                 + "\n\nPress SPACE to continue";
     }
 
+    private void setHelpOpen(boolean open) {
+        this.helpOpen = open;
+        context.engine.setPaused(open);
+        context.eventBus.publish(new pl.shooter.engine.events.HelpEvent(open ? buildHelpText() : null));
+    }
+
+    /** Builds the controls legend from the real key bindings (configurable in input.toml). */
+    private String buildHelpText() {
+        StringBuilder sb = new StringBuilder("STEROWANIE\n\n");
+        sb.append("Ruch:  ")
+          .append(ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_UP)).append(" / ")
+          .append(ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_LEFT)).append(" / ")
+          .append(ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_DOWN)).append(" / ")
+          .append(ControlsLegend.keys(inputMapper, pl.shooter.engine.input.GameAction.MOVE_RIGHT)).append("\n");
+        sb.append("Strzał:  ").append(ControlsLegend.mouse(inputMapper, pl.shooter.engine.input.GameAction.SHOOT)).append("\n");
+        appendControl(sb, "Przeładuj", pl.shooter.engine.input.GameAction.RELOAD);
+        appendControl(sb, "Interakcja", pl.shooter.engine.input.GameAction.INTERACT);
+        appendControl(sb, "Podnieś przedmiot", pl.shooter.engine.input.GameAction.PICKUP_ITEM);
+        appendControl(sb, "Upuść broń", pl.shooter.engine.input.GameAction.DROP_ITEM);
+        appendControl(sb, "Użyj przedmiotu", pl.shooter.engine.input.GameAction.USE_ITEM);
+        appendControl(sb, "Następny przedmiot", pl.shooter.engine.input.GameAction.ITEM_NEXT);
+        appendControl(sb, "Poprzednia broń", pl.shooter.engine.input.GameAction.WEAPON_PREV);
+        appendControl(sb, "Następna broń", pl.shooter.engine.input.GameAction.WEAPON_NEXT);
+        appendControl(sb, "Detonacja", pl.shooter.engine.input.GameAction.DETONATE);
+        appendControl(sb, "Szybki zapis", pl.shooter.engine.input.GameAction.QUICK_SAVE);
+        appendControl(sb, "Szybki odczyt", pl.shooter.engine.input.GameAction.QUICK_LOAD);
+        appendControl(sb, "Pauza / menu", pl.shooter.engine.input.GameAction.PAUSE);
+        appendControl(sb, "Pomoc", pl.shooter.engine.input.GameAction.HELP);
+        sb.append("\nF1 / ESC — zamknij");
+        return sb.toString();
+    }
+
+    private void appendControl(StringBuilder sb, String label, pl.shooter.engine.input.GameAction action) {
+        sb.append(label).append(":  ").append(ControlsLegend.keys(inputMapper, action)).append("\n");
+    }
+
     @Override
     public void update(float deltaTime) {
         // Retrieve dialogue system to check pause state
@@ -291,7 +329,20 @@ public class PlayState extends GameState {
             }
         }
 
-        if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.PAUSE) && !isGameOver && (dialogueSystem == null || !dialogueSystem.isPaused())) {
+        // Controls-help overlay: F1 toggles it; while open, ESC (PAUSE) closes it instead of
+        // opening the pause menu. Handled before the PAUSE block so ESC is consumed here.
+        boolean helpConsumedInput = false;
+        if (!isGameOver && !awaitingSummaryContinue && (dialogueSystem == null || !dialogueSystem.isPaused())) {
+            if (inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.HELP)) {
+                setHelpOpen(!helpOpen);
+                helpConsumedInput = true;
+            } else if (helpOpen && inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.PAUSE)) {
+                setHelpOpen(false);
+                helpConsumedInput = true;
+            }
+        }
+
+        if (!helpConsumedInput && inputMapper.isJustPressed(pl.shooter.engine.input.GameAction.PAUSE) && !isGameOver && (dialogueSystem == null || !dialogueSystem.isPaused())) {
             pl.shooter.engine.utils.CursorUtils.showSystemCursor();
             gsm.push(new PauseState(gsm));
             return;
