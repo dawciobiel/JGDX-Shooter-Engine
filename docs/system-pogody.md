@@ -134,8 +134,63 @@ Zachowanie:
 > grzmotów — `assets/audio/ambience/` zawiera tylko `generic.wav`
 > i `generic_loop.wav`. Mechanizm jest gotowy i przetestowany, ale mapy pokazowe
 > są celowo ciche, dopóki pliki nie zostaną dodane (zadanie w `tasks.md`).
-> Konwencja: pliki mapy-specyficzne w `assets/world/maps/<mapa>/audio/ambience/`,
-> współdzielone w `assets/audio/ambience/weather/`, z plikiem `LICENSE.TXT` obok.
+
+### Konwencja nazw plików dźwiękowych
+
+Przy pogodzie silnik **nie narzuca nazw** — ścieżka pochodzi z konfiguracji mapy.
+Dla porównania dźwięki terenu mają nazwy zaszyte w `AmbientSoundSystem`
+(`water_loop.wav`, `mud_loop.wav`, `metal_loop.wav`, `fire_loop.wav`), więc tam
+nazwa jest kontraktem. Poniższa konwencja jest dla ludzi i dla spójności repo.
+
+Katalogi:
+
+```text
+assets/audio/ambience/weather/                     # pliki współdzielone
+assets/world/maps/<mapa>/audio/ambience/weather/   # wariant tylko dla jednej mapy
+```
+
+Nazwy:
+
+| Plik | Rola |
+|---|---|
+| `rain_loop.wav` | bezszwowa pętla deszczu |
+| `rain_heavy_loop.wav` | opcjonalny wariant na ulewę (`intensity` blisko 1) |
+| `wind_loop.wav` | pętla wiatru — pod śnieg i mgłę |
+| `snow_loop.wav` | tylko jeśli ma brzmieć inaczej niż sam wiatr |
+| `thunder_1.wav`, `thunder_2.wav`, … | pojedyncze grzmoty do `soundscape.randomEvents` |
+
+Zasady:
+
+- **Sufiks `_loop` = pętla.** Tak silnik już rozróżnia dźwięki
+  (`generic.wav` vs `generic_loop.wav`); plik bez sufiksu czytamy jako
+  jednorazowy.
+- **Warianty numerujemy podkreślnikiem** (`thunder_1`, nie `thunder-1`) —
+  w repo dominuje snake_case (`empty_magazine.wav`), a myślniki mają tylko pliki
+  zaimportowane bez przemianowania.
+- **Tylko małe litery, ASCII, bez spacji i polskich znaków** — ta sama zasada,
+  którą [game-objects-creation.md](game-objects/game-objects-creation.md)
+  narzuca teksturom.
+- **`.wav` dla pętli.** MP3 dokłada ciszę na styku i przy zapętleniu słychać
+  „dziurę"; `.mp3` w repo jest używany do muzyki i długich, niezapętlanych
+  efektów.
+- **Ściągnięte pliki przemianuj.** W `assets/audio/entities/weapons/flamethrower/`
+  siedzą nazwy w rodzaju `alex_jauk-flamethrower-sound-effect-421402.mp3`, po
+  których nie widać, co to za dźwięk. Pochodzenie zapisuje się w licencji, nie
+  w nazwie pliku.
+- **Licencja: jeden `LICENSE.txt` na katalog** — czyli
+  `assets/audio/ambience/weather/LICENSE.txt`, wzorem
+  `assets/audio/entities/weapons/LICENSE.txt`. Wystarczy autor, licencja
+  i źródło; warto wypisać, który plik skąd pochodzi, np.:
+
+  ```text
+  rain_loop.wav, wind_loop.wav — (c) autor, opengameart.org/content/...
+  thunder_1..3.wav — (c) autor, freesound.org/s/...
+
+  Licensed under CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+  ```
+
+  Uwaga: tilesety trzymają licencję **per plik** (`city.png.LICENSE.TXT`) —
+  dla audio obowiązuje ta katalogowa i jej trzymamy się przy pogodzie.
 
 ---
 
