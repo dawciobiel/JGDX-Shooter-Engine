@@ -18,7 +18,7 @@
   - Przewodnik użytkownika: [docs/hud-layout-guide.md](hud-layout-guide.md)
 - [ ] **System teł animowanych (Parallax/Edge backgrounds)** (Generowanie animowanych teł poza krawędziami mapy: deszcz, woda, las, poruszająca się trawa)
 - [ ] **Rozbudowa systemu pogody/cyklu dnia i nocy** — szczegółowy plan: [docs/tasks/feature-weather-day-night.md](tasks/feature-weather-day-night.md). Zakres ustalony: wizualia + audio (etapy 0–3); wpływ na rozgrywkę i dynamiczne przejścia pogody odłożone.
-  - [ ] Etap 0 — podpięcie martwej konfiguracji per-mapa (`MapMetadata.RenderSettings`: `ambientColor`, `lightingEnabled` nie są dziś czytane w kodzie).
+  - [x] **Etap 0 — podpięcie martwej konfiguracji per-mapa** — `render.ambientColor` i `render.lightingEnabled` z `config.json` mapy są wreszcie czytane: nowy rekord `AmbientSettings` (`engine.graphics`) rozstrzyga per-mapa vs globalne `rendering.toml`, `PlayState` przy `lightingEnabled: false` nie tworzy `LightSystem`, a `RenderSystem` rysuje wtedy scenę bez passu światła. Usunięto alokację `Color` na klatkę w `LightSystem.getAmbientColor()` oraz wyciek `FrameBuffer`/tekstury `LightSystem` przy zmianie mapy (nikt go nie zwalniał). Testy: `AmbientSettingsTest`; weryfikacja w grze na `spawning_test`. `shadowsEnabled` pozostaje nieobsługiwane — [known-issues.md](known-issues.md).
   - [ ] Etap 1 — dynamiczne oświetlenie (cykl dzień/noc): `TimeOfDaySystem` + klatki kluczowe ambientu, data-driven per-mapa (`render.dayNight`).
   - [ ] Etap 2 — efekty pogodowe (deszcz, śnieg, mgła): `WeatherSystem` + pooled warstwa cząstek `EnvironmentLayer` (wspólna z przyszłym systemem teł animowanych).
   - [ ] Etap 3 — audio pogody przez istniejący `AmbientSoundSystem` (pętla + grzmoty jako `randomEvents`).

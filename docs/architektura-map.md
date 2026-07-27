@@ -162,6 +162,18 @@ Sekcje:
 
 - `render` — `ambientColor` (r/g/b/a + `brightness`), `lightingEnabled`,
   `shadowsEnabled`.
+  - `ambientColor` — bazowa barwa światła otoczenia dla tej mapy. Ma
+    pierwszeństwo nad globalnym `[screen.ambientColor]` z
+    `assets/data/configs/rendering.toml`, które zostaje jako wartość zapasowa
+    dla map bez metadanych. Rozstrzyga to `AmbientSettings.from(...)`, a wynik
+    trafia do `LightSystem`. `brightness` mnoży kanał alfa przekazywany do
+    shadera (`lighting.frag`), więc obniżenie go przyciemnia całą scenę.
+  - `lightingEnabled` — przy `false` `PlayState` w ogóle nie tworzy
+    `LightSystem`, a `RenderSystem` rysuje scenę bez passu światła: `ambientColor`
+    i światła punktowe (`Light`) nie mają wtedy żadnego wpływu, a mapa jest
+    w pełnej jasności.
+  - `shadowsEnabled` — **pole jeszcze nieobsługiwane w kodzie** (brak systemu
+    cieni); ustawienie go nic nie zmienia. Patrz `known-issues.md`.
 - `audio` — `backgroundMusic`, `ambientSounds` oraz `soundscape`
   (`loops` — pętle tła; `randomEvents` — losowe zdarzenia z polami
   `minInterval` / `maxInterval` / `volume`). Obsługiwane przez

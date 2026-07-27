@@ -213,6 +213,13 @@ public class RenderSystem extends GameSystem {
         }
     }
 
+    /**
+     * Attaches the light system driving the final lighting pass. Passing {@code null} (or never
+     * calling this) renders the scene without any lighting modulation.
+     *
+     * <p>The render system takes over the lifecycle of the light system it was given — it drives
+     * its {@code update}/{@code resize} and disposes it in {@link #dispose()}.
+     */
     public void setLightSystem(LightSystem lightSystem) { this.lightSystem = lightSystem; }
     public void setShowDebugPaths(boolean show) { this.showDebugPaths = show; }
     public void setShowDebugHitboxes(boolean show) { this.showDebugHitboxes = show; }
@@ -618,12 +625,16 @@ public class RenderSystem extends GameSystem {
     }
 
     private void renderFinalPass() {
+        // Without a light system (map with "lightingEnabled": false) the scene goes to the screen
+        // unmodulated — the lighting shader would sample an unbound lightmap and darken everything.
+        boolean lit = lightSystem != null;
+
         // Use a 1:1 projection for drawing the FBO texture to the screen
         spriteBatch.getProjectionMatrix().setToOrtho2D(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        spriteBatch.setShader(lightingShader);
+        if (lit) spriteBatch.setShader(lightingShader);
         spriteBatch.begin();
         spriteBatch.setColor(Color.WHITE);
-        if (lightSystem != null) {
+        if (lit) {
             lightSystem.getLightMapTexture().bind(1);
             lightingShader.setUniformi("u_lightmap", 1);
             Color amb = lightSystem.getAmbientColor();
@@ -722,5 +733,11 @@ public class RenderSystem extends GameSystem {
         if (lightingShader != null) lightingShader.dispose();
         if (sceneFbo != null) sceneFbo.dispose();
         if (nameFont != null) nameFont.dispose();
+        // The light system is not registered with the engine, so nothing else would free its
+        // frame buffer and gradient texture — they leaked on every map change.
+        if (lightSystem != null) {
+            lightSystem.dispose();
+            lightSystem = null;
+        }
     }
 }

@@ -24,6 +24,8 @@ public class LightSystem extends GameSystem {
     private final Texture lightTexture;
     private final Color ambientColor = new Color(0, 0, 0, 1);
     private float ambientBrightness = 1.0f;
+    /** Reused by {@link #getAmbientColor()} — the renderer asks for it every frame. */
+    private final Color ambientOut = new Color();
     private final Matrix4 projectionMatrix = new Matrix4();
 
     public LightSystem(EntityManager entityManager, SpriteBatch batch) {
@@ -88,8 +90,14 @@ public class LightSystem extends GameSystem {
 
     public void setProjectionMatrix(Matrix4 matrix) { this.projectionMatrix.set(matrix); }
     public Texture getLightMapTexture() { return lightMap.getColorBufferTexture(); }
+    /**
+     * Ambient colour with brightness folded into the alpha channel, as the lighting shader expects it.
+     *
+     * <p>Returns a reused instance — read it immediately, do not mutate or retain it. The renderer
+     * calls this once per frame, so allocating here would allocate in the render loop.
+     */
     public Color getAmbientColor() {
-        return new Color(ambientColor.r, ambientColor.g, ambientColor.b, ambientColor.a * ambientBrightness);
+        return ambientOut.set(ambientColor.r, ambientColor.g, ambientColor.b, ambientColor.a * ambientBrightness);
     }
 
     @Override

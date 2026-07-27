@@ -57,6 +57,7 @@ import pl.shooter.engine.ecs.systems.UISystem;
 import pl.shooter.engine.ecs.systems.WaveSystem;
 import pl.shooter.engine.events.MapCompletedEvent;
 import pl.shooter.engine.events.MessageEvent;
+import pl.shooter.engine.graphics.AmbientSettings;
 import pl.shooter.engine.input.InputMapper;
 import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.state.GameState;
@@ -113,15 +114,15 @@ public class PlayState extends GameState {
         renderSystem.setShowDebugHitboxes(context.engineConfig.debug.showHitboxes);
         renderSystem.setShowEnemySight(context.engineConfig.debug.showEnemySight);
 
-        LightSystem lightSystem = new LightSystem(context.entityManager, spriteBatch);
-        lightSystem.setAmbientColor(
-            context.renderingConfig.getAmbientColor().r, 
-            context.renderingConfig.getAmbientColor().g, 
-            context.renderingConfig.getAmbientColor().b, 
-            context.renderingConfig.getAmbientColor().a,
-            context.renderingConfig.getAmbientColor().brightness
-        );
-        renderSystem.setLightSystem(lightSystem);
+        // Per-map "render" section wins over rendering.toml; a map may also switch the lighting
+        // pass off entirely, in which case no light system is created at all.
+        AmbientSettings ambient = AmbientSettings.from(mapData.metadata, context.renderingConfig);
+        if (ambient.lightingEnabled()) {
+            LightSystem lightSystem = new LightSystem(context.entityManager, spriteBatch);
+            lightSystem.setAmbientColor(ambient.r(), ambient.g(), ambient.b(), ambient.a(), ambient.brightness());
+            renderSystem.setLightSystem(lightSystem);
+        }
+        logger.debug("Lighting for map {}: {}", mapPath, ambient);
 
         DialogueSystem dialogueSystem = new DialogueSystem(context.entityManager, context.eventBus, context.narrativeService.getDialogues());
         context.engine.addSystem(dialogueSystem);
