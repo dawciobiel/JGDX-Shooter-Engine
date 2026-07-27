@@ -208,7 +208,7 @@ field on `GameContext`.
   - `render`: `ambientColor` (+ `brightness`), `lightingEnabled`,
     `shadowsEnabled`, `dayNight` (cycle: `dayLengthSeconds`, `startTime`,
     ambient `keyframes`), `weather` (`type`, `intensity`, wind, `maxParticles`,
-    `fog`). `ambientColor` wins over the global
+    `fog`, `audio`). `ambientColor` wins over the global
     `[screen.ambientColor]` in `rendering.toml`; `AmbientSettings` resolves the
     two. `shadowsEnabled` is not implemented.
   - `audio`: `backgroundMusic`, `ambientSounds`, and a `soundscape`

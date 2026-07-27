@@ -118,6 +118,24 @@
               "default": 1200,
               "description": "Size of the particle pool. Allocated once; intensity activates a fraction of it, so this is the performance ceiling."
             },
+            "audio": {
+              "type": "object",
+              "description": "Looping ambience played while this weather is active. Single thunder claps and other one-shots belong in audio.soundscape.randomEvents, which already handles randomized ambience.",
+              "properties": {
+                "loop": {
+                  "type": ["string", "null"],
+                  "description": "Ambience path, resolved directly or relative to the assets root (e.g. audio/ambience/weather/rain_loop.wav). null keeps the weather silent."
+                },
+                "volume": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0.6,
+                  "description": "Volume at intensity 1; the played volume is volume * intensity."
+                }
+              },
+              "additionalProperties": false
+            },
             "fog": {
               "type": "object",
               "description": "Colour and opacity of the FOG haze; ignored by the other types.",

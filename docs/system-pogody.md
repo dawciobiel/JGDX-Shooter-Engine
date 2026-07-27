@@ -89,7 +89,57 @@ są generowane proceduralnie z `Pixmap` przy starcie (jak gradient w
 
 ---
 
-## 4. Implementacja
+## 4. Dźwięk
+
+Pogoda może grać pętlę ambientową; jednorazowe grzmoty idą osobną, już istniejącą
+drogą.
+
+```json
+"render": {
+  "weather": {
+    "type": "RAIN",
+    "intensity": 0.7,
+    "audio": { "loop": "audio/ambience/weather/rain_loop.wav", "volume": 0.6 }
+  }
+}
+```
+
+- `audio.loop` — ścieżka do pętli (rozwiązywana wprost albo względem katalogu
+  `assets/`). Brak wartości = pogoda jest cicha; wizualia działają niezależnie.
+- `audio.volume` — głośność przy `intensity = 1`. Grana głośność to
+  `volume × intensity`, więc mżawka jest cicha, a ulewa pełna.
+
+Zachowanie:
+
+- Zmiana `intensity` w runtime **reguluje głośność działającej pętli**, a nie
+  restartuje jej — restart dawałby słyszalny klik przy każdej zmianie.
+- `type: NONE`, `intensity 0` albo brak `audio.loop` zatrzymuje pętlę.
+- Pętla pogody jest prowadzona **osobno** od `soundscape` i dźwięków terenu, więc
+  wyzwalacz `AMBIENT_STOP` w strefie mapy jej nie wycisza.
+
+**Grzmoty i pojedyncze odgłosy** deklaruje się w `audio.soundscape.randomEvents`
+(mechanizm losowych zdarzeń istniał wcześniej), a nie w sekcji pogody:
+
+```json
+"audio": {
+  "soundscape": {
+    "randomEvents": [
+      { "path": "audio/ambience/weather/thunder_1.wav", "minInterval": 12, "maxInterval": 40, "volume": 0.8 }
+    ]
+  }
+}
+```
+
+> **Stan zasobów:** w repozytorium nie ma jeszcze nagrań deszczu, wiatru ani
+> grzmotów — `assets/audio/ambience/` zawiera tylko `generic.wav`
+> i `generic_loop.wav`. Mechanizm jest gotowy i przetestowany, ale mapy pokazowe
+> są celowo ciche, dopóki pliki nie zostaną dodane (zadanie w `tasks.md`).
+> Konwencja: pliki mapy-specyficzne w `assets/world/maps/<mapa>/audio/ambience/`,
+> współdzielone w `assets/audio/ambience/weather/`, z plikiem `LICENSE.TXT` obok.
+
+---
+
+## 5. Implementacja
 
 | Element | Rola |
 |---|---|
@@ -101,6 +151,7 @@ są generowane proceduralnie z `Pixmap` przy starcie (jak gradient w
 | `EnvironmentLayer` | interfejs warstwy środowiskowej rysowanej w buforze sceny |
 | `WeatherParticleLayer` | rysuje `WeatherField` (smugi deszczu / płatki śniegu) |
 | `FogOverlay` | półprzezroczysty quad po passie światła |
+| `AmbientSoundSystem.setWeatherLoop` | prowadzi pętlę dźwiękową pogody (start, zmiana głośności, stop) |
 
 `WeatherSystem` jest zarejestrowany w `Engine`, więc pauza świata (**F1**,
 podsumowanie mapy, dialog) zatrzymuje również opady — deszcz nie leci za
@@ -113,7 +164,7 @@ po niego zwykłymi mechanizmami ECS.
 
 ---
 
-## 5. Warstwy środowiskowe — wspólna warstwa z animowanymi tłami
+## 6. Warstwy środowiskowe — wspólna warstwa z animowanymi tłami
 
 `EnvironmentLayer` powstał z myślą o czekającym w backlogu zadaniu **„System
 teł animowanych (parallax/edge backgrounds)"**, które również potrzebuje warstwy
@@ -130,7 +181,7 @@ Kontrakt warstwy:
 
 ---
 
-## 6. Weryfikacja podczas developmentu
+## 7. Weryfikacja podczas developmentu
 
 W repozytorium są trzy mapy pokazowe — wystarczy wskazać jedną w
 `assets/data/configs/engine.toml` (`[data.debug] startMap`) i uruchomić grę:
@@ -160,14 +211,15 @@ Dobre wartości startowe do oceny wzrokowej:
 
 ---
 
-## 7. Ograniczenia
+## 8. Ograniczenia
 
 - Pogoda jest **statyczna dla mapy** — nie ma przejść między stanami ani
   wyzwalaczy strefowych. Komponent da się zmienić w runtime i zadziała od razu,
   ale nic go dziś nie zmienia.
 - Pogoda **nie wpływa na rozgrywkę** — nie skraca zasięgu wykrycia AI, nie
   zmienia celności ani prędkości ruchu.
-- **Brak dźwięku** — audio pogody to następny etap planu.
+- **Brak nagrań** — mechanizm dźwiękowy działa, ale w repozytorium nie ma jeszcze
+  plików deszczu, wiatru i grzmotów, więc mapy pokazowe są ciche.
 - Opady są rysowane w przestrzeni ekranu, więc **nie przewijają się z kamerą**;
   dla deszczu i śniegu jest to zamierzone (padają na obserwatora), ale nie
   nadaje się do efektów przywiązanych do świata.

@@ -180,8 +180,9 @@ Sekcje:
     wyłączony; szczegóły i przykłady w
     [system-cyklu-dnia-i-nocy.md](system-cyklu-dnia-i-nocy.md).
   - `weather` — efekty pogodowe: `type` (`NONE`, `RAIN`, `SNOW`, `FOG`),
-    `intensity`, `windX`/`windY`, `maxParticles` oraz `fog` (barwa i gęstość
-    zamglenia). Domyślnie `NONE`; opady rysują się w buforze sceny (noc je
+    `intensity`, `windX`/`windY`, `maxParticles`, `fog` (barwa i gęstość
+    zamglenia) oraz `audio` (pętla dźwiękowa i jej głośność; grzmoty przez
+    `audio.soundscape.randomEvents`). Domyślnie `NONE`; opady rysują się w buforze sceny (noc je
     przyciemnia), mgła po passie światła. Szczegóły w
     [system-pogody.md](system-pogody.md).
   - `shadowsEnabled` — **pole jeszcze nieobsługiwane w kodzie** (brak systemu

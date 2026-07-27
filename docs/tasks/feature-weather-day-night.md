@@ -4,8 +4,9 @@ Celem zadania jest wprowadzenie dynamicznego oświetlenia zależnego od pory dni
 oraz efektów pogodowych (deszcz, śnieg, mgła), w pełni data-driven,
 konfigurowanych per-mapa.
 
-> **Status:** etapy **0–2 zrealizowane** (per-mapowe oświetlenie, cykl dnia
-> i nocy, wizualna pogoda); został etap 3 (audio pogody). Zakres
+> **Status:** etapy **0–3 zrealizowane** (per-mapowe oświetlenie, cykl dnia
+> i nocy, wizualna pogoda, audio pogody) — zakres zadania domknięty. Brakuje
+> jedynie samych nagrań dźwiękowych (osobne zadanie). Zakres
 > ustalony z właścicielem projektu: **etapy 0–3 (wizualia + audio)**. Wpływ na
 > rozgrywkę (etap 4) i dynamiczne przejścia pogody (etap 5) są świadomie **poza
 > zakresem** tego zadania — patrz sekcja 5.
@@ -168,16 +169,34 @@ dwóch źródeł `brightness`:
 - [x] Dokumentacja: [system-pogody.md](../system-pogody.md) + sekcja `render`
   w [architektura-map.md](../architektura-map.md) i potok w `ARCHITECTURE.md`.
 
-## 4. Etap 3 — audio pogody
+## 4. Etap 3 — audio pogody — ZREALIZOWANE ✅
 
-- [ ] `AmbientSoundSystem.setWeatherLoop(path, volume)` — start/stop/zmiana
-  głośności pętli pogodowej, na istniejącej mapie `activeLoops` (bez
-  duplikowania logiki pętli).
-- [ ] Głośność skalowana `intensity`; `type: NONE` zatrzymuje pętlę.
-- [ ] Grzmoty i pojedyncze zdarzenia — przez **istniejące**
-  `soundscape.randomEvents` w metadanych mapy, bez nowej maszynerii losowania.
-- [ ] Ścieżki dźwiękowe zgodne z konwencją `assets/audio/ambience/`
-  i rozwiązywane przez `assetService.resolvePath`.
+- [x] `AmbientSoundSystem.setWeatherLoop(path, volume)` — start, zmiana głośności
+  i stop pętli pogodowej. Pętla jest prowadzona **osobno** od `activeLoops`, żeby
+  wyzwalacz `AMBIENT_STOP` w strefie mapy jej nie wyciszył; ponowne zgłoszenie tej
+  samej ścieżki tylko reguluje głośność, bo restart dawałby słyszalny klik.
+  Dołożone `AudioService.setInstanceVolume(...)` (libGDX `Sound.setVolume`), żeby
+  zmiana intensywności nie wymagała restartu dźwięku.
+- [x] Głośność skalowana `intensity` (`volume × intensity`); `type: NONE`,
+  `intensity 0` albo brak ścieżki zatrzymuje pętlę. Zgłoszenie do systemu dźwięku
+  idzie tylko przy realnej zmianie, nie co klatkę.
+- [x] Grzmoty i pojedyncze zdarzenia — przez **istniejące**
+  `soundscape.randomEvents` w metadanych mapy, bez nowej maszynerii losowania
+  (udokumentowane w przewodniku).
+- [x] Ścieżki rozwiązywane przez `assetService.resolvePath` (wprost albo względem
+  katalogu `assets/`); nierozwiązana ścieżka daje ostrzeżenie w logu i ciszę,
+  zamiast wywalać mapę.
+- [x] Konfiguracja: `render.weather.audio` (`loop`, `volume`) w modelu, schemacie
+  i dokumentacji.
+- [x] Testy: `AmbientSoundSystemWeatherTest` (start, brak restartu przy tej samej
+  ścieżce, regulacja głośności, przełączenie pogody, `null`/zero głośności,
+  podwójny stop, nierozwiązany asset, nieudane odtworzenie, `dispose`) oraz
+  `WeatherSystemVolumeTest` (skalowanie i clamp).
+- [x] Weryfikacja w grze: pętla startuje z głośnością `0.42` przy
+  `volume 0.6 × intensity 0.7`, ścieżka rozwiązana, zero błędów w logu.
+- [ ] **Brakujące nagrania** — w repozytorium nie ma plików deszczu, wiatru ani
+  grzmotów (`assets/audio/ambience/` to tylko `generic*.wav`), więc mapy pokazowe
+  są celowo ciche. Osobne zadanie w `tasks.md`.
 
 ## 5. Poza zakresem (świadomie odłożone)
 

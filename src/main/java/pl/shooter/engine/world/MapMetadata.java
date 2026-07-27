@@ -70,6 +70,15 @@ public class MapMetadata {
             /** Size of the particle pool; the intensity activates a fraction of it. */
             public int maxParticles = 1200;
             public Fog fog = new Fog();
+            public Audio audio = new Audio();
+
+            /** Looping ambience played while this weather is active. */
+            public static class Audio {
+                /** Ambience path; {@code null} keeps the weather silent. */
+                public String loop = null;
+                /** Volume at {@code intensity == 1}; the played volume scales with intensity. */
+                public float volume = 0.6f;
+            }
 
             /** Colour and opacity of the {@code FOG} haze. */
             public static class Fog {

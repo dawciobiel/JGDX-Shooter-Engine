@@ -54,6 +54,17 @@ public class AudioService {
         return s.loop(volume);
     }
 
+    /**
+     * Changes the volume of an already playing instance — used by looping ambience whose loudness
+     * follows game state (weather intensity), so it does not have to be restarted to get louder.
+     */
+    public void setInstanceVolume(String path, long soundId, float volume) {
+        Sound s = sounds.get(path);
+        if (s != null && soundId != -1) {
+            s.setVolume(soundId, volume);
+        }
+    }
+
     public void stopAllInstances(String path) {
         Sound s = sounds.get(path);
         if (s != null) {
