@@ -67,6 +67,8 @@ systems:
   package: pl.shooter.engine.ecs.systems
 - name: SteeringSystem
   package: pl.shooter.engine.ecs.systems
+- name: TimeOfDaySystem
+  package: pl.shooter.engine.ecs.systems
 - name: TriggerSystem
   package: pl.shooter.engine.ecs.systems
 - name: UISystem

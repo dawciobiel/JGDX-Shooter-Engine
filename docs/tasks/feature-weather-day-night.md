@@ -4,10 +4,11 @@ Celem zadania jest wprowadzenie dynamicznego oświetlenia zależnego od pory dni
 oraz efektów pogodowych (deszcz, śnieg, mgła), w pełni data-driven,
 konfigurowanych per-mapa.
 
-> **Status:** PLANOWANE — plan przed implementacją. Zakres ustalony z
-> właścicielem projektu: **etapy 0–3 (wizualia + audio)**. Wpływ na rozgrywkę
-> (etap 4) i dynamiczne przejścia pogody (etap 5) są świadomie **poza zakresem**
-> tego zadania — patrz sekcja 5.
+> **Status:** etapy **0 i 1 zrealizowane** (per-mapowe oświetlenie + cykl dnia
+> i nocy); w toku pozostają etapy 2–3 (wizualna pogoda + jej audio). Zakres
+> ustalony z właścicielem projektu: **etapy 0–3 (wizualia + audio)**. Wpływ na
+> rozgrywkę (etap 4) i dynamiczne przejścia pogody (etap 5) są świadomie **poza
+> zakresem** tego zadania — patrz sekcja 5.
 
 ## 0. Stan wyjściowy (co już jest w silniku)
 
@@ -70,30 +71,44 @@ Wykryte braki w stanie wyjściowym:
 
 Ten etap nie dodał żadnej nowej konfiguracji — tylko uruchomił istniejącą.
 
-## 2. Etap 1 — cykl dnia i nocy
+## 2. Etap 1 — cykl dnia i nocy — ZREALIZOWANE ✅
 
 Model czasu: znormalizowany `[0..1)`, gdzie `0.0` = północ, `0.5` = południe.
 Czas płynie w czasie rozgrywki, konfigurowany per-mapa; brak sekcji `dayNight`
 = dzisiejsze zachowanie (statyczny ambient).
 
-- [ ] `TimeOfDayComponent` (dane): `time`, `dayLengthSeconds`, `keyframes`,
-  `paused`.
-- [ ] `TimeOfDaySystem` (zachowanie): inkrementacja czasu z zawijaniem doby,
-  interpolacja koloru między klatkami kluczowymi (cyklicznie — ostatnia klatka
-  wraca do pierwszej), zapis wyniku do `LightSystem.setAmbientColor`.
-- [ ] **Kompozycja multiplikatywna** — kolor z klatki kluczowej **mnoży** bazowy
+- [x] `TimeOfDayComponent` (dane): `time`, `dayLengthSeconds`, `paused`,
+  `cycle`.
+- [x] `TimeOfDaySystem` (zachowanie): przesuwanie czasu z zawijaniem doby
+  i zapis wyniku do `LightSystem.setAmbientColor`. Sama matematyka
+  (zegar + gradient) siedzi w `DayNightCycle` — klasie bez zależności od
+  OpenGL, żeby dała się przetestować jednostkowo.
+- [x] Interpolacja cykliczna — ostatnia klatka kluczowa wraca do pierwszej
+  przez północ, więc w cyklu nie ma skoku.
+- [x] **Kompozycja multiplikatywna** — kolor z klatki kluczowej **mnoży** bazowy
   `render.ambientColor` mapy, zamiast go zastępować. Dzięki temu klimat biomu
   (np. czerwonawy Mars) utrzymuje się przez całą dobę, a cykl modeluje tylko
   porę dnia.
-- [ ] Encja-singleton „environment" tworzona w `PlayState` z
-  `mapData.metadata.render` — analogicznie do przekazywania `soundscape`
-  do `AmbientSoundSystem`.
-- [ ] Zero alokacji: interpolacja w preallokowanym polu `Color`, brak
-  `new Vector2`/`new Color` w `update`.
-- [ ] Weryfikacja manualna: `dayLengthSeconds` ustawione na ~20 s na mapie
-  testowej pozwala przejść pełną dobę bez czekania.
+- [x] Encja środowiska tworzona w `PlayState` z `mapData.metadata.render` —
+  analogicznie do przekazywania `soundscape` do `AmbientSoundSystem`. Cykl
+  z `enabled: true`, ale bez klatek kluczowych, jest pomijany z ostrzeżeniem
+  w logu.
+- [x] Zero alokacji na klatkę: próbkowanie zapisuje do tablicy pola, a system
+  dostaje encję środowiska przy tworzeniu, zamiast odpytywać o komponenty
+  (zapytanie alokuje listę).
+- [x] `TimeOfDaySystem` zarejestrowany w `Engine`, więc pauza świata (**F1**,
+  podsumowanie mapy, dialog) zatrzymuje też zegar doby.
+- [x] Testy: `DayNightCycleTest` (interpolacja, przejście przez północ,
+  kolejność klatek w pliku, jedna klatka, pusta lista, duplikat `time`,
+  zawijanie i tempo zegara, budowa z konfiguracji mapy).
+- [x] Weryfikacja manualna przy skróconym `dayLengthSeconds` — pełna doba
+  w kilkanaście sekund.
+- [x] Dokumentacja: [system-cyklu-dnia-i-nocy.md](../system-cyklu-dnia-i-nocy.md)
+  oraz sekcja `render` w [architektura-map.md](../architektura-map.md).
 
-Kształt konfiguracji (`assets/world/maps/<map>/data/config.json`):
+Kształt konfiguracji (`assets/world/maps/<map>/data/config.json`) — klatki mają
+płaskie pola `r`/`g`/`b`, bez zagnieżdżonego obiektu `color`, żeby nie mieszać
+dwóch źródeł `brightness`:
 
 ```json
 "render": {
@@ -104,10 +119,10 @@ Kształt konfiguracji (`assets/world/maps/<map>/data/config.json`):
     "dayLengthSeconds": 600,
     "startTime": 0.35,
     "keyframes": [
-      { "time": 0.00, "color": { "r": 0.12, "g": 0.15, "b": 0.35 }, "brightness": 0.30 },
-      { "time": 0.25, "color": { "r": 0.85, "g": 0.72, "b": 0.55 }, "brightness": 0.75 },
-      { "time": 0.50, "color": { "r": 1.00, "g": 1.00, "b": 1.00 }, "brightness": 1.00 },
-      { "time": 0.80, "color": { "r": 0.95, "g": 0.60, "b": 0.35 }, "brightness": 0.65 }
+      { "time": 0.00, "r": 0.12, "g": 0.15, "b": 0.35, "brightness": 0.30 },
+      { "time": 0.25, "r": 0.85, "g": 0.72, "b": 0.55, "brightness": 0.75 },
+      { "time": 0.50, "r": 1.00, "g": 1.00, "b": 1.00, "brightness": 1.00 },
+      { "time": 0.80, "r": 0.95, "g": 0.60, "b": 0.35, "brightness": 0.65 }
     ]
   }
 }
@@ -179,17 +194,20 @@ zostają zapisane, by nie zablokować ich później:
 
 Obowiązkowy parytet model ⟷ schema ⟷ dokumentacja:
 
-- [ ] `docs/schemas/map.schema.json` — **nowy** schemat dla `config.json` mapy
-  (`MapMetadata` 2.0.0): `render` (z `dayNight`, `weather`), `audio`,
-  `gameplay`, `completion`.
-- [ ] `docs/architektura-map.md` — opis sekcji `render.dayNight`
-  i `render.weather` + wzmianka, że `ambientColor`/`lightingEnabled` są od teraz
-  realnie honorowane.
-- [ ] `docs/system-pogody-i-cyklu-dnia.md` — **nowy** przewodnik: model czasu,
-  klatki kluczowe, kompozycja multiplikatywna, typy pogody, koszt wydajnościowy
-  i `maxParticles`.
-- [ ] `docs/ARCHITECTURE.md` — dopisanie `TimeOfDaySystem` i `WeatherSystem`
-  do listy systemów.
+- [x] `docs/schemas/map.schema.json` — **nowy** schemat dla `config.json` mapy
+  (`MapMetadata` 2.0.0): `render` (z `dayNight`), `audio`, `gameplay`,
+  `completion`, a także opisane jako nieobsługiwane `scripts` i `ui`.
+  Zwalidowany przeciw wszystkim 14 mapom. `weather` dojdzie w etapie 2.
+- [x] `docs/architektura-map.md` — opis sekcji `render` (`ambientColor`,
+  `lightingEnabled`, `dayNight`) + wskazanie schematu. `render.weather` dojdzie
+  w etapie 2.
+- [x] `docs/system-cyklu-dnia-i-nocy.md` — **nowy** przewodnik: model czasu,
+  konfiguracja, kompozycja multiplikatywna, interpolacja przez północ,
+  implementacja, weryfikacja i ograniczenia. Pogoda dojdzie osobnym dokumentem
+  albo sekcją w etapie 2.
+- [x] `docs/ARCHITECTURE.md` — `TimeOfDaySystem` w kolejności systemów, opis
+  sekcji `render` mapy i zachowania passu światła przy `lightingEnabled: false`.
+  `WeatherSystem` dojdzie w etapie 2.
 - [ ] `docs/tasks.md` — link do tego planu; po zakończeniu przeniesienie
   pozycji do `docs/tasks-completed.md`.
 - [ ] Legacy `MapConfig` (v1) zostaje nietknięty — ma własne `ambientColor`
@@ -197,10 +215,12 @@ Obowiązkowy parytet model ⟷ schema ⟷ dokumentacja:
 
 ## 7. Testy
 
-- [ ] `TimeOfDaySystemTest` — interpolacja między klatkami kluczowymi,
-  zawijanie doby (`0.95 → 0.05` przechodzi przez ostatnią klatkę do pierwszej),
-  pusta lista klatek (fallback do bazowego ambientu), `dayLengthSeconds <= 0`
-  (brak dzielenia przez zero), clamp `time` do `[0..1)`.
+- [x] `DayNightCycleTest` — interpolacja między klatkami kluczowymi, przejście
+  przez północ, kolejność klatek w pliku bez znaczenia, jedna klatka (stały
+  ambient), pusta lista i `null` (neutralne mnożniki), duplikat `time` (brak
+  dzielenia przez zero), `wrap`/`advance` (tempo, zawijanie, `dayLength <= 0`),
+  budowa z konfiguracji mapy. Nazwa inna niż w planie, bo logika czasu
+  i gradientu żyje w `DayNightCycle`, nie w systemie.
 - [ ] `WeatherSystemTest` — mapowanie `intensity` na liczbę aktywnych cząstek
   (w tym `0.0` i `1.0`), zawijanie cząstek poza ekranem, zmiana `type` wywołuje
   wymianę pętli audio (Mockito na `AmbientSoundSystem`/`AudioService`).

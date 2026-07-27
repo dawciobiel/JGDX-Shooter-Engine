@@ -21,10 +21,35 @@ public class MapMetadata {
         public AmbientColor ambientColor = new AmbientColor();
         public boolean lightingEnabled = true;
         public boolean shadowsEnabled = false;
-        
+        public DayNight dayNight = new DayNight();
+
         public static class AmbientColor {
             public float r = 1f, g = 1f, b = 1f, a = 1f;
             public float brightness = 1f;
+        }
+
+        /**
+         * Day/night cycle for this map. Disabled by default, so a map that says nothing keeps
+         * the static {@link #ambientColor}.
+         */
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        public static class DayNight {
+            public boolean enabled = false;
+            /** Real seconds of a full in-game day. */
+            public float dayLengthSeconds = 600f;
+            /** Time of day the map starts at, normalized to {@code [0..1)}: 0.0 = midnight, 0.5 = noon. */
+            public float startTime = 0.5f;
+            public List<Keyframe> keyframes = new java.util.ArrayList<>();
+
+            /**
+             * Ambient multiplier at one point of the day. The colour multiplies the map's base
+             * {@link AmbientColor}, so a map keeps its own tint across the whole cycle.
+             */
+            public static class Keyframe {
+                public float time;
+                public float r = 1f, g = 1f, b = 1f;
+                public float brightness = 1f;
+            }
         }
     }
 

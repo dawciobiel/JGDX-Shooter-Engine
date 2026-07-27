@@ -77,6 +77,8 @@ components:
   package: pl.shooter.engine.ecs.components
 - name: TextureComponent
   package: pl.shooter.engine.ecs.components
+- name: TimeOfDayComponent
+  package: pl.shooter.engine.ecs.components
 - name: TransformComponent
   package: pl.shooter.engine.ecs.components
 - name: TriggerComponent

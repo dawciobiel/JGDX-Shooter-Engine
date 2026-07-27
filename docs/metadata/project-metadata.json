@@ -8,12 +8,12 @@
     "buildFiles" : [ "build.gradle.kts", "settings.gradle.kts" ]
   },
   "statistics" : {
-    "classes" : 250,
-    "components" : 50,
-    "systems" : 38,
+    "classes" : 254,
+    "components" : 51,
+    "systems" : 39,
     "events" : 23,
     "packages" : 31,
     "configurations" : 8,
-    "schemas" : 12
+    "schemas" : 13
   }
 }

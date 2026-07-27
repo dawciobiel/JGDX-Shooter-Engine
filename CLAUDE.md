@@ -1072,6 +1072,8 @@ gameplay_config.schema.json
 
 i18n.schema.json
 
+map.schema.json
+
 map_completion.schema.json
 
 projectile.schema.json
@@ -1183,6 +1185,7 @@ Read:
 
 docs/architektura-map.md
 docs/system-map-completion.md
+docs/system-cyklu-dnia-i-nocy.md
 
 ```
 

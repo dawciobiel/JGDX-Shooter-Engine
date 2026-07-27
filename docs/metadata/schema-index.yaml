@@ -17,6 +17,8 @@ schemas:
   file: docs/schemas/hud-layout.schema.json
 - name: i18n
   file: docs/schemas/i18n.schema.json
+- name: map
+  file: docs/schemas/map.schema.json
 - name: map_completion
   file: docs/schemas/map_completion.schema.json
 - name: projectile

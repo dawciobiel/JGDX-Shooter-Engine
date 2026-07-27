@@ -69,6 +69,34 @@ Format wpisu:
 - **Plan naprawy**: usunąć albo zaimplementować — zależnie od tego, który
   wyzwalacz zajdzie.
 
+### Martwe sekcje `scripts` i `ui` w konfiguracji mapy
+
+- **Objaw**: każda mapa ma w `config.json` sekcje `scripts`
+  (`{"init": null, "onUpdate": null}`) oraz — część map — `ui`
+  (`{"dialogueFontPath": "..."}`). Żadna z nich **nie robi nic**: `MapMetadata`
+  ich nie deklaruje, a kod nie czyta. Czcionka dialogów pochodzi wyłącznie
+  z globalnego `[screen.ui]` w `assets/data/configs/rendering.toml`.
+- **Status**: zaakceptowane (placeholdery pozostawione w plikach map).
+- **Kontekst**: wykryte przy pisaniu `docs/schemas/map.schema.json` (etap 1
+  zadania pogody/cyklu dnia) — schemat z `additionalProperties: false`
+  odrzucał wszystkie 14 map, dopóki obu sekcji w nim nie opisano jako
+  nieobsługiwanych. Uwaga: `tasks-completed.md` ma odhaczoną pozycję
+  „Implementacja wczytywania czcionki z pliku konfiguracyjnego mapy" — per-mapa
+  ta funkcja nie działa, więc albo wpis dotyczył czytania czcionki
+  z konfiguracji globalnej, albo jest nieaktualny.
+- **Wyzwalacz rewizji**: (a) ktoś chce realnie per-mapowej czcionki dialogów
+  lub skryptów mapy → dodać pola do `MapMetadata` i konsumentów; albo
+  (b) porządki w konfiguracji map → usunąć obie sekcje z 14 plików i ze
+  schematu.
+- **Kod**: `MapMetadata` (brak pól `scripts`/`ui`),
+  `UISystem` / `DialogueRenderer` / `MenuState` (czytają
+  `renderingConfig.getUi().dialogueFontPath`), `docs/schemas/map.schema.json`
+  (oba klucze opisane jako nieobsługiwane).
+- **Plan naprawy**: usunąć albo zaimplementować — zależnie od tego, który
+  wyzwalacz zajdzie.
+
+---
+
 ### Nigdy niewypełniane `MapData.mapId`
 
 - **Objaw**: `MapData.mapId` (a także `displayName`) zostaje `null` po
