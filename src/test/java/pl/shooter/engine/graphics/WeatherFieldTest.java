@@ -100,11 +100,19 @@ class WeatherFieldTest {
     @Test
     void particlesActuallyFall() {
         field.update(0.016f, WeatherType.RAIN, 1f, 0f, 0f);
-        float before = field.y(0);
+
+        // The topmost particle cannot be recycled by a single step, so the assertion does not
+        // depend on where the pool happened to be scattered — picking an arbitrary index made this
+        // test flaky, failing whenever that particle wrapped to the top edge in the same step.
+        int highest = 0;
+        for (int i = 1; i < field.activeCount(); i++) {
+            if (field.y(i) > field.y(highest)) highest = i;
+        }
+        float before = field.y(highest);
 
         field.update(0.016f, WeatherType.RAIN, 1f, 0f, 0f);
 
-        assertTrue(field.y(0) < before, "rain must move downwards");
+        assertTrue(field.y(highest) < before, "rain must move downwards");
     }
 
     @Test
