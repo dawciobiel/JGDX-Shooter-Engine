@@ -32,6 +32,12 @@ public class WeatherComponent implements Component {
     /** Haze opacity at {@code intensity == 1}; the actual opacity scales with intensity. */
     public float fogDensity = 0.55f;
 
+    /** Looping ambience for this weather (rain, wind); {@code null} means the weather is silent. */
+    public String audioLoop = null;
+
+    /** Loop volume at {@code intensity == 1}; the played volume scales with intensity. */
+    public float audioVolume = 0.6f;
+
     public WeatherComponent() {
     }
 

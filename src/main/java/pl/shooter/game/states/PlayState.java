@@ -132,7 +132,7 @@ public class PlayState extends GameState {
             renderSystem.setLightSystem(lightSystem);
             initializeDayNightCycle(ambient, lightSystem);
         }
-        initializeWeather(renderSystem);
+        WeatherSystem weatherSystem = initializeWeather(renderSystem);
         logger.debug("Lighting for map {}: {}", mapPath, ambient);
 
         DialogueSystem dialogueSystem = new DialogueSystem(context.entityManager, context.eventBus, context.narrativeService.getDialogues());
@@ -183,6 +183,9 @@ public class PlayState extends GameState {
         AmbientSoundSystem ambientSoundSystem = new AmbientSoundSystem(context.entityManager, context.eventBus, context.audioService, context.assetService);
         if (mapData.metadata != null && mapData.metadata.audio != null) {
             ambientSoundSystem.setSoundscape(mapData.metadata.audio.soundscape);
+        }
+        if (weatherSystem != null) {
+            weatherSystem.setAmbientSound(ambientSoundSystem);
         }
         context.engine.addSystem(ambientSoundSystem);
         context.engine.addSystem(new MultiKillSystem(context.entityManager, context.eventBus, context.gameplayConfig));
@@ -257,11 +260,11 @@ public class PlayState extends GameState {
      * <p>Weather is independent of {@code lightingEnabled}: precipitation is drawn inside the scene
      * buffer and fog on top of the composite, so both work with the lighting pass switched off.
      */
-    private void initializeWeather(RenderSystem renderSystem) {
-        if (mapData.metadata == null || mapData.metadata.render == null) return;
+    private WeatherSystem initializeWeather(RenderSystem renderSystem) {
+        if (mapData.metadata == null || mapData.metadata.render == null) return null;
 
         MapMetadata.RenderSettings.Weather config = mapData.metadata.render.weather;
-        if (config == null || config.type == null || config.type == WeatherType.NONE) return;
+        if (config == null || config.type == null || config.type == WeatherType.NONE) return null;
 
         Entity entity = environmentEntity();
         WeatherComponent weather = new WeatherComponent(config.type, config.intensity, config.windX, config.windY);
@@ -271,6 +274,10 @@ public class PlayState extends GameState {
             weather.fogB = config.fog.b;
             weather.fogDensity = config.fog.density;
         }
+        if (config.audio != null) {
+            weather.audioLoop = config.audio.loop;
+            weather.audioVolume = config.audio.volume;
+        }
         context.entityManager.addComponent(entity, weather);
 
         WeatherSystem weatherSystem = new WeatherSystem(context.entityManager, entity, config.maxParticles);
@@ -279,8 +286,10 @@ public class PlayState extends GameState {
         renderSystem.addEnvironmentLayer(weatherSystem.getParticleLayer());
         renderSystem.setFogOverlay(weatherSystem.getFogOverlay());
 
-        logger.debug("Weather for map {}: type={} intensity={} wind=({},{}) maxParticles={}",
-                mapPath, config.type, config.intensity, config.windX, config.windY, config.maxParticles);
+        logger.debug("Weather for map {}: type={} intensity={} wind=({},{}) maxParticles={} loop={}",
+                mapPath, config.type, config.intensity, config.windX, config.windY, config.maxParticles,
+                weather.audioLoop);
+        return weatherSystem;
     }
 
     private MapCompletionConfig resolveCompletionConfig() {

@@ -28,6 +28,9 @@ public class AmbientSoundSystem extends GameSystem {
     private final Map<String, Long> activeLoops = new HashMap<>();
     private String currentMusicPath = null;
     private long currentMusicId = -1;
+    /** Weather loop, kept apart from {@link #activeLoops} so zone triggers cannot silence it. */
+    private String weatherLoopPath = null;
+    private long weatherLoopId = -1;
 
     private MapMetadata.AudioSettings.Soundscape soundscapeConfig;
     private final List<Float> randomEventTimers = new ArrayList<>();
@@ -39,6 +42,52 @@ public class AmbientSoundSystem extends GameSystem {
 
         eventBus.subscribe(TerrainChangeEvent.class, this::handleTerrainChange);
         eventBus.subscribe(TriggerEvent.class, this::handleTrigger);
+    }
+
+    /**
+     * Drives the weather loop (rain, wind). Called by {@link WeatherSystem} whenever the requested
+     * sound or its volume changes.
+     *
+     * <p>Tracked separately from the map's soundscape and terrain ambience: weather is not tied to a
+     * zone, so an {@code AMBIENT_STOP} trigger must not silence it. Re-requesting the same path only
+     * adjusts the volume instead of restarting the loop, which would produce an audible click every
+     * time the intensity changed.
+     *
+     * @param path   ambience path, or {@code null} / empty to stop the weather loop
+     * @param volume {@code [0..1]}; a non-positive value stops the loop
+     */
+    public void setWeatherLoop(String path, float volume) {
+        if (path == null || path.isEmpty() || volume <= 0f) {
+            stopWeatherLoop();
+            return;
+        }
+
+        String resolved = assetService.resolvePath(path, "audio/ambience");
+        if (resolved == null) {
+            EngineLoggers.ENGINE.warn("Weather audio asset not found: {}", path);
+            stopWeatherLoop();
+            return;
+        }
+
+        if (resolved.equals(weatherLoopPath)) {
+            if (weatherLoopId != -1) {
+                audioService.setInstanceVolume(resolved, weatherLoopId, volume);
+            }
+            return;
+        }
+
+        stopWeatherLoop();
+        weatherLoopId = audioService.playLoop(resolved, volume);
+        weatherLoopPath = weatherLoopId == -1 ? null : resolved;
+        EngineLoggers.ENGINE.debug("Weather loop started: {} at volume {}", resolved, volume);
+    }
+
+    private void stopWeatherLoop() {
+        if (weatherLoopPath != null) {
+            audioService.stopInstance(weatherLoopPath, weatherLoopId);
+            weatherLoopPath = null;
+            weatherLoopId = -1;
+        }
     }
 
     public void setSoundscape(MapMetadata.AudioSettings.Soundscape config) {
@@ -190,5 +239,6 @@ public class AmbientSoundSystem extends GameSystem {
         Gdx.app.debug("AmbientSoundSystem", "Disposing AmbientSoundSystem, stopping " + activeLoops.size() + " loops");
         stopAllAmbiance();
         stopMusic();
+        stopWeatherLoop();
     }
 }
