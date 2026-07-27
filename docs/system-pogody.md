@@ -132,7 +132,19 @@ Kontrakt warstwy:
 
 ## 6. Weryfikacja podczas developmentu
 
-Wystarczy dopisać sekcję `weather` do konfiguracji mapy testowej. Log na
+W repozytorium są trzy mapy pokazowe — wystarczy wskazać jedną w
+`assets/data/configs/engine.toml` (`[data.debug] startMap`) i uruchomić grę:
+
+| Mapa | Co pokazuje |
+|---|---|
+| `weather_rain_night_test` | deszcz z wiatrem + cykl dnia i nocy (doba 120 s) |
+| `weather_snow_test` | śnieżyca z wiatrem bocznym, oświetlenie statyczne |
+| `weather_fog_test` | gęsta mgła, oświetlenie statyczne |
+
+Mapy nie mają wrogów — służą do oglądania efektu, nie do walki, więc nic nie
+przerywa podglądu ekranem śmierci.
+
+Do własnych prób wystarczy dopisać sekcję `weather` do konfiguracji mapy. Log na
 poziomie `DEBUG` przy wczytaniu mapy pokazuje, co silnik zrozumiał:
 
 ```text

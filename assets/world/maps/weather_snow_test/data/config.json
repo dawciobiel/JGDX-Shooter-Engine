@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "mapId": "weather_snow_test",
+  "displayName": "Weather: Snowfall",
+  "description": "Snowfall with sideways wind under static lighting, so the flakes themselves can be judged. No enemies — the map is for looking at the effect.",
+  "render": {
+    "ambientColor": {
+      "r": 1.0,
+      "g": 1.0,
+      "b": 1.0,
+      "a": 1.0,
+      "brightness": 1.0
+    },
+    "lightingEnabled": true,
+    "weather": {
+      "type": "SNOW",
+      "intensity": 0.8,
+      "windX": 60.0,
+      "windY": 0.0,
+      "maxParticles": 1500
+    }
+  },
+  "audio": {
+    "backgroundMusic": null,
+    "ambientSounds": []
+  },
+  "gameplay": {
+    "maxPlayers": 1,
+    "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
+    "startingEquipment": {
+      "weapons": [
+        "entities/prefabs/WEAPON_pistol_vis100/config.json",
+        "entities/prefabs/WEAPON_fb_msbs_grot/config.json"
+      ],
+      "ammo": {
+        "entities/prefabs/PICKUP_9mm_std/config.json": 200
+      }
+    }
+  }
+}

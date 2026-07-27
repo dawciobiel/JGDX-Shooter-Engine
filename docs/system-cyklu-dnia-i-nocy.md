@@ -134,8 +134,12 @@ nie ma żadnej alokacji.
 
 ## 6. Weryfikacja podczas developmentu
 
-Nie trzeba czekać 10 minut na pełną dobę — wystarczy skrócić `dayLengthSeconds`
-w konfiguracji mapy testowej:
+Gotowa mapa pokazowa: **`weather_rain_night_test`** (doba skrócona do 120 s,
+dodatkowo deszcz) — wystarczy wskazać ją w `assets/data/configs/engine.toml`
+(`[data.debug] startMap`).
+
+Dla własnych prób nie trzeba czekać 10 minut na pełną dobę — wystarczy skrócić
+`dayLengthSeconds` w konfiguracji mapy:
 
 ```json
 "dayNight": { "enabled": true, "dayLengthSeconds": 20, "startTime": 0.0 }

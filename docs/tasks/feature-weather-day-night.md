@@ -238,9 +238,12 @@ Obowiązkowy parytet model ⟷ schema ⟷ dokumentacja:
 - [ ] Testy manualne na Xephyr: pełna doba przy skróconym `dayLengthSeconds`,
   deszcz i śnieg przy różnych `intensity`, mgła, pauza (F1) zamraża opady,
   `resize` nie psuje obszaru cząstek.
-- [ ] Do decyzji: czy powstaje dedykowana mapa `weather_test`, czy weryfikujemy
-  tymczasową zmianą configu na istniejącej mapie testowej (mapy mają być
-  samowystarczalne, więc nowa mapa oznacza własny `map.tmx`).
+- [x] Rozstrzygnięte: powstały **trzy mapy pokazowe** —
+  `weather_rain_night_test` (deszcz + cykl dnia i nocy), `weather_snow_test`
+  i `weather_fog_test`. Skopiowano z `sniper_test` wyłącznie `map.tmx`
+  i `config.json` (tileset jest referencją do współdzielonej tekstury, więc nie
+  ma duplikacji binariów), usunięto wrogów, a `[data.debug] startMap` wskazuje
+  mapę z deszczem.
 
 ## 8. Ryzyka
 
