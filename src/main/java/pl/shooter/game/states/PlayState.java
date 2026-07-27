@@ -17,6 +17,7 @@ import pl.shooter.engine.ecs.components.HealthComponent;
 import pl.shooter.engine.ecs.components.PlayerComponent;
 import pl.shooter.engine.ecs.components.PlayerStatsComponent;
 import pl.shooter.engine.ecs.components.ScoreComponent;
+import pl.shooter.engine.ecs.components.TimeOfDayComponent;
 import pl.shooter.engine.ecs.systems.AISystem;
 import pl.shooter.engine.ecs.systems.AmbientSoundSystem;
 import pl.shooter.engine.ecs.systems.AnimationSystem;
@@ -53,17 +54,20 @@ import pl.shooter.engine.ecs.systems.SoundSystem;
 import pl.shooter.engine.ecs.systems.SpawningSystem;
 import pl.shooter.engine.ecs.systems.SteeringSystem;
 import pl.shooter.engine.ecs.systems.TriggerSystem;
+import pl.shooter.engine.ecs.systems.TimeOfDaySystem;
 import pl.shooter.engine.ecs.systems.UISystem;
 import pl.shooter.engine.ecs.systems.WaveSystem;
 import pl.shooter.engine.events.MapCompletedEvent;
 import pl.shooter.engine.events.MessageEvent;
 import pl.shooter.engine.graphics.AmbientSettings;
+import pl.shooter.engine.graphics.DayNightCycle;
 import pl.shooter.engine.input.InputMapper;
 import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.state.GameState;
 import pl.shooter.engine.state.GameStateManager;
 import pl.shooter.engine.world.MapCompletionConfig;
 import pl.shooter.engine.world.MapData;
+import pl.shooter.engine.world.MapMetadata;
 import pl.shooter.engine.world.TiledGameMap;
 
 /**
@@ -121,6 +125,7 @@ public class PlayState extends GameState {
             LightSystem lightSystem = new LightSystem(context.entityManager, spriteBatch);
             lightSystem.setAmbientColor(ambient.r(), ambient.g(), ambient.b(), ambient.a(), ambient.brightness());
             renderSystem.setLightSystem(lightSystem);
+            initializeDayNightCycle(ambient, lightSystem);
         }
         logger.debug("Lighting for map {}: {}", mapPath, ambient);
 
@@ -200,6 +205,34 @@ public class PlayState extends GameState {
         context.eventBus.subscribe(MapCompletedEvent.class, this::onMapCompleted);
         
         checkGameOver();
+    }
+
+    /**
+     * Wires the day/night cycle declared in the map's {@code render.dayNight} section. A map that
+     * says nothing, disables the cycle or lists no keyframes keeps its static ambient colour.
+     *
+     * <p>The cycle state lives on a dedicated environment entity, so triggers and the save system
+     * can reach it later through the usual component mechanisms.
+     */
+    private void initializeDayNightCycle(AmbientSettings ambient, LightSystem lightSystem) {
+        if (mapData.metadata == null || mapData.metadata.render == null) return;
+
+        MapMetadata.RenderSettings.DayNight config = mapData.metadata.render.dayNight;
+        if (config == null || !config.enabled) return;
+
+        DayNightCycle cycle = DayNightCycle.fromConfig(config.keyframes);
+        if (cycle.isEmpty()) {
+            logger.warn("Map {} enables the day/night cycle but declares no keyframes — keeping the static ambient", mapPath);
+            return;
+        }
+
+        Entity environment = context.entityManager.createEntity();
+        context.entityManager.addComponent(environment,
+                new TimeOfDayComponent(config.startTime, config.dayLengthSeconds, cycle));
+        context.engine.addSystem(new TimeOfDaySystem(context.entityManager, environment, lightSystem, ambient));
+
+        logger.debug("Day/night cycle for map {}: start={} dayLength={}s keyframes={}",
+                mapPath, config.startTime, config.dayLengthSeconds, cycle.size());
     }
 
     private MapCompletionConfig resolveCompletionConfig() {

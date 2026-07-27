@@ -166,6 +166,8 @@ loader (component-class ↔ alias mapping, see below).
   6. raycast sprites
   then the lighting composite and finally debug overlays (paths, hitboxes,
   enemy sight). Per-entity `ADDITIVE` blend is supported in the hybrid pass.
+  With `render.lightingEnabled: false` no `LightSystem` exists and the
+  composite is skipped — the scene reaches the screen unmodulated.
 - Four render-component families coexist: `TextureComponent` (static),
   `AnimationComponent` (state-based animation), `ObjectRendererComponent`
   (procedural primitives — particles, muzzle flash, sparks) and
@@ -202,7 +204,10 @@ field on `GameContext`.
   engine-side data Tiled can't express:**
   - `displayName`, `description`
   - `render`: `ambientColor` (+ `brightness`), `lightingEnabled`,
-    `shadowsEnabled`
+    `shadowsEnabled`, `dayNight` (cycle: `dayLengthSeconds`, `startTime`,
+    ambient `keyframes`). `ambientColor` wins over the global
+    `[screen.ambientColor]` in `rendering.toml`; `AmbientSettings` resolves the
+    two. `shadowsEnabled` is not implemented.
   - `audio`: `backgroundMusic`, `ambientSounds`, and a `soundscape`
     (looping + randomized ambient events)
   - `gameplay`: `maxPlayers`, `characterPrefab`, `startingEquipment`
@@ -233,7 +238,7 @@ mutating components and via the `EventBus`.
 execution order):
 
 ```text
-Dialogue → DialogueInput → Input → Pathfinding → AI → Steering →
+(TimeOfDay) → Dialogue → DialogueInput → Input → Pathfinding → AI → Steering →
 Combat → Projectile → Detonation → BehaviorTree → Decal → ParticleUpdate →
 Attachment → Pushing → Interaction → ItemPickup → Map → LocalAvoidance →
 Movement → Trigger → HitNotification → Decision → Collision → Burning →
@@ -243,6 +248,9 @@ Spawning → Wave → (MapCompletion) → Render → UI
 
 Rendering (`RenderSystem`) and HUD (`UISystem`) run last;
 `MapCompletionSystem` is registered only when the map defines an exit zone.
+`TimeOfDaySystem` is registered only when the map enables `render.dayNight`
+with at least one keyframe — it advances the time of day and pushes the ambient
+colour into `LightSystem` before the render pass reads it.
 
 ## Memory Model
 

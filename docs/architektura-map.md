@@ -158,6 +158,9 @@ Deserializowany jest do `MapMetadata` (nieznane pola są ignorowane).
 }
 ```
 
+Schemat konfiguracji: [schemas/map.schema.json](schemas/map.schema.json)
+(pokrywa wszystkie sekcje `config.json` mapy).
+
 Sekcje:
 
 - `render` — `ambientColor` (r/g/b/a + `brightness`), `lightingEnabled`,
@@ -172,6 +175,10 @@ Sekcje:
     `LightSystem`, a `RenderSystem` rysuje scenę bez passu światła: `ambientColor`
     i światła punktowe (`Light`) nie mają wtedy żadnego wpływu, a mapa jest
     w pełnej jasności.
+  - `dayNight` — cykl dnia i nocy: `enabled`, `dayLengthSeconds`, `startTime`
+    oraz `keyframes` (klatki kluczowe mnożące bazowy `ambientColor`). Domyślnie
+    wyłączony; szczegóły i przykłady w
+    [system-cyklu-dnia-i-nocy.md](system-cyklu-dnia-i-nocy.md).
   - `shadowsEnabled` — **pole jeszcze nieobsługiwane w kodzie** (brak systemu
     cieni); ustawienie go nic nie zmienia. Patrz `known-issues.md`.
 - `audio` — `backgroundMusic`, `ambientSounds` oraz `soundscape`
