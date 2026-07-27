@@ -22,6 +22,7 @@ public class MapMetadata {
         public boolean lightingEnabled = true;
         public boolean shadowsEnabled = false;
         public DayNight dayNight = new DayNight();
+        public Weather weather = new Weather();
 
         public static class AmbientColor {
             public float r = 1f, g = 1f, b = 1f, a = 1f;
@@ -49,6 +50,32 @@ public class MapMetadata {
                 public float time;
                 public float r = 1f, g = 1f, b = 1f;
                 public float brightness = 1f;
+            }
+        }
+
+        /**
+         * Weather of this map. {@code NONE} by default, so a map that says nothing gets no
+         * simulation and no drawing at all.
+         */
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        public static class Weather {
+            public pl.shooter.engine.graphics.WeatherType type =
+                    pl.shooter.engine.graphics.WeatherType.NONE;
+            /** How heavy the weather is, {@code [0..1]}. */
+            public float intensity = 0f;
+            /** Horizontal wind in pixels per second (negative blows left). */
+            public float windX = 0f;
+            /** Vertical wind in pixels per second, added to the fall speed. */
+            public float windY = 0f;
+            /** Size of the particle pool; the intensity activates a fraction of it. */
+            public int maxParticles = 1200;
+            public Fog fog = new Fog();
+
+            /** Colour and opacity of the {@code FOG} haze. */
+            public static class Fog {
+                public float r = 0.72f, g = 0.75f, b = 0.8f;
+                /** Opacity at {@code intensity == 1}; the actual value scales with intensity. */
+                public float density = 0.55f;
             }
         }
     }

@@ -4,8 +4,8 @@ Celem zadania jest wprowadzenie dynamicznego oświetlenia zależnego od pory dni
 oraz efektów pogodowych (deszcz, śnieg, mgła), w pełni data-driven,
 konfigurowanych per-mapa.
 
-> **Status:** etapy **0 i 1 zrealizowane** (per-mapowe oświetlenie + cykl dnia
-> i nocy); w toku pozostają etapy 2–3 (wizualna pogoda + jej audio). Zakres
+> **Status:** etapy **0–2 zrealizowane** (per-mapowe oświetlenie, cykl dnia
+> i nocy, wizualna pogoda); został etap 3 (audio pogody). Zakres
 > ustalony z właścicielem projektu: **etapy 0–3 (wizualia + audio)**. Wpływ na
 > rozgrywkę (etap 4) i dynamiczne przejścia pogody (etap 5) są świadomie **poza
 > zakresem** tego zadania — patrz sekcja 5.
@@ -128,34 +128,45 @@ dwóch źródeł `brightness`:
 }
 ```
 
-## 3. Etap 2 — wizualna pogoda
+## 3. Etap 2 — wizualna pogoda — ZREALIZOWANE ✅
 
-- [ ] `WeatherComponent` (dane): `type` (`NONE`, `RAIN`, `SNOW`, `FOG`),
-  `intensity` `[0..1]`, `windX`/`windY`, `maxParticles`, kolor i gęstość mgły.
-- [ ] `WeatherSystem` (zachowanie) — aktualizacja pozycji cząstek w **pooled
-  tablicach o stałym rozmiarze** (bez encji ECS na kroplę, bez alokacji, bez
-  usuwania: cząstka wychodząca za ekran jest zawijana). Liczba aktywnych
-  cząstek = `intensity * maxParticles`.
-- [ ] Warstwa rysująca w `engine.graphics`, zaprojektowana pod **wiele warstw
-  środowiskowych** (interfejs `EnvironmentLayer` z
-  `render(SpriteBatch, camera)`), tak by przyszłe zadanie „System teł
-  animowanych (parallax/edge backgrounds)" wpięło się w tę samą warstwę zamiast
-  tworzyć drugi mechanizm cząstek.
-- [ ] Integracja z `RenderSystem` wzorem `setLightSystem`
-  (`renderSystem.setWeatherSystem(...)`), rysowanie **wewnątrz `sceneFbo`**
-  przed jego zamknięciem — deszcz i śnieg są wtedy przyciemniane nocnym
-  ambientem, co jest fizycznie poprawne.
-- [ ] Mgła jako **półprzezroczysty quad po final passie** (nie cząstki, nie
-  modyfikacja `lighting.frag`) — jedno wywołanie rysowania, bez zmiany
-  kontraktu shadera.
-- [ ] Tekstura cząstki generowana proceduralnie z `Pixmap` (wzorem
-  `LightSystem.createRadialGradient`) i zwalniana w `dispose()` — **zero nowych
-  assetów graficznych**.
-- [ ] Cząstki w przestrzeni ekranu: przełączenie macierzy projekcji na ortho
-  1:1 wewnątrz FBO i przywrócenie macierzy kamery po rysowaniu.
-- [ ] `WeatherSystem` dodany do `Engine` (nie tylko wołany z `RenderSystem`),
-  żeby pauza świata zamrażała także deszcz; `resize()` przeliczający obszar
-  zawijania cząstek.
+- [x] `WeatherComponent` (dane): `type` (`NONE`, `RAIN`, `SNOW`, `FOG`),
+  `intensity` `[0..1]`, `windX`/`windY`, kolor i gęstość mgły. `maxParticles`
+  jest w konfiguracji mapy (rozmiar puli alokowanej raz), nie w komponencie.
+- [x] `WeatherSystem` (zachowanie) — przesuwa symulację i utrzymuje mgłę
+  w zgodzie z komponentem. Sama symulacja siedzi w `WeatherField`: **pula
+  o stałym rozmiarze** w tablicach `float`, bez encji ECS na kroplę, bez
+  alokacji, bez usuwania (cząstka za ekranem jest przestawiana). Liczba
+  aktywnych cząstek = `intensity × maxParticles`. `WeatherField` nie zna
+  OpenGL, więc jest testowalny jednostkowo.
+- [x] Warstwa rysująca w `engine.graphics`: interfejs `EnvironmentLayer`
+  (`render(SpriteBatch)` w przestrzeni ekranu, `resize`, `dispose`) plus
+  implementacja `WeatherParticleLayer`. `RenderSystem.addEnvironmentLayer(...)`
+  przyjmuje dowolną liczbę warstw, więc „System teł animowanych" dołączy jako
+  kolejna implementacja, a nie drugi mechanizm cząstek.
+- [x] Rysowanie **wewnątrz `sceneFbo`** przed jego zamknięciem — deszcz
+  i śnieg są przyciemniane nocnym ambientem. Warstwy nie są własnością
+  `RenderSystem` (inaczej niż `LightSystem`): ich cyklem życia zarządza
+  `WeatherSystem`, który jako system silnika i tak dostaje `resize`/`dispose`.
+- [x] Mgła jako **półprzezroczysty quad po final passie** (`FogOverlay`) —
+  jedno wywołanie rysowania, `lighting.frag` nietknięty. W buforze sceny noc by
+  ją wygasiła, a realne zamglenie w nocy nadal rozprasza światło.
+- [x] Tekstury generowane proceduralnie z `Pixmap` (smuga deszczu z wygaszanymi
+  końcami, miękki płatek śniegu, piksel dla mgły) i zwalniane w `dispose()` —
+  **zero nowych assetów graficznych**.
+- [x] Cząstki w przestrzeni ekranu: projekcja przełączana na ortho 1:1
+  wewnątrz FBO. Przywracanie macierzy kamery jest zbędne — każdy pass następnej
+  klatki i tak ustawia własną projekcję.
+- [x] `WeatherSystem` dodany do `Engine`, więc pauza świata zamraża także
+  opady; `resize()` przelicza obszar zawijania cząstek.
+- [x] Testy: `WeatherFieldTest` (mapowanie intensywności na pulę, clamp
+  i wartości niepoprawne, typy nie-opadowe, `null`, zawijanie przy spadaniu
+  i przy silnym wiatrze, pusta i ujemna pula, `resize`).
+- [x] Schemat: sekcja `render.weather` w `docs/schemas/map.schema.json`
+  (z enumem typów), zwalidowana przeciw 14 mapom i przeciw przykładowej
+  konfiguracji pogody.
+- [x] Dokumentacja: [system-pogody.md](../system-pogody.md) + sekcja `render`
+  w [architektura-map.md](../architektura-map.md) i potok w `ARCHITECTURE.md`.
 
 ## 4. Etap 3 — audio pogody
 

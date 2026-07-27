@@ -1186,6 +1186,7 @@ Read:
 docs/architektura-map.md
 docs/system-map-completion.md
 docs/system-cyklu-dnia-i-nocy.md
+docs/system-pogody.md
 
 ```
 

@@ -18,6 +18,7 @@ import pl.shooter.engine.ecs.components.PlayerComponent;
 import pl.shooter.engine.ecs.components.PlayerStatsComponent;
 import pl.shooter.engine.ecs.components.ScoreComponent;
 import pl.shooter.engine.ecs.components.TimeOfDayComponent;
+import pl.shooter.engine.ecs.components.WeatherComponent;
 import pl.shooter.engine.ecs.systems.AISystem;
 import pl.shooter.engine.ecs.systems.AmbientSoundSystem;
 import pl.shooter.engine.ecs.systems.AnimationSystem;
@@ -55,12 +56,14 @@ import pl.shooter.engine.ecs.systems.SpawningSystem;
 import pl.shooter.engine.ecs.systems.SteeringSystem;
 import pl.shooter.engine.ecs.systems.TriggerSystem;
 import pl.shooter.engine.ecs.systems.TimeOfDaySystem;
+import pl.shooter.engine.ecs.systems.WeatherSystem;
 import pl.shooter.engine.ecs.systems.UISystem;
 import pl.shooter.engine.ecs.systems.WaveSystem;
 import pl.shooter.engine.events.MapCompletedEvent;
 import pl.shooter.engine.events.MessageEvent;
 import pl.shooter.engine.graphics.AmbientSettings;
 import pl.shooter.engine.graphics.DayNightCycle;
+import pl.shooter.engine.graphics.WeatherType;
 import pl.shooter.engine.input.InputMapper;
 import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.state.GameState;
@@ -85,6 +88,8 @@ public class PlayState extends GameState {
     private boolean isGameOver = false;
     private boolean awaitingSummaryContinue = false;
     private boolean helpOpen = false;
+    /** Entity holding the environment state (time of day, weather); created on demand. */
+    private Entity environment = null;
     private String summaryNextMap = null;
 
     public PlayState(GameStateManager gsm, String mapPath, GameContext context, MapData mapData) {
@@ -127,6 +132,7 @@ public class PlayState extends GameState {
             renderSystem.setLightSystem(lightSystem);
             initializeDayNightCycle(ambient, lightSystem);
         }
+        initializeWeather(renderSystem);
         logger.debug("Lighting for map {}: {}", mapPath, ambient);
 
         DialogueSystem dialogueSystem = new DialogueSystem(context.entityManager, context.eventBus, context.narrativeService.getDialogues());
@@ -208,11 +214,20 @@ public class PlayState extends GameState {
     }
 
     /**
+     * The entity holding environment state (time of day, weather) for this map. Created on first
+     * use so a map that declares neither feature pays nothing, and shared by both so triggers and
+     * the save system see one place for the environment.
+     */
+    private Entity environmentEntity() {
+        if (environment == null) {
+            environment = context.entityManager.createEntity();
+        }
+        return environment;
+    }
+
+    /**
      * Wires the day/night cycle declared in the map's {@code render.dayNight} section. A map that
      * says nothing, disables the cycle or lists no keyframes keeps its static ambient colour.
-     *
-     * <p>The cycle state lives on a dedicated environment entity, so triggers and the save system
-     * can reach it later through the usual component mechanisms.
      */
     private void initializeDayNightCycle(AmbientSettings ambient, LightSystem lightSystem) {
         if (mapData.metadata == null || mapData.metadata.render == null) return;
@@ -226,13 +241,46 @@ public class PlayState extends GameState {
             return;
         }
 
-        Entity environment = context.entityManager.createEntity();
-        context.entityManager.addComponent(environment,
+        Entity entity = environmentEntity();
+        context.entityManager.addComponent(entity,
                 new TimeOfDayComponent(config.startTime, config.dayLengthSeconds, cycle));
-        context.engine.addSystem(new TimeOfDaySystem(context.entityManager, environment, lightSystem, ambient));
+        context.engine.addSystem(new TimeOfDaySystem(context.entityManager, entity, lightSystem, ambient));
 
         logger.debug("Day/night cycle for map {}: start={} dayLength={}s keyframes={}",
                 mapPath, config.startTime, config.dayLengthSeconds, cycle.size());
+    }
+
+    /**
+     * Wires the weather declared in the map's {@code render.weather} section. {@code NONE} (the
+     * default) creates nothing at all, so maps without weather pay neither simulation nor draw call.
+     *
+     * <p>Weather is independent of {@code lightingEnabled}: precipitation is drawn inside the scene
+     * buffer and fog on top of the composite, so both work with the lighting pass switched off.
+     */
+    private void initializeWeather(RenderSystem renderSystem) {
+        if (mapData.metadata == null || mapData.metadata.render == null) return;
+
+        MapMetadata.RenderSettings.Weather config = mapData.metadata.render.weather;
+        if (config == null || config.type == null || config.type == WeatherType.NONE) return;
+
+        Entity entity = environmentEntity();
+        WeatherComponent weather = new WeatherComponent(config.type, config.intensity, config.windX, config.windY);
+        if (config.fog != null) {
+            weather.fogR = config.fog.r;
+            weather.fogG = config.fog.g;
+            weather.fogB = config.fog.b;
+            weather.fogDensity = config.fog.density;
+        }
+        context.entityManager.addComponent(entity, weather);
+
+        WeatherSystem weatherSystem = new WeatherSystem(context.entityManager, entity, config.maxParticles);
+        weatherSystem.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        context.engine.addSystem(weatherSystem);
+        renderSystem.addEnvironmentLayer(weatherSystem.getParticleLayer());
+        renderSystem.setFogOverlay(weatherSystem.getFogOverlay());
+
+        logger.debug("Weather for map {}: type={} intensity={} wind=({},{}) maxParticles={}",
+                mapPath, config.type, config.intensity, config.windX, config.windY, config.maxParticles);
     }
 
     private MapCompletionConfig resolveCompletionConfig() {

@@ -87,6 +87,56 @@
             }
           },
           "additionalProperties": false
+        },
+        "weather": {
+          "type": "object",
+          "description": "Weather of the map. NONE by default; RAIN and SNOW are particles drawn inside the scene buffer (so the night ambient darkens them), FOG is a translucent overlay drawn after the lighting pass.",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["NONE", "RAIN", "SNOW", "FOG"],
+              "default": "NONE"
+            },
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0,
+              "description": "How heavy the weather is: scales the active share of the particle pool, or the fog opacity."
+            },
+            "windX": {
+              "type": "number",
+              "description": "Horizontal wind in pixels per second; negative blows left. Slants rain streaks and pushes snow sideways."
+            },
+            "windY": {
+              "type": "number",
+              "description": "Vertical wind in pixels per second, added to the fall speed."
+            },
+            "maxParticles": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 1200,
+              "description": "Size of the particle pool. Allocated once; intensity activates a fraction of it, so this is the performance ceiling."
+            },
+            "fog": {
+              "type": "object",
+              "description": "Colour and opacity of the FOG haze; ignored by the other types.",
+              "properties": {
+                "r": { "type": "number", "minimum": 0, "maximum": 1 },
+                "g": { "type": "number", "minimum": 0, "maximum": 1 },
+                "b": { "type": "number", "minimum": 0, "maximum": 1 },
+                "density": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0.55,
+                  "description": "Opacity at intensity 1; the drawn opacity is density * intensity."
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false

@@ -77,3 +77,5 @@ systems:
   package: pl.shooter.engine.ecs.systems
 - name: WaveSystem
   package: pl.shooter.engine.ecs.systems
+- name: WeatherSystem
+  package: pl.shooter.engine.ecs.systems
