@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "mapId": "weather_fog_test",
+  "displayName": "Weather: Fog",
+  "description": "Dense fog under static lighting; the haze is drawn after the lighting pass, so it stays visible in the dark. No enemies — the map is for looking at the effect.",
+  "render": {
+    "ambientColor": {
+      "r": 1.0,
+      "g": 1.0,
+      "b": 1.0,
+      "a": 1.0,
+      "brightness": 1.0
+    },
+    "lightingEnabled": true,
+    "weather": {
+      "type": "FOG",
+      "intensity": 0.85,
+      "fog": {
+        "r": 0.72,
+        "g": 0.75,
+        "b": 0.8,
+        "density": 0.55
+      }
+    }
+  },
+  "audio": {
+    "backgroundMusic": null,
+    "ambientSounds": []
+  },
+  "gameplay": {
+    "maxPlayers": 1,
+    "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
+    "startingEquipment": {
+      "weapons": [
+        "entities/prefabs/WEAPON_pistol_vis100/config.json",
+        "entities/prefabs/WEAPON_fb_msbs_grot/config.json"
+      ],
+      "ammo": {
+        "entities/prefabs/PICKUP_9mm_std/config.json": 200
+      }
+    }
+  }
+}

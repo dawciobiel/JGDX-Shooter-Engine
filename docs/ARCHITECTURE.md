@@ -164,7 +164,9 @@ loader (component-class ↔ alias mapping, see below).
   5. textured + animated + sprite-hybrid entities + damage numbers + unit
      names — `SpriteBatch`
   6. raycast sprites
-  then the lighting composite and finally debug overlays (paths, hitboxes,
+  7. environmental layers (precipitation) — screen space, `EnvironmentLayer`
+  then the lighting composite, the fog overlay (after the composite, so night
+  does not extinguish haze) and finally debug overlays (paths, hitboxes,
   enemy sight). Per-entity `ADDITIVE` blend is supported in the hybrid pass.
   With `render.lightingEnabled: false` no `LightSystem` exists and the
   composite is skipped — the scene reaches the screen unmodulated.
@@ -205,7 +207,8 @@ field on `GameContext`.
   - `displayName`, `description`
   - `render`: `ambientColor` (+ `brightness`), `lightingEnabled`,
     `shadowsEnabled`, `dayNight` (cycle: `dayLengthSeconds`, `startTime`,
-    ambient `keyframes`). `ambientColor` wins over the global
+    ambient `keyframes`), `weather` (`type`, `intensity`, wind, `maxParticles`,
+    `fog`). `ambientColor` wins over the global
     `[screen.ambientColor]` in `rendering.toml`; `AmbientSettings` resolves the
     two. `shadowsEnabled` is not implemented.
   - `audio`: `backgroundMusic`, `ambientSounds`, and a `soundscape`
@@ -238,7 +241,8 @@ mutating components and via the `EventBus`.
 execution order):
 
 ```text
-(TimeOfDay) → Dialogue → DialogueInput → Input → Pathfinding → AI → Steering →
+(TimeOfDay) → (Weather) → Dialogue → DialogueInput → Input → Pathfinding → AI →
+Steering →
 Combat → Projectile → Detonation → BehaviorTree → Decal → ParticleUpdate →
 Attachment → Pushing → Interaction → ItemPickup → Map → LocalAvoidance →
 Movement → Trigger → HitNotification → Decision → Collision → Burning →
@@ -250,7 +254,10 @@ Rendering (`RenderSystem`) and HUD (`UISystem`) run last;
 `MapCompletionSystem` is registered only when the map defines an exit zone.
 `TimeOfDaySystem` is registered only when the map enables `render.dayNight`
 with at least one keyframe — it advances the time of day and pushes the ambient
-colour into `LightSystem` before the render pass reads it.
+colour into `LightSystem` before the render pass reads it. `WeatherSystem` is
+registered only when the map declares a `render.weather.type` other than `NONE`;
+it simulates the precipitation pool and the fog overlay that `RenderSystem`
+draws.
 
 ## Memory Model
 

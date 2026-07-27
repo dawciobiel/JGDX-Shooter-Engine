@@ -59,6 +59,10 @@ public class RenderSystem extends GameSystem {
     private FrameBuffer sceneFbo;
     private ShaderProgram lightingShader;
     private LightSystem lightSystem;
+    /** Drawn inside the scene buffer, so the lighting pass modulates them. */
+    private final List<pl.shooter.engine.graphics.EnvironmentLayer> environmentLayers = new ArrayList<>();
+    /** Drawn after the lighting composite — haze must not be darkened by the night ambient. */
+    private pl.shooter.engine.graphics.FogOverlay fogOverlay;
     private boolean showDebugPaths = false;
     private boolean showDebugHitboxes = false;
     private boolean showEnemySight = false;
@@ -221,6 +225,23 @@ public class RenderSystem extends GameSystem {
      * its {@code update}/{@code resize} and disposes it in {@link #dispose()}.
      */
     public void setLightSystem(LightSystem lightSystem) { this.lightSystem = lightSystem; }
+
+    /**
+     * Registers an environmental layer (precipitation, later animated backgrounds) to be drawn
+     * inside the scene buffer.
+     *
+     * <p>Unlike the light system, layers are **not** owned here — whoever created one keeps its
+     * lifecycle, because a layer's simulation lives in an engine-registered system that already gets
+     * {@code resize} and {@code dispose} calls.
+     */
+    public void addEnvironmentLayer(pl.shooter.engine.graphics.EnvironmentLayer layer) {
+        if (layer != null) environmentLayers.add(layer);
+    }
+
+    /** Sets the haze drawn after the lighting composite. Not owned here — see above. */
+    public void setFogOverlay(pl.shooter.engine.graphics.FogOverlay fogOverlay) {
+        this.fogOverlay = fogOverlay;
+    }
     public void setShowDebugPaths(boolean show) { this.showDebugPaths = show; }
     public void setShowDebugHitboxes(boolean show) { this.showDebugHitboxes = show; }
     public void setShowEnemySight(boolean show) { 
@@ -292,6 +313,7 @@ public class RenderSystem extends GameSystem {
             spriteBatch.end();
 
             renderRaycastSprites();
+            renderEnvironmentLayers();
 
             sceneFbo.end();
         }
@@ -624,6 +646,25 @@ public class RenderSystem extends GameSystem {
         }
     }
 
+    /**
+     * Draws the environmental layers (precipitation today, animated backgrounds later) into the
+     * scene frame buffer, in screen space.
+     *
+     * <p>Inside the buffer on purpose: the lighting composite then modulates them, so rain goes dark
+     * at night together with the rest of the scene. The projection is switched to 1:1 for them and
+     * left that way — every pass of the next frame sets its own projection anyway.
+     */
+    private void renderEnvironmentLayers() {
+        if (environmentLayers.isEmpty()) return;
+
+        spriteBatch.getProjectionMatrix().setToOrtho2D(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        spriteBatch.begin();
+        for (int i = 0; i < environmentLayers.size(); i++) {
+            environmentLayers.get(i).render(spriteBatch);
+        }
+        spriteBatch.end();
+    }
+
     private void renderFinalPass() {
         // Without a light system (map with "lightingEnabled": false) the scene goes to the screen
         // unmodulated — the lighting shader would sample an unbound lightmap and darken everything.
@@ -648,6 +689,14 @@ public class RenderSystem extends GameSystem {
         }
         spriteBatch.end();
         spriteBatch.setShader(null);
+
+        // Fog goes on top of the lit scene: inside the buffer the night ambient would darken it,
+        // while haze keeps glowing in the dark.
+        if (fogOverlay != null && fogOverlay.isVisible()) {
+            spriteBatch.begin();
+            fogOverlay.render(spriteBatch, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+            spriteBatch.end();
+        }
     }
 
     private void renderDebugInfo() {

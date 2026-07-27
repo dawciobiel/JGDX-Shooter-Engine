@@ -1,0 +1,75 @@
+{
+  "version": "2.0.0",
+  "mapId": "weather_rain_night_test",
+  "displayName": "Weather: Rain + Day/Night Cycle",
+  "description": "Rain with wind over a full day/night cycle compressed to two minutes. Shows that precipitation drawn inside the scene buffer darkens at night. No enemies — the map is for looking at the effect.",
+  "render": {
+    "ambientColor": {
+      "r": 1.0,
+      "g": 1.0,
+      "b": 1.0,
+      "a": 1.0,
+      "brightness": 1.0
+    },
+    "lightingEnabled": true,
+    "dayNight": {
+      "enabled": true,
+      "dayLengthSeconds": 120,
+      "startTime": 0.35,
+      "keyframes": [
+        {
+          "time": 0.0,
+          "r": 0.15,
+          "g": 0.18,
+          "b": 0.45,
+          "brightness": 0.28
+        },
+        {
+          "time": 0.25,
+          "r": 0.9,
+          "g": 0.72,
+          "b": 0.55,
+          "brightness": 0.75
+        },
+        {
+          "time": 0.5,
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "brightness": 1.0
+        },
+        {
+          "time": 0.78,
+          "r": 0.95,
+          "g": 0.58,
+          "b": 0.38,
+          "brightness": 0.65
+        }
+      ]
+    },
+    "weather": {
+      "type": "RAIN",
+      "intensity": 0.7,
+      "windX": -90.0,
+      "windY": 0.0,
+      "maxParticles": 1500
+    }
+  },
+  "audio": {
+    "backgroundMusic": null,
+    "ambientSounds": []
+  },
+  "gameplay": {
+    "maxPlayers": 1,
+    "characterPrefab": "entities/prefabs/PLAYER_soldier/config.json",
+    "startingEquipment": {
+      "weapons": [
+        "entities/prefabs/WEAPON_pistol_vis100/config.json",
+        "entities/prefabs/WEAPON_fb_msbs_grot/config.json"
+      ],
+      "ammo": {
+        "entities/prefabs/PICKUP_9mm_std/config.json": 200
+      }
+    }
+  }
+}

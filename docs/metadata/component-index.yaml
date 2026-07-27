@@ -91,6 +91,8 @@ components:
   package: pl.shooter.engine.ecs.components
 - name: WeaponMountComponent
   package: pl.shooter.engine.ecs.components
+- name: WeatherComponent
+  package: pl.shooter.engine.ecs.components
 - name: BehaviorTreeComponent
   package: pl.shooter.engine.ecs.components.ai
 - name: DecisionComponent
