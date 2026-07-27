@@ -1,0 +1,24 @@
+# Reguły formatowania dokumentacji. Sprawdzane w CI: .github/workflows/docs-lint.yml
+config:
+  MD013:
+    line_length: 180
+    # Wiersza tabeli nie da się zawinąć bez rozbicia tabeli, a w bloku kodu
+    # łamanie linii zmienia znaczenie treści — oba przypadki są wyłączone.
+    tables: false
+    code_blocks: false
+  # Ten sam nagłówek w różnych sekcjach jest w porządku (np. „Zalety" pod każdym
+  # z omawianych wariantów); duplikat wśród rodzeństwa nadal jest błędem.
+  MD024:
+    siblings_only: true
+  # Wyrównywanie rur w tabelach do szerokości najszerszej komórki — przy wierszach
+  # po kilkaset znaków (ARCHITECTURE.md) jest nie do utrzymania ręcznie.
+  MD060: false
+
+ignores:
+  # Katalogi robocze Logseq — treść generowana, nie pisana ręcznie.
+  - "logseq/**"
+  - "pages/**"
+  - "journals/**"
+  # Dług formatowania (~1600 uwag: brak języka przy blokach kodu, wiele H1 w pliku).
+  # Do posprzątania osobnym zadaniem — patrz tasks.md; potem usunąć ten wpis.
+  - "claude/**"

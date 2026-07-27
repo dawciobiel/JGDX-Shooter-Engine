@@ -1,0 +1,25 @@
+# Reguły formatowania plików Markdown poza katalogiem docs/ (README, szablony GitHuba,
+# README-e przy zasobach). Dokumentacja w docs/ ma własną konfigurację o tych samych
+# ustawieniach — docs/.markdownlint-cli2.yaml. Sprawdzane w CI:
+# .github/workflows/docs-lint.yml
+config:
+  MD013:
+    line_length: 180
+    # Wiersza tabeli nie da się zawinąć bez rozbicia tabeli, a w bloku kodu
+    # łamanie linii zmienia znaczenie treści — oba przypadki są wyłączone.
+    tables: false
+    code_blocks: false
+  # Ten sam nagłówek w różnych sekcjach jest w porządku; duplikat wśród rodzeństwa nie.
+  MD024:
+    siblings_only: true
+  # Wyrównywanie rur w tabelach do najszerszej komórki — nie do utrzymania ręcznie.
+  MD060: false
+
+ignores:
+  # Szablony GitHuba — ich strukturę (front matter, brak nagłówka H1) narzuca GitHub,
+  # nie nasza konwencja dokumentacji.
+  - ".github/**"
+  # Lokalna kopia dokumentacji dla Writerside — nieśledzona w gicie.
+  - "Writerside/**"
+  - "build/**"
+  - "node_modules/**"
