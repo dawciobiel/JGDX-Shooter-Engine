@@ -52,12 +52,45 @@
       "intensity": 0.7,
       "windX": -90.0,
       "windY": 0.0,
-      "maxParticles": 1500
+      "maxParticles": 1500,
+      "audio": {
+        "loop": "audio/ambience/weather/rain_loop.wav",
+        "volume": 1.0
+      }
     }
   },
   "audio": {
     "backgroundMusic": null,
-    "ambientSounds": []
+    "ambientSounds": [],
+    "soundscape": {
+      "loops": [],
+      "randomEvents": [
+        {
+          "path": "audio/ambience/weather/thunder_1.wav",
+          "minInterval": 25.0,
+          "maxInterval": 60.0,
+          "volume": 0.7
+        },
+        {
+          "path": "audio/ambience/weather/thunder_2.wav",
+          "minInterval": 35.0,
+          "maxInterval": 80.0,
+          "volume": 0.5
+        },
+        {
+          "path": "audio/ambience/weather/thunder_3.wav",
+          "minInterval": 40.0,
+          "maxInterval": 90.0,
+          "volume": 0.4
+        },
+        {
+          "path": "audio/ambience/weather/thunder_4.wav",
+          "minInterval": 60.0,
+          "maxInterval": 120.0,
+          "volume": 0.6
+        }
+      ]
+    }
   },
   "gameplay": {
     "maxPlayers": 1,

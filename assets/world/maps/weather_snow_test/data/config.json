@@ -17,7 +17,11 @@
       "intensity": 0.8,
       "windX": 60.0,
       "windY": 0.0,
-      "maxParticles": 1500
+      "maxParticles": 1500,
+      "audio": {
+        "loop": "audio/ambience/weather/snow_loop.wav",
+        "volume": 0.3
+      }
     }
   },
   "audio": {
