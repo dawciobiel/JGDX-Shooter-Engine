@@ -47,6 +47,53 @@ Format wpisu:
 
 ---
 
+## Konfiguracja
+
+### Nieobsługiwane `render.shadowsEnabled` w konfiguracji mapy
+
+- **Objaw**: ustawienie `render.shadowsEnabled: true` w `config.json` mapy
+  cicho **nic nie robi** — w silniku nie ma systemu cieni, a pole nie jest
+  nigdzie czytane.
+- **Status**: zaakceptowane (pole zostawione jako placeholder).
+- **Kontekst**: całą sekcję `render` (`ambientColor`, `lightingEnabled`,
+  `shadowsEnabled`) zadeklarowano razem w `MapMetadata.RenderSettings`. Dwa
+  pierwsze pola były równie martwe do etapu 0 zadania pogody/cyklu dnia —
+  wtedy zostały podpięte (`AmbientSettings` → `LightSystem`). `shadowsEnabled`
+  został bez implementacji, bo cieni nie ma w żadnym planie.
+- **Wyzwalacz rewizji**: (a) ktoś chce realnych cieni → zaimplementować system
+  i odczyt tej flagi; albo (b) porządki w schematach → usunąć pole z
+  `MapMetadata` i z dokumentacji mapy (bezpieczne — nic go nie czyta).
+- **Kod**: `MapMetadata.RenderSettings.shadowsEnabled` (deklaracja), brak
+  konsumenta; `AmbientSettings.from` czyta tylko `ambientColor`
+  i `lightingEnabled`.
+- **Plan naprawy**: usunąć albo zaimplementować — zależnie od tego, który
+  wyzwalacz zajdzie.
+
+### Nigdy niewypełniane `MapData.mapId`
+
+- **Objaw**: `MapData.mapId` (a także `displayName`) zostaje `null` po
+  wczytaniu mapy, mimo że `config.json` mapy ma `mapId`, a `MapMetadata.mapId`
+  jest poprawnie zdeserializowane. Kto sięgnie po `mapData.mapId` licząc na
+  identyfikator mapy, dostanie `null` — objawia się to dopiero w logach albo
+  `NullPointerException`, nie przy kompilacji.
+- **Status**: zaakceptowane (pole nieużywane w produkcyjnym kodzie).
+- **Kontekst**: żadna ścieżka silnika nie czyta dziś tych pól — zapis gry
+  używa własnego `SaveSnapshot.mapId` (ustawianego z identyfikatora bieżącej
+  mapy w `SaveService`), a `PlayState` posługuje się ścieżką mapy (`mapPath`).
+  Wykryte przy etapie 0 zadania pogody/cyklu dnia: linia logu
+  `Lighting for map {}` wypisywała `map null`, dlatego loguje teraz `mapPath`.
+  Właściwym źródłem identyfikatora jest `mapData.metadata.mapId`.
+- **Wyzwalacz rewizji**: pierwsze realne użycie `MapData.mapId` /
+  `MapData.displayName` (np. nazwa mapy na HUD, w podsumowaniu albo w zapisie).
+- **Kod**: `MapData.mapId` / `MapData.displayName` (deklaracje bez
+  konsumenta), `TiledMapLoader` / `MapServiceV2` (miejsca, w których należałoby
+  je przepisać z `MapMetadata`).
+- **Plan naprawy**: przy pierwszym użyciu przepisać wartości z
+  `MapMetadata` przy budowie `MapData` (jedno miejsce w loaderze) albo usunąć
+  oba pola i czytać wprost z `metadata`.
+
+---
+
 ## Kod / API
 
 ### Szczątkowa wartość enuma `WeaponComponent.AttackType.CONTINUOUS`

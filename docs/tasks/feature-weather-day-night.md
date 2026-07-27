@@ -43,22 +43,32 @@ Wykryte braki w stanie wyjściowym:
   a `RenderSystem.renderFinalPass` woła je **co klatkę** — dziś nieszkodliwe
   (ambient statyczny), przy cyklu dnia to alokacja w pętli renderowania.
 
-## 1. Etap 0 — podpięcie konfiguracji per-mapa
+## 1. Etap 0 — podpięcie konfiguracji per-mapa — ZREALIZOWANE ✅
 
-- [ ] `PlayState.initializeSystems` — ambient bazowy z
+- [x] `PlayState.initializeSystems` — ambient bazowy z
   `mapData.metadata.render.ambientColor`, z fallbackiem do
   `context.renderingConfig.getAmbientColor()` gdy metadanych nie ma (zgodność
-  wstecz dla map legacy).
-- [ ] Obsługa `render.lightingEnabled` — przy `false` pomijamy pass światła
-  (scena rysowana bez modulacji ambientem), zamiast trzymać martwą flagę.
-- [ ] `LightSystem.getAmbientColor()` — zwracać wielokrotnie używane pole
-  `Color` zamiast nowej instancji (kontrakt „tylko do czytania" udokumentowany
-  w javadoc).
-- [ ] Weryfikacja: mapa z ciemnym `ambientColor` w `config.json` faktycznie
-  jest ciemna, mapy bez metadanych wyglądają jak dotychczas.
+  wstecz dla map legacy). Rozstrzyganie źródła wydzielone do rekordu
+  `AmbientSettings` (`engine.graphics`) — czysta logika, testowalna bez OpenGL.
+- [x] Obsługa `render.lightingEnabled` — przy `false` `LightSystem` nie jest
+  w ogóle tworzony, a `renderFinalPass` rysuje scenę bez shadera światła
+  (podłączenie shadera bez lightmapy przyciemniłoby wszystko do czerni).
+- [x] `LightSystem.getAmbientColor()` — zwraca wielokrotnie używane pole
+  `Color` zamiast nowej instancji; kontrakt „tylko do czytania" w javadoc.
+- [x] **Znalezione przy okazji**: `LightSystem` nigdy nie był zwalniany —
+  nie jest rejestrowany w `Engine`, a `RenderSystem.dispose` go pomijał, więc
+  jego `FrameBuffer` i tekstura gradientu wyciekały przy każdej zmianie mapy.
+  `RenderSystem` przejmuje teraz cykl życia systemu świateł, który renderuje.
+- [x] Weryfikacja w działającej grze (`spawning_test` na Xephyr :99):
+  ambient `0.35/0.4/0.9` przy `brightness 0.45` faktycznie przyciemnia
+  i zabarwia scenę; `lightingEnabled: false` daje pełną jasność (bez czarnego
+  ekranu) mimo ciemnego ambientu w configu; wartości neutralne
+  (`1.0` + `brightness 1.0`) wyglądają jak przed zmianą.
+- [x] Testy: `AmbientSettingsTest` (pierwszeństwo mapy, fallback bez
+  metadanych, brak sekcji `render`, brak `ambientColor`, wyłączone światło,
+  brak obu źródeł).
 
-Ten etap nie dodaje żadnej nowej konfiguracji — tylko uruchamia istniejącą,
-więc jest bezpieczny do wdrożenia osobno.
+Ten etap nie dodał żadnej nowej konfiguracji — tylko uruchomił istniejącą.
 
 ## 2. Etap 1 — cykl dnia i nocy
 
