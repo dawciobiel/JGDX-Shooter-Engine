@@ -37,41 +37,51 @@ The expected workflow:
 Design object
 
 ```
+
     |
 
     v
+
 ```
 
 Create configuration/schema data
 
 ```
+
     |
 
     v
+
 ```
 
 Create prefab definition
 
 ```
+
     |
 
     v
+
 ```
 
 EntityFactory loads prefab
 
 ```
+
     |
 
     v
+
 ```
 
 Entity created with components
 
 ```
+
     |
 
     v
+
 ```
 
 Systems process entity
@@ -205,9 +215,11 @@ Check:
 component
 
 ```
+
     |
 
     v
+
 ```
 
 system using component
@@ -228,15 +240,15 @@ assets/entities/prefabs/ENEMY_new_enemy
 
 ```
 
-2. Add required configuration.
+1. Add required configuration.
 
-3. Add textures/audio if required.
+2. Add textures/audio if required.
 
-4. Verify schemas.
+3. Verify schemas.
 
-5. Test entity spawning.
+4. Test entity spawning.
 
-6. Add documentation if gameplay behaviour changes.
+5. Add documentation if gameplay behaviour changes.
 
 ---
 

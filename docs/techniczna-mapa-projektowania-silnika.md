@@ -1,33 +1,42 @@
+# Techniczna mapa projektowania silnika
+
 Poniżej techniczna mapa projektowania silnika dla gry zręcznościowej (2D, top-down / twin-stick).
 
 ---
 
-# 1. Architektura bazowa
+## 1. Architektura bazowa
 
 ### ➤ ECS (Entity Component System)
+
 * **Entity** – unikalne ID.
 * **Component** – czyste dane (np. `TransformComponent`, `HealthComponent`).
 * **System** – logika operująca na zestawach komponentów (np. `MovementSystem`).
 
 ### ➤ Centralna Komunikacja (Event Bus)
-Systemy komunikują się asynchronicznie za pomocą zdarzeń (np. `ShootEvent`, `HitEvent`, `DeathEvent`, `TriggerEvent`). Pozwala to na całkowite odseparowanie logiki (np. walki) od efektów (np. dźwięku czy cząsteczek).
+
+Systemy komunikują się asynchronicznie za pomocą zdarzeń (np. `ShootEvent`, `HitEvent`,
+`DeathEvent`, `TriggerEvent`). Pozwala to na całkowite odseparowanie logiki (np. walki) od efektów
+(np. dźwięku czy cząsteczek).
 
 ---
 
-# 2. Kluczowe Komponenty
+## 2. Kluczowe Komponenty
 
 ### Ruch i Pozycja
+
 * `TransformComponent`: {x, y, rotation}
 * `VelocityComponent`: {vx, vy}
 * `SteeringComponent`: Parametry dla algorytmów Steering Behaviors.
 
 ### Walka i Statystyki
+
 * `HealthComponent`: {hp, maxHp, isDead, corpseDuration, hasBlood}
 * `WeaponComponent`: {damage, fireRate, ammo, spread, projectilesPerShot, type}
 * `ProjectileComponent`: {ownerId, damage, lifetime, behavior, explosionRadius}
 * `InventoryComponent`: Zarządzanie listą broni i amunicją.
 
 ### Wizualizacja i Efekty
+
 * `ObjectRendererComponent`: Proste kształty (koło, prostokąt, kolor, alpha) dla obiektów.
 * `RendererComponent`: Proceduralne lub rastrowe renderowanie postaci (tryb PROCEDURAL / SPRITE).
 * `TextureComponent`: Statyczne sprite'y z automatycznym rozwiązywaniem ścieżek.
@@ -36,6 +45,7 @@ Systemy komunikują się asynchronicznie za pomocą zdarzeń (np. `ShootEvent`, 
 * `ParticleComponent`: Czas życia i zachowanie cząsteczek.
 
 ### Logika i Interakcja
+
 * `AIComponent`: Stan maszyny stanów przeciwnika i ścieżka (Pathfinding).
 * `TriggerComponent`: Definiowanie stref akcji (dźwięki, wiadomości, teleporty) z parametrami `isLooping` i `volume`.
 * `ColliderComponent`: Promień kolizji fizycznej.
@@ -44,7 +54,7 @@ Systemy komunikują się asynchronicznie za pomocą zdarzeń (np. `ShootEvent`, 
 
 ---
 
-# 3. Systemy (Logika gry)
+## 3. Systemy (Logika gry)
 
 * `InputSystem`: Przetwarza wejście gracza na zdarzenia ruchu i walki.
 * `AISystem` & `PathfindingSystem`: Zaawansowane AI oparte na grafie węzłów i algorytmie A*.
@@ -58,19 +68,22 @@ Systemy komunikują się asynchronicznie za pomocą zdarzeń (np. `ShootEvent`, 
 
 ---
 
-# 4. System Stanów (GameState Management)
+## 4. System Stanów (GameState Management)
 
 Silnik zarządza stosem stanów (`GameStateManager`):
+
 * `MenuState`: Główne menu gry z dynamicznym odkrywaniem map.
 * `PlayState`: Główna pętla rozgrywki (izolacja zasobów mapy).
 * `PauseState`: Nakładka pauzy z możliwością powrotu do menu (czyści cały stos stanów).
 
 ---
 
-# 5. Konfiguracja i Dane (Data-Driven)
+## 5. Konfiguracja i Dane (Data-Driven)
 
 ### ➤ Konfiguracja silnika (`assets/data/configs/`)
+
 Silnik używa konfiguracji plikowej (TOML + JSON) ładowanej przez `ConfigService`, bez konieczności rekompilacji:
+
 * `engine.toml`: Ścieżki (`[data.paths]`), role encji, debug, wydajność, combat.
 * `rendering.toml`: Rozdzielczość, oświetlenie globalne (ambient), HUD, kursor.
 * `physics.toml`, `input.toml` / `input.json`, `game.json`, `session.toml`, `hud-layout.json`.
@@ -78,7 +91,9 @@ Silnik używa konfiguracji plikowej (TOML + JSON) ładowanej przez `ConfigServic
 Szczegóły: `architektura-zasobow-i-konfiguracji.md`.
 
 ### ➤ Architektura Map (Tiled + izolacja zasobów)
+
 Każda mapa jest samodzielnym pakietem w `assets/world/maps/<map_name>/`:
+
 * `data/map.tmx`: Mapa Tiled — warstwy kafelków + warstwa obiektów `entities`.
 * `data/config.json`: Metadane silnikowe (`MapMetadata`): render, audio, gameplay, completion.
 * opcjonalnie `audio/`, `backgrounds/`, `nav/`, `scripts/`, `tilesets/`.
@@ -87,9 +102,10 @@ Szczegóły: `architektura-map.md`.
 
 ---
 
-# 6. Oświetlenie i Shadery
+## 6. Oświetlenie i Shadery
 
 Silnik implementuje oświetlenie oparte na shaderach i Frame Buffer Objects (FBO):
+
 1. **Pass 1**: Renderowanie całej sceny do `sceneFbo`.
 2. **Pass 2**: Renderowanie świateł (z `LightComponent`) do `lightMapFbo`.
 3. **Pass 3**: Miksowanie obu buforów w shaderze `lighting.frag` (Multiply Blending).
@@ -97,15 +113,19 @@ Silnik implementuje oświetlenie oparte na shaderach i Frame Buffer Objects (FBO
 
 ---
 
-# 7. Zarządzanie Zasobami (Asset Handling)
+## 7. Zarządzanie Zasobami (Asset Handling)
 
-* **AssetService**: Resolver ścieżek stosujący kaskadę: map-local (`world/maps/<id>/local/`) → współdzielone encje (`assets/entities/`) → wspólne (`world/<type>/common/`) → globalne (`ui/`, `audio/`).
-* **AudioService**: Zarządza dźwiękami i muzyką. Każda mapa posiada własną instancję serwisu, która jest całkowicie zwalniana (`dispose()`) przy zmianie poziomu, co zapobiega wyciekom dźwięku ("ghost audio").
+* **AssetService**: Resolver ścieżek stosujący kaskadę: map-local (`world/maps/<id>/local/`) →
+  współdzielone encje (`assets/entities/`) → wspólne (`world/<type>/common/`) → globalne (`ui/`,
+  `audio/`).
+* **AudioService**: Zarządza dźwiękami i muzyką. Każda mapa posiada własną instancję serwisu, która
+  jest całkowicie zwalniana (`dispose()`) przy zmianie poziomu, co zapobiega wyciekom dźwięku
+  ("ghost audio").
 * **JsonService**: Udostępnia ujednolicony singleton `ObjectMapper` dla całego silnika.
 
 ---
 
-# 8. Status i Roadmap
+## 8. Status i Roadmap
 
 > Źródłem prawdy o statusie zadań są `docs/tasks.md` (otwarte) oraz
 > `docs/tasks-completed.md` (zrealizowane). Poniżej skrót zgodny z kodem.

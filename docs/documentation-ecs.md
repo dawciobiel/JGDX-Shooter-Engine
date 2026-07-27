@@ -3,16 +3,20 @@
 Ten dokument stanowi kompendium wiedzy o architekturze silnika, skierowane do programistów rozwijających projekt.
 
 ## 1. Architektura Core
+
 Silnik opiera się na trzech filarach: **ECS (Entity Component System)**, **EventBus** oraz **Warstwie Usług (Services)**.
 
 ### Engine (`pl.shooter.engine.Engine`)
+
 Główna klasa zarządzająca cyklem życia gry.
+
 - `update(float deltaTime)`: Wywołuje wszystkie systemy w zdefiniowanej kolejności.
 - `dispose()`: Gwarantuje poprawne zwolnienie zasobów wszystkich systemów (np. uciszenie audio).
 - `getEntityManager()`: Zarządzanie bazą danych encji.
 - `getEventBus()`: Centralny system zdarzeń.
 
 ## 2. System Stanów (State Management)
+
 Silnik zarządza logiką poprzez stos stanów (`GameStateManager`).
 
 - **MenuState**: Główne menu.
@@ -23,7 +27,9 @@ Silnik zarządza logiką poprzez stos stanów (`GameStateManager`).
 ## 3. System ECS
 
 ### Komponenty (`pl.shooter.engine.ecs.components`)
+
 Klasy POJO przechowujące czyste dane:
+
 - `TransformComponent`: Pozycja (x, y) i rotacja.
 - `VelocityComponent`: Prędkość wektorowa.
 - `HealthComponent`: Statystyki żywotności, system zwłok i kolor krwi.
@@ -42,7 +48,9 @@ Klasy POJO przechowujące czyste dane:
 - `PlayerStatsComponent`: Statystyki gracza (zabójstwa, śmierci, oddane/trafione strzały → celność).
 
 ### Systemy (`pl.shooter.engine.ecs.systems`)
+
 Kolejność wywołań w pętli gry (kluczowa dla spójności):
+
 1. `InputSystem`: Sterowanie graczem (ustawianie intencji).
 2. `PathfindingSystem`: Wyznaczanie ścieżek A*.
 3. `AISystem`: Decyzje botów.
@@ -74,16 +82,22 @@ Kolejność wywołań w pętli gry (kluczowa dla spójności):
 - **MapService**: Orkiestrator wczytywania map i pre-loadingu zasobów encji.
 
 ## 5. System Zdarzeń (Event Bus)
+
 Systemy komunikują się asynchronicznie:
+
 - `ShootEvent`, `HitEvent`, `DeathEvent`, `TriggerEvent`, `PickupEvent`, `BulletFiredEvent`, `EmptyWeaponEvent`, `TerrainChangeEvent`, `ScoreEvent`, `ReloadEvent`, `TauntEvent`, `MapCompletedEvent`.
 
 ## 6. Dane i Konfiguracja (Data-Driven)
 
-### Struktura Zasobów:
+### Struktura Zasobów
+
 - `assets/core/`: Zasoby krytyczne (shadery, bazowe tekstury).
 - `assets/world/maps/[name]/`: Odizolowane zasoby specyficzne dla poziomu.
 - `assets/data/configs/`: Centralne ustawienia silnika i ścieżek.
 
-### Aliasy Komponentów w JSON:
+### Aliasy Komponentów w JSON
+
 Silnik używa uproszczonych nazw w plikach encji:
-`Transform`, `Velocity`, `ObjectRenderer`, `CharacterRenderer`, `Health`, `AI`, `Weapon`, `Player`, `Texture`, `Score`, `Particle`, `Projectile`, `Collider`, `AmmoPickup`, `HealthPickup`, `Name`, `Trigger`, `Pushable`, `Door`, `Inventory`.
+`Transform`, `Velocity`, `ObjectRenderer`, `CharacterRenderer`, `Health`, `AI`, `Weapon`, `Player`,
+`Texture`, `Score`, `Particle`, `Projectile`, `Collider`, `AmmoPickup`, `HealthPickup`, `Name`,
+`Trigger`, `Pushable`, `Door`, `Inventory`.

@@ -25,49 +25,61 @@ General workflow:
 Weapon concept
 
 ```
+
     |
 
     v
+
 ```
 
 Weapon configuration
 
 ```
+
     |
 
     v
+
 ```
 
 Weapon schema validation
 
 ```
+
     |
 
     v
+
 ```
 
 Weapon prefab
 
 ```
+
     |
 
     v
+
 ```
 
 Weapon components
 
 ```
+
     |
 
     v
+
 ```
 
 Projectile configuration
 
 ```
+
     |
 
     v
+
 ```
 
 Runtime systems
@@ -302,33 +314,41 @@ Flow:
 Weapon
 
 ```
+
 |
 
 v
+
 ```
 
 ShootEvent
 
 ```
+
 |
 
 v
+
 ```
 
 Projectile Entity
 
 ```
+
 |
 
 v
+
 ```
 
 ProjectileSystem
 
 ```
+
 |
 
 v
+
 ```
 
 DamageSystem
@@ -468,9 +488,11 @@ Example: new plasma rifle.
 Create textures
 
 ```
+
     |
 
     v
+
 ```
 
 assets/data/textures/weapons/plasma_rifle
@@ -478,9 +500,11 @@ assets/data/textures/weapons/plasma_rifle
 Create audio
 
 ```
+
     |
 
     v
+
 ```
 
 assets/audio/entities/weapons/plasma_rifle
@@ -488,9 +512,11 @@ assets/audio/entities/weapons/plasma_rifle
 Create projectile
 
 ```
+
     |
 
     v
+
 ```
 
 PROJECTILE_plasma_bolt
@@ -498,9 +524,11 @@ PROJECTILE_plasma_bolt
 Create weapon prefab
 
 ```
+
     |
 
     v
+
 ```
 
 WEAPON_plasma_rifle
@@ -508,9 +536,11 @@ WEAPON_plasma_rifle
 Configure stats
 
 ```
+
     |
 
     v
+
 ```
 
 WeaponSystem usage
@@ -518,9 +548,11 @@ WeaponSystem usage
 Test map
 
 ```
+
     |
 
     v
+
 ```
 
 rocket_test / custom test map
@@ -670,17 +702,17 @@ When adding a weapon:
 
 DO:
 
-* check existing weapon prefabs,
-* reuse components,
-* update schemas,
-* use configuration,
-* create test content,
-* update documentation.
+- check existing weapon prefabs,
+- reuse components,
+- update schemas,
+- use configuration,
+- create test content,
+- update documentation.
 
 DO NOT:
 
-* hardcode weapon values,
-* bypass ECS,
-* put weapon logic into components,
-* create unnecessary managers,
-* duplicate projectile implementations.
+- hardcode weapon values,
+- bypass ECS,
+- put weapon logic into components,
+- create unnecessary managers,
+- duplicate projectile implementations.

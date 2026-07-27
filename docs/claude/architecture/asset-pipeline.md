@@ -13,33 +13,41 @@ Assets are separated by purpose:
 Raw assets
 
 ```
+
 |
 
 v
+
 ```
 
 Processed assets
 
 ```
+
 |
 
 v
+
 ```
 
 Configuration references
 
 ```
+
 |
 
 v
+
 ```
 
 Runtime loading
 
 ```
+
 |
 
 v
+
 ```
 
 Engine systems
@@ -301,7 +309,9 @@ player/
 └── raw/
 
 ```
+
 └── raw_walk_E/
+
 ```
 
 ```
@@ -418,33 +428,41 @@ Flow:
 Prefab
 
 ```
+
 |
 
 v
+
 ```
 
 EntityTemplate
 
 ```
+
 |
 
 v
+
 ```
 
 EntityFactory
 
 ```
+
 |
 
 v
+
 ```
 
 Entity
 
 ```
+
 |
 
 v
+
 ```
 
 Systems process components
@@ -723,16 +741,16 @@ When adding assets:
 
 DO:
 
-* follow existing directory structure,
-* reuse existing resources,
-* use prefabs,
-* update schemas if needed,
-* keep assets data-driven.
+- follow existing directory structure,
+- reuse existing resources,
+- use prefabs,
+- update schemas if needed,
+- keep assets data-driven.
 
 DO NOT:
 
-* hardcode asset paths,
-* duplicate resources,
-* mix map assets with global assets,
-* put gameplay logic into assets,
-* create random directories.
+- hardcode asset paths,
+- duplicate resources,
+- mix map assets with global assets,
+- put gameplay logic into assets,
+- create random directories.

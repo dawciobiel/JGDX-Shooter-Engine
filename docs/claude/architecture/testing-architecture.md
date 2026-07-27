@@ -162,19 +162,25 @@ Preferred:
 Create Entity
 
 ```
+
     |
+
 ```
 
 Add Components
 
 ```
+
     |
+
 ```
 
 Run System
 
 ```
+
     |
+
 ```
 
 Verify Result
@@ -188,13 +194,17 @@ Avoid:
 Start complete game
 
 ```
+
     |
+
 ```
 
 Wait
 
 ```
+
     |
+
 ```
 
 Check result
@@ -275,13 +285,17 @@ Example:
 Create Event
 
 ```
+
     |
+
 ```
 
 Publish
 
 ```
+
     |
+
 ```
 
 Verify Handler Called
@@ -308,13 +322,17 @@ Example:
 weapon.schema.json
 
 ```
+
     |
+
 ```
 
 valid JSON
 
 ```
+
     |
+
 ```
 
 WeaponModel
@@ -328,7 +346,9 @@ and:
 invalid JSON
 
 ```
+
     |
+
 ```
 
 expected error
@@ -499,19 +519,25 @@ Example:
 Player state
 
 ```
+
     |
+
 ```
 
 Save
 
 ```
+
     |
+
 ```
 
 Load
 
 ```
+
     |
+
 ```
 
 Compare state

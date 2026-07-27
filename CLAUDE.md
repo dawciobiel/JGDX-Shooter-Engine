@@ -1,5 +1,11 @@
 # JGDX-Shooter-Engine
 
+<!-- Ten plik ma własną, celową konwencję zapisu: sekcje jako nagłówki pierwszego
+     poziomu, dużo światła między akapitami oraz bloki kodu bez języka (drzewa
+     katalogów, schematy przepływu). Reguły, które to zgłaszają, są tu wyłączone —
+     pozostałe (m.in. limit długości linii) obowiązują normalnie. -->
+<!-- markdownlint-disable-file MD004 MD012 MD025 MD031 MD040 MD046 -->
+
 ## AI Development Context
 
 This document defines how AI assistants should work with the
@@ -1371,6 +1377,43 @@ docs/tasks/
 
 
 Do not create undocumented architecture.
+
+
+## Markdown Formatting
+
+Documentation must pass `markdownlint`.
+
+Rules:
+
+```
+
+.markdownlint-cli2.yaml          # pliki .md poza docs/
+docs/.markdownlint-cli2.yaml     # dokumentacja w docs/
+
+```
+
+Checked in CI:
+
+```
+
+.github/workflows/docs-lint.yml
+
+```
+
+Run locally before committing documentation:
+
+```bash
+npx markdownlint-cli2 "*.md" "docs/**/*.md" "assets/**/*.md" "tools/**/*.md"
+```
+
+Key conventions:
+
+- maximum line length 180 characters (tables and code blocks exempt),
+- every fenced code block declares a language,
+- one top-level heading per file.
+
+Exceptions are declared in the configuration files or inline in a given file,
+always with a comment explaining why.
 
 # Technical Development Rules
 

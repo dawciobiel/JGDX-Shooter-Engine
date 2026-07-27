@@ -378,25 +378,31 @@ Typical flow:
 Prefab
 
 ```
+
 |
 
 v
+
 ```
 
 EntityTemplate
 
 ```
+
 |
 
 v
+
 ```
 
 EntityFactory
 
 ```
+
 |
 
 v
+
 ```
 
 Entity
@@ -498,10 +504,10 @@ update(delta)
 
 Systems should:
 
-* query entities,
-* process components,
-* modify state,
-* publish events.
+- query entities,
+- process components,
+- modify state,
+- publish events.
 
 ---
 
@@ -519,7 +525,7 @@ VelocityComponent
 
 Responsible for:
 
-* movement updates.
+- movement updates.
 
 ---
 
@@ -535,7 +541,7 @@ TransformComponent
 
 Responsible for:
 
-* collision detection.
+- collision detection.
 
 ---
 
@@ -551,8 +557,8 @@ DamageRequest
 
 Responsible for:
 
-* applying damage,
-* death processing.
+- applying damage,
+- death processing.
 
 ---
 
@@ -568,8 +574,8 @@ AttackComponent
 
 Responsible for:
 
-* firing,
-* attacks.
+- firing,
+- attacks.
 
 ---
 
@@ -587,7 +593,7 @@ TransformComponent
 
 Responsible for:
 
-* drawing entities.
+- drawing entities.
 
 ---
 
@@ -734,9 +740,9 @@ Workflow:
 ecs/components/
 ```
 
-3. Add only data.
-4. Create or update system.
-5. Add tests.
+1. Add only data.
+2. Create or update system.
+3. Add tests.
 
 ---
 
@@ -750,10 +756,10 @@ Workflow:
 assets/entities/prefabs/
 ```
 
-2. Define components.
-3. Register required configuration.
-4. Load through EntityFactory.
-5. Test systems.
+1. Define components.
+2. Register required configuration.
+3. Load through EntityFactory.
+4. Test systems.
 
 ---
 
@@ -845,17 +851,17 @@ When modifying ECS:
 
 DO:
 
-* keep components as data,
-* keep systems focused,
-* use EntityFactory,
-* use EventBus,
-* respect update ordering,
-* add tests.
+- keep components as data,
+- keep systems focused,
+- use EntityFactory,
+- use EventBus,
+- respect update ordering,
+- add tests.
 
 DO NOT:
 
-* put gameplay logic into components,
-* create manager classes,
-* bypass EntityFactory,
-* create direct system dependencies,
-* duplicate entity state.
+- put gameplay logic into components,
+- create manager classes,
+- bypass EntityFactory,
+- create direct system dependencies,
+- duplicate entity state.

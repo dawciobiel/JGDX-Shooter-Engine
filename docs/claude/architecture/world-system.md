@@ -160,41 +160,51 @@ Runtime flow:
 Map Request
 
 ```
+
 |
 
 v
+
 ```
 
 Map Loader
 
 ```
+
 |
 
 v
+
 ```
 
 TMJ Data
 
 ```
+
 |
 
 v
+
 ```
 
 World Creation
 
 ```
+
 |
 
 v
+
 ```
 
 EntityFactory
 
 ```
+
 |
 
 v
+
 ```
 
 ECS World
@@ -214,25 +224,31 @@ Example:
 Map Object
 
 ```
+
     |
 
     v
+
 ```
 
 Prefab ID
 
 ```
+
     |
 
     v
+
 ```
 
 EntityFactory
 
 ```
+
     |
 
     v
+
 ```
 
 ECS Entity
@@ -338,17 +354,21 @@ Example:
 Player enters area
 
 ```
+
     |
 
     v
+
 ```
 
 TriggerEvent
 
 ```
+
     |
 
     v
+
 ```
 
 Game reaction
@@ -402,17 +422,21 @@ Example flow:
 Objectives complete
 
 ```
+
     |
 
     v
+
 ```
 
 MapCompletedEvent
 
 ```
+
     |
 
     v
+
 ```
 
 SaveSystem
@@ -460,17 +484,21 @@ Good:
 Trigger
 
 ```
+
 |
 
 v
+
 ```
 
 Event
 
 ```
+
 |
 
 v
+
 ```
 
 System
@@ -484,9 +512,11 @@ Bad:
 Map script
 
 ```
+
 |
 
 v
+
 ```
 
 Directly modifies every entity
@@ -690,17 +720,17 @@ When modifying world/map systems:
 
 DO:
 
-* keep maps data-driven,
-* use TMJ loading,
-* use EntityFactory,
-* use prefabs,
-* use ECS systems,
-* keep gameplay outside loaders.
+- keep maps data-driven,
+- use TMJ loading,
+- use EntityFactory,
+- use prefabs,
+- use ECS systems,
+- keep gameplay outside loaders.
 
 DO NOT:
 
-* hardcode map layouts,
-* create entities manually,
-* put combat logic in maps,
-* bypass prefab system,
-* mix rendering and world management.
+- hardcode map layouts,
+- create entities manually,
+- put combat logic in maps,
+- bypass prefab system,
+- mix rendering and world management.

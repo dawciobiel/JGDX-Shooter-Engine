@@ -93,41 +93,51 @@ Typical execution:
 Game Loop
 
 ```
+
 |
 
 v
+
 ```
 
 System.update()
 
 ```
+
 |
 
 v
+
 ```
 
 Query entities
 
 ```
+
 |
 
 v
+
 ```
 
 Process components
 
 ```
+
 |
 
 v
+
 ```
 
 Modify state
 
 ```
+
 |
 
 v
+
 ```
 
 Publish events
@@ -153,6 +163,7 @@ Responsible for:
 * death triggering
 
 ```
+
 ```
 
 MovementSystem
@@ -163,6 +174,7 @@ Responsible for:
 * velocity processing
 
 ```
+
 ```
 
 RenderSystem
@@ -260,9 +272,9 @@ public class ExampleSystem implements GameSystem {
 
 The system should contain:
 
-* processing logic,
-* queries,
-* event handling.
+- processing logic,
+- queries,
+- event handling.
 
 Avoid storing entity-specific state.
 
@@ -412,10 +424,10 @@ ecs/systems/
 
 Test:
 
-* state changes,
-* entity processing,
-* event generation,
-* edge cases.
+- state changes,
+- entity processing,
+- event generation,
+- edge cases.
 
 ---
 
@@ -622,16 +634,16 @@ When adding a system:
 
 DO:
 
-* define one responsibility,
-* process components,
-* use EventBus,
-* respect system order,
-* add tests.
+- define one responsibility,
+- process components,
+- use EventBus,
+- respect system order,
+- add tests.
 
 DO NOT:
 
-* create manager classes,
-* store entity state,
-* call other systems directly,
-* duplicate existing functionality,
-* mix unrelated responsibilities.
+- create manager classes,
+- store entity state,
+- call other systems directly,
+- duplicate existing functionality,
+- mix unrelated responsibilities.

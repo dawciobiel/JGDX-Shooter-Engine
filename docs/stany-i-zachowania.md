@@ -5,6 +5,7 @@ Dokument opisuje logiczne i wizualne stany, w jakich mogą znajdować się encje
 ---
 
 ## 1. Stany Animacji (Visual States)
+
 Używane przez `AnimationSystem` oraz `CharacterRenderer` do określenia sposobu wyświetlania encji.
 
 | Stan | Opis | Zachowanie Proceduralne |
@@ -17,48 +18,54 @@ Używane przez `AnimationSystem` oraz `CharacterRenderer` do określenia sposobu
 | `DIE` | Moment śmierci. | Zanikanie (alpha fading). |
 
 ## 2. Zachowania AI (AI Behaviors)
+
 Główne tryby pracy modułu `AISystem`, przypisane w `AIComponent`.
 
-*   **`STATIONARY`**: Jednostka nie przemieszcza się. Reaguje tylko, gdy gracz wejdzie w jej zasięg ataku.
-*   **`CHASE`**: Tryb pościgu. AI wylicza ścieżkę (A*) i próbuje dopaść gracza.
-*   **`WANDER`**: Jednostka porusza się losowo (eksploracja).
+* **`STATIONARY`**: Jednostka nie przemieszcza się. Reaguje tylko, gdy gracz wejdzie w jej zasięg ataku.
+* **`CHASE`**: Tryb pościgu. AI wylicza ścieżkę (A*) i próbuje dopaść gracza.
+* **`WANDER`**: Jednostka porusza się losowo (eksploracja).
 
 ## 3. Decyzje Taktyczne (AI Actions)
+
 Podejmowane dynamicznie przez `DecisionSystem` na podstawie dystansu do gracza (`minRange`, `maxRange`).
 
-*   **`SHOOT`**: Aktywowane, gdy gracz jest w zasięgu wzroku i broni.
-*   **`MELEE`**: Aktywowane w bezpośrednim kontakcie.
-*   **`CHASE`**: Aktywowane, gdy gracz jest zbyt daleko, by strzelić lub uderzyć.
-*   **`FLEE`**: Aktywowane, gdy jednostka ma mało HP (zależnie od typu AI).
+* **`SHOOT`**: Aktywowane, gdy gracz jest w zasięgu wzroku i broni.
+* **`MELEE`**: Aktywowane w bezpośrednim kontakcie.
+* **`CHASE`**: Aktywowane, gdy gracz jest zbyt daleko, by strzelić lub uderzyć.
+* **`FLEE`**: Aktywowane, gdy jednostka ma mało HP (zależnie od typu AI).
 
 ## 4. Tryby Pocisków (Projectile Behaviors)
+
 Określają fizykę pocisku zdefiniowaną w `ProjectileComponent`.
 
-*   **`STANDARD`**: Jedno trafienie = koniec życia pocisku.
-*   **`PIERCING`**: Przebija jednostki (zadaje obrażenia wielu celom), niszczy się na ścianie.
-*   **`BOUNCING`**: Odbija się od ścian (wykorzystuje `bounceDamping` i `maxBounces`).
-*   **`EXPLODING`**: Powoduje eksplozję obszarową przy trafieniu.
-*   **`SPLITTING`**: Rozpada się na mniejsze pociski po uderzeniu.
+* **`STANDARD`**: Jedno trafienie = koniec życia pocisku.
+* **`PIERCING`**: Przebija jednostki (zadaje obrażenia wielu celom), niszczy się na ścianie.
+* **`BOUNCING`**: Odbija się od ścian (wykorzystuje `bounceDamping` i `maxBounces`).
+* **`EXPLODING`**: Powoduje eksplozję obszarową przy trafieniu.
+* **`SPLITTING`**: Rozpada się na mniejsze pociski po uderzeniu.
 
 ---
 
 ## 5. Efekty Statusu (Status Effects)
+
 Efekty nakładane na encje czasowo, przetwarzane przez dedykowane systemy.
 
-*   **`BURNING`** (przetwarzane przez `BurningSystem`):
-    *   **Opis**: Zadaje obrażenia w czasie (DoT).
-    *   **Parametry**: `damagePerSecond` (obrażenia na sekundę), `duration` (czas trwania).
-    *   **Działanie**: Co klatkę akumuluje obrażenia; po przekroczeniu 1.0 jednostki nakłada `DamageRequest`.
+* **`BURNING`** (przetwarzane przez `BurningSystem`):
+  * **Opis**: Zadaje obrażenia w czasie (DoT).
+  * **Parametry**: `damagePerSecond` (obrażenia na sekundę), `duration` (czas trwania).
+  * **Działanie**: Co klatkę akumuluje obrażenia; po przekroczeniu 1.0 jednostki nakłada `DamageRequest`.
 
 ## 6. Stany Logiczne (Component States)
+
 Flagi runtime sterujące logiką systemów.
 
-*   **`isDead`** (`HealthComponent`): Jednostka jest martwa. Pomijana przez systemy AI i Kolizji.
-*   **`isReloading`** (`WeaponComponent`): Trwa odliczanie `reloadTimer`. Blokuje możliwość strzału.
-*   **`invincible`**: Ignorowanie wszelkich `DamageRequest`.
-*   **`hasImpacted`**: Flaga zapobiegająca wielokrotnemu przetwarzaniu kolizji pocisku w jednej klatce.
+* **`isDead`** (`HealthComponent`): Jednostka jest martwa. Pomijana przez systemy AI i Kolizji.
+* **`isReloading`** (`WeaponComponent`): Trwa odliczanie `reloadTimer`. Blokuje możliwość strzału.
+* **`invincible`**: Ignorowanie wszelkich `DamageRequest`.
+* **`hasImpacted`**: Flaga zapobiegająca wielokrotnemu przetwarzaniu kolizji pocisku w jednej klatce.
 
 ## 6. Mapowanie Dźwięków (Audio Actions)
+
 Zdefiniowane w `SoundComponent.java`. Określają, które zdarzenie systemowe wyzwala dany plik dźwiękowy.
 
 | Akcja | Kiedy występuje? |
@@ -71,15 +78,17 @@ Zdefiniowane w `SoundComponent.java`. Określają, które zdarzenie systemowe wy
 | `PICKUP` | Podniesienie przedmiotu (apteczka, amunicja). |
 
 ## 7. Stany Interakcji i Środowiska (Environmental Triggers)
+
 Używane przez `TriggerSystem` do obsługi stref na mapie.
 
-*   **`activated`**: Czy trigger (typu `oneShot`) został już wykonany.
-*   **`isPlayerInside`**: Czy gracz znajduje się obecnie wewnątrz kolidera triggera.
-*   **Typy akcji triggerów**: `AMBIENT_PLAY/STOP`, `MUSIC_PLAY/STOP`, `MESSAGE` (wyświetlenie tekstu), `TRAP` (obrażenia).
+* **`activated`**: Czy trigger (typu `oneShot`) został już wykonany.
+* **`isPlayerInside`**: Czy gracz znajduje się obecnie wewnątrz kolidera triggera.
+* **Typy akcji triggerów**: `AMBIENT_PLAY/STOP`, `MUSIC_PLAY/STOP`, `MESSAGE` (wyświetlenie tekstu), `TRAP` (obrażenia).
 
 ## 8. Trwałość Stanu Śmierci (Death Persistence)
+
 Określa co dzieje się z jednostką po wystąpieniu stanu `DIE`.
 
-*   **Corpse State**: Jeśli `corpseDuration > 0`, jednostka pozostaje na mapie jako zwłoki przez określony czas, po czym encja jest usuwana.
-*   **Permanent Corpse**: Jeśli `corpseStayPermanent` jest true, jednostka nigdy nie znika.
-*   **Blood State**: Jeśli `hasBlood` jest true, w punkcie śmierci generowany jest decal (plama krwi) o czasie trwania `bloodDecalDuration`.
+* **Corpse State**: Jeśli `corpseDuration > 0`, jednostka pozostaje na mapie jako zwłoki przez określony czas, po czym encja jest usuwana.
+* **Permanent Corpse**: Jeśli `corpseStayPermanent` jest true, jednostka nigdy nie znika.
+* **Blood State**: Jeśli `hasBlood` jest true, w punkcie śmierci generowany jest decal (plama krwi) o czasie trwania `bloodDecalDuration`.

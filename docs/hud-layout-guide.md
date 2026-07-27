@@ -2,7 +2,9 @@
 
 ## Przegląd
 
-System konfigurowalnego HUD pozwala na definiowanie układu interfejsu użytkownika za pomocą plików JSON zamiast sztywnych pozycji w kodzie. Umożliwia to łatwe dostosowywanie HUD dla różnych map i trybów gry bez modyfikacji kodu źródłowego.
+System konfigurowalnego HUD pozwala na definiowanie układu interfejsu użytkownika za pomocą plików
+JSON zamiast sztywnych pozycji w kodzie. Umożliwia to łatwe dostosowywanie HUD dla różnych map i
+trybów gry bez modyfikacji kodu źródłowego.
 
 ## Lokalizacja Plików
 
@@ -140,7 +142,9 @@ Pasek postępu (np. pasek zdrowia).
 - `warning` przy 50%,
 - `critical` przy 0%.
 
-Nie ma twardych progów — barwa przechodzi gładko (np. ~75% → zielono-żółty, ~25% → pomarańczowo-czerwony). Interpolacja liniowa: `critical → warning` w dolnej połowie i `warning → fill` w górnej. (Pole `critical_threshold` zostało usunięte — nie jest już potrzebne.)
+Nie ma twardych progów — barwa przechodzi gładko (np. ~75% → zielono-żółty, ~25% →
+pomarańczowo-czerwony). Interpolacja liniowa: `critical → warning` w dolnej połowie
+i `warning → fill` w górnej. (Pole `critical_threshold` zostało usunięte — nie jest już potrzebne.)
 
 ### 4. Panel (Panel)
 
@@ -215,6 +219,7 @@ Rząd (lub kolumna) slotów ekwipunku związany z kolekcją. Renderuje jeden slo
 ```
 
 Pola:
+
 - `data_source` — kolekcja: `player.weapons`, `player.items` (konsumpcyjne) lub `player.ammo`.
 - `direction` — `horizontal` | `vertical`.
 - `slot_size`, `spacing`, `max_slots` (`0` = bez limitu).
@@ -299,20 +304,24 @@ Szablon tekstowy używa placeholderów w formacie `{zrodlo.pole}`:
 ### Dostępne Pola
 
 #### player.health
+
 - `{health.hp}` - aktualne zdrowie
 - `{health.maxHp}` - maksymalne zdrowie
 - `{health.percent}` - procent zdrowia (0-100)
 
 #### player.stats
+
 - `{stats.kills}` - liczba zabójstw
 - `{stats.deaths}` - liczba śmierci
 - `{stats.accuracy}` - celność (0-100)
 
 #### player.score
+
 - `{score.score}` - wynik punktowy
 - `{score.wave}` - numer fali
 
 #### player.weapon
+
 - `{weapon.name}` - nazwa broni
 - `{weapon.magazineAmmo}` - amunicja w magazynku
 - `{weapon.reserveAmmo}` - amunicja w rezerwie
@@ -320,6 +329,7 @@ Szablon tekstowy używa placeholderów w formacie `{zrodlo.pole}`:
 - `{weapon.id}` - ID broni
 
 #### system
+
 - `{message}` - treść komunikatu systemowego
 
 ## Kolory
@@ -345,6 +355,7 @@ scale = viewportHeight / 600f
 ```
 
 Oznacza to, że:
+
 - Wartość `600` w pliku konfiguracyjnym odpowiada pełnej wysokości ekranu
 - Wszystkie wymiary są proporcjonalne do rozdzielczości
 
@@ -539,16 +550,19 @@ Kompletny przykład konfiguracji HUD odpowiadający domyślnemu układowi:
 ## Rozwiązywanie Problemów
 
 ### Elementy nie wyświetlają się
+
 1. Sprawdź czy plik JSON jest poprawny (walidacja składni)
 2. Sprawdź czy ścieżka do pliku jest poprawna
 3. Sprawdź logi dla komunikatów o błędach ładowania
 
 ### Elementy są w złych pozycjach
+
 1. Sprawdź kotwice (anchor)
 2. Sprawdź wartości offsetów
 3. Upewnij się, że używasz odpowiednich wartości tekstowych (`"left"`, `"right"`, itp.)
 
 ### Template strings nie są zastępowane
+
 1. Sprawdź czy nazwa źródła danych jest poprawna (`player.health`, itp.)
 2. Sprawdź czy nazwa pola jest poprawna (`health.hp`, itp.)
 3. Upewnij się, że komponent ECS istnieje dla gracza

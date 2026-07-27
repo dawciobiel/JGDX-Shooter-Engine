@@ -1,14 +1,18 @@
 # Architektura Systemu Broni i Amunicji
 
-Silnik wykorzystuje podejście komponentowe (ECS) do zarządzania uzbrojeniem. System został uproszczony, aby zapewnić wysoką wydajność i łatwość synchronizacji między systemem walki a interfejsem użytkownika (HUD).
+Silnik wykorzystuje podejście komponentowe (ECS) do zarządzania uzbrojeniem. System został
+uproszczony, aby zapewnić wysoką wydajność i łatwość synchronizacji między systemem walki a
+interfejsem użytkownika (HUD).
 
 ---
 
-# 1. Główne byty
+## 1. Główne byty
 
-## WEAPON
+### WEAPON
+
 Definiowana przez `WeaponComponent` dołączony do encji (zazwyczaj Gracza lub AI).
 Definiuje:
+
 - szybkostrzelność (`fireRate`)
 - czas przeładowania (`reloadTime`)
 - tryb przeładowania (`autoReload`)
@@ -17,21 +21,28 @@ Definiuje:
 - rezerwę amunicji (`reserveAmmo`)
 - powiązanie z pulą amunicji (`ammoId`)
 
-## AMMUNITION (Inventory)
-Amunicja jest zarządzana przez `InventoryComponent`. Nie tworzy ona osobnych encji, lecz jest przechowywana jako proste wartości liczbowe w mapie `ammoCounts`. Kluczem jest identyfikator folderu amunicji (np. `AMMUNITION_9mm_regular`).
+### AMMUNITION (Inventory)
 
-## PROJECTILE
+Amunicja jest zarządzana przez `InventoryComponent`. Nie tworzy ona osobnych encji, lecz jest
+przechowywana jako proste wartości liczbowe w mapie `ammoCounts`. Kluczem jest identyfikator folderu
+amunicji (np. `AMMUNITION_9mm_regular`).
+
+### PROJECTILE
+
 Fizyczny byt w świecie gry posiadający `ProjectileComponent`, prędkość oraz logikę zadawania obrażeń przy kolizji.
 
-### Zachowania Pocisków (Behavior)
+#### Zachowania Pocisków (Behavior)
+
 Pociski mogą mieć różne strategie zachowania zdefiniowane w `ProjectileComponent.behavior`:
+
 - **STANDARD**: Ginie po trafieniu w ścianę lub encję.
 - **PIERCING**: Przechodzi przez encje, ginie na ścianie.
 - **BOUNCING**: Odbija się od ścian (axis-separated reflection) do `maxBounces` razy, po czym ginie. Może mieć opcjonalny `fuseTimer` (np. granaty).
 - **EXPLODING**: Ginie zadając obszarowe obrażenia przy trafieniu.
 - **SPLITTING**: Ginie spawniąc potomne pociski przy trafieniu.
 
-### Parametry Specjalne
+#### Parametry Specjalne
+
 - **maxBounces**: Maksymalna liczba odbić od ścian przed śmiercią pocisku (dla BOUNCING).
 - **bounceDamping**: Mnożnik prędkości po każdym odbiciu (0=brak energii, 1=brak strat).
 - **fuseTimer**: Czas (w sekundach) do wymuszonego zniszczenia pocisku. Wartość ≤ 0 wyłącza zapalnik (przydatne dla granatów).
@@ -39,11 +50,12 @@ Pociski mogą mieć różne strategie zachowania zdefiniowane w `ProjectileCompo
 
 ---
 
-# 2. Model "Direct State"
+## 2. Model "Direct State"
 
 W przeciwieństwie do poprzednich wersji, obecna architektura stawia na bezpośredni dostęp do danych:
 
-## Przykładowy Prefab Broni
+### Przykładowy Prefab Broni
+
 ```json
 {
   "type": "WEAPON",
@@ -63,7 +75,7 @@ W przeciwieństwie do poprzednich wersji, obecna architektura stawia na bezpośr
 
 ---
 
-# 3. Mechanizm Przeładowania
+## 3. Mechanizm Przeładowania
 
 1. **Inicjalizacja**: Podczas ładowania mapy, `EntityFactory` wczytuje całkowitą ilość amunicji z konfiguracji mapy.
 2. **Magazynek**: Broń jest automatycznie doładowywana do pełna (`magazineAmmo = magazineSize`).
@@ -72,7 +84,8 @@ W przeciwieństwie do poprzednich wersji, obecna architektura stawia na bezpośr
 
 ---
 
-# 4. Dodawanie nowej broni
+## 4. Dodawanie nowej broni
+
 1. **Pocisk**: Dodaj prefab pocisku w `assets/entities/prefabs/PROJECTILE_.../`.
 2. **Broń**: Dodaj prefab broni w `assets/entities/prefabs/WEAPON_.../`.
 3. **Mapa**: Zarejestruj broń i całkowitą ilość amunicji w `startingEquipment` w `config.json` mapy.
@@ -80,12 +93,15 @@ W przeciwieństwie do poprzednich wersji, obecna architektura stawia na bezpośr
 ## 5. Bronie Wybuchowe
 
 ### System Detonacji
+
 Silnik obsługuje broń wybuchową poprzez system `DetonationSystem`:
+
 - **Zdalna detonacja**: Pociski z tagami `"remote"` lub `"c4"` mogą być detonowane zdalnie przez gracza klawiszem `J` (`GameAction.DETONATE`).
 - **Obrażenia obszarowe**: Eksplozje zadają obrażenia w promieniu 150px z falowaniem zależnym od odległości od centrum.
 - **Knockback**: Wszystkie eksplozje generują knockback odsyłający cele od centrum wybuchu.
 
 ### Przykład: Wyrzutnia Granatów
+
 ```json
 {
   "type": "PROJECTILE",
@@ -104,6 +120,7 @@ Silnik obsługuje broń wybuchową poprzez system `DetonationSystem`:
 ```
 
 ### Przykład: Zdalnie Odpalany Ładunek C4
+
 ```json
 {
   "type": "PROJECTILE",
@@ -120,6 +137,7 @@ Silnik obsługuje broń wybuchową poprzez system `DetonationSystem`:
 ```
 
 ### Przykład: Mina Przeciwpiechotna
+
 ```json
 {
   "type": "PROJECTILE",

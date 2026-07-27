@@ -1,7 +1,10 @@
 # Plan Implementacji: Konfigurowalny HUD (hud-layout.json) - ZAKOŃCZONY
 
 ## Cel Zadania
-Zaprojektować i zaimplementować system konfiguracji HUD za pomocą plików `hud-layout.json` zamiast sztywnych pozycji w kodzie, co pozwoli na łatwe dostosowywanie układu interfejsu bez modyfikacji kodu źródłowego.
+
+Zaprojektować i zaimplementować system konfiguracji HUD za pomocą plików `hud-layout.json` zamiast
+sztywnych pozycji w kodzie, co pozwoli na łatwe dostosowywanie układu interfejsu bez modyfikacji
+kodu źródłowego.
 
 ## Status: ZAKOŃCzony ✅
 
@@ -27,6 +30,7 @@ System konfigurowalnego HUD został pomyślnie zaimplementowany zgodnie z planem
 ## Pliki
 
 ### Nowe pliki (18)
+
 - HUD system: `HUDTemplateEngine.java`, `HUDLayoutManager.java`, `HUDPosition.java`
 - Elementy HUD: `HUDElement.java`, `TextElement.java`, `TextGroupElement.java`, `BarElement.java`, `PanelElement.java`, `IconElement.java`
 - Konfiguracje: `HUDLayoutConfig.java`, `HUDElementConfig.java` + podklasy
@@ -34,6 +38,7 @@ System konfigurowalnego HUD został pomyślnie zaimplementowany zgodnie z planem
 - Dokumentacja: `docs/hud-layout-guide.md`
 
 ### Zmodyfikowane pliki (2)
+
 - `UISystem.java` - integracja z nowym systemem
 - `PlayState.java` - ładowanie layoutu dla mapy
 

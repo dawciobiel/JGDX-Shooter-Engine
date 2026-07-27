@@ -31,6 +31,7 @@ graph TD
 ```
 
 ### Dlaczego to rozwiązanie?
+
 - **Brak opóźnień**: Obrażenia są zadawane w tej samej klatce, w której nastąpił kontakt.
 - **Brak "wiszących min"**: Skonsumowanie `DamageRequest` w tej samej klatce zapobiega wielokrotnemu zadawaniu obrażeń przez ten sam kontakt.
 
@@ -38,7 +39,9 @@ graph TD
 
 ## 3. Filtrowanie Kolizji (Warstwy i Maski)
 
-W celu precyzyjnego zarządzania interakcjami (np. aby pociski gracza nie niszczyły się nawzajem), silnik wykorzystuje system **kategorii (category)** oraz **masek (mask)** oparty na operacjach bitowych.
+W celu precyzyjnego zarządzania interakcjami (np. aby pociski gracza nie niszczyły się nawzajem),
+silnik wykorzystuje system **kategorii (category)** oraz **masek (mask)** oparty na operacjach
+bitowych.
 
 ### A. Kategorie Kolizji (`CollisionLayers`)
 
@@ -60,17 +63,25 @@ Kolizja następuje tylko wtedy, gdy:
 `(ColliderA.mask & ColliderB.category) != 0` **ORAZ** `(ColliderB.mask & ColliderA.category) != 0`.
 
 **Przykłady konfiguracji:**
-- **Pocisk Gracza**: `category: PLAYER_PROJ`, `mask: ["ENEMY", "WALL"]`. 
-    - *Efekt*: Przenika przez gracza i inne pociski gracza.
+
+- **Pocisk Gracza**: `category: PLAYER_PROJ`, `mask: ["ENEMY", "WALL"]`.
+  - *Efekt*: Przenika przez gracza i inne pociski gracza.
 - **Gracz**: `category: PLAYER`, `mask: ["WALL", "ENEMY", "ENEMY_PROJ", "PICKUP"]`.
-    - *Efekt*: Nie koliduje z własnymi pociskami, ale uderza w ściany.
+  - *Efekt*: Nie koliduje z własnymi pociskami, ale uderza w ściany.
 - **Pickup**: `category: PICKUP`, `mask: NONE` (ustawione w szablonie `entities/templates/base/pickup_default.json`).
-    - *Efekt*: Pickup **nie ma kolizji fizycznej z niczym** — gracz i wrogowie go nie przepychają po mapie, a pociski przez niego przelatują (nie zatrzymują się). Ponieważ maska jest bidirectional, `mask: NONE` po stronie pickupa pomija każdą parę z jego udziałem, niezależnie od maski drugiego obiektu.
-    - *Podnoszenie*: odbywa się przez **proximity** (`ItemPickupSystem`, promień `PICKUP_RADIUS = 48`), a **nie** przez kolizję collidera — dlatego wyłączenie kolizji nie wpływa na zbieranie przedmiotów. Bit `PICKUP` obecny w maskach innych obiektów (np. gracza) jest w praktyce nieużywany i pozostaje jedynie jako ślad wcześniejszego podejścia.
+  - *Efekt*: Pickup **nie ma kolizji fizycznej z niczym** — gracz i wrogowie go nie przepychają po
+    mapie, a pociski przez niego przelatują (nie zatrzymują się). Ponieważ maska jest bidirectional,
+    `mask: NONE` po stronie pickupa pomija każdą parę z jego udziałem, niezależnie od maski drugiego
+    obiektu.
+  - *Podnoszenie*: odbywa się przez **proximity** (`ItemPickupSystem`, promień
+    `PICKUP_RADIUS = 48`), a **nie** przez kolizję collidera — dlatego wyłączenie kolizji nie wpływa na zbieranie
+    przedmiotów. Bit `PICKUP` obecny w maskach innych obiektów (np. gracza) jest w praktyce
+    nieużywany i pozostaje jedynie jako ślad wcześniejszego podejścia.
 
 ### C. Konfiguracja w JSON
 
 Pola te definiuje się w komponencie `Collider`:
+
 ```json
 "Collider": {
   "radius": 12,
@@ -79,17 +90,24 @@ Pola te definiuje się w komponencie `Collider`:
   "mask": ["WALL", "ENEMY"] 
 }
 ```
-Jeśli `dynamic` jest ustawione na `true` (wartość domyślna), `EntityFactory` automatycznie przypisze kategorie i maski dla pocisków, ignorując powyższe wartości. Ustawienie `dynamic: false` pozwala na ręczne nadpisanie tych ustawień.
+
+Jeśli `dynamic` jest ustawione na `true` (wartość domyślna), `EntityFactory` automatycznie przypisze
+kategorie i maski dla pocisków, ignorując powyższe wartości. Ustawienie `dynamic: false` pozwala na
+ręczne nadpisanie tych ustawień.
 
 ---
 
 ## 4. Specyficzne Scenariusze Kolizji
 
 ### A. Pocisk vs Pocisk
-Dzięki systemowi masek, pociski tego samego typu (np. gracza) mają ustawioną maskę ignorującą własną kategorię (`PLAYER_PROJ`). Rozwiązuje to problem wzajemnego niszczenia się pocisków, np. płomieni w miotaczu ognia.
+
+Dzięki systemowi masek, pociski tego samego typu (np. gracza) mają ustawioną maskę ignorującą własną
+kategorię (`PLAYER_PROJ`). Rozwiązuje to problem wzajemnego niszczenia się pocisków, np. płomieni w
+miotaczu ognia.
 
 **Automatyzacja:**
 W `EntityFactory.createProjectile` kategorie i maski dla pocisków są przypisywane dynamicznie w zależności od właściciela (`ownerId`):
+
 - **Pocisk Gracza (`PLAYER_PROJ`)**: Automatycznie maskuje `WALL` oraz `ENEMY`.
 - **Pocisk Wroga (`ENEMY_PROJ`)**: Automatycznie maskuje `WALL` oraz `PLAYER`.
 
@@ -107,7 +125,12 @@ Pozwala to na uproszczenie plików konfiguracyjnych pocisków w JSON, gdyż syst
 
 System śladów (plamy krwi, ślady po kulach) opiera się na encjach typu `DECAL` z `DecalComponent`.
 
-*   **Ograniczenie kolizji**: Ślady po kulach (`BULLET_HOLE`) są generowane w `CollisionSystem` poprzez wykrywanie kolizji z przeszkodami posiadającymi `ObstacleComponent`.
-*   **Problem z TiledMap**: Obiekty na mapie pochodzące z warstwy Tiled (np. "walls") nie są encjami ECS i nie posiadają `ObstacleComponent`, dlatego pociski trafiające w te obiekty obecnie **nie generują śladów**. 
-*   **Planowane obejście**: W przyszłości wymagana jest integracja `CollisionSystem` z `GameMap` lub automatyczna konwersja obiektów TiledMap na encje `ObstacleComponent` podczas ładowania poziomu.
-*   **Ślady na jednostkach**: Ze względów estetycznych (uniknięcie "pływających" śladów na poruszających się jednostkach), ślady po kulach nie są generowane przy trafieniach w encje typu `ENEMY` lub `PLAYER`.
+- **Ograniczenie kolizji**: Ślady po kulach (`BULLET_HOLE`) są generowane w `CollisionSystem` poprzez wykrywanie kolizji z przeszkodami posiadającymi `ObstacleComponent`.
+- **Problem z TiledMap**: Obiekty na mapie pochodzące z warstwy Tiled (np. "walls") nie są encjami
+  ECS i nie posiadają `ObstacleComponent`, dlatego pociski trafiające w te obiekty obecnie **nie
+  generują śladów**.
+- **Planowane obejście**: W przyszłości wymagana jest integracja `CollisionSystem` z `GameMap` lub
+  automatyczna konwersja obiektów TiledMap na encje `ObstacleComponent` podczas ładowania poziomu.
+- **Ślady na jednostkach**: Ze względów estetycznych (uniknięcie "pływających" śladów na
+  poruszających się jednostkach), ślady po kulach nie są generowane przy trafieniach w encje typu
+  `ENEMY` lub `PLAYER`.

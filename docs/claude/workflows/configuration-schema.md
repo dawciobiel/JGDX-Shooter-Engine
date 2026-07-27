@@ -55,33 +55,41 @@ Expected flow:
 Schema
 
 ```
+
 |
 
 v
+
 ```
 
 Configuration file
 
 ```
+
 |
 
 v
+
 ```
 
 Loader
 
 ```
+
 |
 
 v
+
 ```
 
 Java model
 
 ```
+
 |
 
 v
+
 ```
 
 Engine systems
@@ -223,25 +231,31 @@ Typical flow:
 entity definition
 
 ```
+
     |
 
     v
+
 ```
 
 EntityTemplate
 
 ```
+
     |
 
     v
+
 ```
 
 EntityFactory
 
 ```
+
     |
 
     v
+
 ```
 
 ECS Entity
@@ -385,33 +399,41 @@ Check:
 configuration file
 
 ```
+
     |
 
     v
+
 ```
 
 schema
 
 ```
+
     |
 
     v
+
 ```
 
 loader
 
 ```
+
     |
 
     v
+
 ```
 
 model
 
 ```
+
     |
 
     v
+
 ```
 
 consumer system
@@ -447,6 +469,7 @@ DO NOT:
 - bypass configuration loaders,
 - duplicate existing properties,
 - create undocumented formats.
+
 ```
 
 Po zapisaniu:

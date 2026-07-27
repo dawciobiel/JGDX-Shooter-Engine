@@ -3,6 +3,7 @@
 ImageMagick
 
 Jeśli klatki są w siatce:
+
 ```shell
     magick spritesheet.png -crop 64x64 output_%03d.png
 ```

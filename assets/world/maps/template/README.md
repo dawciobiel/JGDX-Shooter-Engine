@@ -10,14 +10,15 @@ Ten folder służy jako wzorzec (template) dla wszystkich nowych map w silniku J
 - `nav/`: Folder na wygenerowane dane nawigacyjne (np. NavMesh).
 - `scripts/`: Miejsce na opcjonalne skrypty mapy (np. Lua lub specyficzne hooki).
 - `local/`: Assety specyficzne dla tej mapy.
-    - `textures/`: Unikalne tekstury lub nadpisania tekstur globalnych.
-    - `audio/`: Dźwięki specyficzne dla mapy.
-    - `tilesets/`: Pliki `.tsx` i grafiki tilesetów używane tylko na tej mapie.
+  - `textures/`: Unikalne tekstury lub nadpisania tekstur globalnych.
+  - `audio/`: Dźwięki specyficzne dla mapy.
+  - `tilesets/`: Pliki `.tsx` i grafiki tilesetów używane tylko na tej mapie.
 - `build/`: Pliki generowane automatycznie (powinny być ignorowane przez system kontroli wersji).
 
 ## Zasada "Local vs Global"
 
 Silnik gry podczas ładowania zasobów stosuje następującą priorytetyzację:
+
 1. Sprawdź, czy zasób istnieje w `assets/maps/<map_name>/local/`.
 2. Jeśli nie istnieje, pobierz zasób z `assets/global/`.
 

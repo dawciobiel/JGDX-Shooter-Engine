@@ -11,4 +11,3 @@ Generowanie własnych / kitbash
 - Substance / ArmorPaint
 - generowanie AI + ręczna obróbka
 - miksowanie darmowych tekstur
-

@@ -66,33 +66,41 @@ Runtime flow:
 Entity
 
 ```
+
 |
 
 v
+
 ```
 
 AI Components
 
 ```
+
 |
 
 v
+
 ```
 
 AI Systems
 
 ```
+
 |
 
 v
+
 ```
 
 Decision
 
 ```
+
 |
 
 v
+
 ```
 
 Movement / Combat / Interaction
@@ -172,9 +180,9 @@ Stores behaviour tree information.
 
 The component represents:
 
-* active tree,
-* execution state,
-* tree context.
+- active tree,
+- execution state,
+- tree context.
 
 Behaviour execution belongs to:
 
@@ -198,9 +206,9 @@ DecisionSystem
 
 Examples:
 
-* selected action,
-* decision cooldown,
-* evaluation state.
+- selected action,
+- decision cooldown,
+- evaluation state.
 
 ---
 
@@ -266,15 +274,15 @@ ShootingTraitComponent
 
 Responsible for:
 
-* general AI processing,
-* updating AI entities,
-* coordinating AI state.
+- general AI processing,
+- updating AI entities,
+- coordinating AI state.
 
 Should not contain:
 
-* rendering,
-* physics,
-* direct weapon implementation.
+- rendering,
+- physics,
+- direct weapon implementation.
 
 ---
 
@@ -282,9 +290,9 @@ Should not contain:
 
 Responsible for:
 
-* behaviour tree execution,
-* node evaluation,
-* behaviour transitions.
+- behaviour tree execution,
+- node evaluation,
+- behaviour transitions.
 
 Flow:
 
@@ -310,9 +318,9 @@ Action result
 
 Responsible for:
 
-* choosing actions,
-* evaluating conditions,
-* updating decisions.
+- choosing actions,
+- evaluating conditions,
+- updating decisions.
 
 Example:
 
@@ -332,9 +340,9 @@ Select attack behaviour
 
 Responsible for:
 
-* calculating paths,
-* navigation requests,
-* path updates.
+- calculating paths,
+- navigation requests,
+- path updates.
 
 Related data:
 
@@ -348,9 +356,9 @@ assets/world/maps/*/nav/
 
 Responsible for:
 
-* movement steering,
-* direction correction,
-* target following.
+- movement steering,
+- direction correction,
+- target following.
 
 ---
 
@@ -358,8 +366,8 @@ Responsible for:
 
 Responsible for:
 
-* avoiding nearby entities,
-* preventing movement conflicts.
+- avoiding nearby entities,
+- preventing movement conflicts.
 
 ---
 
@@ -601,10 +609,10 @@ Add tests.
 
 Test:
 
-* decision selection,
-* behaviour transitions,
-* pathfinding,
-* movement response.
+- decision selection,
+- behaviour transitions,
+- pathfinding,
+- movement response.
 
 Avoid tests depending on rendering.
 
@@ -616,9 +624,9 @@ AI updates should not unnecessarily run every frame.
 
 Consider:
 
-* update intervals,
-* distance checks,
-* activation ranges.
+- update intervals,
+- distance checks,
+- activation ranges.
 
 ---
 
@@ -717,17 +725,17 @@ When modifying AI:
 
 DO:
 
-* use AI components,
-* use behavior trees,
-* use DecisionSystem,
-* use PathfindingSystem,
-* communicate through events,
-* keep AI data-driven.
+- use AI components,
+- use behavior trees,
+- use DecisionSystem,
+- use PathfindingSystem,
+- communicate through events,
+- keep AI data-driven.
 
 DO NOT:
 
-* create enemy subclasses,
-* put AI logic in entities,
-* hardcode behaviours,
-* bypass ECS,
-* directly call unrelated systems.
+- create enemy subclasses,
+- put AI logic in entities,
+- hardcode behaviours,
+- bypass ECS,
+- directly call unrelated systems.
