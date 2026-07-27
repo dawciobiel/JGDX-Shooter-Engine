@@ -124,25 +124,31 @@ Runtime flow:
 Configuration File
 
 ```
+
     |
 
     v
+
 ```
 
 Config Loader
 
 ```
+
     |
 
     v
+
 ```
 
 Configuration Model
 
 ```
+
     |
 
     v
+
 ```
 
 Engine Systems
@@ -318,11 +324,11 @@ docs/schemas/projectile.schema.json
 
 Contains:
 
-* speed,
-* lifetime,
-* damage,
-* collision behaviour,
-* visual reference.
+- speed,
+- lifetime,
+- damage,
+- collision behaviour,
+- visual reference.
 
 ---
 
@@ -463,9 +469,9 @@ Configuration formats may evolve.
 
 Changes should consider:
 
-* backward compatibility,
-* migration,
-* validation.
+- backward compatibility,
+- migration,
+- validation.
 
 ---
 
@@ -573,16 +579,16 @@ When modifying configuration:
 
 DO:
 
-* update schemas,
-* use configuration models,
-* keep data external,
-* validate files,
-* use prefab references.
+- update schemas,
+- use configuration models,
+- keep data external,
+- validate files,
+- use prefab references.
 
 DO NOT:
 
-* hardcode gameplay values,
-* create classes for data-only objects,
-* bypass schemas,
-* put executable logic in JSON/TOML,
-* use absolute asset paths.
+- hardcode gameplay values,
+- create classes for data-only objects,
+- bypass schemas,
+- put executable logic in JSON/TOML,
+- use absolute asset paths.

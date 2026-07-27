@@ -206,25 +206,31 @@ Preferred flow:
 configuration
 
 ```
+
     |
 
     v
+
 ```
 
 EntityTemplate
 
 ```
+
     |
 
     v
+
 ```
 
 EntityFactory
 
 ```
+
     |
 
     v
+
 ```
 
 Entity
@@ -341,16 +347,16 @@ When refactoring:
 
 DO:
 
-* make small changes,
-* preserve behaviour,
-* keep commits focused,
-* update documentation.
+- make small changes,
+- preserve behaviour,
+- keep commits focused,
+- update documentation.
 
 DO NOT:
 
-* rewrite entire subsystems without need,
-* mix refactoring with feature changes,
-* remove architecture patterns without discussion.
+- rewrite entire subsystems without need,
+- mix refactoring with feature changes,
+- remove architecture patterns without discussion.
 
 ---
 
@@ -358,15 +364,15 @@ DO NOT:
 
 Prefer:
 
-* descriptive names,
-* explicit code,
-* readable methods.
+- descriptive names,
+- explicit code,
+- readable methods.
 
 Avoid:
 
-* cryptic abbreviations,
-* unnecessary one-line tricks,
-* excessive inheritance.
+- cryptic abbreviations,
+- unnecessary one-line tricks,
+- excessive inheritance.
 
 ---
 
@@ -409,9 +415,9 @@ When adding functionality:
 
 add tests for:
 
-* important logic,
-* edge cases,
-* regressions.
+- important logic,
+- edge cases,
+- regressions.
 
 ---
 
@@ -482,18 +488,18 @@ because shell escaping may cause problems.
 
 Always:
 
-* understand existing architecture first,
-* search for existing solutions,
-* prefer extension over duplication,
-* keep ECS boundaries,
-* respect configuration-driven design,
-* update documentation when architecture changes.
+- understand existing architecture first,
+- search for existing solutions,
+- prefer extension over duplication,
+- keep ECS boundaries,
+- respect configuration-driven design,
+- update documentation when architecture changes.
 
 Never:
 
-* create unnecessary managers,
-* bypass EntityFactory,
-* put gameplay logic in components,
-* hardcode game data,
-* create duplicate systems,
-* ignore existing documentation.
+- create unnecessary managers,
+- bypass EntityFactory,
+- put gameplay logic in components,
+- hardcode game data,
+- create duplicate systems,
+- ignore existing documentation.

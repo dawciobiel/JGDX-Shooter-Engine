@@ -9,6 +9,7 @@ pokazywane na HUD w lewym górnym rogu, pod paskiem HP.
 ## Przechowywane dane (`PlayerStatsComponent`)
 
 ### Per-weapon statistics
+
 Statystyki są zbierane osobno dla każdej broni (po identyfikatorze `weaponId`):
 
 | Pole (w `WeaponStats`) | Opis |
@@ -18,6 +19,7 @@ Statystyki są zbierane osobno dla każdej broni (po identyfikatorze `weaponId`)
 | `kills` | Liczba zabójstw zadanych tą bronią. |
 
 ### Globalne agregaty
+
 `PlayerStatsComponent` udostępnia metody agregujące statystyki ze wszystkich broni:
 
 | Metoda | Opis |
@@ -53,7 +55,7 @@ Statystyki aktualizuje `PlayerStatsSystem`, nasłuchując na `EventBus`:
 
 `UISystem` wyświetla w lewym górnym rogu, pod paskiem HP:
 
-```
+```text
 KILLS: <getKills()>   DEATHS: <deaths>
 ACCURACY: <celność>%
 ```

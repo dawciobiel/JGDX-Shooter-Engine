@@ -15,7 +15,7 @@ Primary goals:
 
 ---
 
-# Running
+## Running
 
 `project-inspector` is a standalone Gradle build (it is not part of the root
 JGDX-Shooter-Engine build), so it is run with its own Gradle wrapper.
@@ -42,13 +42,13 @@ is not included in the root Gradle build.
 
 ---
 
-# Planned Features
+## Planned Features
 
 ## Metadata Generation
 
 Generate:
 
-```
+```text
 
 docs/metadata/
 
@@ -101,7 +101,7 @@ Generated metadata can be used by:
 
 ---
 
-# Design Principles
+## Design Principles
 
 The tool should:
 

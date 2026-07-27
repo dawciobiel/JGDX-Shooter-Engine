@@ -1,16 +1,21 @@
 # Architektura Postaci (Hybrid Rendering System)
 
-Dokument opisuje system tworzenia i konfiguracji postaci (gracza, przeciwników, NPC) w silniku JGDX-Shooter. System ten opiera się na hybrydowym modelu renderowania, modularnym systemie AI oraz ujednoliconych stanach animacji.
+Dokument opisuje system tworzenia i konfiguracji postaci (gracza, przeciwników, NPC) w silniku
+JGDX-Shooter. System ten opiera się na hybrydowym modelu renderowania, modularnym systemie AI oraz
+ujednoliconych stanach animacji.
 
 ---
 
 ## 1. Koncepcja Hybrydowa
 
 Silnik wspiera dwa tryby wizualizacji postaci w jednym pliku konfiguracyjnym:
+
 1. **Proceduralny**: Rysowanie za pomocą prymitywów geometrycznych (`ShapeRenderer`).
 2. **Sprite'owy**: Tradycyjny system oparty na teksturach i animacjach (TextureAtlas).
 
-Każda encja definiuje oba zestawy właściwości (m.in. `primaryColor`, `radius` dla trybu proceduralnego oraz `atlasPath`, `regionName` dla trybu sprite'owego), co pozwala na płynne przełączanie trybu w `engine.toml` bez zmiany prefabów.
+Każda encja definiuje oba zestawy właściwości (m.in. `primaryColor`, `radius` dla trybu
+proceduralnego oraz `atlasPath`, `regionName` dla trybu sprite'owego), co pozwala na płynne
+przełączanie trybu w `engine.toml` bez zmiany prefabów.
 
 ---
 
@@ -18,10 +23,10 @@ Każda encja definiuje oba zestawy właściwości (m.in. `primaryColor`, `radius
 
 Postacie (ENEMY) wykorzystują system komponentów do definiowania zachowań (Traits):
 
-*   **DecisionComponent**: Przechowuje aktualne intencje jednostki (np. `wantsToShoot`).
-*   **TraitComponents**: (np. `ShootingTrait`, `MeleeTrait`, `AttackComponent`) przechowują dane konfiguracyjne (zasięg, cooldowny, mnożniki obrażeń).
-*   **DecisionSystem**: Główny system AI, który analizuje otoczenie i aktualizuje `DecisionComponent`.
-*   **CombatSystem**: Wykonawca akcji walki, który czyta intencje, obsługuje auto-przeładowanie oraz mnożniki obrażeń.
+* **DecisionComponent**: Przechowuje aktualne intencje jednostki (np. `wantsToShoot`).
+* **TraitComponents**: (np. `ShootingTrait`, `MeleeTrait`, `AttackComponent`) przechowują dane konfiguracyjne (zasięg, cooldowny, mnożniki obrażeń).
+* **DecisionSystem**: Główny system AI, który analizuje otoczenie i aktualizuje `DecisionComponent`.
+* **CombatSystem**: Wykonawca akcji walki, który czyta intencje, obsługuje auto-przeładowanie oraz mnożniki obrażeń.
 
 ---
 

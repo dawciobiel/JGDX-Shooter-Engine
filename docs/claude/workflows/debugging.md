@@ -19,41 +19,51 @@ Expected workflow:
 Problem report
 
 ```
+
     |
 
     v
+
 ```
 
 Collect logs
 
 ```
+
     |
 
     v
+
 ```
 
 Identify subsystem
 
 ```
+
     |
 
     v
+
 ```
 
 Inspect related code
 
 ```
+
     |
 
     v
+
 ```
 
 Create minimal fix
 
 ```
+
     |
 
     v
+
 ```
 
 Verify behaviour
@@ -166,9 +176,9 @@ GameSystem
 
 Typical issues:
 
-* missing component,
-* incorrect entity composition,
-* system order problems.
+- missing component,
+- incorrect entity composition,
+- system order problems.
 
 ---
 
@@ -190,9 +200,9 @@ SteeringSystem
 
 Typical issues:
 
-* invalid behaviour tree,
-* missing navigation,
-* incorrect state transition.
+- invalid behaviour tree,
+- missing navigation,
+- incorrect state transition.
 
 ---
 
@@ -212,9 +222,9 @@ EventBus
 
 Typical issues:
 
-* incorrect damage flow,
-* missing event,
-* projectile lifecycle error.
+- incorrect damage flow,
+- missing event,
+- projectile lifecycle error.
 
 ---
 
@@ -234,9 +244,9 @@ configuration models
 
 Typical issues:
 
-* invalid JSON/TOML,
-* missing property,
-* schema mismatch.
+- invalid JSON/TOML,
+- missing property,
+- schema mismatch.
 
 ---
 
@@ -252,9 +262,9 @@ AssetManager
 
 Typical issues:
 
-* wrong path,
-* missing file,
-* unsupported format.
+- wrong path,
+- missing file,
+- unsupported format.
 
 ---
 
@@ -278,10 +288,10 @@ Create a reliable reproduction:
 
 Examples:
 
-* specific map,
-* specific weapon,
-* specific enemy,
-* specific configuration.
+- specific map,
+- specific weapon,
+- specific enemy,
+- specific configuration.
 
 Avoid fixing issues that cannot be reproduced.
 
@@ -323,15 +333,15 @@ Verify:
 
 ## Original problem
 
-* no longer occurs.
+- no longer occurs.
 
 ## Related systems
 
-* still work.
+- still work.
 
 ## Existing functionality
 
-* regression tests pass.
+- regression tests pass.
 
 Run:
 
@@ -355,9 +365,9 @@ git diff
 
 Verify:
 
-* only intended files changed,
-* no debug leftovers,
-* no generated files.
+- only intended files changed,
+- no debug leftovers,
+- no generated files.
 
 ---
 
@@ -367,16 +377,16 @@ When debugging:
 
 DO:
 
-* inspect logs first,
-* identify subsystem,
-* find root cause,
-* make minimal changes,
-* verify the fix.
+- inspect logs first,
+- identify subsystem,
+- find root cause,
+- make minimal changes,
+- verify the fix.
 
 DO NOT:
 
-* randomly modify multiple classes,
-* add debug prints permanently,
-* ignore stack traces,
-* rewrite systems without evidence,
-* fix symptoms instead of causes.
+- randomly modify multiple classes,
+- add debug prints permanently,
+- ignore stack traces,
+- rewrite systems without evidence,
+- fix symptoms instead of causes.

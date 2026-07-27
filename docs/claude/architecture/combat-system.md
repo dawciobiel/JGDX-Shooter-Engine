@@ -133,17 +133,21 @@ Example:
 WEAPON_railgun_std
 
 ```
+
     |
 
     v
+
 ```
 
 Entity
 
 ```
+
     |
 
     v
+
 ```
 
 Components

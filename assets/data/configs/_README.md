@@ -16,5 +16,6 @@ Ten katalog zawiera globalne pliki konfiguracyjne silnika i rozgrywki.
 | `session.toml` | TOML | **Ustawienia sesji/gracza**. Nickname, tryb nieśmiertelności (invincible) oraz nieskończona amunicja. |
 
 ## Uwagi techniczne
+
 - Pliki `.toml` są walidowane przez `ConfigValidator.java`.
 - Zmiany w plikach wymagają restartu gry lub ponownego załadowania stanu (w zależności od implementacji systemu).

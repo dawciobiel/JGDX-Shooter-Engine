@@ -76,7 +76,7 @@ fully data-driven entity configuration, and an advanced AI system with Behavior 
 
 ## Project Structure
 
-```
+```text
 src/main/java/pl/shooter/
 ├── engine/
 │   ├── ai/

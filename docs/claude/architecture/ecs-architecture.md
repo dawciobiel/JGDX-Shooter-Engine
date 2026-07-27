@@ -176,10 +176,10 @@ HealthComponent
 
 Responsible for:
 
-* storing entities,
-* creating entities,
-* removing entities,
-* querying entities.
+- storing entities,
+- creating entities,
+- removing entities,
+- querying entities.
 
 Systems obtain entities through EntityManager.
 
@@ -251,9 +251,9 @@ WEAPON_railgun_std
 
 Templates define:
 
-* components,
-* initial values,
-* asset references.
+- components,
+- initial values,
+- asset references.
 
 ---
 
@@ -287,9 +287,9 @@ CollisionSystem
 
 A system should:
 
-* process matching entities,
-* modify components,
-* communicate through events.
+- process matching entities,
+- modify components,
+- communicate through events.
 
 Example:
 
@@ -662,11 +662,11 @@ PlayerComponent
 
 containing:
 
-* movement,
-* inventory,
-* weapons,
-* health,
-* rendering.
+- movement,
+- inventory,
+- weapons,
+- health,
+- rendering.
 
 Prefer:
 
@@ -736,16 +736,16 @@ When adding ECS code:
 
 DO:
 
-* reuse existing components,
-* reuse existing systems,
-* follow composition,
-* use EntityFactory,
-* use events.
+- reuse existing components,
+- reuse existing systems,
+- follow composition,
+- use EntityFactory,
+- use events.
 
 DO NOT:
 
-* add gameplay logic to components,
-* create unnecessary managers,
-* bypass ECS,
-* directly manipulate unrelated systems,
-* create duplicate functionality.
+- add gameplay logic to components,
+- create unnecessary managers,
+- bypass ECS,
+- directly manipulate unrelated systems,
+- create duplicate functionality.

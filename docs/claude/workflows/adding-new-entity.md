@@ -24,49 +24,61 @@ The standard flow:
 Concept
 
 ```
+
 |
 
 v
+
 ```
 
 Asset preparation
 
 ```
+
 |
 
 v
+
 ```
 
 Configuration / Prefab
 
 ```
+
 |
 
 v
+
 ```
 
 EntityTemplate
 
 ```
+
 |
 
 v
+
 ```
 
 EntityFactory
 
 ```
+
 |
 
 v
+
 ```
 
 ECS Entity
 
 ```
+
 |
 
 v
+
 ```
 
 Systems process entity
@@ -541,16 +553,16 @@ When adding an entity:
 
 DO:
 
-* inspect existing prefabs,
-* reuse ECS components,
-* use EntityFactory,
-* follow asset structure,
-* update documentation.
+- inspect existing prefabs,
+- reuse ECS components,
+- use EntityFactory,
+- follow asset structure,
+- update documentation.
 
 DO NOT:
 
-* bypass ECS,
-* create manual entity construction,
-* hardcode gameplay values,
-* duplicate existing functionality,
-* create unnecessary managers.
+- bypass ECS,
+- create manual entity construction,
+- hardcode gameplay values,
+- duplicate existing functionality,
+- create unnecessary managers.

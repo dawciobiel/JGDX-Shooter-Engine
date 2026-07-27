@@ -48,25 +48,31 @@ Runtime flow:
 Game State
 
 ```
+
 |
 
 v
+
 ```
 
 Save System
 
 ```
+
 |
 
 v
+
 ```
 
 Serialized Data
 
 ```
+
 |
 
 v
+
 ```
 
 Save File
@@ -80,25 +86,31 @@ Loading:
 Save File
 
 ```
+
 |
 
 v
+
 ```
 
 Save System
 
 ```
+
 |
 
 v
+
 ```
 
 EntityFactory
 
 ```
+
 |
 
 v
+
 ```
 
 Restored ECS world
@@ -234,11 +246,11 @@ World save may contain:
 
 Examples:
 
-* current map,
-* opened doors,
-* destroyed objects,
-* activated switches,
-* completed areas.
+- current map,
+- opened doors,
+- destroyed objects,
+- activated switches,
+- completed areas.
 
 Related systems:
 
@@ -369,9 +381,9 @@ Auto-save should be triggered by gameplay events.
 
 Examples:
 
-* completing map,
-* checkpoint reached,
-* mission completed.
+- completing map,
+- checkpoint reached,
+- mission completed.
 
 Avoid:
 
@@ -451,12 +463,12 @@ Resume game
 
 Test:
 
-* saving player state,
-* loading player state,
-* entity restoration,
-* inventory persistence,
-* map progress,
-* save migration.
+- saving player state,
+- loading player state,
+- entity restoration,
+- inventory persistence,
+- map progress,
+- save migration.
 
 ---
 
@@ -472,9 +484,9 @@ ObjectOutputStream(EntityManager);
 
 Problem:
 
-* runtime references,
-* invalid state,
-* compatibility problems.
+- runtime references,
+- invalid state,
+- compatibility problems.
 
 ---
 
@@ -524,17 +536,17 @@ When modifying save/load:
 
 DO:
 
-* use DTO-like save structures,
-* save persistent state only,
-* use EntityFactory,
-* preserve ECS architecture,
-* support save versions,
-* use events.
+- use DTO-like save structures,
+- save persistent state only,
+- use EntityFactory,
+- preserve ECS architecture,
+- support save versions,
+- use events.
 
 DO NOT:
 
-* serialize runtime objects,
-* save rendering state,
-* save AI execution internals,
-* modify assets,
-* bypass ECS creation.
+- serialize runtime objects,
+- save rendering state,
+- save AI execution internals,
+- modify assets,
+- bypass ECS creation.

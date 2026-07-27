@@ -73,11 +73,13 @@ Components      Systems
 +-------+--------+
 
 ```
+
       |
 
       v
 
  Game state
+
 ```
 
 ```
@@ -451,41 +453,51 @@ Creating enemy:
 SpawningSystem
 
 ```
+
     |
 
     v
+
 ```
 
 EntityFactory
 
 ```
+
     |
 
     v
+
 ```
 
 ENEMY_zombie_runner prefab
 
 ```
+
     |
 
     v
+
 ```
 
 Entity
 
 ```
+
     |
 
     v
+
 ```
 
 Components added
 
 ```
+
     |
 
     v
+
 ```
 
 Systems process entity
@@ -539,25 +551,31 @@ Workflow:
 Create Component
 
 ```
+
     |
 
     v
+
 ```
 
 Attach to Entity
 
 ```
+
     |
 
     v
+
 ```
 
 Update System
 
 ```
+
     |
 
     v
+
 ```
 
 Add Tests
@@ -699,10 +717,10 @@ AIComponent
 
 Tests should verify:
 
-* entity creation,
-* component attachment,
-* system processing,
-* event communication.
+- entity creation,
+- component attachment,
+- system processing,
+- event communication.
 
 Example:
 
@@ -798,17 +816,17 @@ When modifying ECS:
 
 DO:
 
-* use entities as identifiers,
-* keep components data-only,
-* keep systems focused,
-* use EntityFactory,
-* use prefabs,
-* communicate with events.
+- use entities as identifiers,
+- keep components data-only,
+- keep systems focused,
+- use EntityFactory,
+- use prefabs,
+- communicate with events.
 
 DO NOT:
 
-* create traditional entity subclasses,
-* put logic in components,
-* store runtime state in systems,
-* bypass EntityFactory,
-* create monolithic systems.
+- create traditional entity subclasses,
+- put logic in components,
+- store runtime state in systems,
+- bypass EntityFactory,
+- create monolithic systems.

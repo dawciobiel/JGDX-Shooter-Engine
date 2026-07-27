@@ -127,6 +127,7 @@ stores:
 * maximum health
 
 ```
+
 ```
 
 VelocityComponent
@@ -136,6 +137,7 @@ stores:
 * movement velocity
 
 ```
+
 ```
 
 WeaponComponent

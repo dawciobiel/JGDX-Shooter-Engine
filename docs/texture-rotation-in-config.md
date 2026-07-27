@@ -1,3 +1,5 @@
+# Rotacja tekstur w konfiguracji
+
 W silniku LibGDX (oraz w większości systemów matematycznych używanych w grach 2D), kąty liczone są przeciwnie do ruchu wskazówek zegara, zaczynając od osi dodatniej X.
 
 Oto jak rozkładają się kierunki:
@@ -20,7 +22,9 @@ Jeśli grafika w pliku PNG jest narysowana tak, że lufa broni lub twarz postaci
 
 ## Podsumowanie
 
-`rotationOffset` to wartość, którą silnik dodaje do aktualnego kąta poruszania się encji, aby „wyprostować” grafikę tak, by jej wizualny przód pokrywał się z logicznym kierunkiem ruchu (którym dla `0°` jest prawo).
+`rotationOffset` to wartość, którą silnik dodaje do aktualnego kąta poruszania się encji, aby
+„wyprostować” grafikę tak, by jej wizualny przód pokrywał się z logicznym kierunkiem ruchu (którym
+dla `0°` jest prawo).
 
 ## Szybka ściągawka
 

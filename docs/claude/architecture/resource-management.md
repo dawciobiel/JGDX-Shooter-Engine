@@ -75,33 +75,41 @@ Runtime flow:
 Game Object
 
 ```
+
 |
 
 v
+
 ```
 
 Resource Request
 
 ```
+
 |
 
 v
+
 ```
 
 Asset Manager
 
 ```
+
 |
 
 v
+
 ```
 
 Loaded Resource
 
 ```
+
 |
 
 v
+
 ```
 
 System Rendering / Audio
@@ -251,10 +259,10 @@ inside rendering objects.
 
 The resource manager should handle:
 
-* loading,
-* caching,
-* lookup,
-* disposal.
+- loading,
+- caching,
+- lookup,
+- disposal.
 
 Example:
 
@@ -302,9 +310,9 @@ DISPOSED
 
 The system must prevent:
 
-* duplicate loading,
-* memory leaks,
-* premature disposal.
+- duplicate loading,
+- memory leaks,
+- premature disposal.
 
 ---
 
@@ -320,9 +328,9 @@ Texture texture = new Texture(path);
 
 inside:
 
-* entity classes,
-* components,
-* systems.
+- entity classes,
+- components,
+- systems.
 
 Better:
 
@@ -440,9 +448,9 @@ not:
 
 Large resources should preferably be loaded:
 
-* during initialization,
-* loading screens,
-* map transitions.
+- during initialization,
+- loading screens,
+- map transitions.
 
 Avoid loading heavy assets during combat.
 
@@ -470,10 +478,10 @@ Dispose resources
 
 Dispose:
 
-* textures,
-* sounds,
-* music,
-* shaders.
+- textures,
+- sounds,
+- music,
+- shaders.
 
 ---
 
@@ -617,16 +625,16 @@ When modifying resources:
 
 DO:
 
-* use centralized resource management,
-* keep assets separated by category,
-* reference resources by IDs,
-* cache loaded resources,
-* dispose resources correctly.
+- use centralized resource management,
+- keep assets separated by category,
+- reference resources by IDs,
+- cache loaded resources,
+- dispose resources correctly.
 
 DO NOT:
 
-* load textures in entities,
-* load sounds in gameplay systems,
-* create duplicate resources,
-* hardcode asset paths everywhere,
-* store LibGDX resource objects in components.
+- load textures in entities,
+- load sounds in gameplay systems,
+- create duplicate resources,
+- hardcode asset paths everywhere,
+- store LibGDX resource objects in components.

@@ -2,7 +2,9 @@
 
 ## Koncepcja
 
-Gracz przechodzi z jednej mapy do kolejnej po spełnieniu określonych warunków **i** wejściu do strefy wyjścia (`EXIT_ZONE`). Przejście **zawsze** wymaga fizycznego wejścia gracza do strefy wyjścia — nigdy nie następuje automatycznie.
+Gracz przechodzi z jednej mapy do kolejnej po spełnieniu określonych warunków **i** wejściu do
+strefy wyjścia (`EXIT_ZONE`). Przejście **zawsze** wymaga fizycznego wejścia gracza do strefy
+wyjścia — nigdy nie następuje automatycznie.
 
 ## Konfiguracja mapy
 
@@ -29,7 +31,7 @@ W pliku konfiguracyjnym mapy (V2: `config.json` / V1: `data/config.json`) dodaj 
 ## Warunki (conditions)
 
 | Typ | Opis | Parametry |
-|-----|------|-----------|
+| ----- | ------ | ----------- |
 | `KILL_ALL_ENEMIES` | Wszystkie encje AI na mapie muszą być martwe (hp <= 0 lub isDead). | brak |
 | `REACH_ZONE` | Gracz musi wejść w strefę trigger o podanym ID. | `zoneId` |
 | `COLLECT_ITEMS` | (Przyszłe rozszerzenie) Gracz musi zebrać określone przedmioty. | `items`, `count` |
@@ -62,7 +64,7 @@ Strefa wyjścia to encja na mapie z komponentem `TriggerComponent`:
 
 ## Przepływ
 
-```
+```text
 Frame loop:
   1. TriggerSystem → wykrywa kolizję gracza z EXIT_ZONE → publikuje TriggerEvent(EXIT_ZONE, value, ENTER/EXIT)
   2. MapCompletionSystem:
@@ -77,12 +79,14 @@ Frame loop:
 - **Brak warunku (conditions = [])**: wystarczy wejść do strefy wyjścia.
 - **Brak `nextMap`**: wyświetla "LEVEL COMPLETE!" i traktuje grę jako zakończoną (ekran końcowy).
 - **Brak `completion` w configu mapy**: system nie jest rejestrowany, mapa działa bez warunków przejścia (sandbox/tryb testowy).
-- **Spawner/WaveSystem + KILL_ALL_ENEMIES**: warunek sprawdza AKTUALNIE żywych wrogów. Jeśli spawner generuje nieskończenie, warunek nigdy nie będzie spełniony — projektant mapy musi to uwzględnić (np. użyć skończonej puli spawnerów).
+- **Spawner/WaveSystem + KILL_ALL_ENEMIES**: warunek sprawdza AKTUALNIE żywych wrogów. Jeśli spawner
+  generuje nieskończenie, warunek nigdy nie będzie spełniony — projektant mapy musi to uwzględnić
+  (np. użyć skończonej puli spawnerów).
 
 ## Klasy
 
 | Klasa | Odpowiedzialność |
-|-------|------------------|
+| ------- | ------------------ |
 | `MapCompletionConfig` | Model konfiguracji (warunki, requireAll, nextMap, exitZoneId) |
 | `MapCompletionSystem` | Ewaluacja warunków + nasłuchiwanie TriggerEvent, publikacja MapCompletedEvent |
 | `MapCompletedEvent` | Zdarzenie informujące o ukończeniu mapy |

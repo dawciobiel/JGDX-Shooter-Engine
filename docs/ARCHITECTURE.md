@@ -232,7 +232,7 @@ mutating components and via the `EventBus`.
 **Actual per-frame system order** (as registered in `PlayState`, which *is* the
 execution order):
 
-```
+```text
 Dialogue → DialogueInput → Input → Pathfinding → AI → Steering →
 Combat → Projectile → Detonation → BehaviorTree → Decal → ParticleUpdate →
 Attachment → Pushing → Interaction → ItemPickup → Map → LocalAvoidance →

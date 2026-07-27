@@ -1,6 +1,7 @@
 # Keys codes list
 
-**Letters**
+## Letters
+
 ```json
 {
     "A": 29, "B": 30, "C": 31, "D": 32, "E": 33, "F": 34,
@@ -9,9 +10,10 @@
     "S": 47, "T": 48, "U": 49, "V": 50, "W": 51, "X": 52,
     "Y": 53, "Z": 54
 }
-``` 
+```
 
-**Numbers (top row)**
+## Numbers (top row)
+
 ```json
 {
     "NUM_0": 7, "NUM_1": 8, "NUM_2": 9, "NUM_3": 10, "NUM_4": 11,
@@ -19,7 +21,8 @@
 }
 ```
 
-**Numpad**
+## Numpad
+
 ```json
 {
     "NUMPAD_0": 144, "NUMPAD_1": 145, "NUMPAD_2": 146,
@@ -36,7 +39,8 @@
 }
 ```
 
-**⌨️ Arrows and navigation**
+## ⌨️ Arrows and navigation
+
 ```json
 {
     "UP": 19,
@@ -52,7 +56,8 @@
 }
 ```
 
-**Special keys**
+## Special keys
+
 ```json
 {
     "SPACE": 62,
@@ -68,7 +73,8 @@
 }
 ```
 
-**Modifiers**
+## Modifiers
+
 ```json
 {
     "SHIFT_LEFT": 59,
@@ -80,7 +86,8 @@
 }
 ```
 
-**Functional**
+## Functional
+
 ```json
 {
     "F1": 131, "F2": 132, "F3": 133, "F4": 134,
@@ -89,7 +96,8 @@
 }
 ```
 
-**Special characters**
+## Special characters
+
 ```json
 {
     "COMMA": 55,
@@ -106,8 +114,10 @@
 }
 ```
 
-**Mouse (LibGDX Buttons)**
-**These are not Input.Keys, but it is worth having:**
+## Mouse (LibGDX Buttons)
+
+These are not `Input.Keys`, but it is worth having them listed:
+
 ```json
 {
     "MOUSE_LEFT": 0,

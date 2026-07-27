@@ -27,65 +27,81 @@ High-level flow:
 Application Start
 
 ```
+
     |
 
     v
+
 ```
 
 Engine Initialization
 
 ```
+
     |
 
     v
+
 ```
 
 Game Context Creation
 
 ```
+
     |
 
     v
+
 ```
 
 Configuration Loading
 
 ```
+
     |
 
     v
+
 ```
 
 Resource Initialization
 
 ```
+
     |
 
     v
+
 ```
 
 World Loading
 
 ```
+
     |
 
     v
+
 ```
 
 Entity Creation
 
 ```
+
     |
 
     v
+
 ```
 
 Game Loop
 
 ```
+
     |
 
     v
+
 ```
 
 Shutdown
@@ -151,25 +167,31 @@ Flow:
 Configuration Files
 
 ```
+
     |
 
     v
+
 ```
 
 Config Loader
 
 ```
+
     |
 
     v
+
 ```
 
 Configuration Models
 
 ```
+
     |
 
     v
+
 ```
 
 Engine Setup
@@ -201,9 +223,11 @@ Flow:
 Asset Manager
 
 ```
+
     |
 
     v
+
 ```
 
 Textures
@@ -229,17 +253,21 @@ After core services exist:
 EntityManager
 
 ```
+
     |
 
     v
+
 ```
 
 Components
 
 ```
+
     |
 
     v
+
 ```
 
 Systems
@@ -293,25 +321,31 @@ Flow:
 Map File
 
 ```
+
     |
 
     v
+
 ```
 
 World Loader
 
 ```
+
     |
 
     v
+
 ```
 
 EntityFactory
 
 ```
+
     |
 
     v
+
 ```
 
 ECS Entities
@@ -339,17 +373,21 @@ Flow:
 Prefab
 
 ```
+
     |
 
     v
+
 ```
 
 EntityFactory
 
 ```
+
     |
 
     v
+
 ```
 
 Entity + Components
@@ -367,57 +405,71 @@ Runtime execution follows:
 Input
 
 ```
+
 |
 
 v
+
 ```
 
 AI
 
 ```
+
 |
 
 v
+
 ```
 
 Movement
 
 ```
+
 |
 
 v
+
 ```
 
 Collision
 
 ```
+
 |
 
 v
+
 ```
 
 Combat
 
 ```
+
 |
 
 v
+
 ```
 
 Effects
 
 ```
+
 |
 
 v
+
 ```
 
 Rendering
 
 ```
+
 |
 
 v
+
 ```
 
 UI
@@ -441,25 +493,31 @@ Example:
 CombatSystem
 
 ```
+
     |
 
     v
+
 ```
 
 ShootEvent
 
 ```
+
     |
 
     v
+
 ```
 
 SoundSystem
 
 ```
+
     |
 
     v
+
 ```
 
 UISystem
@@ -499,33 +557,41 @@ Example:
 Stop Game Loop
 
 ```
+
     |
 
     v
+
 ```
 
 Save State
 
 ```
+
     |
 
     v
+
 ```
 
 Dispose Systems
 
 ```
+
     |
 
     v
+
 ```
 
 Dispose Resources
 
 ```
+
     |
 
     v
+
 ```
 
 Exit Application

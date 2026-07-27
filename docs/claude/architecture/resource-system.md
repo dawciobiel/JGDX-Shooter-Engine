@@ -714,16 +714,16 @@ When modifying resources:
 
 DO:
 
-* use existing directory structure,
-* keep assets external,
-* update references,
-* avoid duplicates,
-* document new resource types.
+- use existing directory structure,
+- keep assets external,
+- update references,
+- avoid duplicates,
+- document new resource types.
 
 DO NOT:
 
-* hardcode absolute paths,
-* place files randomly,
-* duplicate existing assets,
-* mix map and global resources,
-* embed assets into Java code.
+- hardcode absolute paths,
+- place files randomly,
+- duplicate existing assets,
+- mix map and global resources,
+- embed assets into Java code.

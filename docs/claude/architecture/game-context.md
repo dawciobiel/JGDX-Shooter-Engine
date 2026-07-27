@@ -27,6 +27,7 @@ Preferred architecture:
 GameContext
 
 ```
+
 |
 +-- EntityManager
 |
@@ -39,6 +40,7 @@ GameContext
 +-- World services
 |
 +-- Rendering services
+
 ```
 
 ````

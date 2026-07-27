@@ -72,33 +72,41 @@ Runtime flow:
 hud-layout.json
 
 ```
+
     |
 
     v
+
 ```
 
 HUD configuration loader
 
 ```
+
     |
 
     v
+
 ```
 
 HUD elements
 
 ```
+
     |
 
     v
+
 ```
 
 UISystem
 
 ```
+
     |
 
     v
+
 ```
 
 Rendering
@@ -266,25 +274,31 @@ Player health:
 HealthComponent
 
 ```
+
     |
 
     v
+
 ```
 
 UISystem
 
 ```
+
     |
 
     v
+
 ```
 
 TextElement
 
 ```
+
     |
 
     v
+
 ```
 
 Rendered HUD
@@ -312,17 +326,21 @@ HealthComponent
 WeaponComponent
 
 ```
+
     |
 
     v
+
 ```
 
 UISystem
 
 ```
+
     |
 
     v
+
 ```
 
 HUD
@@ -414,9 +432,9 @@ absolute pixel assumptions
 
 Prefer:
 
-* anchors,
-* relative positioning,
-* scaling rules.
+- anchors,
+- relative positioning,
+- scaling rules.
 
 ---
 
@@ -476,15 +494,15 @@ unless they are entity graphics.
 
 Avoid:
 
-* recreating elements every frame,
-* unnecessary texture loading,
-* excessive string allocation.
+- recreating elements every frame,
+- unnecessary texture loading,
+- excessive string allocation.
 
 Prefer:
 
-* reusable elements,
-* cached resources,
-* state-based updates.
+- reusable elements,
+- cached resources,
+- state-based updates.
 
 ---
 
@@ -592,17 +610,17 @@ When modifying HUD:
 
 DO:
 
-* keep HUD configurable,
-* use hud-layout.json,
-* use existing element classes,
-* separate UI from gameplay,
-* use localization,
-* use ECS state as data source.
+- keep HUD configurable,
+- use hud-layout.json,
+- use existing element classes,
+- separate UI from gameplay,
+- use localization,
+- use ECS state as data source.
 
 DO NOT:
 
-* hardcode coordinates,
-* create gameplay logic in HUD,
-* bypass configuration,
-* duplicate entity state,
-* create one monolithic HUD class.
+- hardcode coordinates,
+- create gameplay logic in HUD,
+- bypass configuration,
+- duplicate entity state,
+- create one monolithic HUD class.

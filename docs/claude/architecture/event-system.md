@@ -59,17 +59,21 @@ Communication flow:
 System A
 
 ```
+
 |
 
 v
+
 ```
 
 EventBus
 
 ```
+
 |
 
 v
+
 ```
 
 System B
@@ -83,19 +87,23 @@ Example:
 CombatSystem
 
 ```
+
 |
 
 v
+
 ```
 
 ShootEvent
 
 ```
+
 |
 
 +----------------+
 |                |
 v                v
+
 ```
 
 SoundSystem      UISystem
@@ -141,17 +149,21 @@ Example:
 publish(event)
 
 ```
+
     |
 
     v
+
 ```
 
 EventBus
 
 ```
+
     |
 
     v
+
 ```
 
 Registered handlers
@@ -171,17 +183,21 @@ Example:
 Event
 
 ```
+
     |
 
     v
+
 ```
 
 EventHandler
 
 ```
+
     |
 
     v
+
 ```
 
 System reaction
@@ -232,25 +248,31 @@ Damage flow:
 Collision
 
 ```
+
 |
 
 v
+
 ```
 
 DamageRequest
 
 ```
+
 |
 
 v
+
 ```
 
 DamageSystem
 
 ```
+
 |
 
 v
+
 ```
 
 DeathEvent
@@ -452,9 +474,11 @@ Incorrect:
 CombatSystem
 
 ```
+
 |
 
 v
+
 ```
 
 SoundSystem.play()
@@ -468,17 +492,21 @@ Correct:
 CombatSystem
 
 ```
+
 |
 
 v
+
 ```
 
 ShootEvent
 
 ```
+
 |
 
 v
+
 ```
 
 SoundSystem
@@ -496,9 +524,11 @@ Incorrect:
 MapSystem
 
 ```
+
 |
 
 v
+
 ```
 
 SaveSystem.save()
@@ -512,9 +542,11 @@ Correct:
 MapCompletedEvent
 
 ```
+
 |
 
 v
+
 ```
 
 SaveSystem
@@ -532,9 +564,11 @@ Incorrect:
 WeaponSystem
 
 ```
+
 |
 
 v
+
 ```
 
 HUD.updateAmmo()
@@ -548,9 +582,11 @@ Correct:
 AmmoChangedEvent
 
 ```
+
 |
 
 v
+
 ```
 
 UISystem
@@ -568,9 +604,11 @@ Incorrect:
 AISystem
 
 ```
+
 |
 
 v
+
 ```
 
 WeaponSystem.fire()
@@ -584,17 +622,21 @@ Correct:
 AI decision
 
 ```
+
 |
 
 v
+
 ```
 
 ShootEvent
 
 ```
+
 |
 
 v
+
 ```
 
 CombatSystem
@@ -742,14 +784,14 @@ Use specialized events.
 
 Avoid:
 
-* allocating huge numbers of events every frame,
-* sending events for unchanged state,
-* storing events permanently.
+- allocating huge numbers of events every frame,
+- sending events for unchanged state,
+- storing events permanently.
 
 Prefer:
 
-* events for important state transitions,
-* batching where appropriate.
+- events for important state transitions,
+- batching where appropriate.
 
 ---
 
@@ -759,16 +801,16 @@ When modifying event systems:
 
 DO:
 
-* use EventBus,
-* create focused events,
-* keep systems loosely coupled,
-* pass data through events,
-* use events between major subsystems.
+- use EventBus,
+- create focused events,
+- keep systems loosely coupled,
+- pass data through events,
+- use events between major subsystems.
 
 DO NOT:
 
-* call unrelated systems directly,
-* put logic inside events,
-* use events as replacement for components,
-* create unnecessary event types,
-* create global god events.
+- call unrelated systems directly,
+- put logic inside events,
+- use events as replacement for components,
+- create unnecessary event types,
+- create global god events.

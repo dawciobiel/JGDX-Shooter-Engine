@@ -28,57 +28,71 @@ General workflow:
 Gameplay idea
 
 ```
+
     |
 
     v
+
 ```
 
 Create map structure
 
 ```
+
     |
 
     v
+
 ```
 
 Prepare tilesets
 
 ```
+
     |
 
     v
+
 ```
 
 Design terrain
 
 ```
+
     |
 
     v
+
 ```
 
 Place entities
 
 ```
+
     |
 
     v
+
 ```
 
 Configure gameplay objects
 
 ```
+
     |
 
     v
+
 ```
 
 Add scripts / triggers
 
 ```
+
     |
 
     v
+
 ```
 
 Test with engine
@@ -612,16 +626,16 @@ When creating a map:
 
 DO:
 
-* follow assets/world/maps structure,
-* use existing prefabs,
-* use Tiled data,
-* add navigation when required,
-* test with engine systems.
+- follow assets/world/maps structure,
+- use existing prefabs,
+- use Tiled data,
+- add navigation when required,
+- test with engine systems.
 
 DO NOT:
 
-* hardcode map behaviour,
-* duplicate entity definitions,
-* bypass EntityFactory,
-* put gameplay logic in map loader,
-* create unnecessary Java classes for map content.
+- hardcode map behaviour,
+- duplicate entity definitions,
+- bypass EntityFactory,
+- put gameplay logic in map loader,
+- create unnecessary Java classes for map content.
