@@ -130,10 +130,91 @@ Zachowanie:
 }
 ```
 
-> **Stan zasobów:** w repozytorium nie ma jeszcze nagrań deszczu, wiatru ani
-> grzmotów — `assets/audio/ambience/` zawiera tylko `generic.wav`
-> i `generic_loop.wav`. Mechanizm jest gotowy i przetestowany, ale mapy pokazowe
-> są celowo ciche, dopóki pliki nie zostaną dodane (zadanie w `tasks.md`).
+### Stan zasobów i ustawienia map pokazowych
+
+Nagrania leżą w `assets/audio/ambience/weather/` i są podpięte pod trzy mapy
+pokazowe:
+
+| Mapa | `intensity` | Pętla | Długość | Głośność pliku | `volume` | Efektywnie | Zdarzenia losowe |
+|---|---|---|---|---|---|---|---|
+| `weather_rain_night_test` | 0.7 | `rain_loop.wav` | 30 s | −28.5 LUFS | 1.0 | −31.6 LUFS | `thunder_1..4.wav` |
+| `weather_snow_test` | 0.8 | `snow_loop.wav` | 15 s | −16.1 LUFS | 0.3 | −28.5 LUFS | — |
+| `weather_fog_test` | 0.85 | `wind_loop.wav` | 9.5 s | −16.9 LUFS | 0.25 | −30.3 LUFS | — |
+
+W repozytorium leży też `rain_heavy_loop.wav` (20 s, −18.9 LUFS), na razie nie
+używany przez żadną mapę — wariant pod `intensity` blisko 1.
+
+Grzmoty mają **osobne interwały i głośności**, żeby brzmiały jak różne
+wyładowania, a nie jak jeden dźwięk w powtórce: `thunder_1` jest krótki i bliski
+(`volume 0.7` → −19.0 LUFS), `thunder_3` daleki i cichy (`0.4` → −27.9 LUFS),
+`thunder_4` to długie przetaczanie (`0.6`, najrzadziej). Wobec tła deszczu na
+−31.6 LUFS daje to grzmoty od 4 do 13 dB nad opadem. Każdy wpis ma własny licznik,
+więc łączna częstotliwość to suma — cztery wpisy o interwałach 25–120 s dają
+grzmot średnio raz na ~15 s.
+
+Powyższe wartości są **potwierdzone odsłuchem w grze** na wszystkich trzech mapach
+i przyjęte bez korekty — pomiar wystarczył, ale przy podmianie któregokolwiek
+pliku odsłuch trzeba powtórzyć.
+
+Głośność mierzymy w **LUFS** (`ffmpeg -af ebur128`), nie w RMS ani w szczytach.
+Wszystkie pliki są znormalizowane do −1 dBFS, więc szczyt nic nie mówi o tym, jak
+głośno brzmią; RMS też myli, bo współczynnik szczytu jest tu skrajnie różny —
+`rain_loop.wav` to delikatny deszcz z pojedynczymi kroplami (~30 dB), a wiatr
+i śnieg to gęsty szum (~15 dB). Efektywna głośność to
+`LUFS_pliku + 20·log10(volume × intensity)`, i tę wartość zestawiamy między
+mapami. Po podmianie pliku trzeba **przeliczyć `volume` na nowo**.
+
+Uwaga o `rain_loop.wav`: przy `volume 1.0` jest już na maksimum, bo nagranie
+„gentle rain" jest z natury ciche (−28.5 LUFS, o 12 dB ciszej od śniegu). Jeśli
+w grze okaże się za ciche, nie ma zapasu w konfiguracji — trzeba podnieść poziom
+w samym pliku (kompresja podnosząca tło między kroplami) albo wziąć nagranie
+gęstszego deszczu.
+
+### Wymagania techniczne dla plików
+
+Poza nazwą pliki muszą spełniać kilka warunków, bo silnik nie robi za nas nic
+z materiałem — puszcza go dokładnie tak, jak leży:
+
+- **Pętla musi być bezszwowa w samym pliku.** `AudioService.playLoop` woła
+  `Sound.loop(...)`, czyli skok z ostatniej próbki na pierwszą, bez crossfade'u.
+  Plik z fade-inem albo fade-outem daje słyszalną dziurę przy każdym obiegu,
+  a różnica poziomów na brzegach — trzask.
+- **Bez ciszy na początku one-shotów.** Licznik w `AmbientSoundSystem` mierzy czas
+  między *startami odtwarzania*, więc cisza wklejona w plik przesuwa dźwięk
+  względem zadanego interwału.
+- **Sprawdź brzegi po konwersji z MP3.** Dekoder dokłada wypełnienie ramki —
+  w praktyce ~20 ms ciszy na początku pliku (widać to też po długości: 30,024 s
+  zamiast równych 30 s). Dla pętli to dziura przy każdym obiegu. To ten sam
+  problem, przez który pętle trzymamy w `.wav`; przy materiale pobranym jako MP3
+  trzeba go obciąć ręcznie, bo konwersja go nie usuwa.
+- **Wyrównane poziomy.** Warianty tego samego zdarzenia (grzmoty) normalizujemy do
+  wspólnego szczytu, inaczej przy jednym `volume` część z nich ginie.
+- **Krótkie pętle.** `AudioService` ładuje wszystko przez `Gdx.audio.newSound()`,
+  czyli **dekoduje cały plik do RAM-u** — nie ma ścieżki strumieniowanej
+  (`Music`). Minuta mono 16-bit/44,1 kHz to ~5 MB rezydentnie. Szum (deszcz,
+  wiatr, śnieg) nie ma melodii, więc 15–30 s wystarcza; przy dłuższym materiale
+  wytnij fragment, zamiast trzymać całość.
+
+Przygotowanie bezszwowej pętli o długości `L` z crossfade'em `X` — ostatnie `X`
+sekund przechodzi w początek, dzięki czemu styk jest ciągły:
+
+```bash
+# A = materiał docelowy, B = jego naturalna kontynuacja (X sekund dalej)
+sox in.wav A.wav trim 0 "$L"
+sox in.wav B.wav trim "$L" "$X"
+sox A.wav head.wav trim 0 "$X" fade q "$X"   # początek: narastanie
+sox B.wav tail.wav fade q 0 "$X" "$X"        # kontynuacja: wygaszanie
+sox -m -v 1 head.wav -v 1 tail.wav xfade.wav
+sox A.wav body.wav trim "$X"
+sox xfade.wav body.wav out.wav
+sox out.wav -b 16 final.wav gain -n -1       # normalizacja do -1 dBFS
+```
+
+Typ fade'u `q` (kwadrant sinusoidy) daje **stałą moc** przy mieszaniu
+nieskorelowanego szumu; `t` (liniowy) zrobiłby w środku crossfade'u dziurę −3 dB.
+Weryfikacja bez odsłuchu: zapętl plik dwa razy (`sox f.wav f.wav out.wav`)
+i porównaj `Maximum delta` na styku z losowym miejscem — porównywalne wartości
+znaczą brak trzasku.
 
 ### Konwencja nazw plików dźwiękowych
 
@@ -153,17 +234,17 @@ Nazwy:
 
 | Plik | Rola |
 |---|---|
-| `rain_loop.wav` | bezszwowa pętla deszczu |
-| `rain_heavy_loop.wav` | opcjonalny wariant na ulewę (`intensity` blisko 1) |
-| `wind_loop.wav` | pętla wiatru — pod śnieg i mgłę |
-| `snow_loop.wav` | tylko jeśli ma brzmieć inaczej niż sam wiatr |
-| `thunder_1.wav`, `thunder_2.wav`, … | pojedyncze grzmoty do `soundscape.randomEvents` |
+| `rain_loop.wav` | bezszwowa pętla deszczu — `weather_rain_night_test` |
+| `rain_heavy_loop.wav` | wariant na ulewę (`intensity` blisko 1); w repo, nieużywany przez żadną mapę |
+| `wind_loop.wav` | pętla wiatru — `weather_fog_test` |
+| `snow_loop.wav` | osobna pętla śniegu — `weather_snow_test` |
+| `thunder_1.wav` … `thunder_4.wav` | pojedyncze grzmoty do `soundscape.randomEvents` |
 
 Zasady:
 
-- **Sufiks `_loop` = pętla.** Tak silnik już rozróżnia dźwięki
-  (`generic.wav` vs `generic_loop.wav`); plik bez sufiksu czytamy jako
-  jednorazowy.
+- **Sufiks `_loop` = pętla.** Tę samą konwencję ma ambient terenu zaszyty
+  w `AmbientSoundSystem` (`water_loop.wav`, `mud_loop.wav`, `metal_loop.wav`,
+  `fire_loop.wav`); plik bez sufiksu czytamy jako jednorazowy.
 - **Warianty numerujemy podkreślnikiem** (`thunder_1`, nie `thunder-1`) —
   w repo dominuje snake_case (`empty_magazine.wav`), a myślniki mają tylko pliki
   zaimportowane bez przemianowania.
@@ -177,20 +258,23 @@ Zasady:
   siedzą nazwy w rodzaju `alex_jauk-flamethrower-sound-effect-421402.mp3`, po
   których nie widać, co to za dźwięk. Pochodzenie zapisuje się w licencji, nie
   w nazwie pliku.
-- **Licencja: jeden `LICENSE.txt` na katalog** — czyli
-  `assets/audio/ambience/weather/LICENSE.txt`, wzorem
-  `assets/audio/entities/weapons/LICENSE.txt`. Wystarczy autor, licencja
-  i źródło; warto wypisać, który plik skąd pochodzi, np.:
-
-  ```text
-  rain_loop.wav, wind_loop.wav — (c) autor, opengameart.org/content/...
-  thunder_1..3.wav — (c) autor, freesound.org/s/...
-
-  Licensed under CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
-  ```
+- **Licencja: jeden `LICENSE.txt` na katalog** — gotowy wzór leży w
+  [assets/audio/ambience/weather/LICENSE.txt](../assets/audio/ambience/weather/LICENSE.txt),
+  na wzór `assets/audio/entities/weapons/LICENSE.txt`. Wypisz **URL do każdego
+  pliku osobno**, treść licencji podaj linkiem, a na końcu zanotuj, co zrobiono
+  z materiałem — pliki w repo nie są bajt-w-bajt tym, co się pobrało, więc bez
+  tej notki nie da się odtworzyć, skąd się wzięły różnice.
 
   Uwaga: tilesety trzymają licencję **per plik** (`city.png.LICENSE.TXT`) —
   dla audio obowiązuje ta katalogowa i jej trzymamy się przy pogodzie.
+
+  Sam tekst licencji **nie zastępuje informacji o pochodzeniu**: skopiowany
+  regulamin serwisu (np. „Content License Summary" z Pixabay) nie mówi, który plik
+  skąd pochodzi ani kto jest autorem. Zapisz nazwę pliku, autora i URL do
+  konkretnego dźwięku — inaczej po roku nie da się tego odtworzyć. Jeśli źródło ma
+  licencję inną niż CC0, sprawdź jej warunki dotyczące redystrybucji: Pixabay
+  Content License zakazuje dystrybucji plików „on a Standalone basis", a surowe
+  `.wav` w publicznym repozytorium mieszczą się w szarej strefie tego zapisu.
 
 ---
 
