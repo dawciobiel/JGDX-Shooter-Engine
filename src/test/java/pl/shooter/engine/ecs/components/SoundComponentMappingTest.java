@@ -50,6 +50,23 @@ class SoundComponentMappingTest {
     }
 
     @Test
+    void readsPitchVariation() {
+        SoundComponent component = map(Map.of("actions", Map.of(
+                "HIT", Map.of("paths", List.of(HIT), "pitchVariation", 0.08))));
+
+        assertEquals(0.08f, component.definition(SoundComponent.Action.HIT).pitchVariation, 0.0001f);
+    }
+
+    @Test
+    void pitchVariationDefaultsToNone() {
+        // Declaring only paths must leave playback exactly as recorded.
+        SoundComponent component = map(Map.of("actions", Map.of(
+                "HIT", Map.of("paths", List.of(HIT)))));
+
+        assertEquals(1f, component.definition(SoundComponent.Action.HIT).rollPitch(), 0f);
+    }
+
+    @Test
     void anUndeclaredActionPlaysNothing() {
         SoundComponent component = map(Map.of("actions", Map.of(
                 "HIT", Map.of("paths", List.of(HIT)))));

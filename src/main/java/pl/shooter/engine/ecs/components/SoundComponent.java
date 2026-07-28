@@ -38,9 +38,17 @@ public class SoundComponent implements Component {
         actions.put(action, new SoundDefinition(paths));
     }
 
+    /** Declaration for the action, or {@code null} when the entity does not declare it. */
+    public SoundDefinition definition(Action action) {
+        return actions.get(action);
+    }
+
     /**
      * Path to play for the given action, or {@code null} when the action is not declared. Repeated
      * calls rotate through the declared variants without repeating one back to back.
+     * <p>
+     * Callers that also want the pitch should take the {@link #definition(Action)} instead, so both
+     * values come from the same object rather than two lookups.
      */
     public String pick(Action action) {
         SoundDefinition definition = actions.get(action);

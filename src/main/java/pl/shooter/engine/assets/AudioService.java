@@ -34,13 +34,27 @@ public class AudioService {
     }
 
     public long playSound(String path, float volume) {
+        return playSound(path, volume, 1f);
+    }
+
+    /**
+     * Plays a one-shot at the given playback rate. A pitch slightly off 1 is the standard cure for the
+     * machine-gun effect — the same recording fired repeatedly, or by many entities at once, stops
+     * reading as one source. Cheap enough to use everywhere: libGDX resamples on playback, so there is
+     * no second copy of the clip.
+     *
+     * @param pitch playback rate; {@code 1} is the recorded pitch, {@code 0.5} an octave down,
+     *              {@code 2} an octave up (the range libGDX accepts)
+     */
+    public long playSound(String path, float volume, float pitch) {
         if (path == null) return -1;
         Sound s = getOrLoadSound(path);
         if (s == null) {
             Gdx.app.error("AudioService", "[" + serviceId + "] Cannot play sound, asset not found: " + path);
             return -1;
         }
-        return s.play(volume);
+        // Pan 0 is dead centre; the engine has no spatialisation yet — see docs/system-dzwieku.md.
+        return s.play(volume, pitch, 0f);
     }
 
     public long playLoop(String path, float volume) {

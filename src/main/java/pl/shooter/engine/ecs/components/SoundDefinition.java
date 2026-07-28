@@ -24,6 +24,17 @@ public class SoundDefinition {
     /** Recordings to choose between; a single-element list is the normal case. */
     public List<String> paths = new ArrayList<>();
 
+    /**
+     * How far the playback rate may wander from the recording, as a fraction: {@code 0.08} means
+     * ±8%. Zero keeps the recorded pitch, which is why it is the default — declaring nothing changes
+     * nothing.
+     * <p>
+     * This is the cheapest way to stop repetition from sounding mechanical, and it works even with a
+     * single recording, so it complements {@link #paths} rather than competing with it. Keep it small:
+     * beyond roughly ±10% a voice starts sounding like a different creature.
+     */
+    public float pitchVariation = 0f;
+
     /** Which variant {@link #pick()} returned last, so it is not repeated back to back. */
     @JsonIgnore
     private int lastIndex = -1;
@@ -54,5 +65,15 @@ public class SoundDefinition {
 
         lastIndex = index;
         return paths.get(index);
+    }
+
+    /**
+     * Playback rate for this play, drawn fresh each time from {@code 1 ± pitchVariation}.
+     *
+     * @return {@code 1} when no variation is declared, so callers can pass the result unconditionally
+     */
+    public float rollPitch() {
+        if (pitchVariation <= 0f) return 1f;
+        return 1f + MathUtils.random(-pitchVariation, pitchVariation);
     }
 }

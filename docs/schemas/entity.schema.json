@@ -101,6 +101,13 @@
                             "minItems": 1,
                             "items": { "type": "string" },
                             "description": "Recordings to choose between; one is picked per play, never the same twice in a row. Used verbatim by Gdx.files.internal, so each path must include the assets/ prefix."
+                          },
+                          "pitchVariation": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.5,
+                            "default": 0,
+                            "description": "How far the playback rate may wander from the recording, as a fraction: 0.08 means +/-8%, drawn fresh on every play. Stops repetition from sounding mechanical even with a single recording. Zero keeps the recorded pitch. Keep it small — beyond roughly 0.1 a voice starts sounding like a different creature."
                           }
                         },
                         "required": ["paths"],
