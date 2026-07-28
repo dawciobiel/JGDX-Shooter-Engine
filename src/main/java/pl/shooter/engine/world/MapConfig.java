@@ -17,43 +17,19 @@ public class MapConfig {
     public SpawnPoint playerSpawn;
     public TmjMap tmjMap;
 
+    /**
+     * Transport struct, not a configuration format: {@code MapService} copies these two values out
+     * of the 2.x {@link MapMetadata} so the entity spawner can read them. Nothing deserializes it
+     * from a file, and the engine has no legacy map-config path — see docs/architektura-map.md.
+     */
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class LevelSettings {
-        public String mapName = "Unnamed Map";
-        public String backgroundTexture;
         public String characterPrefab; // Path to player character prefab
-        public AmbientColor ambientColor = new AmbientColor();
         public StartingEquipment startingEquipment = new StartingEquipment();
-        public Soundscape soundscape = new Soundscape();
-        public MapCompletionConfig completion;
-        
-        @JsonIgnoreProperties(ignoreUnknown = true)
-        public static class AmbientColor {
-            public float r = 0.1f, g = 0.1f, b = 0.2f, a = 1.0f;
-            public float brightness = 1.0f;
-        }
 
         public static class StartingEquipment {
             public List<String> weapons;
             public Map<String, Integer> ammo;
-        }
-
-        @JsonIgnoreProperties(ignoreUnknown = true)
-        public static class Soundscape {
-            public List<AmbientLoop> loops = new java.util.ArrayList<>();
-            public List<RandomAmbientEvent> randomEvents = new java.util.ArrayList<>();
-
-            public static class AmbientLoop {
-                public String path;
-                public float volume = 0.5f;
-            }
-
-            public static class RandomAmbientEvent {
-                public String path;
-                public float minInterval = 10f;
-                public float maxInterval = 30f;
-                public float volume = 0.5f;
-            }
         }
     }
 

@@ -296,10 +296,6 @@ public class PlayState extends GameState {
         if (mapData.metadata != null && mapData.metadata.completion != null) {
             return mapData.metadata.completion;
         }
-        if (mapData.legacyConfig != null && mapData.legacyConfig.settings != null
-                && mapData.legacyConfig.settings.completion != null) {
-            return mapData.legacyConfig.settings.completion;
-        }
         return null;
     }
 

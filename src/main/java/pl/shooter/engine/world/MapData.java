@@ -21,6 +21,4 @@ public class MapData {
     
     // Lista encji do zrespawnowania przez EntityFactory
     public List<MapConfig.EntityEntry> entities;
-
-    public MapConfig legacyConfig;
 }

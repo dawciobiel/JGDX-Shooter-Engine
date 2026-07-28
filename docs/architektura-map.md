@@ -131,6 +131,18 @@ do `PrefabEntityBuilder`. Override'y zapisują się do save'ów normalnie —
 Plik JSON dostarcza dane silnikowe, których Tiled nie potrafi wyrazić.
 Deserializowany jest do `MapMetadata` (nieznane pola są ignorowane).
 
+> **Wspierany jest wyłącznie format 2.x.** Silnik nie ma ścieżki wczytywania
+> starszych wersji: `MapData.legacyConfig` został usunięty, gdy okazało się, że
+> nigdy nie był ustawiany (kod czytający go był nieosiągalny). Starszy kształt
+> `config.json` nie wczyta się więc do niczego. `version` jest **wymagane**
+> i walidowane wzorcem `^2\.[0-9]+\.[0-9]+$` w
+> [map.schema.json](schemas/map.schema.json).
+>
+> `MapConfig` / `MapConfig.LevelSettings` przetrwały wyłącznie jako struktura
+> transportowa: `MapService` przepisuje `characterPrefab` i `startingEquipment`
+> z metadanych 2.x do `LevelSettings`, żeby podać je spawnerowi encji. To nie jest
+> drugi format konfiguracji i nic go nie deserializuje z pliku.
+
 ```json
 {
   "version": "2.0.0",

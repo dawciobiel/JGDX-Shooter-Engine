@@ -4,10 +4,12 @@
   "title": "Map Metadata",
   "description": "Engine metadata of a single map, stored in assets/world/maps/<map>/data/config.json and deserialized into MapMetadata. Tile layers and the 'entities' object layer live in map.tmx, not here.",
   "type": "object",
+  "required": ["version"],
   "properties": {
     "version": {
       "type": "string",
-      "description": "Metadata format version. Current maps declare \"2.0.0\"."
+      "pattern": "^2\\.[0-9]+\\.[0-9]+$",
+      "description": "Metadata format version. Only the 2.x format is supported — the engine has no legacy loading path, so an older shape reaches no consumer. All maps declare \"2.0.0\"."
     },
     "mapId": {
       "type": "string",
