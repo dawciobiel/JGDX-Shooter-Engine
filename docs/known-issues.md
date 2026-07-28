@@ -148,3 +148,39 @@ Format wpisu:
 - **Plan naprawy**: usunąć (z enuma, `case`, schematu oraz wzmianki w
   `ARCHITECTURE.md`) albo zaimplementować realny ciągły atak — zależnie od
   tego, który wyzwalacz zajdzie.
+
+---
+
+### Fallback domyślnego dźwięku strzału prawie nie ma odbiorców
+
+- **Objaw**: nic widocznego — kod, który przy audycie **wygląda na martwy, a
+  martwy nie jest**. Fallback w `SoundSystem.handleBulletFired` odpala się tylko
+  wtedy, gdy `shootSound` broni nie wskazuje istniejącego pliku, a takich
+  przypadków pilnuje teraz test.
+- **Status**: zaakceptowane (świadomie zachowana siatka bezpieczeństwa).
+- **Kontekst**: po dodaniu `AssetReferenceConsistencyTest` każde **nowe**
+  odwołanie do nieistniejącego pliku psuje build, więc broń z zepsutą ścieżką
+  dźwięku nie wejdzie do repo. Zostają dwie drogi do fallbacku, obie wąskie:
+  (a) bronie wpisane świadomie na listę `ACCEPTED_GAPS` w tym teście — dziś
+  `WEAPON_c4_kit`, `WEAPON_grenade_launcher`, `WEAPON_landmine_kit`, które
+  wskazują nieistniejące pliki i zagrają domyślny strzał, jeśli postawić je na
+  mapie; (b) broń bez **żadnego** `shootSound` — teoretycznie, bo test nie ma
+  czego sprawdzić, gdy odwołania nie ma. Ta druga jest dziś pusta: jedyne takie
+  bronie to biała broń (`knife_wz98`, `machete_karczownik`), a `BulletFiredEvent`
+  leci wyłącznie z gałęzi strzelania wymagającej `magazineAmmo > 0` — broń biała
+  ma tam domyślne `0` i idzie osobną gałęzią `wantsToMelee`, która tego zdarzenia
+  nie publikuje.
+- **Wyzwalacz rewizji**: `ACCEPTED_GAPS` przestaje zawierać jakiekolwiek
+  `shootSound` (czyli trzy niedokończone bronie dostają swoje nagrania) —
+  wtedy fallback traci ostatnich realnych odbiorców.
+- **Kod**: `SoundSystem.handleBulletFired` (fallback + sprawdzenie `exists()`),
+  `PreloadService` (preload tej samej ścieżki),
+  `AssetReferenceConsistencyTest.ACCEPTED_GAPS` (lista, od której zależy
+  osiągalność), `CombatSystem` (publikacja `BulletFiredEvent`).
+- **Commit**: `78011b8` (naprawa ścieżki fallbacku), `7c744b5` (test spójności).
+- **Plan naprawy**: nie usuwać, dopóki treść jest nieskończona — to jedyna
+  rzecz, która sprawia, że broń w budowie jest słyszalna na mapie testowej. Gdy
+  wyzwalacz zajdzie, rozważyć usunięcie fallbacku razem z jego preloadem,
+  **albo** zostawić i dopisać tu, że pełni już tylko rolę zabezpieczenia przed
+  brakiem pliku w spakowanej dystrybucji (test sprawdza repo, nie paczkę
+  ShadowJar/TAR.GZ).
