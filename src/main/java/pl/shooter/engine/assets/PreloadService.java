@@ -24,10 +24,13 @@ public class PreloadService {
 
         Set<String> visitedPrefabs = new HashSet<>();
 
-        // 1. Preload fallback global sounds
-        String fallbackShoot = assetService.resolveAudioPath("shoot.wav", "sfx", null);
+        // 1. Preload fallback global sounds. Paths must match the ones SoundSystem asks for, or the
+        // fallback decodes on first use instead of here — see resolveAudioPath, which appends the
+        // name to audio/<category>/global/. "pickup.wav" has no file in the repository yet, so it
+        // resolves to null and is skipped.
+        String fallbackShoot = assetService.resolveAudioPath("weapons/default/shoot.wav", "sfx", null);
         if (fallbackShoot != null) audioService.loadSound(fallbackShoot);
-        
+
         String fallbackPickup = assetService.resolveAudioPath("pickup.wav", "sfx", null);
         if (fallbackPickup != null) audioService.loadSound(fallbackPickup);
 

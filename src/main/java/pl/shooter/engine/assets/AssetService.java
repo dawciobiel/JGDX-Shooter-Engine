@@ -125,6 +125,11 @@ public class AssetService implements AssetErrorListener {
     /**
      * Resolves an audio asset using mirrored structure.
      * Rule: audio/[category]/maps/[mapId]/[file] or global/
+     * <p>
+     * {@code fileName} may carry a relative subpath, because the global directories are organised
+     * further inside (e.g. {@code "weapons/default/shoot.wav"} resolves to
+     * {@code assets/audio/sfx/global/weapons/default/shoot.wav}). Passing a bare file name that
+     * does not sit directly under {@code global/} silently resolves to {@code null}.
      */
     public String resolveAudioPath(String fileName, String category, String mapId) {
         // 1. Map-specific audio
