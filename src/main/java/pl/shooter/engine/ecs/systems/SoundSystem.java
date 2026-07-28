@@ -176,8 +176,11 @@ public class SoundSystem extends GameSystem {
             }
         }
         
-        // Fallback to global shoot sound if any
-        String fallback = assetService.resolveAudioPath("shoot.wav", "sfx", null);
+        // Fallback to global shoot sound if any. The path must include the weapons/default subpath:
+        // resolveAudioPath appends fileName to audio/sfx/global/, and the file lives two levels
+        // deeper, so a bare "shoot.wav" resolved to null and every weapon without its own
+        // shootSound stayed silent.
+        String fallback = assetService.resolveAudioPath("weapons/default/shoot.wav", "sfx", null);
         if (fallback != null) {
             float volume = 0.3f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
             audioService.playSound(fallback, volume);
