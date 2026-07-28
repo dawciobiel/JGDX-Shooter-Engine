@@ -126,8 +126,6 @@
                 "autoReload": { "type": "boolean" }
                 }
                 },
-          }
-        },
         "Decision": {
           "type": "object",
           "properties": {
@@ -151,16 +149,6 @@
           "properties": {
             "startingWeapons": { "type": "array", "items": { "type": "string" } },
             "startingAmmo": { "type": "object" }
-          }
-        },
-        "Weapon": {
-          "type": "object",
-          "properties": {
-            "id": { "type": "string" },
-            "magazineSize": { "type": "number" },
-            "magazineAmmo": { "type": "number" },
-            "fireRate": { "type": "number" },
-            "maxRange": { "type": "number" }
           }
         },
         "BehaviorTree": {
