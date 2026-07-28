@@ -212,7 +212,9 @@ field on `GameContext`.
     `[screen.ambientColor]` in `rendering.toml`; `AmbientSettings` resolves the
     two. `shadowsEnabled` is not implemented.
   - `audio`: `backgroundMusic`, `ambientSounds`, and a `soundscape`
-    (looping + randomized ambient events)
+    (looping + randomized ambient events). `backgroundMusic` starts on map load and
+    loops, needing no trigger zone, at `musicVolume * masterVolume`; the `MUSIC_PLAY`
+    trigger stays a separate, zone-based route to music.
   - `gameplay`: `maxPlayers`, `characterPrefab`, `startingEquipment`
     (`weapons` + `ammo`)
   - `completion`: exit-zone id → next map

@@ -203,6 +203,11 @@ Sekcje:
   (`loops` — pętle tła; `randomEvents` — losowe zdarzenia z polami
   `minInterval` / `maxInterval` / `volume`). Obsługiwane przez
   `AmbientSoundSystem`.
+  - `backgroundMusic` startuje **przy wczytaniu mapy** i jest zapętlony przez cały
+    czas jej trwania — bez wchodzenia w strefę wyzwalacza. Głośność to
+    `musicVolume × masterVolume` z `session.toml`. `null` oznacza ciszę i zatrzymuje
+    też muzykę z poprzedniej mapy. Wyzwalacz `MUSIC_PLAY` pozostaje osobną,
+    strefową drogą do muzyki i jest niezależny od tego pola.
 - `gameplay` — `maxPlayers`, `characterPrefab`, `startingEquipment`
   (`weapons`, `ammo`).
 - `completion` — warunek ukończenia mapy (strefa wyjścia → następna mapa);

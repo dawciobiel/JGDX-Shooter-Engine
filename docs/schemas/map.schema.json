@@ -168,7 +168,7 @@
       "properties": {
         "backgroundMusic": {
           "type": ["string", "null"],
-          "description": "null means the map plays no background music."
+          "description": "Music started when the map loads and looped for as long as the map runs — no trigger zone needed. Path resolved directly or relative to the assets root (e.g. audio/music/track.mp3). Played at musicVolume * masterVolume from session.toml. null means the map is silent and also stops music left over from a previous map."
         },
         "ambientSounds": {
           "type": ["array", "null"],
