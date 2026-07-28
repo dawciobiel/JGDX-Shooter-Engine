@@ -141,8 +141,8 @@ public class SoundSystem extends GameSystem {
         Entity taunter = event.taunter;
         if (taunter != null) {
             SoundComponent sc = entityManager.getComponent(taunter, SoundComponent.class);
-            if (sc != null && sc.soundPaths.containsKey(SoundComponent.Action.TAUNT)) {
-                String resolved = sc.soundPaths.get(SoundComponent.Action.TAUNT);
+            if (sc != null) {
+                String resolved = sc.pick(SoundComponent.Action.TAUNT);
                 if (resolved != null && Gdx.files.internal(resolved).exists()) {
                     float volume = 0.8f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
                     audioService.playSound(resolved, volume);
@@ -189,8 +189,8 @@ public class SoundSystem extends GameSystem {
 
     private void handleHitSound(HitEvent event) {
         SoundComponent sc = entityManager.getComponent(event.victim, SoundComponent.class);
-        if (sc != null && sc.soundPaths.containsKey(SoundComponent.Action.HIT)) {
-            String resolved = sc.soundPaths.get(SoundComponent.Action.HIT);
+        if (sc != null) {
+            String resolved = sc.pick(SoundComponent.Action.HIT);
             if (resolved != null && Gdx.files.internal(resolved).exists()) {
                 float volume = 0.6f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
                 audioService.playSound(resolved, volume);
@@ -200,8 +200,8 @@ public class SoundSystem extends GameSystem {
 
     private void handleDeathSound(DeathEvent event) {
         SoundComponent sc = entityManager.getComponent(event.victim, SoundComponent.class);
-        if (sc != null && sc.soundPaths.containsKey(SoundComponent.Action.DEATH)) {
-            String resolved = sc.soundPaths.get(SoundComponent.Action.DEATH);
+        if (sc != null) {
+            String resolved = sc.pick(SoundComponent.Action.DEATH);
             if (resolved != null && Gdx.files.internal(resolved).exists()) {
                 float volume = 0.8f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
                 audioService.playSound(resolved, volume);

@@ -85,12 +85,30 @@
                 },
                 "Sound": {
                   "type": "object",
+                  "description": "Per-entity sounds, one definition per action. Read by SoundSystem; only HIT, DEATH and TAUNT are consumed today.",
                   "properties": {
-                    "soundPaths": {
+                    "actions": {
                       "type": "object",
-                      "additionalProperties": { "type": "string" }
+                      "description": "Action name to sound definition. Unknown action names abort the mapping of the whole prefab, so they must match SoundComponent.Action exactly.",
+                      "propertyNames": {
+                        "enum": ["SHOOT", "HIT", "DEATH", "WALK", "EMPTY_CLICK", "PICKUP", "TAUNT"]
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "paths": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": { "type": "string" },
+                            "description": "Recordings to choose between; one is picked per play, never the same twice in a row. Used verbatim by Gdx.files.internal, so each path must include the assets/ prefix."
+                          }
+                        },
+                        "required": ["paths"],
+                        "additionalProperties": false
+                      }
                     }
-                  }
+                  },
+                  "additionalProperties": false
                 },
                 "Attack": {
                 "type": "object",

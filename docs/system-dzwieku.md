@@ -62,7 +62,7 @@ wszystko poza nią psuje build.
 | przeładowanie, pusty magazynek | `WeaponComponent` | działa; **bez** fallbacku |
 | dźwięk ciągły broni | `shootSound` + flaga `isSustained` | działa (miotacz ognia) |
 | buczenie trzymanej broni | `WeaponComponent.idleSound` | działa |
-| trafienie, śmierć | `SoundComponent` (`HIT`, `DEATH`) | działa; **bez** fallbacku — bez komponentu nie gra nic |
+| trafienie, śmierć | `SoundComponent` (`HIT`, `DEATH`), z wariantami | działa; **bez** fallbacku — bez komponentu nie gra nic |
 | taunt | `SoundComponent` (`TAUNT`), fallback: skan `audio/sfx/global/taunt/` | działa |
 | podniesienie przedmiotu | globalne `pickup.wav` | ścieżka żywa, **pliku nie ma** |
 | wybuch | globalne `explosion.wav` | ścieżka żywa, **pliku nie ma** |
@@ -91,9 +91,10 @@ jednostkach jak jedno źródło w echu.
 Standardowe rozwiązania, w kolejności skuteczności:
 
 1. **Warianty** — kilka nagrań tej samej akcji, losowane przy każdym odtworzeniu,
-   z zakazem powtórzenia poprzedniego (shuffle bag, nie czysty random). Tak działają
-   kontenery losowe w FMOD i Wwise, węzeł `Random` w Unreal `SoundCue`,
-   `AudioStreamRandomizer` w Godot i `rndwave` w starych skryptach Quake/Source.
+   z zakazem powtórzenia poprzedniego. Tak działają kontenery losowe w FMOD i Wwise,
+   węzeł `Random` w Unreal `SoundCue`, `AudioStreamRandomizer` w Godot i `rndwave`
+   w starych skryptach Quake/Source. **Zaimplementowane** — `SoundDefinition.pick()`,
+   deklarowane przez `paths` (patrz sekcja 5).
 2. **Randomizacja wysokości i głośności** — ±5–10% przy każdym odtworzeniu. Najtańszy
    zabieg z całej listy: `Sound.play(volume, pitch, pan)` jest w libGDX dostępne,
    a `AudioService` używa dziś tylko `play(volume)`.
@@ -185,45 +186,70 @@ poprawka wygląda wtedy na działającą, nie robiąc nic.
 
 ---
 
-## 5. Docelowy format deklaracji dźwięku
+## 5. Format deklaracji dźwięku
 
-Ustalony projekt (nie zaimplementowany — patrz `tasks.md`). Wartość akcji staje się
-obiektem, ze zachowanym skrótem w postaci zwykłego stringa, żeby istniejące
-deklaracje działały bez przepisywania:
+**Świadomie bez zgodności wstecz.** Zmienia się tu architektura systemu dźwięku, nie
+sam zapis: akcja przestaje być pojedynczą ścieżką, a staje się definicją z wariantami,
+prawdopodobieństwem i limitem natłoku. Utrzymywanie zgodności oznaczałoby więc
+podtrzymywanie konfiguracji dla architektury, której już nie ma — nie ma tam czego
+chronić. Zamiast uczyć kod przyjmowania dwóch kształtów naraz, format został zmieniony,
+a pliki konfiguracyjne przepisane; silnik jest w fazie tworzenia, więc koszt przepisania
+jest bliski zeru. Poprzedni kształt `soundPaths: { AKCJA: "plik.wav" }` **nie jest już
+obsługiwany** i nie ma dla niego cichego fallbacku — mapowanie po prostu go nie rozpozna,
+a schema go odrzuca.
+
+Stan obecny (`paths` zaimplementowane, pozostałe pola projektowane):
 
 ```json
 "Sound": {
-  "HIT": "assets/audio/entities/enemies/zombie/hit.wav",
-  "IDLE": {
-    "path": "assets/audio/entities/enemies/zombie/idle.wav",
-    "chance": 0.25,
-    "minInterval": 4.0,
-    "maxConcurrent": 2
+  "actions": {
+    "HIT": {
+      "paths": ["assets/audio/entities/enemies/zombie/hit.wav"]
+    },
+    "IDLE": {
+      "paths": [
+        "assets/audio/entities/enemies/zombie/others/zombie_1.wav",
+        "assets/audio/entities/enemies/zombie/others/zombie_2.wav"
+      ],
+      "chance": 0.25,
+      "minInterval": 4.0,
+      "maxConcurrent": 2
+    }
   }
 }
 ```
 
-| Pole | Znaczenie | Domyślnie |
-|---|---|---|
-| `path` | ścieżka **dosłowna**, z prefiksem `assets/` | wymagane |
-| `chance` | prawdopodobieństwo odtworzenia `[0..1]` | `1.0` |
-| `minInterval` | minimalny odstęp między odtworzeniami tej akcji dla tej encji (s) | `0` |
-| `maxConcurrent` | limit jednoczesnych wystąpień **w całej scenie** | bez limitu |
+| Pole | Znaczenie | Domyślnie | Stan |
+|---|---|---|---|
+| `paths` | lista nagrań do wyboru; przy jednym nagraniu lista jednoelementowa | wymagane, min. 1 | **działa** |
+| `chance` | prawdopodobieństwo odtworzenia `[0..1]` | `1.0` | projekt |
+| `minInterval` | minimalny odstęp między odtworzeniami tej akcji dla tej encji (s) | `0` | projekt |
+| `maxConcurrent` | limit jednoczesnych wystąpień **w całej scenie** | bez limitu | projekt |
 
-Domyślne wartości są tak dobrane, żeby **nie zmieniać dzisiejszego zachowania**.
+`paths` jest **listą także dla jednego pliku** — jeden sposób zapisu zamiast dwóch,
+bez przypadku szczególnego w kodzie i w schemacie. Liczba mnoga jest przy tym
+istotna: klucz `path` w liczbie pojedynczej należy już do konfiguracji animacji,
+gdzie ścieżki **są** rozwiązywane względem korzenia assetów — wspólny klucz
+oznaczałby, że jedna z tych dwóch reguł musi być zła.
+
 Nazwa `chance` jest spójna z istniejącymi `enemyDropChance` i `healthDropChance`
 w `GameplayConfig`.
 
 Uwagi:
 
+- **Wybór wariantu nigdy nie powtarza poprzedniego.** Czysta losowość powtarza na
+  tyle często, że to słychać — czyli dokładnie to, czemu warianty mają zapobiegać.
+  Stan „ostatnio zagrany" żyje w komponencie, a `PrefabEntityBuilder` buduje
+  komponenty **osobno dla każdej encji**, więc jednostki nie dzielą historii.
 - `chance` niższe od `1.0` przy zdarzeniach jednorazowych i znaczących (`DEATH`)
   wygląda jak błąd, nie jak efekt — tam nie ruszać.
 - Przy osiągnięciu limitu dźwięk **pomijamy**; wariantu „zastąp najstarszy" nie
   wprowadzamy, dopóki nie znajdzie się przypadek, który go wymaga.
-- Nieznany klucz akcji **wysadza cały szablon**: Jackson rzuca wtedy
-  `InvalidFormatException`, `ConfigMapper` łapie wyjątek i zwraca `null`, więc encja
-  traci także poprawnie zadeklarowane akcje, a w logu ląduje jedna linia
-  `Mapping failed for EntityPrefab`.
+- **Nieznana nazwa akcji wysadza cały prefab**: Jackson rzuca `InvalidFormatException`,
+  `ConfigMapper` łapie wyjątek i zwraca `null`, więc encja traci także poprawnie
+  zadeklarowane akcje, a w logu ląduje jedna linia `Mapping failed`. Dlatego
+  [entity.schema.json](schemas/entity.schema.json) ogranicza teraz nazwy akcji enumem —
+  literówka pada na walidacji, zanim dojdzie do runtime'u.
 
 ---
 
