@@ -1,0 +1,240 @@
+# System dźwięku
+
+Jak silnik odtwarza dźwięk, jakie problemy z tym wiążą się w praktyce i które są
+już rozwiązane. Konwencje przygotowania plików (bezszwowe pętle, poziomy w LUFS,
+licencje) opisuje [system-pogody.md](system-pogody.md#wymagania-techniczne-dla-plików)
+i nie są tu powtarzane.
+
+---
+
+## 1. Elementy
+
+| Element | Rola |
+|---|---|
+| `AudioService` | jedyne wyjście do libGDX-a; cache `ścieżka → Sound`, start/stop instancji, zmiana głośności działającej |
+| `SoundSystem` | dźwięki zdarzeń: strzał, trafienie, śmierć, przeładowanie, pusty magazynek, podniesienie przedmiotu, taunt, dźwięki ciągłe |
+| `AmbientSoundSystem` | tło: soundscape mapy, ambient terenu, pętla pogody, muzyka mapy, wyzwalacze strefowe |
+| `SoundComponent` | dźwięki **per encja**, mapa `akcja → ścieżka` |
+| `WeaponComponent` | dźwięki **per broń**: `shootSound`, `reloadSound`, `emptySound`, `idleSound` |
+
+Podział jest celowy: `SoundSystem` reaguje na zdarzenia rozgrywki,
+`AmbientSoundSystem` prowadzi rzeczy ciągłe, których nikt nie „wyzwala".
+
+---
+
+## 2. Rozwiązywanie ścieżek — najczęstsze źródło cichych błędów
+
+**To najważniejsza sekcja tego dokumentu.** Silnik ma **cztery** różne reguły
+rozwiązywania ścieżek do assetów i piąty przypadek, w którym nie rozwiązuje ich
+wcale. Pomyłka nie kończy się wyjątkiem — resolver zwraca `null`, wołający
+sprawdza `!= null` i idzie dalej, więc **dźwięku po prostu nie ma**.
+
+| Reguła | Buduje | Używana przez |
+|---|---|---|
+| `resolvePath(v, _)` | `v`, potem `assets/v` — **drugi argument jest ignorowany** | soundscape mapy, pętla pogody, ambient terenu, muzyka mapy |
+| `resolveByConfigKey(k, v)` | `assets/<kategoria z KEY_TO_CATEGORY>/v` | pola prefabów: `shootSound`, `reloadSound`, `iconPath`, … |
+| `resolveAudioPath(f, kat, mapId)` | `assets/audio/<kat>/global/f` (lub `…/maps/<mapId>/f`) | globalne fallbacki: domyślny strzał, `pickup`, `explosion` |
+| `resolveUIAsset(v)` | `assets/ui/v` | `default_icon` w `hud-layout.json` |
+| **brak** | wartość używana **dosłownie** | `SoundComponent.soundPaths` — wprost do `Gdx.files.internal` |
+
+Wnioski praktyczne:
+
+- W `SoundComponent` ścieżki **muszą** zawierać prefiks `assets/`. To jedyne pola
+  dźwiękowe bez resolvera.
+- `resolvePath` ignoruje drugi argument, więc `resolvePath("water_loop.wav", "audio/ambience")`
+  szuka `water_loop.wav` i `assets/water_loop.wav` — **nie** w `audio/ambience/`.
+  Ścieżkę trzeba podać od korzenia assetów.
+- `resolveAudioPath` przyjmuje w nazwie podścieżkę, bo katalogi globalne są
+  wewnątrz dalej podzielone (`weapons/default/shoot.wav`).
+
+Te reguły były już źródłem czterech osobnych usterek — dlatego pilnuje ich
+`AssetReferenceConsistencyTest`, który odwzorowuje wszystkie cztery i porównuje
+odwołania z plikami na dysku. Świadome braki wymienia jego lista `ACCEPTED_GAPS`;
+wszystko poza nią psuje build.
+
+---
+
+## 3. Co gra dzisiaj
+
+| Dźwięk | Źródło ścieżki | Stan |
+|---|---|---|
+| strzał | `WeaponComponent.shootSound` | działa; przy braku pliku fallback `sfx/global/weapons/default/shoot.wav` |
+| przeładowanie, pusty magazynek | `WeaponComponent` | działa; **bez** fallbacku |
+| dźwięk ciągły broni | `shootSound` + flaga `isSustained` | działa (miotacz ognia) |
+| buczenie trzymanej broni | `WeaponComponent.idleSound` | działa |
+| trafienie, śmierć | `SoundComponent` (`HIT`, `DEATH`) | działa; **bez** fallbacku — bez komponentu nie gra nic |
+| taunt | `SoundComponent` (`TAUNT`), fallback: skan `audio/sfx/global/taunt/` | działa |
+| podniesienie przedmiotu | globalne `pickup.wav` | ścieżka żywa, **pliku nie ma** |
+| wybuch | globalne `explosion.wav` | ścieżka żywa, **pliku nie ma** |
+| ambient terenu | zaszyty w `getAmbianceForTile` | ścieżki poprawne, **plików nie ma** |
+| pogoda | `render.weather.audio` mapy | działa |
+| muzyka mapy | `audio.backgroundMusic` | działa, zapętlona |
+| soundscape mapy | `audio.soundscape` | działa (pętle + zdarzenia losowe) |
+
+Akcje `SHOOT`, `WALK`, `EMPTY_CLICK` i `PICKUP` istnieją w `SoundComponent.Action`,
+ale **żaden system ich nie czyta** — patrz `tasks.md`.
+
+Głośność każdego dźwięku to `mnożnik × sfxVolume × masterVolume`
+(muzyka: `musicVolume × masterVolume`). Mnożniki są zaszyte w `SoundSystem`
+i różnicują wagę zdarzeń: śmierć i taunt `0.8`, trafienie `0.6`,
+przeładowanie `0.5`, strzał `0.4`, pusty magazynek `0.3`, buczenie broni `0.2`.
+
+---
+
+## 4. Problemy i sposoby ich rozwiązania
+
+### 4.1 Powtarzalność — „efekt karabinu maszynowego"
+
+Ten sam plik odtwarzany wielokrotnie pod rząd brzmi mechanicznie, a przy wielu
+jednostkach jak jedno źródło w echu.
+
+Standardowe rozwiązania, w kolejności skuteczności:
+
+1. **Warianty** — kilka nagrań tej samej akcji, losowane przy każdym odtworzeniu,
+   z zakazem powtórzenia poprzedniego (shuffle bag, nie czysty random). Tak działają
+   kontenery losowe w FMOD i Wwise, węzeł `Random` w Unreal `SoundCue`,
+   `AudioStreamRandomizer` w Godot i `rndwave` w starych skryptach Quake/Source.
+2. **Randomizacja wysokości i głośności** — ±5–10% przy każdym odtworzeniu. Najtańszy
+   zabieg z całej listy: `Sound.play(volume, pitch, pan)` jest w libGDX dostępne,
+   a `AudioService` używa dziś tylko `play(volume)`.
+
+W repozytorium leży 24-plikowa paczka pomruków zombie (`zombie_1..24.wav`) —
+dokładnie materiał pod warianty.
+
+### 4.2 Kadencja — dlaczego `WALK` to nie kwestia prawdopodobieństwa
+
+`MovementSystem` działa **co klatkę**, więc idąca jednostka zgłasza ruch 60 razy
+na sekundę.
+
+- Samo prawdopodobieństwo tego nie naprawia: przy `chance = 0.05` to nadal ~3 kroki
+  na sekundę i **nieregularnie**, a kroki wymagają rytmu.
+- Limit jednoczesnych dźwięków też nie: klip 0,3 s przy limicie 1 daje równe
+  ~3,3 kroku na sekundę **niezależnie od prędkości** jednostki.
+
+Potrzebny jest **odstęp** skalowany prędkością. Wzorzec już w silniku istnieje —
+`AmbientSoundSystem` odlicza `deltaTime` od wylosowanego `MathUtils.random(minInterval, maxInterval)`
+dla `soundscape.randomEvents`.
+
+Docelowo lepszym rozwiązaniem są **markery na animacji**: w grach kroki odpala
+konkretna klatka cyklu chodzenia, więc kadencja wynika z tej samej animacji, którą
+widać na ekranie, i nie trzeba zgadywać odstępu dla każdej prędkości.
+`AnimationComponent` trzyma `frameDuration` i regiony, więc jest na czym to oprzeć.
+Naturalnym rozszerzeniem jest zestaw kroków per powierzchnia — `TerrainChangeEvent`
+i enum `Tile` już istnieją.
+
+### 4.3 Natłok przy wielu jednostkach
+
+Dwadzieścia zombie pomrukujących naraz to hałas. Trzeba tu rozróżnić **dwa
+zakresy**, bo prowadzą do różnych implementacji:
+
+- **per encja** — jedna jednostka nie ma pomrukiwać co klatkę. Rozwiązuje to odstęp
+  z 4.2, nie limit.
+- **globalnie** — nie więcej niż *N* wystąpień tej akcji w całej scenie naraz. To
+  własność **akcji**, nie pojedynczej encji, więc limit musi być egzekwowany
+  centralnie w `SoundSystem`, kluczowany po `(akcja, ścieżka)`. Wartość z komponentu
+  jest deklaracją tego samego limitu, a nie licznikiem prywatnym encji — inaczej
+  dwadzieścia encji z limitem `2` da czterdzieści dźwięków.
+
+Odpowiednikami są „playback limit" w Wwise, „Sound Concurrency" w Unreal i „max
+instances" w FMOD. Te narzędzia mają też **regułę rozstrzygania** przy osiągnięciu
+limitu (`Prevent New`, `Stop Oldest`, `Stop Quietest`) oraz **priorytet**, żeby
+kroki nie zagłodziły dźwięku śmierci. U nas wystarcza prostszy podział: akcje
+powtarzalne podlegają limitowi, znaczące (`DEATH`, `HIT`) nie.
+
+> **Ograniczenie libGDX-a.** `Sound` nie ma **ani callbacku zakończenia, ani gettera
+> długości**, a `AudioService` nie zapamiętuje zwracanych identyfikatorów instancji.
+> „Ile tego dźwięku teraz gra" nie jest więc dziś wiedzą dostępną. Możliwości:
+> (a) globalny minimalny odstęp na akcję — jeden znacznik czasu, efekt praktycznie
+> jak limitu; (b) policzenie długości z **nagłówka WAV** (`rozmiar chunku data /
+> bajty na sekundę`) i księgowanie czasu zakończenia — daje limit dosłownie, a
+> dźwięki encji są w repo `.wav`; (c) deklarowanie długości w configu — działa, ale
+> ta dana może się rozjechać z plikiem.
+
+### 4.4 Brak przestrzenności
+
+W silniku **nie ma tłumienia z odległością ani panoramowania** — `pan` nie jest
+używany, a zombie za ekranem słychać tak samo jak to obok gracza. W innych silnikach
+problem „wielu źródeł naraz" rozwiązuje się **najpierw** przez odległość i budżet
+głosów (Unity dzieli głosy na „real" i „virtual", nadwyżkę wirtualizując zamiast
+ucinać), a dopiero potem przez limity.
+
+Limit natłoku łata objaw; przestrzenność usuwa przyczynę. To osobne, większe
+zadanie — ale przy planowaniu limitów warto o nim pamiętać, żeby nie budować
+skomplikowanej maszynerii tam, gdzie wystarczy nie odtwarzać rzeczy odległych.
+
+### 4.5 Wszystko dekodowane do RAM-u
+
+`AudioService` ładuje każdy plik przez `Gdx.audio.newSound()`, czyli trzyma
+zdekodowany PCM w pamięci; **nie ma ścieżki strumieniowanej** (`Music`). Minuta
+mono 16-bit/44,1 kHz to ~5 MB, a sześć utworów w `audio/music/` to po zdekodowaniu
+~141 MB. libGDX-owy `Sound` jest przewidziany na krótkie klipy.
+
+Stąd zasada: **pętle tła trzymamy krótkie** (15–30 s wystarcza dla szumu), a długie
+pliki są kandydatem na `Music`. Zadanie w `tasks.md`.
+
+### 4.6 Preload kontra zacięcia
+
+Plik niezaładowany wcześniej dekoduje się przy pierwszym odtworzeniu — **w trakcie
+rozgrywki**, tym dłużej, im dłuższy plik. `PreloadService` wczytuje więc z góry
+dźwięki mapy, prefabów, soundscape'u, pętli pogody i globalne fallbacki.
+
+Pułapka: `AudioService` kluczuje cache **po rozwiązanej ścieżce**, więc preload musi
+rozwiązywać ją **dokładnie tak samo** jak miejsce odtwarzania. Inna forma tworzy
+drugi wpis w cache'u i plik dekoduje się w grze mimo „zrobionego" preloadu —
+poprawka wygląda wtedy na działającą, nie robiąc nic.
+
+---
+
+## 5. Docelowy format deklaracji dźwięku
+
+Ustalony projekt (nie zaimplementowany — patrz `tasks.md`). Wartość akcji staje się
+obiektem, ze zachowanym skrótem w postaci zwykłego stringa, żeby istniejące
+deklaracje działały bez przepisywania:
+
+```json
+"Sound": {
+  "HIT": "assets/audio/entities/enemies/zombie/hit.wav",
+  "IDLE": {
+    "path": "assets/audio/entities/enemies/zombie/idle.wav",
+    "chance": 0.25,
+    "minInterval": 4.0,
+    "maxConcurrent": 2
+  }
+}
+```
+
+| Pole | Znaczenie | Domyślnie |
+|---|---|---|
+| `path` | ścieżka **dosłowna**, z prefiksem `assets/` | wymagane |
+| `chance` | prawdopodobieństwo odtworzenia `[0..1]` | `1.0` |
+| `minInterval` | minimalny odstęp między odtworzeniami tej akcji dla tej encji (s) | `0` |
+| `maxConcurrent` | limit jednoczesnych wystąpień **w całej scenie** | bez limitu |
+
+Domyślne wartości są tak dobrane, żeby **nie zmieniać dzisiejszego zachowania**.
+Nazwa `chance` jest spójna z istniejącymi `enemyDropChance` i `healthDropChance`
+w `GameplayConfig`.
+
+Uwagi:
+
+- `chance` niższe od `1.0` przy zdarzeniach jednorazowych i znaczących (`DEATH`)
+  wygląda jak błąd, nie jak efekt — tam nie ruszać.
+- Przy osiągnięciu limitu dźwięk **pomijamy**; wariantu „zastąp najstarszy" nie
+  wprowadzamy, dopóki nie znajdzie się przypadek, który go wymaga.
+- Nieznany klucz akcji **wysadza cały szablon**: Jackson rzuca wtedy
+  `InvalidFormatException`, `ConfigMapper` łapie wyjątek i zwraca `null`, więc encja
+  traci także poprawnie zadeklarowane akcje, a w logu ląduje jedna linia
+  `Mapping failed for EntityPrefab`.
+
+---
+
+## 6. Konwencje i szablony
+
+Dźwięki per encja deklaruje się w warstwie szablonów, w katalogu
+`assets/entities/templates/sounds/`, a nie w `visuals/` — te odpowiadają za
+wizualia. Szablon dzielony przez wiele jednostek (np.
+`sounds/zombie_base.json` dla siedmiu prefabów zombie) sprawia, że jedna zmiana
+obejmuje wszystkie; różnicowanie pojedynczej jednostki to nadpisanie w jej
+własnym prefabie.
+
+Katalogi nagrań, nazewnictwo, wymagania techniczne plików i zasady licencji:
+[system-pogody.md](system-pogody.md#konwencja-nazw-plików-dźwiękowych).
