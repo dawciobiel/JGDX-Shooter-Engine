@@ -17,6 +17,7 @@ import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.SoundComponent;
+import pl.shooter.engine.ecs.components.SoundDefinition;
 import pl.shooter.engine.ecs.components.WeaponComponent;
 import pl.shooter.engine.events.BulletFiredEvent;
 import pl.shooter.engine.events.DeathEvent;
@@ -141,11 +142,12 @@ public class SoundSystem extends GameSystem {
         Entity taunter = event.taunter;
         if (taunter != null) {
             SoundComponent sc = entityManager.getComponent(taunter, SoundComponent.class);
-            if (sc != null) {
-                String resolved = sc.pick(SoundComponent.Action.TAUNT);
+            SoundDefinition definition = sc == null ? null : sc.definition(SoundComponent.Action.TAUNT);
+            if (definition != null) {
+                String resolved = definition.pick();
                 if (resolved != null && Gdx.files.internal(resolved).exists()) {
                     float volume = 0.8f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
-                    audioService.playSound(resolved, volume);
+                    audioService.playSound(resolved, volume, definition.rollPitch());
                     return;
                 }
             }
@@ -189,22 +191,24 @@ public class SoundSystem extends GameSystem {
 
     private void handleHitSound(HitEvent event) {
         SoundComponent sc = entityManager.getComponent(event.victim, SoundComponent.class);
-        if (sc != null) {
-            String resolved = sc.pick(SoundComponent.Action.HIT);
+        SoundDefinition definition = sc == null ? null : sc.definition(SoundComponent.Action.HIT);
+        if (definition != null) {
+            String resolved = definition.pick();
             if (resolved != null && Gdx.files.internal(resolved).exists()) {
                 float volume = 0.6f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
-                audioService.playSound(resolved, volume);
+                audioService.playSound(resolved, volume, definition.rollPitch());
             }
         }
     }
 
     private void handleDeathSound(DeathEvent event) {
         SoundComponent sc = entityManager.getComponent(event.victim, SoundComponent.class);
-        if (sc != null) {
-            String resolved = sc.pick(SoundComponent.Action.DEATH);
+        SoundDefinition definition = sc == null ? null : sc.definition(SoundComponent.Action.DEATH);
+        if (definition != null) {
+            String resolved = definition.pick();
             if (resolved != null && Gdx.files.internal(resolved).exists()) {
                 float volume = 0.8f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
-                audioService.playSound(resolved, volume);
+                audioService.playSound(resolved, volume, definition.rollPitch());
             }
         }
     }

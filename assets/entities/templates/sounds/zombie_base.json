@@ -3,10 +3,12 @@
     "Sound": {
       "actions": {
         "HIT": {
-          "paths": ["assets/audio/entities/enemies/zombie/hit.wav"]
+          "paths": ["assets/audio/entities/enemies/zombie/hit.wav"],
+          "pitchVariation": 0.08
         },
         "DEATH": {
-          "paths": ["assets/audio/entities/enemies/zombie/death.wav"]
+          "paths": ["assets/audio/entities/enemies/zombie/death.wav"],
+          "pitchVariation": 0.06
         }
       }
     }

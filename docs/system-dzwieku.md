@@ -95,9 +95,12 @@ Standardowe rozwiązania, w kolejności skuteczności:
    węzeł `Random` w Unreal `SoundCue`, `AudioStreamRandomizer` w Godot i `rndwave`
    w starych skryptach Quake/Source. **Zaimplementowane** — `SoundDefinition.pick()`,
    deklarowane przez `paths` (patrz sekcja 5).
-2. **Randomizacja wysokości i głośności** — ±5–10% przy każdym odtworzeniu. Najtańszy
-   zabieg z całej listy: `Sound.play(volume, pitch, pan)` jest w libGDX dostępne,
-   a `AudioService` używa dziś tylko `play(volume)`.
+2. **Randomizacja wysokości** — ±5–10% przy każdym odtworzeniu. Najtańszy zabieg z całej
+   listy i jedyny, który **działa nawet przy jednym nagraniu**, więc uzupełnia warianty,
+   a nie konkuruje z nimi. **Zaimplementowane** — `pitchVariation` w deklaracji akcji
+   (sekcja 5), przez `AudioService.playSound(path, volume, pitch)` na
+   `Sound.play(volume, pitch, pan)`. Trzymać małe wartości: powyżej mniej więcej ±10%
+   głos zaczyna brzmieć jak inne stworzenie.
 
 W repozytorium leży 24-plikowa paczka pomruków zombie (`zombie_1..24.wav`) —
 dokładnie materiał pod warianty.
@@ -204,7 +207,8 @@ Stan obecny (`paths` zaimplementowane, pozostałe pola projektowane):
 "Sound": {
   "actions": {
     "HIT": {
-      "paths": ["assets/audio/entities/enemies/zombie/hit.wav"]
+      "paths": ["assets/audio/entities/enemies/zombie/hit.wav"],
+      "pitchVariation": 0.08
     },
     "IDLE": {
       "paths": [
@@ -222,6 +226,7 @@ Stan obecny (`paths` zaimplementowane, pozostałe pola projektowane):
 | Pole | Znaczenie | Domyślnie | Stan |
 |---|---|---|---|
 | `paths` | lista nagrań do wyboru; przy jednym nagraniu lista jednoelementowa | wymagane, min. 1 | **działa** |
+| `pitchVariation` | rozrzut tempa odtwarzania jako część całości; `0.08` to ±8% | `0` | **działa** |
 | `chance` | prawdopodobieństwo odtworzenia `[0..1]` | `1.0` | projekt |
 | `minInterval` | minimalny odstęp między odtworzeniami tej akcji dla tej encji (s) | `0` | projekt |
 | `maxConcurrent` | limit jednoczesnych wystąpień **w całej scenie** | bez limitu | projekt |
@@ -241,6 +246,10 @@ Uwagi:
   tyle często, że to słychać — czyli dokładnie to, czemu warianty mają zapobiegać.
   Stan „ostatnio zagrany" żyje w komponencie, a `PrefabEntityBuilder` buduje
   komponenty **osobno dla każdej encji**, więc jednostki nie dzielą historii.
+- **Zerowe `pitchVariation` nie rusza odtwarzania.** Dzięki temu dopisanie samych
+  `paths` nie zmienia niczego względem stanu wcześniejszego, a wysokość jest świadomą
+  decyzją per akcja. Schema ogranicza wartość do `[0, 0.5]` i odrzuca literówkę w nazwie
+  pola, więc `pitch` zamiast `pitchVariation` nie przejdzie po cichu.
 - `chance` niższe od `1.0` przy zdarzeniach jednorazowych i znaczących (`DEATH`)
   wygląda jak błąd, nie jak efekt — tam nie ruszać.
 - Przy osiągnięciu limitu dźwięk **pomijamy**; wariantu „zastąp najstarszy" nie

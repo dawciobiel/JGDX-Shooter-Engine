@@ -72,6 +72,57 @@ class SoundDefinitionTest {
     }
 
     @Test
+    void noVariationKeepsTheRecordedPitch() {
+        // The default has to leave playback untouched, or declaring nothing would change behaviour.
+        SoundDefinition definition = new SoundDefinition(A);
+
+        for (int i = 0; i < 20; i++) {
+            assertEquals(1f, definition.rollPitch(), 0f);
+        }
+    }
+
+    @Test
+    void pitchStaysInsideTheDeclaredRange() {
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.pitchVariation = 0.08f;
+
+        for (int i = 0; i < 500; i++) {
+            float pitch = definition.rollPitch();
+            assertTrue(pitch >= 0.92f && pitch <= 1.08f, "pitch out of range: " + pitch);
+        }
+    }
+
+    @Test
+    void pitchActuallyVariesBetweenPlays() {
+        // A constant would satisfy the range check while doing nothing for the machine-gun effect.
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.pitchVariation = 0.08f;
+
+        Set<Float> drawn = new HashSet<>();
+        for (int i = 0; i < 50; i++) {
+            drawn.add(definition.rollPitch());
+        }
+
+        assertTrue(drawn.size() > 1, "rollPitch returned the same value every time");
+    }
+
+    @Test
+    void variationAppliesToASingleRecordingToo() {
+        // This is why pitch complements variants instead of competing with them: with one file the
+        // path never changes, yet successive plays are no longer identical.
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.pitchVariation = 0.05f;
+
+        Set<Float> pitches = new HashSet<>();
+        for (int i = 0; i < 50; i++) {
+            assertEquals(A, definition.pick(), "a single recording must always be the one chosen");
+            pitches.add(definition.rollPitch());
+        }
+
+        assertTrue(pitches.size() > 1, "one recording plus variation still produced identical plays");
+    }
+
+    @Test
     void separateDefinitionsKeepSeparateHistories() {
         // Components are rebuilt per entity, so two units must not share a last-played variant —
         // otherwise one zombie's grunt would constrain another's.
