@@ -157,7 +157,7 @@ loader (component-class ↔ alias mapping, see below).
 - **Render order / layering:** there is **no per-entity z-sort**. `RenderSystem`
   runs a fixed multi-pass pipeline into an offscreen FBO (`sceneFbo`), then
   composites it through `LightSystem` in `renderFinalPass`. Pass order:
-  1. map — `TiledMapRenderer` / `JsonMap` / legacy shapes
+  1. map — `TiledMapRenderer` (`JsonMap` exists but is never instantiated)
   2. decals (blood, bullet holes) — filled shapes
   3. primitive + procedural-hybrid entities + health bars — filled shapes
   4. raycast beams — lines
@@ -216,7 +216,12 @@ field on `GameContext`.
   - `gameplay`: `maxPlayers`, `characterPrefab`, `startingEquipment`
     (`weapons` + `ammo`)
   - `completion`: exit-zone id → next map
-  A legacy path (`MapConfig` / `JsonMap`) is still supported.
+  **Only the 2.x metadata format is supported.** There is no legacy loading path:
+  `MapData.legacyConfig` was removed once it turned out to be write-never/read-only
+  dead code, so an older `config.json` shape does not load — it validates against
+  nothing and reaches no consumer. `MapConfig` survives solely as a transport
+  struct: `MapService` copies `characterPrefab` and `startingEquipment` out of the
+  2.x metadata into `MapConfig.LevelSettings` for the entity spawner.
 - **`GameMap` interface:** `isWalkable(tileX, tileY)`,
   `isAreaWalkable(worldX, worldY, radius)`, tile dimensions, `getTileSize()`.
   Implementations: `TiledGameMap`, `StaticMap`, `ProceduralMap`, `TestingMap`.

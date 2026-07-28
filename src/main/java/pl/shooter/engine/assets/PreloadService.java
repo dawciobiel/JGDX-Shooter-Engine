@@ -117,44 +117,7 @@ public class PreloadService {
             }
         }
 
-        // 5. Preload Legacy Map Settings
-        if (mapData.legacyConfig != null && mapData.legacyConfig.settings != null) {
-            MapConfig.LevelSettings settings = mapData.legacyConfig.settings;
-            if (settings.backgroundTexture != null) {
-                assetService.loadTexture(settings.backgroundTexture);
-            }
-            if (settings.characterPrefab != null) {
-                preloadPrefab(settings.characterPrefab, "PLAYER", assetService, audioService, visitedPrefabs, prefabService);
-            }
-            if (settings.startingEquipment != null) {
-                if (settings.startingEquipment.weapons != null) {
-                    for (String weapon : settings.startingEquipment.weapons) {
-                        preloadPrefab(weapon, "WEAPON", assetService, audioService, visitedPrefabs, prefabService);
-                    }
-                }
-                if (settings.startingEquipment.ammo != null) {
-                    for (String ammoPrefab : settings.startingEquipment.ammo.keySet()) {
-                        preloadPrefab(ammoPrefab, "AMMUNITION", assetService, audioService, visitedPrefabs, prefabService);
-                    }
-                }
-            }
-            if (settings.soundscape != null) {
-                if (settings.soundscape.loops != null) {
-                    for (MapConfig.LevelSettings.Soundscape.AmbientLoop loop : settings.soundscape.loops) {
-                        String resolved = assetService.resolvePath(loop.path, "audio/ambience");
-                        if (resolved != null) audioService.loadSound(resolved);
-                    }
-                }
-                if (settings.soundscape.randomEvents != null) {
-                    for (MapConfig.LevelSettings.Soundscape.RandomAmbientEvent event : settings.soundscape.randomEvents) {
-                        String resolved = assetService.resolvePath(event.path, "audio/ambience");
-                        if (resolved != null) audioService.loadSound(resolved);
-                    }
-                }
-            }
-        }
-
-        // 6. Preload level entities and spawner pools
+        // 5. Preload level entities and spawner pools
         if (mapData.entities != null) {
             for (MapConfig.EntityEntry entry : mapData.entities) {
                 String role = entry.role != null ? entry.role.toUpperCase() : "OBJECT";
@@ -162,9 +125,6 @@ public class PreloadService {
                     String characterPrefab = entry.prefabPath;
                     if (characterPrefab == null && mapData.metadata != null && mapData.metadata.gameplay != null) {
                         characterPrefab = mapData.metadata.gameplay.characterPrefab;
-                    }
-                    if (characterPrefab == null && mapData.legacyConfig != null && mapData.legacyConfig.settings != null) {
-                        characterPrefab = mapData.legacyConfig.settings.characterPrefab;
                     }
                     if (characterPrefab != null) {
                         preloadPrefab(characterPrefab, "PLAYER", assetService, audioService, visitedPrefabs, prefabService);
