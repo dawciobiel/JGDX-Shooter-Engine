@@ -205,6 +205,21 @@ public class AmbientSoundSystem extends GameSystem {
         activeLoops.clear();
     }
 
+    /**
+     * Starts the map's background music, declared as {@code audio.backgroundMusic} in the map
+     * metadata. Unlike the {@code MUSIC_PLAY} trigger this needs no zone — it runs from the moment
+     * the map loads, and always loops, because a track that plays once would leave the rest of the
+     * session silent. A {@code null} path stops whatever is playing, so a map without music is
+     * silent even when the previous map had some.
+     */
+    public void setBackgroundMusic(String path, float volume) {
+        if (path == null || path.isEmpty() || volume <= 0f) {
+            stopMusic();
+            return;
+        }
+        playMusic(path, volume, true);
+    }
+
     private void playMusic(String path, float volume, boolean loop) {
         if (path == null) return;
         String resolved = assetService.resolvePath(path, "audio/music");

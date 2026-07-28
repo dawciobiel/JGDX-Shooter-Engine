@@ -183,6 +183,9 @@ public class PlayState extends GameState {
         AmbientSoundSystem ambientSoundSystem = new AmbientSoundSystem(context.entityManager, context.eventBus, context.audioService, context.assetService);
         if (mapData.metadata != null && mapData.metadata.audio != null) {
             ambientSoundSystem.setSoundscape(mapData.metadata.audio.soundscape);
+            ambientSoundSystem.setBackgroundMusic(
+                    mapData.metadata.audio.backgroundMusic,
+                    context.playerConfig.audio.musicVolume * context.playerConfig.audio.masterVolume);
         }
         if (weatherSystem != null) {
             weatherSystem.setAmbientSound(ambientSoundSystem);
