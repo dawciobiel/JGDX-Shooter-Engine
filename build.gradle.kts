@@ -93,6 +93,21 @@ tasks.shadowJar {
 
 tasks.test {
     useJUnitPlatform()
+
+    // Some tests read data files instead of only exercising code: AssetReferenceConsistencyTest
+    // walks the prefabs, map configs and asset tree, and SchemaFilesParseTest reads docs/schemas.
+    // Without declaring those as inputs Gradle calls the task up-to-date after editing them, so the
+    // guards would quietly stop running locally — exactly the silent failure they exist to prevent.
+    // Only the small text files are declared; hashing the whole assets tree (tens of MB of audio and
+    // textures) on every build would not be worth it.
+    inputs.files(
+        fileTree("assets") {
+            include("entities/**/*.json", "world/maps/*/data/*.json", "data/configs/**")
+        },
+        fileTree("docs/schemas") { include("*.json") },
+    )
+        .withPropertyName("dataFilesReadByTests")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 tasks.named("run") {
