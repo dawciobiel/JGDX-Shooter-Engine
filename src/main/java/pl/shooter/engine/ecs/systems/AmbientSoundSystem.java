@@ -157,19 +157,26 @@ public class AmbientSoundSystem extends GameSystem {
                 break;
             case TRAP:
                 if (event.state == TriggerEvent.State.ENTER) {
-                    audioService.playSound(assetService.resolvePath("traps/trigger.wav", "audio/sfx"), 1.0f);
+                    audioService.playSound(assetService.resolvePath("audio/sfx/traps/trigger.wav", "audio/sfx"), 1.0f);
                 }
                 break;
         }
     }
 
+    /**
+     * Terrain ambience, keyed by tile. The names are a contract — they are written here rather than
+     * in configuration — and the paths must be given from the assets root, because
+     * {@code resolvePath} ignores its second argument and only tries the value as-is and then with
+     * the {@code assets/} prefix. The files themselves are not in the repository yet, so these
+     * resolve to {@code null} for now and the terrain stays silent.
+     */
     private String getAmbianceForTile(Tile tile) {
         if (tile == null) return null;
         return switch (tile) {
-            case WATER -> assetService.resolvePath("water_loop.wav", "audio/ambience");
-            case MUD -> assetService.resolvePath("mud_loop.wav", "audio/ambience");
-            case METAL -> assetService.resolvePath("metal_loop.wav", "audio/ambience");
-            case FIRE -> assetService.resolvePath("fire_loop.wav", "audio/ambience");
+            case WATER -> assetService.resolvePath("audio/ambience/water_loop.wav", "audio/ambience");
+            case MUD -> assetService.resolvePath("audio/ambience/mud_loop.wav", "audio/ambience");
+            case METAL -> assetService.resolvePath("audio/ambience/metal_loop.wav", "audio/ambience");
+            case FIRE -> assetService.resolvePath("audio/ambience/fire_loop.wav", "audio/ambience");
             default -> null;
         };
     }
