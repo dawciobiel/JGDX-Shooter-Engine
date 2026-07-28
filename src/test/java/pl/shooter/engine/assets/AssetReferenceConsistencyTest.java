@@ -98,6 +98,16 @@ class AssetReferenceConsistencyTest {
     /** Keys read through {@code AssetService.resolveUIAsset}, which prefixes {@code assets/ui/}. */
     private static final Set<String> UI_ASSET_KEYS = Set.of("default_icon");
 
+    /**
+     * {@code SoundComponent.soundPaths} keys. These go through no resolver at all — {@code
+     * SoundSystem} hands the value straight to {@code Gdx.files.internal}, so the path has to be
+     * usable as written, including the {@code assets/} prefix. Checking only the literal candidate
+     * makes the test reject a path that {@code resolvePath} would have accepted but the runtime
+     * would not.
+     */
+    private static final Set<String> LITERAL_PATH_KEYS =
+            Set.of("SHOOT", "HIT", "DEATH", "WALK", "EMPTY_CLICK", "PICKUP", "TAUNT");
+
     private static final String ASSETS_ROOT = "assets";
 
     private static Path repoRoot;
@@ -165,7 +175,9 @@ class AssetReferenceConsistencyTest {
             String value = node.asText();
             String category = KEY_TO_CATEGORY.get(key);
             List<String> candidates;
-            if (UI_ASSET_KEYS.contains(key)) {
+            if (LITERAL_PATH_KEYS.contains(key)) {
+                candidates = List.of(value);
+            } else if (UI_ASSET_KEYS.contains(key)) {
                 candidates = uiCandidates(value);
             } else if (category != null) {
                 candidates = byKeyCandidates(value, category);
