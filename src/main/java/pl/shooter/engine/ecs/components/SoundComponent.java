@@ -6,7 +6,17 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Stores references to sound effects for different actions.
+ * Sounds an entity makes, one {@link SoundDefinition} per action.
+ * <p>
+ * Only {@code HIT}, {@code DEATH} and {@code TAUNT} are read by {@code SoundSystem} today; the rest
+ * are declared but have no consumer yet — see docs/tasks.md. {@code SHOOT} overlaps with
+ * {@code WeaponComponent.shootSound} for firearms and is meant for the melee case, which is why a
+ * separate {@code MELEE} action is planned rather than overloading it.
+ * <p>
+ * The declaration format deliberately has <b>no backward compatibility</b> with the earlier
+ * {@code soundPaths: { ACTION: "file.wav" }} shape: the engine is still being built, so the config
+ * files were rewritten instead of teaching the code to accept both. Details and the target format
+ * with probability and concurrency limits: docs/system-dzwieku.md.
  */
 public class SoundComponent implements Component {
     public enum Action {
@@ -19,11 +29,21 @@ public class SoundComponent implements Component {
         TAUNT
     }
 
-    public Map<Action, String> soundPaths = new HashMap<>();
+    public Map<Action, SoundDefinition> actions = new HashMap<>();
 
     public SoundComponent() {}
 
-    public void addSound(Action action, String path) {
-        soundPaths.put(action, path);
+    /** Convenience for tests and code-built entities; configuration goes through Jackson. */
+    public void addSound(Action action, String... paths) {
+        actions.put(action, new SoundDefinition(paths));
+    }
+
+    /**
+     * Path to play for the given action, or {@code null} when the action is not declared. Repeated
+     * calls rotate through the declared variants without repeating one back to back.
+     */
+    public String pick(Action action) {
+        SoundDefinition definition = actions.get(action);
+        return definition == null ? null : definition.pick();
     }
 }

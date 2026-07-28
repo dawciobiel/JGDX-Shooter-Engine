@@ -1,9 +1,13 @@
 {
   "components": {
     "Sound": {
-      "soundPaths": {
-        "HIT": "assets/audio/entities/enemies/zombie/hit.wav",
-        "DEATH": "assets/audio/entities/enemies/zombie/death.wav"
+      "actions": {
+        "HIT": {
+          "paths": ["assets/audio/entities/enemies/zombie/hit.wav"]
+        },
+        "DEATH": {
+          "paths": ["assets/audio/entities/enemies/zombie/death.wav"]
+        }
       }
     }
   }
