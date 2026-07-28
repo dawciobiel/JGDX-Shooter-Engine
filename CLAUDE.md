@@ -1787,6 +1787,15 @@ raw_atlasses/
 
 # Audio Organization
 
+When modifying anything that plays sound, read first:
+
+```
+docs/system-dzwieku.md
+```
+
+It covers the four different path-resolution rules (mixing them up fails silently),
+what actually plays today, and the agreed design for probability and concurrency limits.
+
 Audio root:
 
 ```
