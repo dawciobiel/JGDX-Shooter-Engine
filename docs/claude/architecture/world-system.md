@@ -89,7 +89,6 @@ Example:
 maps/
 
 ├── template
-├── audio_tester
 ├── flamethrower_test
 ├── sniper_test
 └── spawning_test

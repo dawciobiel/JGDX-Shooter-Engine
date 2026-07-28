@@ -1,0 +1,57 @@
+Weather ambience — sources and license
+======================================
+
+All sound files in this directory were downloaded from Pixabay and are covered
+by the Pixabay Content License.
+
+License summary: https://pixabay.com/service/license-summary/
+Full license:    https://pixabay.com/service/license/
+
+Source of each file
+-------------------
+
+rain_loop.wav
+    https://pixabay.com/sound-effects/nature-gentle-rain-05-437316/
+
+wind_loop.wav
+    https://pixabay.com/sound-effects/nature-wind-nature-sound-effect-windy-weather-infinite-loop-492211/
+
+rain_heavy_loop.wav
+snow_loop.wav
+thunder_1.wav
+thunder_2.wav
+thunder_3.wav
+thunder_4.wav
+    Downloaded from Pixabay; the exact source page was not recorded at download
+    time. Fill in the URLs if they can be recovered — a bare copy of the license
+    summary does not identify the author or the recording.
+
+Key terms (summary — the full license is the binding text)
+----------------------------------------------------------
+
+Permitted:
+  - free use, including commercial use
+  - use without attributing the author (credit is appreciated)
+  - modification and adaptation into new works
+
+Not permitted, among others:
+  - selling or distributing the content on a Standalone basis, meaning in
+    substantially the same form as published on Pixabay, with no creative effort
+    applied
+  - use in a misleading or deceptive way
+  - use as part of a trade mark, design mark, trade name or service mark
+
+Note on redistribution: these files are stored in the repository as raw .wav,
+which is close to the "Standalone" case the license restricts. They are used as
+part of the game (weather ambience driven by render.weather.audio), not offered
+as a sound library — but if the repository is ever distributed as an asset pack,
+review this clause first.
+
+Processing applied
+------------------
+
+The files are not byte-identical to the Pixabay downloads. All of them were
+prepared for the engine: MP3 decoder padding removed from the edges, loops made
+seamless with a constant-power crossfade, levels normalised, and leading silence
+trimmed from the one-shots. Details and the exact recipe:
+docs/system-pogody.md, section "Wymagania techniczne dla plików".

@@ -4,14 +4,21 @@ Ten dokument opisuje architekturę oraz proces dodawania nowych broni, amunicji 
 
 ## 1. Struktura Katalogów
 
-System opiera się na spójnej strukturze plików w `assets/global/`.
+System opiera się na spójnej strukturze plików w `assets/`.
 
-- **Prefaby Broni**: `assets/global/prefabs/weapons/<nazwa_broni>.json`
-- **Prefaby Amunicji**: `assets/global/prefabs/weapons/ammo/<nazwa_amunicji>.json`
-- **Prefaby Pocisków**: `assets/global/prefabs/projectiles/<nazwa_pocisku>.json`
-- **Ikony HUD**: `assets/global/textures/ui/icons/<ikona>.png`
-- **Tekstury broni**: `assets/global/textures/weapons/<nazwa_broni>/<tekstura>.png`
-- **Dźwięki**: `assets/global/audio/sfx/weapons/<nazwa_broni>/<akcja>.wav`
+- **Prefaby Broni**: `assets/entities/prefabs/WEAPON_<nazwa_broni>/config.json`
+- **Prefaby Amunicji**: `assets/entities/prefabs/PICKUP_<nazwa_amunicji>/config.json`
+- **Prefaby Pocisków**: `assets/entities/prefabs/PROJECTILE_<nazwa_pocisku>/config.json`
+- **Ikony HUD**: `assets/ui/icons/<ikona>.png` — w prefabie `iconPath` to sama nazwa pliku
+- **Celowniki**: `assets/ui/crosshairs/<plik>.png` — w prefabie `crosshairPath` to `crosshairs/<plik>.png`
+- **Tekstury broni**: `assets/data/textures/weapons/<nazwa_broni>/<tekstura>.png`
+- **Dźwięki**: `assets/audio/entities/weapons/<nazwa_broni>/<akcja>.wav`, z wariantem
+  domyślnym o poziom wyżej (`assets/audio/entities/weapons/<akcja>.wav`)
+
+> Wcześniejsze wydania tej dokumentacji opisywały drzewo `assets/global/…`, którego
+> nie ma od refaktoryzacji układu assetów. Nazwy pól w prefabach rozwiązuje
+> `AssetService` — `iconPath`/`crosshairPath` przez `KEY_TO_CATEGORY`, pozostałe
+> ścieżki względem korzenia `assets/`.
 
 ## 2. Pliki Konfiguracyjne (JSON)
 

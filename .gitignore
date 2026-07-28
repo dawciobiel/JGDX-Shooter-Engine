@@ -31,6 +31,9 @@ logs/
 #*.log
 **/nohup.out
 
+# runtime save files (tworzone przez SaveService w trakcie gry)
+saves/
+
 # tmp, temp
 tmp/
 temp/

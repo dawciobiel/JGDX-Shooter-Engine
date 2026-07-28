@@ -115,8 +115,6 @@ Existing examples:
 
 ```
 
-audio_tester
-
 dialogue_test
 
 dodger_test

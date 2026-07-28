@@ -15,7 +15,7 @@
     "shadowsEnabled": true
   },
   "audio": {
-    "backgroundMusic": "global/audio/music/default.mp3",
+    "backgroundMusic": "audio/music/fato_shadow_-_rockstar.mp3",
     "ambientSounds": []
   },
   "gameplay": {

@@ -5,7 +5,7 @@
   "components": {
     "Trigger": {
       "type": "MUSIC_PLAY",
-      "value": "audio/ambience/generic.wav"
+      "value": "audio/ambience/weather/rain_heavy_loop.wav"
     }
   }
 }
