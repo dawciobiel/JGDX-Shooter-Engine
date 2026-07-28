@@ -87,6 +87,16 @@ public class PreloadService {
                 }
             }
 
+            // The weather loop is driven by WeatherSystem, not by the soundscape above, so it needs
+            // its own entry here — otherwise it decodes on the first playLoop, mid-gameplay.
+            // Must resolve exactly like AmbientSoundSystem.setWeatherLoop does: AudioService keys
+            // its cache by the resolved path, so a different form would preload a second entry.
+            MapMetadata.RenderSettings render = mapData.metadata.render;
+            if (render != null && render.weather != null && render.weather.audio != null) {
+                String resolved = assetService.resolvePath(render.weather.audio.loop, "audio/ambience");
+                if (resolved != null) audioService.loadSound(resolved);
+            }
+
             MapMetadata.GameplaySettings gameplay = mapData.metadata.gameplay;
             if (gameplay != null) {
                 if (gameplay.characterPrefab != null) {
