@@ -2510,6 +2510,9 @@ A task is complete when:
 
 [ ] Configuration validated
 
+[ ] Project metadata regenerated (./gradlew -p tools/project-inspector run)
+    — required whenever classes are added or removed; CI fails otherwise
+
 [ ] Assets follow conventions
 
 [ ] No unnecessary allocations introduced
