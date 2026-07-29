@@ -6,6 +6,14 @@
     "entities/templates/visuals/pickup_box.json"
   ],
   "components": {
+    "Sound": {
+      "actions": {
+        "PICKUP": {
+          "paths": ["assets/audio/entities/pickups/energy_std/pickup.wav"],
+          "pitchVariation": 0.06
+        }
+      }
+    },
     "Name": { "name": "Energy Cell" },
     "AmmoPickup": { "ammoId": "energy_cell", "amount": 20 },
     "Renderer": {

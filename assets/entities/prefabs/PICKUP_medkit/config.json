@@ -5,6 +5,14 @@
     "entities/templates/base/pickup_default.json"
   ],
   "components": {
+    "Sound": {
+      "actions": {
+        "PICKUP": {
+          "paths": ["assets/audio/entities/pickups/medkit/pickup.wav"],
+          "pitchVariation": 0.06
+        }
+      }
+    },
     "Name": { "name": "Medkit" },
     "UsableItem": { "itemId": "medkit", "name": "Medkit", "effect": "HEAL", "magnitude": 25, "color": "#33CC33" },
     "ObjectRenderer": { "color": "#33CC33", "radius": 10, "isCircle": false }

@@ -6,6 +6,14 @@
     "entities/templates/visuals/pickup_box.json"
   ],
   "components": {
+    "Sound": {
+      "actions": {
+        "PICKUP": {
+          "paths": ["assets/audio/entities/pickups/rocket_std/pickup.wav"],
+          "pitchVariation": 0.06
+        }
+      }
+    },
     "Name": { "name": "Rocket Box" },
     "AmmoPickup": { "ammoId": "AMMUNITION_60mm_warhead", "amount": 5 },
     "Renderer": {

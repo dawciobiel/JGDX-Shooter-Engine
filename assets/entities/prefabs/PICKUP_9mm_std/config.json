@@ -6,6 +6,14 @@
     "entities/templates/visuals/pickup_box.json"
   ],
   "components": {
+    "Sound": {
+      "actions": {
+        "PICKUP": {
+          "paths": ["assets/audio/entities/pickups/9mm_std/pickup.wav"],
+          "pitchVariation": 0.06
+        }
+      }
+    },
     "Name": { "name": "9mm Ammo Pack" },
     "AmmoPickup": { "ammoId": "9mm_regular", "amount": 30 },
     "Renderer": {

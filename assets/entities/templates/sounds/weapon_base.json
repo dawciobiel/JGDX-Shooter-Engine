@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "components": {
+    "Sound": {
+      "actions": {
+        "PICKUP": {
+          "paths": ["assets/audio/entities/weapons/pickup.wav"],
+          "pitchVariation": 0.06
+        }
+      }
+    }
+  }
+}

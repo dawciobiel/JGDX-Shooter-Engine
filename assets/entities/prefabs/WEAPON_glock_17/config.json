@@ -4,7 +4,8 @@
   "templates": [
     "entities/templates/base/weapon_default.json",
     "entities/templates/combat/weapon_projectile_base.json",
-    "entities/templates/sounds/shooting_weapon_base.json"
+    "entities/templates/sounds/shooting_weapon_base.json",
+    "entities/templates/sounds/weapon_base.json"
   ],
   "components": {
     "Weapon": {
