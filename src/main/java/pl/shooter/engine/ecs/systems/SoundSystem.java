@@ -44,6 +44,15 @@ public class SoundSystem extends GameSystem {
     private final Map<Integer, IdleSoundInstance> activeIdleSounds = new HashMap<>();
     private final Map<Integer, IdleSoundInstance> activeSustainedSounds = new HashMap<>();
 
+    /**
+     * Shared defaults for weapons that declare no sound of their own. The {@code weapons/default/}
+     * subpath is part of the name because {@code resolveAudioPath} appends it whole to
+     * {@code audio/sfx/global/} — a bare file name resolves to {@code null} and plays nothing.
+     */
+    private static final String DEFAULT_SHOOT = "weapons/default/shoot.wav";
+    private static final String DEFAULT_RELOAD = "weapons/default/reload.wav";
+    private static final String DEFAULT_EMPTY = "weapons/default/empty_weapon.wav";
+
     /** Clock for {@link SoundDefinition#minInterval}; every sound here arrives between updates. */
     private float totalTime = 0f;
 
@@ -315,11 +324,10 @@ public class SoundSystem extends GameSystem {
             }
         }
         
-        // Fallback to global shoot sound if any. The path must include the weapons/default subpath:
-        // resolveAudioPath appends fileName to audio/sfx/global/, and the file lives two levels
-        // deeper, so a bare "shoot.wav" resolved to null and every weapon without its own
+        // Fallback to the global shoot sound if any. See DEFAULT_SHOOT for why the subpath is part
+        // of the name: a bare "shoot.wav" resolved to null and every weapon without its own
         // shootSound stayed silent.
-        String fallback = assetService.resolveAudioPath("weapons/default/shoot.wav", "sfx", null);
+        String fallback = assetService.resolveAudioPath(DEFAULT_SHOOT, "sfx", null);
         if (fallback != null) {
             float volume = 0.3f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
             audioService.playSound(fallback, volume);
@@ -337,17 +345,55 @@ public class SoundSystem extends GameSystem {
     private void handleReloadSound(ReloadEvent event) {
         if (event.shooter == null) return;
         WeaponComponent weapon = entityManager.getComponent(event.shooter, WeaponComponent.class);
-        if (weapon != null && weapon.reloadSound != null && Gdx.files.internal(weapon.reloadSound).exists()) {
-            float volume = 0.5f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
-            audioService.playSound(weapon.reloadSound, volume);
-        }
+        playWeaponSound(weapon == null ? null : weapon.reloadSound, DEFAULT_RELOAD, 0.5f);
     }
 
     private void handleEmptyClick(EmptyWeaponEvent event) {
         WeaponComponent weapon = entityManager.getComponent(event.entity, WeaponComponent.class);
-        if (weapon != null && weapon.emptySound != null && Gdx.files.internal(weapon.emptySound).exists()) {
-            float volume = 0.3f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
-            audioService.playSound(weapon.emptySound, volume);
+
+        // A weapon with no magazine cannot be empty, so it must not click. This is not hypothetical:
+        // weapon_melee_base.json declares no magazineSize, so a knife or machete sits permanently at
+        // magazineAmmo 0 and CombatSystem routes every trigger pull into the empty-click branch. The
+        // sound was inaudible only because no melee weapon declared emptySound and there was no
+        // default — adding the default would have made a machete click like a dry pistol on every
+        // swing. The underlying routing problem is recorded in docs/tasks.md; this guard keeps it from
+        // becoming audible in the meantime.
+        if (weapon != null && weapon.magazineSize <= 0) {
+            logger.trace("[SoundSystem] no empty click for a weapon with no magazine: {}", weapon.id);
+            return;
+        }
+
+        playWeaponSound(weapon == null ? null : weapon.emptySound, DEFAULT_EMPTY, 0.3f);
+    }
+
+    /**
+     * Plays a weapon's own recording, falling back to the shared default when it declares none.
+     * <p>
+     * These sounds belong to the <b>weapon</b>, not to whoever is holding it — a dry-fire click is a
+     * property of the mechanism, so there is no per-entity variant to reach for. That is also why
+     * {@code SoundComponent.Action} no longer lists {@code EMPTY_CLICK}.
+     * <p>
+     * Without the fallback, ten of the fifteen weapon prefabs were silent on both actions while
+     * {@code reload.wav} and {@code empty_weapon.wav} sat in the default directory with no consumer
+     * at all. The declared path is still preferred; the default only fills the gap.
+     *
+     * @param declared    the weapon's own path, already resolved, or {@code null}
+     * @param defaultName name under {@code audio/sfx/global/}, including the {@code weapons/default/}
+     *                    subpath — {@code resolveAudioPath} appends the whole thing, so a bare file
+     *                    name resolves to {@code null} and plays nothing, which is the exact bug that
+     *                    kept the default shot sound silent
+     */
+    private void playWeaponSound(String declared, String defaultName, float baseVolume) {
+        float volume = baseVolume * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+
+        if (declared != null && Gdx.files.internal(declared).exists()) {
+            audioService.playSound(declared, volume);
+            return;
+        }
+
+        String fallback = assetService.resolveAudioPath(defaultName, "sfx", null);
+        if (fallback != null) {
+            audioService.playSound(fallback, volume);
         }
     }
 

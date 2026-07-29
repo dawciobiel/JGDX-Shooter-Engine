@@ -246,7 +246,7 @@ Zasady:
   w `AmbientSoundSystem` (`water_loop.wav`, `mud_loop.wav`, `metal_loop.wav`,
   `fire_loop.wav`); plik bez sufiksu czytamy jako jednorazowy.
 - **Warianty numerujemy podkreślnikiem** (`thunder_1`, nie `thunder-1`) —
-  w repo dominuje snake_case (`empty_magazine.wav`), a myślniki mają tylko pliki
+  w repo dominuje snake_case (`empty_weapon.wav`), a myślniki mają tylko pliki
   zaimportowane bez przemianowania.
 - **Tylko małe litery, ASCII, bez spacji i polskich znaków** — ta sama zasada,
   którą [game-objects-creation.md](game-objects/game-objects-creation.md)

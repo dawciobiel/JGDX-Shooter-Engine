@@ -159,6 +159,45 @@ class SoundDeclarationFilesTest {
         }
     }
 
+    /** Weapons that have no magazine, so no dry-fire click and no reload apply to them. */
+    private static final Set<String> BLADED = Set.of("WEAPON_knife_wz98", "WEAPON_machete_karczownik");
+
+    private static final String WEAPON_SOUND_TEMPLATE = "entities/templates/sounds/weapon_base.json";
+
+    @Test
+    void everyFiringWeaponInheritsTheSharedSoundTemplate() throws IOException {
+        // The template is the single place the default dry-fire click and reload live. A new weapon
+        // prefab that forgets it is silent on both, and silence is not something a log will mention —
+        // which is how ten of the fifteen weapons came to be that way in the first place.
+        List<String> missing = new ArrayList<>();
+        try (Stream<Path> dirs = Files.list(repoRoot.resolve("assets/entities/prefabs"))) {
+            for (Path dir : dirs.filter(Files::isDirectory).sorted().toList()) {
+                String name = dir.getFileName().toString();
+                if (!name.startsWith("WEAPON_") || BLADED.contains(name)) continue;
+
+                String config = Files.readString(dir.resolve("config.json"));
+                if (!config.contains(WEAPON_SOUND_TEMPLATE)) missing.add(name);
+            }
+        }
+
+        assertTrue(missing.isEmpty(),
+                "these weapons do not inherit " + WEAPON_SOUND_TEMPLATE + ", so they have no default"
+                        + " click or reload: " + missing);
+    }
+
+    @Test
+    void theSharedWeaponSoundsPointAtFilesThatExist() throws IOException {
+        // Resolved through resolveByConfigKey, which takes an assets/-prefixed value as written.
+        JsonNode weapon = MAPPER.readTree(Files.readAllBytes(repoRoot.resolve("assets/" + WEAPON_SOUND_TEMPLATE)))
+                .path("components").path("Weapon");
+
+        for (String key : List.of("emptySound", "reloadSound")) {
+            String path = weapon.path(key).asText(null);
+            assertTrue(path != null && !path.isBlank(), WEAPON_SOUND_TEMPLATE + " declares no " + key);
+            assertTrue(Files.exists(repoRoot.resolve(path)), key + " points at a missing file: " + path);
+        }
+    }
+
     @Test
     void whatTheFilesSayIsWhatTheComponentGets() throws IOException {
         // The checks above read the JSON directly; this one goes through Jackson, so the two together

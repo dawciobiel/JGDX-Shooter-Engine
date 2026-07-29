@@ -3,7 +3,8 @@
   "type": "WEAPON",
   "templates": [
     "entities/templates/base/weapon_procedural_base.json",
-    "entities/templates/combat/weapon_projectile_base.json"
+    "entities/templates/combat/weapon_projectile_base.json",
+    "entities/templates/sounds/weapon_base.json"
   ],
   "components": {
     "Weapon": {
@@ -19,7 +20,7 @@
       "iconPath": "flamethrower.png",
       "shootSound": "assets/audio/entities/weapons/flamethrower/shoot.wav",
       "reloadSound": "assets/audio/entities/weapons/flamethrower/reload.wav",
-      "emptySound": "assets/audio/entities/weapons/flamethrower/empty_magazine.wav",
+      "emptySound": "assets/audio/entities/weapons/flamethrower/empty_weapon.wav",
       "idleSound": "assets/audio/entities/weapons/flamethrower/idle.wav",
       "muzzleOffset": { "x": 45.0, "y": 0.0 },
       "magazineSize": 100,

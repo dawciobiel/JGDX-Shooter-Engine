@@ -85,13 +85,13 @@
                 },
                 "Sound": {
                   "type": "object",
-                  "description": "Per-entity sounds, one definition per action. Read by SoundSystem; HIT, DEATH, TAUNT, MELEE and IDLE are consumed today.",
+                  "description": "Per-entity sounds, one definition per action. Read by SoundSystem; HIT, DEATH, TAUNT, MELEE and IDLE are consumed today. EMPTY_CLICK was removed: a dry-fire click belongs to WeaponComponent.emptySound, not to whoever holds the weapon.",
                   "properties": {
                     "actions": {
                       "type": "object",
                       "description": "Action name to sound definition. Unknown action names abort the mapping of the whole prefab, so they must match SoundComponent.Action exactly.",
                       "propertyNames": {
-                        "enum": ["SHOOT", "HIT", "DEATH", "WALK", "EMPTY_CLICK", "PICKUP", "TAUNT", "MELEE", "IDLE"]
+                        "enum": ["SHOOT", "HIT", "DEATH", "WALK", "PICKUP", "TAUNT", "MELEE", "IDLE"]
                       },
                       "additionalProperties": {
                         "type": "object",

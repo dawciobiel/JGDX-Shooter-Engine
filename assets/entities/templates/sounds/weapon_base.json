@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "components": {
+    "Weapon": {
+      "emptySound": "assets/audio/entities/weapons/empty_weapon.wav",
+      "reloadSound": "assets/audio/entities/weapons/reload.wav"
+    }
+  }
+}
