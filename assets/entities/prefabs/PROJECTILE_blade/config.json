@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "type": "PROJECTILE",
+  "templates": [
+    "entities/templates/base/projectile_default.json"
+  ],
+  "components": {
+    "Name": {
+      "name": "Blade"
+    },
+    "Projectile": {
+      "damage": 25,
+      "speed": 700,
+      "lifetime": 0.07,
+      "tags": [
+        "blade",
+        "melee"
+      ]
+    },
+    "Velocity": {
+      "baseSpeed": 700
+    },
+    "Collider": { "radius": 10, "category": "PLAYER_PROJ", "mask": ["WALL", "ENEMY"] },
+    "Renderer": {
+      "mode": "PROCEDURAL",
+      "properties": {
+        "isCircle": true,
+        "radius": 3.0,
+        "primaryColor": "#B0B8C0"
+      }
+    }
+  }
+}

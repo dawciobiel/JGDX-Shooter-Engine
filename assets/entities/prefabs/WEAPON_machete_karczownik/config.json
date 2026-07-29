@@ -9,9 +9,7 @@
     "Weapon": {
       "id": "machete_karczownik", "crosshairPath": "crosshairs/image0013.png",
       "name": "Maczeta Karczownik",
-      "attackType": "RAYCAST",
       "fireRate": 0.7,
-      "maxRange": 50,
       "iconPath": "machete_karczownik.png"
     },
     "Renderer": {

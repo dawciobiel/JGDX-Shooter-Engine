@@ -1,10 +1,14 @@
 {
   "components": {
     "Weapon": {
-      "attackType": "MELEE",
+      "attackType": "PROJECTILE",
+      "ammoId": "blade",
+      "consumesAmmo": false,
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_blade/config.json"
+      },
       "fireRate": 0.8,
-      "recoil": 0.0,
-      "maxRange": 40
+      "recoil": 0.0
     }
   }
 }

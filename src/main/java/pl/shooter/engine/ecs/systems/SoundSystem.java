@@ -349,20 +349,12 @@ public class SoundSystem extends GameSystem {
     }
 
     private void handleEmptyClick(EmptyWeaponEvent event) {
+        // No guard for magazine-less weapons here any more. This handler briefly refused to click for
+        // a weapon with magazineSize 0, because a blade sat permanently at magazineAmmo 0 and
+        // CombatSystem routed every trigger pull into the empty-click branch. That was the audio layer
+        // second-guessing combat; the branch itself is now gated on the weapon actually using
+        // ammunition, so the event no longer arrives for a blade at all.
         WeaponComponent weapon = entityManager.getComponent(event.entity, WeaponComponent.class);
-
-        // A weapon with no magazine cannot be empty, so it must not click. This is not hypothetical:
-        // weapon_melee_base.json declares no magazineSize, so a knife or machete sits permanently at
-        // magazineAmmo 0 and CombatSystem routes every trigger pull into the empty-click branch. The
-        // sound was inaudible only because no melee weapon declared emptySound and there was no
-        // default — adding the default would have made a machete click like a dry pistol on every
-        // swing. The underlying routing problem is recorded in docs/tasks.md; this guard keeps it from
-        // becoming audible in the meantime.
-        if (weapon != null && weapon.magazineSize <= 0) {
-            logger.trace("[SoundSystem] no empty click for a weapon with no magazine: {}", weapon.id);
-            return;
-        }
-
         playWeaponSound(weapon == null ? null : weapon.emptySound, DEFAULT_EMPTY, 0.3f);
     }
 
