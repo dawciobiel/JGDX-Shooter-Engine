@@ -1,0 +1,16 @@
+{
+  "components": {
+    "Sound": {
+      "actions": {
+        "TAUNT": {
+          "paths": [
+            "assets/audio/entities/player/taunt/evil_jest.wav",
+            "assets/audio/entities/player/taunt/evil_laugh.wav",
+            "assets/audio/entities/player/taunt/goblin_cackle.wav"
+          ],
+          "pitchVariation": 0.05
+        }
+      }
+    }
+  }
+}

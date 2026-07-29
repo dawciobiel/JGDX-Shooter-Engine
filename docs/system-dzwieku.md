@@ -63,7 +63,7 @@ wszystko poza nią psuje build.
 | dźwięk ciągły broni | `shootSound` + flaga `isSustained` | działa (miotacz ognia) |
 | buczenie trzymanej broni | `WeaponComponent.idleSound` | działa |
 | trafienie, śmierć | `SoundComponent` (`HIT`, `DEATH`), z wariantami | działa; **bez** fallbacku — bez komponentu nie gra nic |
-| taunt | `SoundComponent` (`TAUNT`), fallback: skan `audio/sfx/global/taunt/` | działa |
+| taunt | `SoundComponent` (`TAUNT`), **jawna lista per jednostka** | działa; wyzwalany serią zabójstw, nie każdym |
 | podniesienie przedmiotu | globalne `pickup.wav` | ścieżka żywa, **pliku nie ma** |
 | wybuch | globalne `explosion.wav` | ścieżka żywa, **pliku nie ma** |
 | ambient terenu | zaszyty w `getAmbianceForTile` | ścieżki poprawne, **plików nie ma** |
@@ -186,6 +186,47 @@ Pułapka: `AudioService` kluczuje cache **po rozwiązanej ścieżce**, więc pre
 rozwiązywać ją **dokładnie tak samo** jak miejsce odtwarzania. Inna forma tworzy
 drugi wpis w cache'u i plik dekoduje się w grze mimo „zrobionego" preloadu —
 poprawka wygląda wtedy na działającą, nie robiąc nic.
+
+---
+
+### 4.7 Taunty — kiedy się należą
+
+Taunt był najgorszym przypadkiem natłoku w silniku: `DamageSystem` publikował
+`TauntEvent` przy **każdej** śmierci, bez żadnego warunku, więc podczas strzelania
+zagłuszał wszystko inne. Decyduje o tym teraz `TauntSystem`, a warunki są **celowo
+niesymetryczne**, bo częstotliwość obu kierunków jest zupełnie inna:
+
+- **Gracz zabijający wrogów** — zdarza się bez przerwy, więc taunt po każdym
+  zabójstwie jest szumem. Potrzebna jest **seria**: `tauntKillThreshold` zabójstw
+  w oknie `tauntKillWindow` (domyślnie 4 w 2 s). Licznik **zeruje się po taunt'cie**,
+  więc długa seria taunt'uje co N zabójstw, a nie przy każdym powyżej progu. Razem
+  z dźwiękiem leci komunikat na HUD.
+- **Wróg zabijający gracza** — zdarzenie jednorazowe, kończące rundę, więc taunt leci
+  od razu. Bramkowanie go serią oznaczałoby, że nigdy nie zagra.
+
+Progi są **osobne od `multiKillThreshold`**, mimo że oba używają tego samego wzorca
+(licznik plus okno). W praktyce wartości multi-killa nastawia się skrajnie przy
+testowaniu tamtej funkcji, co uciszyłoby taunty jako efekt uboczny.
+
+Globalny wyłącznik siedzi w `game.json`, obok własnych progów taunta:
+
+```json
+"tauntsEnabled": true,
+"tauntKillThreshold": 4,
+"tauntKillWindow": 2.0
+```
+
+Wyłączenie wycisza taunty w obu kierunkach, niezależnie od tego, co deklarują encje.
+To `game.json`, a nie `engine.toml`, bo jest to przełącznik tego samego rodzaju co
+`enableHitFlash` i `enableCameraShake` — „wyłącz tę klasę informacji zwrotnej" — a nie
+element infrastruktury silnika. Trzymanie go osobno od jego własnych progów byłoby
+dodatkowo rozdzieleniem rzeczy, które konfiguruje się razem.
+
+**Pliki są deklarowane jawną listą per jednostka**, w konwencji
+`audio/entities/<kategoria>/<jednostka>/taunt/`. Zniknął skan katalogu
+`audio/sfx/global/taunt/`, który był ostatnią ścieżką dźwiękową, jakiej nie mógł
+sprawdzić test spójności — i który grał dla każdej encji, chcianej czy nie. Encja bez
+zadeklarowanego `TAUNT` po prostu nie taunt'uje.
 
 ---
 

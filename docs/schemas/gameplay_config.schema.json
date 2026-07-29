@@ -21,6 +21,23 @@
         "enableCameraShake": { "type": "boolean" },
         "multiKillThreshold": { "type": "integer" },
         "multiKillWindow": { "type": "number" },
+        "tauntsEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether taunts are played at all. false silences every taunt regardless of what entities declare."
+        },
+        "tauntKillThreshold": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4,
+          "description": "Kills the player must score inside tauntKillWindow before a taunt plays. Kept separate from multiKillThreshold, which is tuned for a different feature. 1 taunts on every kill."
+        },
+        "tauntKillWindow": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 2.0,
+          "description": "Seconds the taunt kill streak may span; each kill restarts the countdown."
+        },
         "difficulty": {
           "type": "string",
           "enum": ["EASY", "NORMAL", "HARD", "NIGHTMARE"]

@@ -43,9 +43,34 @@ public class GameplayConfig {
     
     @JsonProperty("multiKillThreshold")
     public int multiKillThreshold = 3;
-    
+
     @JsonProperty("multiKillWindow")
     public float multiKillWindow = 3.0f;
+
+    /**
+     * Whether taunts are played at all. {@code false} silences every taunt regardless of what
+     * entities declare — the switch to reach for when a taunt keeps drowning out whatever you are
+     * trying to hear. Sits next to its own thresholds, and alongside {@link #enableHitFlash} and
+     * {@link #enableCameraShake}, which are the same kind of "turn this feedback off" toggle.
+     */
+    @JsonProperty("tauntsEnabled")
+    public boolean tauntsEnabled = true;
+
+    /**
+     * Kills the player has to score inside {@link #tauntKillWindow} before a taunt is played.
+     * <p>
+     * Kept apart from {@link #multiKillThreshold} on purpose: the two happen to share a mechanism
+     * (a counter and a time window) but are tuned for different things, and in practice the multi-kill
+     * values get set to extremes while testing that feature, which would silence taunts as a side
+     * effect. A threshold of {@code 1} taunts on every kill, which is how it behaved before this
+     * became configurable — and it was too much.
+     */
+    @JsonProperty("tauntKillThreshold")
+    public int tauntKillThreshold = 4;
+
+    /** Seconds the taunt kill streak may span; each kill restarts the countdown. */
+    @JsonProperty("tauntKillWindow")
+    public float tauntKillWindow = 2.0f;
     
     @JsonProperty("difficulty")
     public Difficulty difficulty = Difficulty.NORMAL;

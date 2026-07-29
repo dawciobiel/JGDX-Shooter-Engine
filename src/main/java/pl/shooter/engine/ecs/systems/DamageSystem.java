@@ -192,13 +192,13 @@ public class DamageSystem extends GameSystem {
         // Notify systems about death (e.g., SoundSystem)
         eventBus.publish(new DeathEvent(victim, attackerId));
 
-        // Trigger Taunt for the attacker
+        // Taunt animation for the attacker. Whether a taunt *sound* is earned is TauntSystem's call —
+        // publishing TauntEvent here fired one on every single death, which drowned everything else.
         if (attacker != null) {
             AnimationComponent attackerAnim = entityManager.getComponent(attacker, AnimationComponent.class);
             if (attackerAnim != null) {
                 attackerAnim.currentState = AnimationComponent.State.TAUNT;
                 attackerAnim.stateTime = 0;
-                eventBus.publish(new pl.shooter.engine.events.TauntEvent(attacker));
             }
         }
 
