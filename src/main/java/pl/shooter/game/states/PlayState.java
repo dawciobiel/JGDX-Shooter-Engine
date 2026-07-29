@@ -45,6 +45,7 @@ import pl.shooter.engine.ecs.systems.MapCompletionSystem;
 import pl.shooter.engine.ecs.systems.MapSystem;
 import pl.shooter.engine.ecs.systems.MovementSystem;
 import pl.shooter.engine.ecs.systems.MultiKillSystem;
+import pl.shooter.engine.ecs.systems.TauntSystem;
 import pl.shooter.engine.ecs.systems.ParticleUpdateSystem;
 import pl.shooter.engine.ecs.systems.PathfindingSystem;
 import pl.shooter.engine.ecs.systems.PlayerStatsSystem;
@@ -192,6 +193,7 @@ public class PlayState extends GameState {
         }
         context.engine.addSystem(ambientSoundSystem);
         context.engine.addSystem(new MultiKillSystem(context.entityManager, context.eventBus, context.gameplayConfig));
+        context.engine.addSystem(new TauntSystem(context.entityManager, context.eventBus, context.gameplayConfig));
         context.engine.addSystem(new AnimationSystem(context.entityManager));
         
         context.engine.addSystem(new SpawningSystem(context.entityManager, context.entityFactory, map, context.eventBus));

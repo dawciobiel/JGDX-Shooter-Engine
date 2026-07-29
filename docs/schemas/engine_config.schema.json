@@ -3,47 +3,77 @@
   "title": "Engine Main Configuration",
   "type": "object",
   "properties": {
-    "version": { "type": "string" },
+    "version": {
+      "type": "string"
+    },
     "data": {
       "type": "object",
       "properties": {
         "paths": {
           "type": "object",
           "properties": {
-            "assetsRoot": { "type": "string" },
-            "entities": { "type": "string" },
-            "world": { "type": "string" }
+            "assetsRoot": {
+              "type": "string"
+            },
+            "entities": {
+              "type": "string"
+            },
+            "world": {
+              "type": "string"
+            }
           }
         },
         "debug": {
           "type": "object",
           "properties": {
-            "startMap": { "type": "string" },
-            "showHitboxes": { "type": "boolean" },
-            "showFps": { "type": "boolean" },
-            "showPaths": { "type": "boolean" },
-            "showEnemySight": { "type": "boolean" }
+            "startMap": {
+              "type": "string"
+            },
+            "showHitboxes": {
+              "type": "boolean"
+            },
+            "showFps": {
+              "type": "boolean"
+            },
+            "showPaths": {
+              "type": "boolean"
+            },
+            "showEnemySight": {
+              "type": "boolean"
+            }
           }
         },
         "performance": {
           "type": "object",
           "properties": {
-            "targetFps": { "type": "integer" },
-            "maxGlobalEntities": { "type": "integer" }
+            "targetFps": {
+              "type": "integer"
+            },
+            "maxGlobalEntities": {
+              "type": "integer"
+            }
           }
         },
         "combat": {
           "type": "object",
           "properties": {
-            "minEmptyClickDelay": { "type": "number" }
+            "minEmptyClickDelay": {
+              "type": "number"
+            }
           }
         },
         "rendererMode": {
           "type": "string",
-          "enum": ["PROCEDURAL", "SPRITE"]
+          "enum": [
+            "PROCEDURAL",
+            "SPRITE"
+          ]
         }
       }
     }
   },
-  "required": ["version", "data"]
+  "required": [
+    "version",
+    "data"
+  ]
 }

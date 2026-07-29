@@ -5,7 +5,8 @@
     "entities/templates/base/player_default.json",
     "entities/templates/stats/medium_health.json",
     "entities/templates/movement/player_standard.json",
-    "entities/templates/visuals/player_soldier.json"
+    "entities/templates/visuals/player_soldier.json",
+    "entities/templates/sounds/player_base.json"
   ],
   "components": {
     "Name": { "name": "Elite Soldier" },

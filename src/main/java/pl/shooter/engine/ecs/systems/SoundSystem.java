@@ -1,15 +1,11 @@
 package pl.shooter.engine.ecs.systems;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import org.slf4j.Logger;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.files.FileHandle;
-import com.badlogic.gdx.math.MathUtils;
 
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.assets.AudioService;
@@ -42,10 +38,8 @@ public class SoundSystem extends GameSystem {
     private final AudioService audioService;
     private final AssetService assetService;
     private final pl.shooter.engine.config.models.PlayerConfig playerConfig;
-    private final List<String> tauntFiles = new ArrayList<>();
     private final Map<Integer, IdleSoundInstance> activeIdleSounds = new HashMap<>();
     private final Map<Integer, IdleSoundInstance> activeSustainedSounds = new HashMap<>();
-    private boolean tauntsDiscovered = false;
 
     public SoundSystem(EntityManager entityManager, EventBus eventBus, AudioService audioService, AssetService assetService, pl.shooter.engine.config.models.PlayerConfig playerConfig) {
         super(entityManager);
@@ -67,10 +61,7 @@ public class SoundSystem extends GameSystem {
 
     @Override
     public void update(float deltaTime) {
-        if (!tauntsDiscovered) {
-            discoverTaunts();
-            tauntsDiscovered = true;
-        }
+        // Nothing periodic: every sound here is driven by an event.
     }
 
     private void handleSustainedSound(SustainedSoundEvent event) {
@@ -96,23 +87,6 @@ public class SoundSystem extends GameSystem {
         }
     }
 
-    private void discoverTaunts() {
-        // Taunts are in audio/sfx/global/taunt/
-        String resolvedDir = "assets/audio/sfx/global/taunt"; 
-        try {
-            FileHandle dir = Gdx.files.internal(resolvedDir);
-            if (dir.exists() && dir.isDirectory()) {
-                tauntFiles.clear();
-                for (FileHandle file : dir.list()) {
-                    if (file.extension().equalsIgnoreCase("wav") || file.extension().equalsIgnoreCase("mp3")) {
-                        tauntFiles.add(file.path());
-                    }
-                }
-            }
-        } catch (Exception e) {
-            // Silently ignore if directory doesn't exist
-        }
-    }
 
     private void handleIdleSound(IdleSoundEvent event) {
         if (event.entity == null) return;
@@ -153,12 +127,9 @@ public class SoundSystem extends GameSystem {
             }
         }
 
-        // Fallback to global random taunt
-        if (!tauntFiles.isEmpty()) {
-            String randomTaunt = tauntFiles.get(MathUtils.random(tauntFiles.size() - 1));
-            float volume = 0.8f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
-            audioService.playSound(randomTaunt, volume);
-        }
+        // No global fallback on purpose: taunts are declared per entity as an explicit list of paths,
+        // so the asset-consistency test can verify them. The directory scan this replaced was the last
+        // audio path nothing could check — and it played for every entity, wanted or not.
     }
 
     private void handleBulletFired(BulletFiredEvent event) {
@@ -247,7 +218,6 @@ public class SoundSystem extends GameSystem {
     }
 
     @Override public void dispose() {
-        tauntFiles.clear();
         for (IdleSoundInstance instance : activeIdleSounds.values()) {
             audioService.stopInstance(instance.path(), instance.instanceId());
         }
