@@ -51,7 +51,7 @@ public class SoundSystem extends GameSystem {
      */
     private static final String DEFAULT_SHOOT = "weapons/default/shoot.wav";
     private static final String DEFAULT_RELOAD = "weapons/default/reload.wav";
-    private static final String DEFAULT_EMPTY = "weapons/default/empty_weapon.wav";
+    private static final String DEFAULT_EMPTY = "weapons/default/empty.wav";
 
     /** Clock for {@link SoundDefinition#minInterval}; every sound here arrives between updates. */
     private float totalTime = 0f;
@@ -374,7 +374,7 @@ public class SoundSystem extends GameSystem {
      * {@code SoundComponent.Action} no longer lists {@code EMPTY_CLICK}.
      * <p>
      * Without the fallback, ten of the fifteen weapon prefabs were silent on both actions while
-     * {@code reload.wav} and {@code empty_weapon.wav} sat in the default directory with no consumer
+     * {@code reload.wav} and {@code empty.wav} sat in the default directory with no consumer
      * at all. The declared path is still preferred; the default only fills the gap.
      *
      * @param declared    the weapon's own path, already resolved, or {@code null}

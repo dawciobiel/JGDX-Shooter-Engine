@@ -4,7 +4,7 @@
   "templates": [
     "entities/templates/base/weapon_default.json",
     "entities/templates/combat/weapon_projectile_base.json",
-    "entities/templates/sounds/weapon_base.json"
+    "entities/templates/sounds/shooting_weapon_base.json"
   ],
   "components": {
     "Weapon": {
@@ -19,7 +19,7 @@
       "reloadTime": 3.0,
       "shootSound": "assets/audio/entities/weapons/landmine/place.wav",
       "reloadSound": "assets/audio/entities/weapons/landmine/reload.wav",
-      "emptySound": "assets/audio/entities/weapons/landmine/empty_weapon.wav",
+      "emptySound": "assets/audio/entities/weapons/landmine/empty.wav",
       "iconPath": "landmine_kit.png",
       "crosshairPath": "crosshairs/image0001.png",
       "muzzleOffset": { "x": 30.0, "y": 0.0 }

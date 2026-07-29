@@ -34,7 +34,7 @@ public class PreloadService {
         String fallbackReload = assetService.resolveAudioPath("weapons/default/reload.wav", "sfx", null);
         if (fallbackReload != null) audioService.loadSound(fallbackReload);
 
-        String fallbackEmpty = assetService.resolveAudioPath("weapons/default/empty_weapon.wav", "sfx", null);
+        String fallbackEmpty = assetService.resolveAudioPath("weapons/default/empty.wav", "sfx", null);
         if (fallbackEmpty != null) audioService.loadSound(fallbackEmpty);
 
         String fallbackPickup = assetService.resolveAudioPath("pickup.wav", "sfx", null);

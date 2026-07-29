@@ -402,10 +402,11 @@ Uwagi:
 Dźwięki deklaruje się w warstwie szablonów, w katalogu
 `assets/entities/templates/sounds/`, a nie w `visuals/` — te odpowiadają za
 wizualia. Mieszkają tam dziś trzy szablony: `zombie_base.json` i `player_base.json`
-(komponent `Sound`, czyli dźwięki encji) oraz **`weapon_base.json`** — ten deklaruje
-pola `Weapon.emptySound` i `Weapon.reloadSound`, bo dźwięki broni nie idą przez
-`SoundComponent` (patrz sekcja 3). Dziedziczy go **13 broni strzelających**; nóż i
-maczeta świadomie nie, bo broń bez magazynka nie może być pusta. `PrefabService`
+(komponent `Sound`, czyli dźwięki encji) oraz **`shooting_weapon_base.json`** — ten
+deklaruje pola `Weapon.emptySound` i `Weapon.reloadSound`, bo dźwięki broni nie idą
+przez `SoundComponent` (patrz sekcja 3). Nazwa mówi wprost „strzelająca", bo
+dziedziczy go **13 broni strzelających**, a nóż i maczeta świadomie nie: broń bez
+magazynka nie może być pusta. `PrefabService`
 scala szablony **polami**, nie całymi komponentami, więc szablon z dwoma polami
 `Weapon` nie wymazuje pozostałych, a deklaracja w samym prefabie wygrywa nad
 szablonem. Szablon dzielony przez wiele jednostek (np.

@@ -28,7 +28,7 @@ import static org.mockito.Mockito.when;
  * Covers the shared defaults for the dry-fire click and the reload.
  * <p>
  * Ten of the fifteen weapon prefabs declare neither sound, so both actions were silent for most of the
- * arsenal — while {@code reload.wav} and {@code empty_weapon.wav} sat in
+ * arsenal — while {@code reload.wav} and {@code empty.wav} sat in
  * {@code audio/sfx/global/weapons/default/} with no consumer in the codebase at all. Two halves of the
  * same gap, neither visible in a log.
  * <p>
@@ -39,12 +39,12 @@ import static org.mockito.Mockito.when;
 class SoundSystemWeaponFallbackTest {
 
     /** Names as passed to resolveAudioPath — the subpath is part of them, which is the usual trap. */
-    private static final String EMPTY_NAME = "weapons/default/empty_weapon.wav";
+    private static final String EMPTY_NAME = "weapons/default/empty.wav";
     private static final String RELOAD_NAME = "weapons/default/reload.wav";
-    private static final String EMPTY_RESOLVED = "assets/audio/sfx/global/weapons/default/empty_weapon.wav";
+    private static final String EMPTY_RESOLVED = "assets/audio/sfx/global/weapons/default/empty.wav";
     private static final String RELOAD_RESOLVED = "assets/audio/sfx/global/weapons/default/reload.wav";
 
-    private static final String OWN_EMPTY = "assets/audio/entities/weapons/flamethrower/empty_weapon.wav";
+    private static final String OWN_EMPTY = "assets/audio/entities/weapons/flamethrower/empty.wav";
     private static final String OWN_RELOAD = "assets/audio/entities/weapons/flamethrower/reload.wav";
 
     private Files originalFiles;
@@ -147,7 +147,7 @@ class SoundSystemWeaponFallbackTest {
         // Three weapon prefabs point at recordings that were never made — c4, grenade_launcher and
         // landmine. They should click like anything else instead of being quietly mute.
         filesPresent();
-        eventBus.publish(new EmptyWeaponEvent(weapon("assets/audio/entities/weapons/c4/empty_weapon.wav", null)));
+        eventBus.publish(new EmptyWeaponEvent(weapon("assets/audio/entities/weapons/c4/empty.wav", null)));
 
         verify(audioService).playSound(eq(EMPTY_RESOLVED), anyFloat());
     }
@@ -196,7 +196,7 @@ class SoundSystemWeaponFallbackTest {
     @Test
     void asksForTheDefaultsUnderTheWeaponsDefaultSubpath() {
         // resolveAudioPath appends the whole name to audio/sfx/global/, and these files live two levels
-        // deeper. A bare "empty_weapon.wav" resolves to null — the exact bug that kept the default
+        // deeper. A bare "empty.wav" resolves to null — the exact bug that kept the default
         // shot sound silent until it was fixed.
         filesPresent();
         eventBus.publish(new EmptyWeaponEvent(weapon(null, null)));

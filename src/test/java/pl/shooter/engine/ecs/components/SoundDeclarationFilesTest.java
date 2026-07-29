@@ -162,7 +162,7 @@ class SoundDeclarationFilesTest {
     /** Weapons that have no magazine, so no dry-fire click and no reload apply to them. */
     private static final Set<String> BLADED = Set.of("WEAPON_knife_wz98", "WEAPON_machete_karczownik");
 
-    private static final String WEAPON_SOUND_TEMPLATE = "entities/templates/sounds/weapon_base.json";
+    private static final String WEAPON_SOUND_TEMPLATE = "entities/templates/sounds/shooting_weapon_base.json";
 
     @Test
     void everyFiringWeaponInheritsTheSharedSoundTemplate() throws IOException {
