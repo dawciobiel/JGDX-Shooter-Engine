@@ -215,6 +215,66 @@ class AssetReferenceConsistencyTest {
         return out;
     }
 
+    /**
+     * Prefab and template references — {@code entities/...} paths, which the loaders resolve by
+     * prepending {@code assets/} when it is not already there.
+     * <p>
+     * Collected separately from the asset scan above because of where they sit in the document. A
+     * prefab path can be an object <b>key</b>, not a value: {@code startingEquipment.ammo} is a map
+     * from prefab path to amount, and {@link #collectFromJson} only ever looks at values. That is
+     * exactly how {@code "PICKUP_9mm_std/config.png"} — a {@code .png} extension on a prefab — sat in
+     * the {@code template} map, the file every new map is copied from. Template lists are missed for
+     * the other reason: they end in {@code .json}, which is not an asset extension.
+     * <p>
+     * Both failures are silent. A bad prefab path leaves the ammo simply absent, and
+     * {@code PrefabService.loadPrefabRaw} logs one line and returns {@code null} for a bad template,
+     * which the caller skips with {@code if (template != null)} — so the entity quietly loses every
+     * component that template carried.
+     */
+    private static List<Reference> prefabReferences() throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        List<Reference> out = new ArrayList<>();
+        List<Path> roots = List.of(
+                repoRoot.resolve("assets/entities"),
+                repoRoot.resolve("assets/world/maps"),
+                repoRoot.resolve("assets/data/configs"));
+        for (Path root : roots) {
+            if (!Files.isDirectory(root)) continue;
+            try (Stream<Path> files = Files.walk(root)) {
+                for (Path file : files.filter(p -> p.toString().endsWith(".json")).toList()) {
+                    JsonNode tree;
+                    try {
+                        tree = mapper.readTree(file.toFile());
+                    } catch (IOException malformed) {
+                        continue;
+                    }
+                    collectPrefabPaths(tree, repoRoot.relativize(file).toString(), out);
+                }
+            }
+        }
+        return out;
+    }
+
+    private static boolean looksLikePrefabPath(String value) {
+        return value.startsWith("entities/") || value.startsWith(ASSETS_ROOT + "/entities/");
+    }
+
+    /** Unlike {@link #collectFromJson}, this inspects field <b>names</b> as well as values. */
+    private static void collectPrefabPaths(JsonNode node, String origin, List<Reference> out) {
+        if (node.isObject()) {
+            node.fields().forEachRemaining(e -> {
+                if (looksLikePrefabPath(e.getKey())) {
+                    out.add(new Reference(e.getKey(), origin + " (key)", genericCandidates(e.getKey())));
+                }
+                collectPrefabPaths(e.getValue(), origin, out);
+            });
+        } else if (node.isArray()) {
+            node.forEach(child -> collectPrefabPaths(child, origin, out));
+        } else if (node.isTextual() && looksLikePrefabPath(node.asText())) {
+            out.add(new Reference(node.asText(), origin, genericCandidates(node.asText())));
+        }
+    }
+
     private static final Pattern AUDIO_CALL =
             Pattern.compile("resolveAudioPath\\(\\s*\"([^\"]+)\"\\s*,\\s*\"([^\"]+)\"");
     private static final Pattern GENERIC_CALL =
@@ -252,6 +312,26 @@ class AssetReferenceConsistencyTest {
     }
 
     // --- assertions -------------------------------------------------------------------------
+
+    @Test
+    void everyPrefabAndTemplateReferenceExists() throws IOException {
+        List<Reference> all = prefabReferences();
+        assertFalse(all.isEmpty(), "collected no prefab references at all — the scan is broken");
+
+        List<String> broken = all.stream()
+                .filter(r -> !r.resolves(repoRoot))
+                .map(r -> "  " + r.origin() + ": \"" + r.raw() + "\"")
+                .distinct()
+                .sorted()
+                .toList();
+
+        // No ACCEPTED_GAPS here, unlike the asset scan: unfinished content explains a missing
+        // recording, but never a prefab or template that is referenced and does not exist.
+        assertTrue(broken.isEmpty(), () -> """
+                %d prefab/template reference(s) point at a file that does not exist:
+
+                %s""".formatted(broken.size(), String.join("\n", broken)));
+    }
 
     @Test
     void everyAssetReferenceResolvesOrIsAnAcceptedGap() throws IOException {
