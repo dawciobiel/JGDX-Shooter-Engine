@@ -83,7 +83,15 @@ public class SoundSystem extends GameSystem {
 
         SoundComponent sc = entityManager.getComponent(entity, SoundComponent.class);
         SoundDefinition definition = sc == null ? null : sc.definition(action);
-        if (definition == null || !definition.shouldPlay(totalTime)) return;
+        if (definition == null) return;
+
+        if (!definition.shouldPlay(totalTime)) {
+            // Traced because chance and minInterval are tuned by ear: without this, a value set too
+            // aggressively is indistinguishable from a sound that was never wired up.
+            logger.trace("[SoundSystem] {} suppressed for entity {} (chance {}, minInterval {})",
+                    action, entity.getId(), definition.chance, definition.minInterval);
+            return;
+        }
 
         String resolved = definition.pick();
         if (resolved == null) return;
@@ -94,7 +102,10 @@ public class SoundSystem extends GameSystem {
         }
 
         float volume = baseVolume * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
-        audioService.playSound(resolved, volume, definition.rollPitch());
+        float pitch = definition.rollPitch();
+        logger.trace("[SoundSystem] {} played for entity {} at volume {} pitch {}: {}",
+                action, entity.getId(), volume, pitch, resolved);
+        audioService.playSound(resolved, volume, pitch);
     }
 
     private void handleSustainedSound(SustainedSoundEvent event) {
