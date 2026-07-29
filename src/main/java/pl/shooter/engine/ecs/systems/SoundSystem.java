@@ -12,6 +12,7 @@ import pl.shooter.engine.assets.AudioService;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
+import pl.shooter.engine.ecs.components.HealthComponent;
 import pl.shooter.engine.ecs.components.SoundComponent;
 import pl.shooter.engine.ecs.components.SoundDefinition;
 import pl.shooter.engine.ecs.components.WeaponComponent;
@@ -45,6 +46,17 @@ public class SoundSystem extends GameSystem {
     /** Clock for {@link SoundDefinition#minInterval}; every sound here arrives between updates. */
     private float totalTime = 0f;
 
+    /**
+     * How often self-scheduling sounds are checked. Deliberately far coarser than a frame: an idle
+     * vocalisation is due every few seconds, so polling 60 times a second would allocate an entity
+     * list per frame — which {@code EntityManager.getEntitiesWithComponents} does — to answer "not
+     * yet" 59 times out of 60. The cost is that a wait is rounded up to the next tick, which at this
+     * granularity cannot be heard.
+     */
+    private static final float IDLE_POLL_INTERVAL = 0.2f;
+
+    private float idlePollTimer = 0f;
+
     public SoundSystem(EntityManager entityManager, EventBus eventBus, AudioService audioService, AssetService assetService, pl.shooter.engine.config.models.PlayerConfig playerConfig) {
         super(entityManager);
         this.audioService = audioService;
@@ -66,9 +78,38 @@ public class SoundSystem extends GameSystem {
 
     @Override
     public void update(float deltaTime) {
-        // No sound is started here — every one is driven by an event. The clock is kept so those
-        // events can be told how long it has been since the entity last made this particular noise.
+        // The clock lets event-driven sounds know how long it has been since this entity last made
+        // this particular noise, and drives the self-scheduling ones below.
         totalTime += deltaTime;
+
+        idlePollTimer += deltaTime;
+        if (idlePollTimer < IDLE_POLL_INTERVAL) return;
+        idlePollTimer = 0f;
+
+        playScheduledSounds();
+    }
+
+    /**
+     * Plays idle vocalisations that have come due. Unlike every other sound here there is no event to
+     * react to — a creature moaning between fights is not triggered by anything, so the system has to
+     * ask.
+     */
+    private void playScheduledSounds() {
+        for (Entity entity : entityManager.getEntitiesWithComponents(SoundComponent.class)) {
+            SoundComponent sc = entityManager.getComponent(entity, SoundComponent.class);
+            SoundDefinition definition = sc == null ? null : sc.definition(SoundComponent.Action.IDLE);
+            if (definition == null) continue;
+
+            // A corpse does not moan. Checked before asking whether the sound is due, so a dead body
+            // does not keep drawing waits. Checked here rather than in the definition, which knows
+            // about timing and nothing about the entity it belongs to.
+            HealthComponent health = entityManager.getComponent(entity, HealthComponent.class);
+            if (health != null && health.isDead) continue;
+
+            if (definition.isDue(totalTime)) {
+                play(entity, SoundComponent.Action.IDLE, definition, 0.6f);
+            }
+        }
     }
 
     /**
@@ -93,6 +134,15 @@ public class SoundSystem extends GameSystem {
             return;
         }
 
+        play(entity, action, definition, baseVolume);
+    }
+
+    /**
+     * Plays the action, past whatever decided it should happen. Split from {@link #playAction} because
+     * self-scheduling sounds reach this point through {@link SoundDefinition#isDue(float)} instead of
+     * {@link SoundDefinition#shouldPlay(float)}, and must not pass through both gates.
+     */
+    private void play(Entity entity, SoundComponent.Action action, SoundDefinition definition, float baseVolume) {
         String resolved = definition.pick();
         if (resolved == null) return;
         if (!Gdx.files.internal(resolved).exists()) {

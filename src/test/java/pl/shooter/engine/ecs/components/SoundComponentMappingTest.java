@@ -76,12 +76,13 @@ class SoundComponentMappingTest {
 
     @Test
     void anUnknownActionNameIsRejectedRatherThanIgnored() {
-        // IDLE is not in Action. Jackson refusing it is what makes the mistake visible at all — but it
+        // SCREAM is not in Action. Jackson refusing it is what makes the mistake visible at all — but it
         // costs the whole prefab, which is why entity.schema.json now constrains the action names too.
+        // This used to be spelled IDLE, back when that name was the live example of a missing action.
         IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class,
-                () -> map(Map.of("actions", Map.of("IDLE", Map.of("paths", List.of("i.wav"))))));
+                () -> map(Map.of("actions", Map.of("SCREAM", Map.of("paths", List.of("s.wav"))))));
 
-        assertTrue(thrown.getMessage().contains("IDLE"), thrown.getMessage());
+        assertTrue(thrown.getMessage().contains("SCREAM"), thrown.getMessage());
     }
 
     @Test

@@ -85,13 +85,13 @@
                 },
                 "Sound": {
                   "type": "object",
-                  "description": "Per-entity sounds, one definition per action. Read by SoundSystem; HIT, DEATH, TAUNT and MELEE are consumed today.",
+                  "description": "Per-entity sounds, one definition per action. Read by SoundSystem; HIT, DEATH, TAUNT, MELEE and IDLE are consumed today.",
                   "properties": {
                     "actions": {
                       "type": "object",
                       "description": "Action name to sound definition. Unknown action names abort the mapping of the whole prefab, so they must match SoundComponent.Action exactly.",
                       "propertyNames": {
-                        "enum": ["SHOOT", "HIT", "DEATH", "WALK", "EMPTY_CLICK", "PICKUP", "TAUNT", "MELEE"]
+                        "enum": ["SHOOT", "HIT", "DEATH", "WALK", "EMPTY_CLICK", "PICKUP", "TAUNT", "MELEE", "IDLE"]
                       },
                       "additionalProperties": {
                         "type": "object",
@@ -120,7 +120,13 @@
                             "type": "number",
                             "minimum": 0,
                             "default": 0,
-                            "description": "Shortest gap in seconds between two plays of this action on one entity. Guards against an action firing faster than a sound can be heard as separate — a zombie under automatic fire takes a hit every few frames, and without a floor its grunt stacks into a buzz. Per-entity, so it does not cap how many units may be heard at once. Zero imposes no limit."
+                            "description": "Shortest gap in seconds between two plays of this action on one entity. Guards against an action firing faster than a sound can be heard as separate — a zombie under automatic fire takes a hit every few frames, and without a floor its grunt stacks into a buzz. Per-entity, so it does not cap how many units may be heard at once. Zero imposes no limit. When maxInterval is set, this is also the shortest of the randomised waits."
+                          },
+                          "maxInterval": {
+                            "type": "number",
+                            "minimum": 0,
+                            "default": 0,
+                            "description": "Longest gap in seconds for an action that schedules itself instead of reacting to an event, such as an idle vocalisation. Setting it makes the declaration repeating: the wait before each play is drawn fresh from [minInterval, maxInterval]. Zero — the default — keeps the action event-driven. A randomised wait is required rather than chance alone, because a probability evaluated every frame collapses to a fixed cadence at 60 fps."
                           }
                         },
                         "required": ["paths"],

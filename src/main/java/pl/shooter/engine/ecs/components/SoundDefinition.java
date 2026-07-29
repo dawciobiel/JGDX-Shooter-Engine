@@ -57,6 +57,21 @@ public class SoundDefinition {
      */
     public float minInterval = 0f;
 
+    /**
+     * Longest gap in seconds for an action that <b>schedules itself</b> rather than reacting to an
+     * event. Setting it turns the declaration into a repeating one: the sound plays again after a wait
+     * drawn fresh from {@code [minInterval, maxInterval]}, driven by {@link #isDue(float)}.
+     * <p>
+     * Zero — the default — means the action is event-driven and never plays on its own.
+     * <p>
+     * A randomised wait is what {@link #chance} cannot substitute for here. A creature's idle grunt is
+     * evaluated every frame, and at 60 fps a probability per frame collapses to "plays almost
+     * immediately, every time the floor expires": the cadence ends up fixed no matter what the
+     * probability is. Only drawing the interval itself makes the rhythm irregular. Same pattern as
+     * {@code soundscape.randomEvents} in {@code AmbientSoundSystem}.
+     */
+    public float maxInterval = 0f;
+
     /** Which variant {@link #pick()} returned last, so it is not repeated back to back. */
     @JsonIgnore
     private int lastIndex = -1;
@@ -64,6 +79,10 @@ public class SoundDefinition {
     /** When {@link #shouldPlay(float)} last allowed a play; negative means never. */
     @JsonIgnore
     private float lastPlayTime = -1f;
+
+    /** When the next self-scheduled play is due; negative means no wait has been drawn yet. */
+    @JsonIgnore
+    private float nextPlayTime = -1f;
 
     public SoundDefinition() {}
 
@@ -90,6 +109,37 @@ public class SoundDefinition {
 
         lastPlayTime = now;
         return true;
+    }
+
+    /**
+     * Whether a self-scheduling action is due, for callers that poll every frame. Returns {@code false}
+     * for an event-driven declaration, so polling every {@code SoundDefinition} is harmless.
+     * <p>
+     * The first call only draws the wait and returns {@code false} — a freshly spawned creature stays
+     * quiet for a moment instead of vocalising the instant it appears, which also stops a group that
+     * spawns together from grunting in unison.
+     * <p>
+     * {@link #chance} still applies on top: when the wait expires the sound may be skipped, and the next
+     * wait is drawn either way, so it thins out the vocalisations rather than delaying them. Ignoring it
+     * here would leave a declared value doing nothing.
+     *
+     * @param now seconds since the system started, monotonically increasing
+     */
+    public boolean isDue(float now) {
+        if (maxInterval <= 0f || paths.isEmpty()) return false;
+
+        if (nextPlayTime < 0f) {
+            scheduleNext(now);
+            return false;
+        }
+        if (now < nextPlayTime) return false;
+
+        scheduleNext(now);
+        return chance >= 1f || MathUtils.random() < chance;
+    }
+
+    private void scheduleNext(float now) {
+        nextPlayTime = now + MathUtils.random(Math.min(minInterval, maxInterval), maxInterval);
     }
 
     /**

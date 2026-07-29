@@ -12,13 +12,16 @@ i nie są tu powtarzane.
 | Element | Rola |
 |---|---|
 | `AudioService` | jedyne wyjście do libGDX-a; cache `ścieżka → Sound`, start/stop instancji, zmiana głośności działającej |
-| `SoundSystem` | dźwięki zdarzeń: strzał, trafienie, śmierć, atak wręcz, przeładowanie, pusty magazynek, podniesienie przedmiotu, taunt, dźwięki ciągłe |
+| `SoundSystem` | dźwięki encji: strzał, trafienie, śmierć, atak wręcz, przeładowanie, pusty magazynek, podniesienie przedmiotu, taunt, dźwięki ciągłe, pomruk bezczynności |
 | `AmbientSoundSystem` | tło: soundscape mapy, ambient terenu, pętla pogody, muzyka mapy, wyzwalacze strefowe |
 | `SoundComponent` | dźwięki **per encja**, mapa `akcja → SoundDefinition` |
 | `WeaponComponent` | dźwięki **per broń**: `shootSound`, `reloadSound`, `emptySound`, `idleSound` |
 
-Podział jest celowy: `SoundSystem` reaguje na zdarzenia rozgrywki,
-`AmbientSoundSystem` prowadzi rzeczy ciągłe, których nikt nie „wyzwala".
+Podział jest celowy, ale przebiega **wzdłuż encji, nie wzdłuż zdarzeń**: `SoundSystem`
+odpowiada za to, co wydaje z siebie konkretna jednostka, `AmbientSoundSystem` za tło
+mapy. Do niedawna pokrywało się to z podziałem „zdarzeniowe vs ciągłe", ale przestało:
+pomruk bezczynności należy do jednostki, a nie odpala go żadne zdarzenie — `SoundSystem`
+sam pyta, czy już czas (sekcja 4.2).
 
 ---
 
@@ -65,6 +68,7 @@ wszystko poza nią psuje build.
 | trafienie, śmierć | `SoundComponent` (`HIT`, `DEATH`), z wariantami | działa; **bez** fallbacku — bez komponentu nie gra nic |
 | taunt | `SoundComponent` (`TAUNT`), **jawna lista per jednostka** | działa; wyzwalany serią zabójstw, nie każdym |
 | atak wręcz | `SoundComponent` (`MELEE`), zdarzenie `MeleeEvent` | działa; odpalany zamachem, nie trafieniem |
+| pomruk jednostki | `SoundComponent` (`IDLE`), **bez zdarzenia** | działa; planuje się sam, odstęp losowany |
 | podniesienie przedmiotu | globalne `pickup.wav` | ścieżka żywa, **pliku nie ma** |
 | wybuch | globalne `explosion.wav` | ścieżka żywa, **pliku nie ma** |
 | ambient terenu | zaszyty w `getAmbianceForTile` | ścieżki poprawne, **plików nie ma** |
@@ -79,7 +83,7 @@ broni należy do stworzenia, nie do broni, której ono nie ma.
 
 Głośność każdego dźwięku to `mnożnik × sfxVolume × masterVolume`
 (muzyka: `musicVolume × masterVolume`). Mnożniki są zaszyte w `SoundSystem`
-i różnicują wagę zdarzeń: śmierć i taunt `0.8`, atak wręcz `0.7`, trafienie `0.6`,
+i różnicują wagę zdarzeń: śmierć i taunt `0.8`, atak wręcz `0.7`, trafienie i pomruk `0.6`,
 przeładowanie `0.5`, strzał `0.4`, pusty magazynek `0.3`, buczenie broni `0.2`.
 
 Atak wręcz stoi **powyżej** trafienia, choć znaczy mniej, bo samo nagranie jest cichsze:
@@ -109,8 +113,13 @@ Standardowe rozwiązania, w kolejności skuteczności:
    `Sound.play(volume, pitch, pan)`. Trzymać małe wartości: powyżej mniej więcej ±10%
    głos zaczyna brzmieć jak inne stworzenie.
 
-W repozytorium leży 24-plikowa paczka pomruków zombie (`zombie_1..24.wav`) —
-dokładnie materiał pod warianty.
+W repozytorium leżą dwie różne rodziny nagrań zombie i **nie wolno ich mieszać**:
+`zombie_1..24.wav` to krótkie, głośne krzyki na −12…−18 LUFS (z tej rodziny jest `hit.wav`),
+a `zombienoise1..3.wav` to dłuższe, ciche pomruki na −40…−48 LUFS — i właśnie te trzy grają
+dziś jako warianty `IDLE`. Uwaga na pomiar: pliki krótsze niż 400 ms pokazują w `ebur128`
+−70 LUFS, co jest **odczytem „brak danych"**, a nie poziomem, bo EBU R128 potrzebuje bloku
+400 ms. Tak wyglądają `zombie_24.wav` i `zombie_attack.wav`; takie pliki normalizuje się
+szczytowo.
 
 ### 4.2 Kadencja — dlaczego `WALK` to nie kwestia prawdopodobieństwa
 
@@ -124,8 +133,28 @@ na sekundę.
 - Limit jednoczesnych dźwięków tym bardziej nie: klip 0,3 s przy limicie 1 daje równe
   ~3,3 kroku na sekundę, znowu bez związku z prędkością.
 
-Oba parametry z sekcji 5 są więc **zaimplementowane, ale dla `WALK` niewystarczające** —
-i dlatego `WALK` nie został włączony razem z nimi.
+Oba parametry są więc **zaimplementowane, ale dla `WALK` niewystarczające** — i dlatego
+`WALK` nie został włączony razem z nimi.
+
+Dla **pomruku bezczynności** (`IDLE`) rozwiązaniem jest natomiast właśnie **losowany odstęp**,
+bo tam żaden rytm nie jest potrzebny — wręcz przeciwnie, chodzi o brak rytmu.
+`maxInterval` zamienia deklarację w powtarzającą się: przed każdym odtworzeniem losowany jest
+czas oczekiwania z `[minInterval, maxInterval]`. **Zaimplementowane** — `SoundDefinition.isDue()`,
+odpytywane przez `SoundSystem`.
+
+Dlaczego nie samo `chance`: pomruk jest sprawdzany co klatkę, więc prawdopodobieństwo na klatkę
+degeneruje się do „gra niemal natychmiast, ilekroć minie próg" — kadencja wychodzi **stała**
+niezależnie od wartości. Nieregularność daje wyłącznie losowanie samego odstępu. Ten sam wzorzec
+co `soundscape.randomEvents` w `AmbientSoundSystem`.
+
+Dwa szczegóły, które łatwo przeoczyć:
+
+- **Pierwsze sprawdzenie tylko losuje czas i milczy.** Inaczej jednostka pomrukuje w chwili
+  pojawienia się, a grupa zespawnowana razem — zgodnym chórem.
+- **Odpytywanie jest rzadsze niż klatka** (0,2 s). `EntityManager.getEntitiesWithComponents`
+  alokuje listę przy każdym wywołaniu, więc przegląd 60 razy na sekundę alokowałby ją tylko po to,
+  by 59 razy odpowiedzieć „jeszcze nie". Zaokrąglenie oczekiwania do 0,2 s jest niesłyszalne przy
+  odstępach rzędu sekund.
 
 Potrzebny jest **odstęp** skalowany prędkością. Wzorzec już w silniku istnieje —
 `AmbientSoundSystem` odlicza `deltaTime` od wylosowanego `MathUtils.random(minInterval, maxInterval)`
@@ -144,7 +173,7 @@ Dwadzieścia zombie pomrukujących naraz to hałas. Trzeba tu rozróżnić **dwa
 zakresy**, bo prowadzą do różnych implementacji:
 
 - **per encja** — jedna jednostka nie ma pomrukiwać co klatkę. Rozwiązuje to odstęp,
-  nie limit. **Zaimplementowane** — `minInterval` w deklaracji akcji, odliczany
+  nie limit — dla `IDLE` losowany (4–11 s u zombie), dla akcji zdarzeniowych stały próg. **Zaimplementowane** — `minInterval` w deklaracji akcji, odliczany
   względem czasu `SoundSystem`; stan siedzi w komponencie, więc każda encja ma własny
   licznik. Używa go dziś `HIT` zombie (`0.12` s), bo pod ogniem automatycznym
   trafienia lecą co kilka klatek i ten sam pomruk zlewa się w buczenie.
@@ -276,11 +305,13 @@ Stan obecny — zaimplementowane jest wszystko poza `maxConcurrent`:
     },
     "IDLE": {
       "paths": [
-        "assets/audio/entities/enemies/zombie/others/zombie_1.wav",
-        "assets/audio/entities/enemies/zombie/others/zombie_2.wav"
+        "assets/audio/entities/enemies/zombie/idle_1.wav",
+        "assets/audio/entities/enemies/zombie/idle_2.wav",
+        "assets/audio/entities/enemies/zombie/idle_3.wav"
       ],
-      "chance": 0.25,
+      "pitchVariation": 0.12,
       "minInterval": 4.0,
+      "maxInterval": 11.0,
       "maxConcurrent": 2
     }
   }
@@ -292,7 +323,8 @@ Stan obecny — zaimplementowane jest wszystko poza `maxConcurrent`:
 | `paths` | lista nagrań do wyboru; przy jednym nagraniu lista jednoelementowa | wymagane, min. 1 | **działa** |
 | `pitchVariation` | rozrzut tempa odtwarzania jako część całości; `0.08` to ±8% | `0` | **działa** |
 | `chance` | prawdopodobieństwo odtworzenia; `(0..1]` | `1.0` | **działa** |
-| `minInterval` | minimalny odstęp między odtworzeniami tej akcji dla tej encji (s) | `0` | **działa** |
+| `minInterval` | minimalny odstęp między odtworzeniami tej akcji dla tej encji (s); przy `maxInterval` także dolna granica losowania | `0` | **działa** |
+| `maxInterval` | górna granica losowanego odstępu; ustawienie czyni akcję **samoplanującą się** | `0` (akcja zdarzeniowa) | **działa** |
 | `maxConcurrent` | limit jednoczesnych wystąpień **w całej scenie** | bez limitu | projekt |
 
 `paths` jest **listą także dla jednego pliku** — jeden sposób zapisu zamiast dwóch,
@@ -319,6 +351,9 @@ Uwagi:
   właśnie tyle. Dlatego jedna metoda `shouldPlay(now)` stosuje oba warunki i sama zapisuje
   czas: rozbicie na zapytanie plus osobne `markPlayed` znaczyłoby, że wołający, który
   zapomni drugiej połowy, po cichu wyłącza `minInterval`.
+- **`chance` działa też przy akcjach samoplanujących się**, ale nie opóźnia — przy nieudanym
+  rzucie kolejny odstęp jest losowany tak samo, więc pomruki się przerzedzają, a nie odsuwają.
+  Ignorowanie tam `chance` zostawiłoby zadeklarowaną wartość bez efektu.
 - `chance` niższe od `1.0` przy zdarzeniach jednorazowych i znaczących (`DEATH`)
   wygląda jak błąd, nie jak efekt — tam nie ruszać. Schema odrzuca `0`: wyciszenie akcji
   przez wpisanie zera zostawiłoby deklarację, która wygląda na czynną. Akcję się usuwa.

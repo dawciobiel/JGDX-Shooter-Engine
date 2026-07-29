@@ -29,7 +29,14 @@ public class SoundComponent implements Component {
         EMPTY_CLICK,
         PICKUP, // New action for collecting items
         TAUNT,
-        MELEE
+        MELEE,
+        /**
+         * The creature's own idle vocalisation — a zombie's moan between fights. Distinct from
+         * {@code WeaponComponent.idleSound}, which is a held weapon's hum and travels by
+         * {@code IdleSoundEvent}; the two are unrelated despite the shared word. This one has no
+         * event: it schedules itself through {@code SoundDefinition.maxInterval}.
+         */
+        IDLE
     }
 
     public Map<Action, SoundDefinition> actions = new HashMap<>();
