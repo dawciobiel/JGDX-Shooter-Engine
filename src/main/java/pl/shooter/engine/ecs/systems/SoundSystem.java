@@ -74,6 +74,9 @@ public class SoundSystem extends GameSystem {
         eventBus.subscribe(TauntEvent.class, this::handleTaunt);
         eventBus.subscribe(MeleeEvent.class, this::handleMeleeSound);
         eventBus.subscribe(SustainedSoundEvent.class, this::handleSustainedSound);
+        // Was missing entirely: handleDetonation existed, imported its event and was never
+        // subscribed, so explosions have been silent for reasons no missing file explains.
+        eventBus.subscribe(DetonationEvent.class, this::handleDetonation);
     }
 
     @Override
