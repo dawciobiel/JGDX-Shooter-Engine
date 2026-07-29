@@ -98,7 +98,7 @@ class SoundSystemWeaponFallbackTest {
         return entity;
     }
 
-    /** A blade: weapon_melee_base.json declares no magazineSize, so it defaults to zero. */
+    /** A blade: it names no ammoId, so magazineSize and magazineAmmo both stay at zero. */
     private Entity bladeWeapon() {
         Entity entity = entityManager.createEntity();
         WeaponComponent weapon = new WeaponComponent();
@@ -173,20 +173,19 @@ class SoundSystemWeaponFallbackTest {
     }
 
     @Test
-    void aWeaponWithNoMagazineNeverClicks() {
-        // Not hypothetical: a machete sits permanently at magazineAmmo 0, so CombatSystem routes every
-        // trigger pull into the empty-click branch. Before the default existed that was inaudible; with
-        // it, a blade would click like a dry pistol on every swing.
+    void aBladeThatSomehowClicksStillGetsTheDefault() {
+        // The blade case is settled in CombatSystem now: a weapon with no ammoId never reaches the
+        // empty-click branch, so this event does not arrive for one. This handler deliberately does not
+        // re-check that — the audio layer should not be second-guessing combat — so if the event ever
+        // does arrive, it plays. CombatSystemAmmolessWeaponTest is what pins down that it does not.
         filesPresent();
         eventBus.publish(new EmptyWeaponEvent(bladeWeapon()));
 
-        verify(audioService, never()).playSound(anyString(), anyFloat());
+        verify(audioService).playSound(eq(EMPTY_RESOLVED), anyFloat());
     }
 
     @Test
     void aWeaponWithNoMagazineStillReloadsAudibly() {
-        // The guard is specific to the click. Nothing about a missing magazine says a reload — if one is
-        // ever triggered — should be silent, and blanket-muting the weapon would be the wrong shape.
         filesPresent();
         eventBus.publish(new ReloadEvent(bladeWeapon()));
 

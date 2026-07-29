@@ -9,7 +9,6 @@
     "Weapon": {
       "id": "knife_wz98", "crosshairPath": "crosshairs/image0013.png",
       "name": "Nóż szturmowy Wz. 98",
-      "attackType": "RAYCAST",
       "fireRate": 0.5,
       "iconPath": "knife_wz98.png"
     },

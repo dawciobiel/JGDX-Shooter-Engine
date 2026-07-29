@@ -22,12 +22,34 @@ public class WeaponComponent implements Component {
     public String ammoId;
     public java.util.List<String> allowedAmmoTags;
     public String activeAmmoId;
-    public Map<String, String> fireModes;
+    /**
+     * Per-mode settings read by the fire paths: {@code primary} (projectile prefab), {@code damage},
+     * {@code laserColor}.
+     * <p>
+     * Initialised empty rather than left null because every fire path dereferences it directly, while
+     * null-checking only the values inside. The knife and the machete are the only prefabs that declare
+     * no {@code fireModes} at all, and they were also the only weapons that could never fire — so the
+     * NullPointerException hiding here had nothing to trip it. Fixing their ammunition without this
+     * would have crashed on the first swing.
+     */
+    public Map<String, String> fireModes = new HashMap<>();
     public float fireRate;
     public float spread;
     public int magazineSize;
     public int magazineAmmo;
     public int reserveAmmo;
+    /**
+     * Whether firing depletes the magazine. {@code false} makes the weapon inexhaustible while still
+     * naming an {@link #ammoId} — a blade, whose ammunition is the blade itself.
+     * <p>
+     * Separate from {@code ammoId} on purpose, so every weapon keeps the same shape: the id says
+     * <em>what</em> strikes the target, which is what damage statistics can later be grouped by, and
+     * this flag says whether striking uses something up. Deriving "inexhaustible" from a missing
+     * {@code ammoId} instead would have made blades the one weapon class with no ammunition type, and
+     * {@code EntityFactory} already treats a missing id as a misconfiguration worth warning about.
+     */
+    public boolean consumesAmmo = true;
+
     public boolean isAutomatic;
     public float recoil;
     public String iconPath;

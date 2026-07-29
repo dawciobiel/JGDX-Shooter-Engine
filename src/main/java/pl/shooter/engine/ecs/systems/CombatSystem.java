@@ -97,7 +97,12 @@ public class CombatSystem extends GameSystem {
 
             // Handle Shooting Intent (Weapon only)
             if (ic.wantsToShoot && weapon != null) {
-                if (!weapon.isReloading && weapon.magazineAmmo > 0 && (totalTime - weapon.lastShotTime) >= weapon.fireRate) {
+                // A weapon that consumes nothing is never held back by an empty magazine. Without this
+                // the knife and the machete could not attack at all: with no magazineSize declared,
+                // magazineAmmo sat at 0 and this condition never held, so every trigger pull fell
+                // through to the empty-click branch below instead of attacking.
+                boolean hasShot = !weapon.consumesAmmo || weapon.magazineAmmo > 0;
+                if (!weapon.isReloading && hasShot && (totalTime - weapon.lastShotTime) >= weapon.fireRate) {
                     weapon.triggerShoot(totalTime);
                     eventBus.publish(new ShootEvent(entity, ic.targetX, ic.targetY, weapon.id));
                     eventBus.publish(new BulletFiredEvent(entity, weapon.shootSound, null));
@@ -109,7 +114,13 @@ public class CombatSystem extends GameSystem {
                         eventBus.publish(new pl.shooter.engine.events.SustainedSoundEvent(entity, weapon.shootSound, true));
                     }
                     weapon.lastUpdateFrameTime = totalTime;
-                } else if (weapon.magazineAmmo <= 0 && !weapon.isReloading && (totalTime - weapon.lastShotTime) >= weapon.fireRate) {
+                // The consumesAmmo test here is defensive, not load-bearing: with consumesAmmo false the
+                // branch above is always eligible, so this one is unreachable for a blade — verified by
+                // removing it and watching the suite stay green. It is kept because the reachability
+                // argument depends on three conditions lining up, and a weapon that stops consuming
+                // ammunition should not report an empty magazine under any of them.
+                } else if (weapon.consumesAmmo && weapon.magazineAmmo <= 0 && !weapon.isReloading
+                        && (totalTime - weapon.lastShotTime) >= weapon.fireRate) {
                     // Debounced Empty Click
                     float minDelay = configService.getEngineConfig().combat.minEmptyClickDelay;
                     if ((totalTime - weapon.lastShotTime) >= Math.max(weapon.fireRate, minDelay)) {

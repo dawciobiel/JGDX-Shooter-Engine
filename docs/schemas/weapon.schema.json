@@ -19,6 +19,7 @@
           "fireRate": { "type": "number" },
           "spread": { "type": "number" },
           "magazineSize": { "type": "integer" },
+          "consumesAmmo": { "type": "boolean", "default": true, "description": "Whether firing depletes the magazine. false makes the weapon inexhaustible while still naming an ammoId \u2014 a blade, whose ammunition is the blade itself. Kept separate from ammoId so every weapon has the same shape: the id says what strikes the target, this says whether striking uses something up." },
           "isAutomatic": { "type": "boolean" },
           "autoReload": { "type": "boolean" },
           "reloadTime": { "type": "number" },
