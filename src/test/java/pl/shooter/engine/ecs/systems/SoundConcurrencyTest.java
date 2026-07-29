@@ -188,6 +188,13 @@ class SoundConcurrencyTest {
     void anUnmeasurableClipIsNotLimited() {
         // A duration we cannot read (anything but WAV) would have to be guessed, and a guess either
         // frees the slot early or holds it forever. Leaving the action unlimited is the honest choice.
+        //
+        // What this test does NOT pin down: it passes with or without the explicit UNKNOWN guard in
+        // SoundSystem.recordPlay. Booking a duration of -1 yields an end time already in the past,
+        // which the next prune discards, so the budget is never consumed either way — the two versions
+        // are behaviour-equivalent and no test can separate them. Verified by mutation, not assumed.
+        // The guard therefore earns its place by avoiding a pointless allocation and by logging the
+        // reason, not by making this assertion pass. Do not read a green run here as proof it is there.
         when(audioService.getDuration(anyString())).thenReturn(WavDuration.UNKNOWN);
         Entity first = creature(1, GRUNT_A);
         Entity second = creature(1, GRUNT_A);

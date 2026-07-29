@@ -165,6 +165,11 @@ public class SoundSystem extends GameSystem {
             // Unknown length — anything but WAV. Booking it with a guessed end time would either
             // release the slot too early or hold it forever, so leave the action effectively unlimited
             // and say so once per play rather than pretending the limit works.
+            //
+            // Note for anyone tempted to delete this as redundant: it is not load-bearing, and no test
+            // will stop you. Booking -1 gives an end time already in the past, which the next prune
+            // discards, so the outcome is identical. What is lost is the log line explaining why the
+            // limit is silently inactive, and an allocation for a budget that can never fill.
             logger.trace("[SoundSystem] {} cannot be limited, duration unknown for {}", action, path);
             return;
         }
