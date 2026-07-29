@@ -35,14 +35,61 @@ public class SoundDefinition {
      */
     public float pitchVariation = 0f;
 
+    /**
+     * Probability in {@code [0, 1]} that the action makes a sound at all. {@code 1} always plays,
+     * which is why it is the default.
+     * <p>
+     * Not every occurrence of an action needs to be heard. A creature that vocalises on every single
+     * swing sounds like a machine; one that vocalises on two swings in three sounds alive. This is the
+     * cheapest way to break up a regular cadence, and unlike {@link #minInterval} it stays random even
+     * when the action fires at irregular times.
+     */
+    public float chance = 1f;
+
+    /**
+     * Shortest gap in seconds between two plays of this action <b>on this entity</b>. Zero imposes no
+     * limit, which is the default.
+     * <p>
+     * This guards against an action firing faster than a sound can be perceived as separate: a zombie
+     * under automatic fire takes a hit every few frames, and without a floor its grunt stacks into a
+     * buzz. Being per-entity, it does not limit how many units may be heard at once — that is a
+     * separate concern, see docs/system-dzwieku.md.
+     */
+    public float minInterval = 0f;
+
     /** Which variant {@link #pick()} returned last, so it is not repeated back to back. */
     @JsonIgnore
     private int lastIndex = -1;
+
+    /** When {@link #shouldPlay(float)} last allowed a play; negative means never. */
+    @JsonIgnore
+    private float lastPlayTime = -1f;
 
     public SoundDefinition() {}
 
     public SoundDefinition(String... paths) {
         for (String p : paths) this.paths.add(p);
+    }
+
+    /**
+     * Decides whether this play happens, applying {@link #minInterval} first and then {@link #chance}.
+     * <p>
+     * Records the time as a side effect, so it must be called exactly once per attempt and its result
+     * acted on. That is deliberate: splitting it into a query plus a {@code markPlayed} call would mean
+     * a caller who forgets the second half silently disables {@code minInterval}, and a limit that
+     * quietly stops limiting is the failure mode this audio work has spent most of its time removing.
+     * <p>
+     * A suppressed play does not move the clock — the interval measures from the last sound actually
+     * heard, which is what "at most one every N seconds" means to whoever set the number.
+     *
+     * @param now seconds since the system started, monotonically increasing
+     */
+    public boolean shouldPlay(float now) {
+        if (minInterval > 0f && lastPlayTime >= 0f && now - lastPlayTime < minInterval) return false;
+        if (chance < 1f && MathUtils.random() >= chance) return false;
+
+        lastPlayTime = now;
+        return true;
     }
 
     /**

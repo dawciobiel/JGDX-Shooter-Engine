@@ -12,9 +12,9 @@ i nie są tu powtarzane.
 | Element | Rola |
 |---|---|
 | `AudioService` | jedyne wyjście do libGDX-a; cache `ścieżka → Sound`, start/stop instancji, zmiana głośności działającej |
-| `SoundSystem` | dźwięki zdarzeń: strzał, trafienie, śmierć, przeładowanie, pusty magazynek, podniesienie przedmiotu, taunt, dźwięki ciągłe |
+| `SoundSystem` | dźwięki zdarzeń: strzał, trafienie, śmierć, atak wręcz, przeładowanie, pusty magazynek, podniesienie przedmiotu, taunt, dźwięki ciągłe |
 | `AmbientSoundSystem` | tło: soundscape mapy, ambient terenu, pętla pogody, muzyka mapy, wyzwalacze strefowe |
-| `SoundComponent` | dźwięki **per encja**, mapa `akcja → ścieżka` |
+| `SoundComponent` | dźwięki **per encja**, mapa `akcja → SoundDefinition` |
 | `WeaponComponent` | dźwięki **per broń**: `shootSound`, `reloadSound`, `emptySound`, `idleSound` |
 
 Podział jest celowy: `SoundSystem` reaguje na zdarzenia rozgrywki,
@@ -35,7 +35,7 @@ sprawdza `!= null` i idzie dalej, więc **dźwięku po prostu nie ma**.
 | `resolveByConfigKey(k, v)` | `assets/<kategoria z KEY_TO_CATEGORY>/v` | pola prefabów: `shootSound`, `reloadSound`, `iconPath`, … |
 | `resolveAudioPath(f, kat, mapId)` | `assets/audio/<kat>/global/f` (lub `…/maps/<mapId>/f`) | globalne fallbacki: domyślny strzał, `pickup`, `explosion` |
 | `resolveUIAsset(v)` | `assets/ui/v` | `default_icon` w `hud-layout.json` |
-| **brak** | wartość używana **dosłownie** | `SoundComponent.soundPaths` — wprost do `Gdx.files.internal` |
+| **brak** | wartość używana **dosłownie** | `SoundDefinition.paths` — wprost do `Gdx.files.internal` |
 
 Wnioski praktyczne:
 
@@ -64,6 +64,7 @@ wszystko poza nią psuje build.
 | buczenie trzymanej broni | `WeaponComponent.idleSound` | działa |
 | trafienie, śmierć | `SoundComponent` (`HIT`, `DEATH`), z wariantami | działa; **bez** fallbacku — bez komponentu nie gra nic |
 | taunt | `SoundComponent` (`TAUNT`), **jawna lista per jednostka** | działa; wyzwalany serią zabójstw, nie każdym |
+| atak wręcz | `SoundComponent` (`MELEE`), zdarzenie `MeleeEvent` | działa; odpalany zamachem, nie trafieniem |
 | podniesienie przedmiotu | globalne `pickup.wav` | ścieżka żywa, **pliku nie ma** |
 | wybuch | globalne `explosion.wav` | ścieżka żywa, **pliku nie ma** |
 | ambient terenu | zaszyty w `getAmbianceForTile` | ścieżki poprawne, **plików nie ma** |
@@ -72,12 +73,18 @@ wszystko poza nią psuje build.
 | soundscape mapy | `audio.soundscape` | działa (pętle + zdarzenia losowe) |
 
 Akcje `SHOOT`, `WALK`, `EMPTY_CLICK` i `PICKUP` istnieją w `SoundComponent.Action`,
-ale **żaden system ich nie czyta** — patrz `tasks.md`.
+ale **żaden system ich nie czyta** — patrz `tasks.md`. Broń nosi własne ścieżki na
+`WeaponComponent`, dlatego `MELEE` jest osobną akcją, a nie odmianą `SHOOT`: atak bez
+broni należy do stworzenia, nie do broni, której ono nie ma.
 
 Głośność każdego dźwięku to `mnożnik × sfxVolume × masterVolume`
 (muzyka: `musicVolume × masterVolume`). Mnożniki są zaszyte w `SoundSystem`
-i różnicują wagę zdarzeń: śmierć i taunt `0.8`, trafienie `0.6`,
+i różnicują wagę zdarzeń: śmierć i taunt `0.8`, atak wręcz `0.7`, trafienie `0.6`,
 przeładowanie `0.5`, strzał `0.4`, pusty magazynek `0.3`, buczenie broni `0.2`.
+
+Atak wręcz stoi **powyżej** trafienia, choć znaczy mniej, bo samo nagranie jest cichsze:
+znormalizowane szczytowo jak pozostałe, niesie mimo to o ~5 dB mniej energii niż `hit.wav`.
+Mnożniki są dobierane słuchem względem siebie, nie z poziomów plików.
 
 ---
 
@@ -112,8 +119,13 @@ na sekundę.
 
 - Samo prawdopodobieństwo tego nie naprawia: przy `chance = 0.05` to nadal ~3 kroki
   na sekundę i **nieregularnie**, a kroki wymagają rytmu.
-- Limit jednoczesnych dźwięków też nie: klip 0,3 s przy limicie 1 daje równe
-  ~3,3 kroku na sekundę **niezależnie od prędkości** jednostki.
+- Stały `minInterval` też nie: daje równe kroki **niezależnie od prędkości** jednostki,
+  więc skradanie i sprint brzmią identycznie.
+- Limit jednoczesnych dźwięków tym bardziej nie: klip 0,3 s przy limicie 1 daje równe
+  ~3,3 kroku na sekundę, znowu bez związku z prędkością.
+
+Oba parametry z sekcji 5 są więc **zaimplementowane, ale dla `WALK` niewystarczające** —
+i dlatego `WALK` nie został włączony razem z nimi.
 
 Potrzebny jest **odstęp** skalowany prędkością. Wzorzec już w silniku istnieje —
 `AmbientSoundSystem` odlicza `deltaTime` od wylosowanego `MathUtils.random(minInterval, maxInterval)`
@@ -131,8 +143,11 @@ i enum `Tile` już istnieją.
 Dwadzieścia zombie pomrukujących naraz to hałas. Trzeba tu rozróżnić **dwa
 zakresy**, bo prowadzą do różnych implementacji:
 
-- **per encja** — jedna jednostka nie ma pomrukiwać co klatkę. Rozwiązuje to odstęp
-  z 4.2, nie limit.
+- **per encja** — jedna jednostka nie ma pomrukiwać co klatkę. Rozwiązuje to odstęp,
+  nie limit. **Zaimplementowane** — `minInterval` w deklaracji akcji, odliczany
+  względem czasu `SoundSystem`; stan siedzi w komponencie, więc każda encja ma własny
+  licznik. Używa go dziś `HIT` zombie (`0.12` s), bo pod ogniem automatycznym
+  trafienia lecą co kilka klatek i ten sam pomruk zlewa się w buczenie.
 - **globalnie** — nie więcej niż *N* wystąpień tej akcji w całej scenie naraz. To
   własność **akcji**, nie pojedynczej encji, więc limit musi być egzekwowany
   centralnie w `SoundSystem`, kluczowany po `(akcja, ścieżka)`. Wartość z komponentu
@@ -144,6 +159,9 @@ instances" w FMOD. Te narzędzia mają też **regułę rozstrzygania** przy osi�
 limitu (`Prevent New`, `Stop Oldest`, `Stop Quietest`) oraz **priorytet**, żeby
 kroki nie zagłodziły dźwięku śmierci. U nas wystarcza prostszy podział: akcje
 powtarzalne podlegają limitowi, znaczące (`DEATH`, `HIT`) nie.
+
+Ta część — limit globalny — jest **jedynym nierozwiązanym punktem** z trzech pierwotnie
+postawionych: wariantów, prawdopodobieństwa i limitu natłoku.
 
 > **Ograniczenie libGDX-a.** `Sound` nie ma **ani callbacku zakończenia, ani gettera
 > długości**, a `AudioService` nie zapamiętuje zwracanych identyfikatorów instancji.
@@ -242,7 +260,7 @@ jest bliski zeru. Poprzedni kształt `soundPaths: { AKCJA: "plik.wav" }` **nie j
 obsługiwany** i nie ma dla niego cichego fallbacku — mapowanie po prostu go nie rozpozna,
 a schema go odrzuca.
 
-Stan obecny (`paths` zaimplementowane, pozostałe pola projektowane):
+Stan obecny — zaimplementowane jest wszystko poza `maxConcurrent`:
 
 ```json
 "Sound": {
@@ -250,6 +268,11 @@ Stan obecny (`paths` zaimplementowane, pozostałe pola projektowane):
     "HIT": {
       "paths": ["assets/audio/entities/enemies/zombie/hit.wav"],
       "pitchVariation": 0.08
+    },
+    "MELEE": {
+      "paths": ["assets/audio/entities/enemies/zombie/attack.wav"],
+      "pitchVariation": 0.1,
+      "chance": 0.7
     },
     "IDLE": {
       "paths": [
@@ -268,8 +291,8 @@ Stan obecny (`paths` zaimplementowane, pozostałe pola projektowane):
 |---|---|---|---|
 | `paths` | lista nagrań do wyboru; przy jednym nagraniu lista jednoelementowa | wymagane, min. 1 | **działa** |
 | `pitchVariation` | rozrzut tempa odtwarzania jako część całości; `0.08` to ±8% | `0` | **działa** |
-| `chance` | prawdopodobieństwo odtworzenia `[0..1]` | `1.0` | projekt |
-| `minInterval` | minimalny odstęp między odtworzeniami tej akcji dla tej encji (s) | `0` | projekt |
+| `chance` | prawdopodobieństwo odtworzenia; `(0..1]` | `1.0` | **działa** |
+| `minInterval` | minimalny odstęp między odtworzeniami tej akcji dla tej encji (s) | `0` | **działa** |
 | `maxConcurrent` | limit jednoczesnych wystąpień **w całej scenie** | bez limitu | projekt |
 
 `paths` jest **listą także dla jednego pliku** — jeden sposób zapisu zamiast dwóch,
@@ -291,8 +314,14 @@ Uwagi:
   `paths` nie zmienia niczego względem stanu wcześniejszego, a wysokość jest świadomą
   decyzją per akcja. Schema ogranicza wartość do `[0, 0.5]` i odrzuca literówkę w nazwie
   pola, więc `pitch` zamiast `pitchVariation` nie przejdzie po cichu.
+- **Oba limity liczą się od dźwięku, który był słyszalny**, nie od próby. Odrzucona próba
+  nie przesuwa `minInterval` — bo „najwyżej raz na N sekund" znaczy dla nastawiającego
+  właśnie tyle. Dlatego jedna metoda `shouldPlay(now)` stosuje oba warunki i sama zapisuje
+  czas: rozbicie na zapytanie plus osobne `markPlayed` znaczyłoby, że wołający, który
+  zapomni drugiej połowy, po cichu wyłącza `minInterval`.
 - `chance` niższe od `1.0` przy zdarzeniach jednorazowych i znaczących (`DEATH`)
-  wygląda jak błąd, nie jak efekt — tam nie ruszać.
+  wygląda jak błąd, nie jak efekt — tam nie ruszać. Schema odrzuca `0`: wyciszenie akcji
+  przez wpisanie zera zostawiłoby deklarację, która wygląda na czynną. Akcję się usuwa.
 - Przy osiągnięciu limitu dźwięk **pomijamy**; wariantu „zastąp najstarszy" nie
   wprowadzamy, dopóki nie znajdzie się przypadek, który go wymaga.
 - **Nieznana nazwa akcji wysadza cały prefab**: Jackson rzuca `InvalidFormatException`,
@@ -300,6 +329,11 @@ Uwagi:
   zadeklarowane akcje, a w logu ląduje jedna linia `Mapping failed`. Dlatego
   [entity.schema.json](schemas/entity.schema.json) ogranicza teraz nazwy akcji enumem —
   literówka pada na walidacji, zanim dojdzie do runtime'u.
+- **Literówka w nazwie pola nie kosztuje nic** — mapper ignoruje nieznane właściwości, więc
+  `minIntervall` zostawia limit na wartości domyślnej. Schema tego nie złapie w szablonach:
+  szablony są fragmentami bez `type` na najwyższym poziomie, więc `entity.schema.json` ich nie
+  waliduje. Pilnuje ich `SoundDeclarationFilesTest`, który przechodzi wszystkie prefaby i
+  szablony i porównuje zadeklarowane pola z rzeczywistymi polami `SoundDefinition`.
 
 ---
 

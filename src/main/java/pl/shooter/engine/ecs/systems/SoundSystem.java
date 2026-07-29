@@ -21,6 +21,7 @@ import pl.shooter.engine.events.DetonationEvent;
 import pl.shooter.engine.events.EmptyWeaponEvent;
 import pl.shooter.engine.events.EventBus;
 import pl.shooter.engine.events.IdleSoundEvent;
+import pl.shooter.engine.events.MeleeEvent;
 import pl.shooter.engine.events.PickupEvent;
 import pl.shooter.engine.events.ReloadEvent;
 import pl.shooter.engine.events.SustainedSoundEvent;
@@ -41,6 +42,9 @@ public class SoundSystem extends GameSystem {
     private final Map<Integer, IdleSoundInstance> activeIdleSounds = new HashMap<>();
     private final Map<Integer, IdleSoundInstance> activeSustainedSounds = new HashMap<>();
 
+    /** Clock for {@link SoundDefinition#minInterval}; every sound here arrives between updates. */
+    private float totalTime = 0f;
+
     public SoundSystem(EntityManager entityManager, EventBus eventBus, AudioService audioService, AssetService assetService, pl.shooter.engine.config.models.PlayerConfig playerConfig) {
         super(entityManager);
         this.audioService = audioService;
@@ -56,12 +60,41 @@ public class SoundSystem extends GameSystem {
         eventBus.subscribe(ReloadEvent.class, this::handleReloadSound);
         eventBus.subscribe(IdleSoundEvent.class, this::handleIdleSound);
         eventBus.subscribe(TauntEvent.class, this::handleTaunt);
+        eventBus.subscribe(MeleeEvent.class, this::handleMeleeSound);
         eventBus.subscribe(SustainedSoundEvent.class, this::handleSustainedSound);
     }
 
     @Override
     public void update(float deltaTime) {
-        // Nothing periodic: every sound here is driven by an event.
+        // No sound is started here — every one is driven by an event. The clock is kept so those
+        // events can be told how long it has been since the entity last made this particular noise.
+        totalTime += deltaTime;
+    }
+
+    /**
+     * Plays an entity's own sound for the action, if it declares one and its cadence limits allow this
+     * play through.
+     *
+     * @param baseVolume loudness of this action relative to the others, before the player's mixer
+     *                   settings; the numbers are tuned by ear against each other
+     */
+    private void playAction(Entity entity, SoundComponent.Action action, float baseVolume) {
+        if (entity == null) return;
+
+        SoundComponent sc = entityManager.getComponent(entity, SoundComponent.class);
+        SoundDefinition definition = sc == null ? null : sc.definition(action);
+        if (definition == null || !definition.shouldPlay(totalTime)) return;
+
+        String resolved = definition.pick();
+        if (resolved == null) return;
+        if (!Gdx.files.internal(resolved).exists()) {
+            // Paths are literal here, so a typo cannot be caught by a resolver returning null.
+            logger.warn("[SoundSystem] {} sound declared but missing: {}", action, resolved);
+            return;
+        }
+
+        float volume = baseVolume * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+        audioService.playSound(resolved, volume, definition.rollPitch());
     }
 
     private void handleSustainedSound(SustainedSoundEvent event) {
@@ -113,23 +146,16 @@ public class SoundSystem extends GameSystem {
     }
 
     private void handleTaunt(TauntEvent event) {
-        Entity taunter = event.taunter;
-        if (taunter != null) {
-            SoundComponent sc = entityManager.getComponent(taunter, SoundComponent.class);
-            SoundDefinition definition = sc == null ? null : sc.definition(SoundComponent.Action.TAUNT);
-            if (definition != null) {
-                String resolved = definition.pick();
-                if (resolved != null && Gdx.files.internal(resolved).exists()) {
-                    float volume = 0.8f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
-                    audioService.playSound(resolved, volume, definition.rollPitch());
-                    return;
-                }
-            }
-        }
-
         // No global fallback on purpose: taunts are declared per entity as an explicit list of paths,
         // so the asset-consistency test can verify them. The directory scan this replaced was the last
         // audio path nothing could check — and it played for every entity, wanted or not.
+        playAction(event.taunter, SoundComponent.Action.TAUNT, 0.8f);
+    }
+
+    private void handleMeleeSound(MeleeEvent event) {
+        // Above the 0.6 of a hit despite an attack mattering less, because the recording is quieter:
+        // peak-normalised like the others, it still carries ~5 dB less energy than hit.wav.
+        playAction(event.attacker, SoundComponent.Action.MELEE, 0.7f);
     }
 
     private void handleBulletFired(BulletFiredEvent event) {
@@ -161,27 +187,11 @@ public class SoundSystem extends GameSystem {
     }
 
     private void handleHitSound(HitEvent event) {
-        SoundComponent sc = entityManager.getComponent(event.victim, SoundComponent.class);
-        SoundDefinition definition = sc == null ? null : sc.definition(SoundComponent.Action.HIT);
-        if (definition != null) {
-            String resolved = definition.pick();
-            if (resolved != null && Gdx.files.internal(resolved).exists()) {
-                float volume = 0.6f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
-                audioService.playSound(resolved, volume, definition.rollPitch());
-            }
-        }
+        playAction(event.victim, SoundComponent.Action.HIT, 0.6f);
     }
 
     private void handleDeathSound(DeathEvent event) {
-        SoundComponent sc = entityManager.getComponent(event.victim, SoundComponent.class);
-        SoundDefinition definition = sc == null ? null : sc.definition(SoundComponent.Action.DEATH);
-        if (definition != null) {
-            String resolved = definition.pick();
-            if (resolved != null && Gdx.files.internal(resolved).exists()) {
-                float volume = 0.8f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
-                audioService.playSound(resolved, volume, definition.rollPitch());
-            }
-        }
+        playAction(event.victim, SoundComponent.Action.DEATH, 0.8f);
     }
 
     private void handleReloadSound(ReloadEvent event) {

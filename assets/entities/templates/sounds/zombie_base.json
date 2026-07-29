@@ -4,11 +4,17 @@
       "actions": {
         "HIT": {
           "paths": ["assets/audio/entities/enemies/zombie/hit.wav"],
-          "pitchVariation": 0.08
+          "pitchVariation": 0.08,
+          "minInterval": 0.12
         },
         "DEATH": {
           "paths": ["assets/audio/entities/enemies/zombie/death.wav"],
           "pitchVariation": 0.06
+        },
+        "MELEE": {
+          "paths": ["assets/audio/entities/enemies/zombie/attack.wav"],
+          "pitchVariation": 0.1,
+          "chance": 0.7
         }
       }
     }

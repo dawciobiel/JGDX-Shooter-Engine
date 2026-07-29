@@ -8,10 +8,12 @@ import java.util.Map;
 /**
  * Sounds an entity makes, one {@link SoundDefinition} per action.
  * <p>
- * Only {@code HIT}, {@code DEATH} and {@code TAUNT} are read by {@code SoundSystem} today; the rest
- * are declared but have no consumer yet — see docs/tasks.md. {@code SHOOT} overlaps with
- * {@code WeaponComponent.shootSound} for firearms and is meant for the melee case, which is why a
- * separate {@code MELEE} action is planned rather than overloading it.
+ * {@code HIT}, {@code DEATH}, {@code TAUNT} and {@code MELEE} are read by {@code SoundSystem};
+ * {@code SHOOT}, {@code WALK}, {@code EMPTY_CLICK} and {@code PICKUP} are declared but have no
+ * consumer yet — see docs/tasks.md. Firearms carry their own paths on {@code WeaponComponent}
+ * ({@code shootSound}, {@code reloadSound}, {@code emptySound}), which is why {@code MELEE} is its own
+ * action rather than an overload of {@code SHOOT}: an unarmed attack belongs to the creature, not to a
+ * weapon it does not have.
  * <p>
  * The declaration format deliberately has <b>no backward compatibility</b> with the earlier
  * {@code soundPaths: { ACTION: "file.wav" }} shape: the engine is still being built, so the config
@@ -26,7 +28,8 @@ public class SoundComponent implements Component {
         WALK,
         EMPTY_CLICK,
         PICKUP, // New action for collecting items
-        TAUNT
+        TAUNT,
+        MELEE
     }
 
     public Map<Action, SoundDefinition> actions = new HashMap<>();

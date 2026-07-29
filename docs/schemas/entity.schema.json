@@ -85,13 +85,13 @@
                 },
                 "Sound": {
                   "type": "object",
-                  "description": "Per-entity sounds, one definition per action. Read by SoundSystem; only HIT, DEATH and TAUNT are consumed today.",
+                  "description": "Per-entity sounds, one definition per action. Read by SoundSystem; HIT, DEATH, TAUNT and MELEE are consumed today.",
                   "properties": {
                     "actions": {
                       "type": "object",
                       "description": "Action name to sound definition. Unknown action names abort the mapping of the whole prefab, so they must match SoundComponent.Action exactly.",
                       "propertyNames": {
-                        "enum": ["SHOOT", "HIT", "DEATH", "WALK", "EMPTY_CLICK", "PICKUP", "TAUNT"]
+                        "enum": ["SHOOT", "HIT", "DEATH", "WALK", "EMPTY_CLICK", "PICKUP", "TAUNT", "MELEE"]
                       },
                       "additionalProperties": {
                         "type": "object",
@@ -108,6 +108,19 @@
                             "maximum": 0.5,
                             "default": 0,
                             "description": "How far the playback rate may wander from the recording, as a fraction: 0.08 means +/-8%, drawn fresh on every play. Stops repetition from sounding mechanical even with a single recording. Zero keeps the recorded pitch. Keep it small — beyond roughly 0.1 a voice starts sounding like a different creature."
+                          },
+                          "chance": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 1,
+                            "default": 1,
+                            "description": "Probability that the action makes a sound at all. Below 1 it breaks up a regular cadence: a creature that vocalises on every swing sounds mechanical, one that vocalises on two swings in three sounds alive. Zero is rejected — silencing an action by setting it here would leave a declaration that looks active; remove the action instead."
+                          },
+                          "minInterval": {
+                            "type": "number",
+                            "minimum": 0,
+                            "default": 0,
+                            "description": "Shortest gap in seconds between two plays of this action on one entity. Guards against an action firing faster than a sound can be heard as separate — a zombie under automatic fire takes a hit every few frames, and without a floor its grunt stacks into a buzz. Per-entity, so it does not cap how many units may be heard at once. Zero imposes no limit."
                           }
                         },
                         "required": ["paths"],

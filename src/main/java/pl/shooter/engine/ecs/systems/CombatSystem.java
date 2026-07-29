@@ -29,6 +29,7 @@ import pl.shooter.engine.ecs.components.ai.MeleeTraitComponent;
 import pl.shooter.engine.events.BulletFiredEvent;
 import pl.shooter.engine.events.EmptyWeaponEvent;
 import pl.shooter.engine.events.EventBus;
+import pl.shooter.engine.events.MeleeEvent;
 import pl.shooter.engine.events.ReloadEvent;
 import pl.shooter.engine.events.ShootEvent;
 import pl.shooter.engine.logging.EngineLoggers;
@@ -183,7 +184,10 @@ public class CombatSystem extends GameSystem {
             return;
 
         melee.lastAttackTime = totalTime;
-        
+        // Announced here, on the swing, rather than where damage is applied below: a miss still makes
+        // a noise, and a swing that reaches two victims is one attack, not two.
+        eventBus.publish(new MeleeEvent(attacker));
+
         AnimationComponent anim = entityManager.getComponent(attacker, AnimationComponent.class);
         if (anim != null) {
             anim.currentState = AnimationComponent.State.MELEE;
