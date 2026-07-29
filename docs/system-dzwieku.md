@@ -69,6 +69,7 @@ wszystko poza nią psuje build.
 | taunt | `SoundComponent` (`TAUNT`), **jawna lista per jednostka** | działa; wyzwalany serią zabójstw, nie każdym |
 | atak wręcz | `SoundComponent` (`MELEE`), zdarzenie `MeleeEvent` | działa; odpalany zamachem, nie trafieniem |
 | pomruk jednostki | `SoundComponent` (`IDLE`), **bez zdarzenia** | działa; planuje się sam, odstęp losowany |
+| kroki | `SoundComponent` (`WALK`), **bez zdarzenia** | mechanizm działa; odstęp skalowany prędkością. **Żadna encja tego nie deklaruje** — nie ma jeszcze nagrań kroków |
 | podniesienie przedmiotu | `SoundComponent` (`PICKUP`) **na przedmiocie** | działa; bez globalnego fallbacku |
 | wybuch | globalne `explosion.wav` | działa; wcześniej `handleDetonation` **nie był subskrybowany** |
 | ambient terenu | zaszyty w `getAmbianceForTile` | **nieosiągalny** — `TiledGameMap.getTile()` zwraca `null`, więc `TerrainChangeEvent` nie leci |
@@ -76,8 +77,8 @@ wszystko poza nią psuje build.
 | muzyka mapy | `audio.backgroundMusic` | działa, zapętlona |
 | soundscape mapy | `audio.soundscape` | działa (pętle + zdarzenia losowe) |
 
-Akcje `SHOOT` i `WALK` istnieją w `SoundComponent.Action`,
-ale **żaden system ich nie czyta** — patrz `tasks.md`. Broń nosi własne ścieżki na
+Akcja `SHOOT` istnieje w `SoundComponent.Action`,
+ale **żaden system jej nie czyta** — patrz `tasks.md`. Broń nosi własne ścieżki na
 `WeaponComponent`, dlatego `MELEE` jest osobną akcją, a nie odmianą `SHOOT`: atak bez
 broni należy do stworzenia, nie do broni, której ono nie ma.
 
@@ -136,13 +137,26 @@ na sekundę.
 
 - Samo prawdopodobieństwo tego nie naprawia: przy `chance = 0.05` to nadal ~3 kroki
   na sekundę i **nieregularnie**, a kroki wymagają rytmu.
-- Stały `minInterval` też nie: daje równe kroki **niezależnie od prędkości** jednostki,
-  więc skradanie i sprint brzmią identycznie.
-- Limit jednoczesnych dźwięków tym bardziej nie: klip 0,3 s przy limicie 1 daje równe
-  ~3,3 kroku na sekundę, znowu bez związku z prędkością.
+- Stały `minInterval` też nie: dawałby równe kroki **niezależnie od prędkości** jednostki,
+  więc skradanie i sprint brzmiałyby identycznie.
 
-Oba parametry są więc **zaimplementowane, ale dla `WALK` niewystarczające** — i dlatego
-`WALK` nie został włączony razem z nimi.
+Ten drugi zarzut długo blokował `WALK` — i został zdjęty jedną linijką. `isDue(now, rate)`
+dzieli wylosowany odstęp przez **tempo**, czyli prędkość encji względem jej własnego
+`baseSpeed`. Zadeklarowany odstęp znaczy więc „kadencja przy normalnej prędkości", a
+przyspieszenie zagęszcza kroki samo z siebie. Bez nowego pola w konfiguracji i bez nowego
+systemu: `WALK` jedzie na **dokładnie tym samym** mechanizmie co `IDLE`, z jednym warunkiem
+więcej — „tylko gdy encja się rusza", z tym samym progiem prędkości, którego `AnimationSystem`
+używa do wejścia w stan `MOVE`, żeby dźwięk i animacja zgadzały się co do tego, kiedy chodzenie
+się skończyło.
+
+Tempo jest **względne, nie absolutne**: shambler z `baseSpeed` 100 i runner z 220 mają obaj
+brzmieć jak idący normalnie, kiedy idą normalnie. Jest też ograniczone do przedziału
+`[0.25, 3]`, bo kopniak od wybuchu potrafi na klatkę wyrzucić prędkość daleko poza `baseSpeed`
+i bez tego zamieniłby kroki w serię.
+
+**Markery na animacji zostają lepszym rozwiązaniem docelowym** — wiążą dźwięk z tą samą
+animacją, którą widzi gracz. Odłożone świadomie: obecne animacje są tymczasowe, więc kalibrowanie
+pozycji markerów per encja byłoby pracą do wyrzucenia razem z nimi.
 
 Dla **pomruku bezczynności** (`IDLE`) rozwiązaniem jest natomiast właśnie **losowany odstęp**,
 bo tam żaden rytm nie jest potrzebny — wręcz przeciwnie, chodzi o brak rytmu.
@@ -344,6 +358,7 @@ Stan obecny — wszystkie pola zaimplementowane:
 | `chance` | prawdopodobieństwo odtworzenia; `(0..1]` | `1.0` | **działa** |
 | `minInterval` | minimalny odstęp między odtworzeniami tej akcji dla tej encji (s); przy `maxInterval` także dolna granica losowania | `0` | **działa** |
 | `maxInterval` | górna granica losowanego odstępu; ustawienie czyni akcję **samoplanującą się** | `0` (akcja zdarzeniowa) | **działa** |
+| — | *(nie jest polem konfiguracji)* tempo: przy `WALK` odstęp jest dzielony przez prędkość encji względem jej `baseSpeed`, z ograniczeniem do `[0.25, 3]` | — | **działa** |
 | `maxConcurrent` | limit jednoczesnych wystąpień **w całej scenie**; budżet dzielony przez wszystkie encje z tą samą listą nagrań | `0` (bez limitu) | **działa** |
 
 `paths` jest **listą także dla jednego pliku** — jeden sposób zapisu zamiast dwóch,

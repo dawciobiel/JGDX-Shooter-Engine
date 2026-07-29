@@ -16,6 +16,7 @@ import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.HealthComponent;
 import pl.shooter.engine.ecs.components.SoundComponent;
 import pl.shooter.engine.ecs.components.SoundDefinition;
+import pl.shooter.engine.ecs.components.VelocityComponent;
 import pl.shooter.engine.ecs.components.WeaponComponent;
 import pl.shooter.engine.events.BulletFiredEvent;
 import pl.shooter.engine.events.DeathEvent;
@@ -113,30 +114,68 @@ public class SoundSystem extends GameSystem {
     }
 
     /**
-     * Plays idle vocalisations that have come due. Unlike every other sound here there is no event to
-     * react to — a creature moaning between fights is not triggered by anything, so the system has to
-     * ask.
+     * Speed below which an entity counts as standing still, matching the threshold {@code AnimationSystem}
+     * uses to leave the {@code MOVE} state — so footsteps and the walking animation agree on when walking
+     * has stopped.
+     */
+    private static final float MOVING_SPEED_SQ = 0.01f;
+
+    /**
+     * Plays the sounds that schedule themselves. Unlike every other sound here there is no event to react
+     * to — a creature moaning between fights, or its feet hitting the ground, is not triggered by anything
+     * the engine publishes, so the system has to ask.
      */
     private void playScheduledSounds() {
         for (Entity entity : entityManager.getEntitiesWithComponents(SoundComponent.class)) {
             SoundComponent sc = entityManager.getComponent(entity, SoundComponent.class);
-            SoundDefinition definition = sc == null ? null : sc.definition(SoundComponent.Action.IDLE);
-            if (definition == null) continue;
+            if (sc == null) continue;
 
-            // A corpse does not moan. Checked before asking whether the sound is due, so a dead body
-            // does not keep drawing waits. Checked here rather than in the definition, which knows
-            // about timing and nothing about the entity it belongs to.
+            // Neither a moan nor a footstep comes from a corpse. Checked before asking whether anything is
+            // due, so a dead body does not keep drawing waits.
             HealthComponent health = entityManager.getComponent(entity, HealthComponent.class);
             if (health != null && health.isDead) continue;
 
-            // Before isDue, so a creature blocked by a full scene does not lose its turn: it will be
-            // heard as soon as a slot frees, rather than having to wait out a whole fresh interval.
-            if (!hasConcurrencySlot(SoundComponent.Action.IDLE, definition)) continue;
+            playIfDue(entity, sc, SoundComponent.Action.IDLE, 0.6f, 1f);
 
-            if (definition.isDue(totalTime)) {
-                play(entity, SoundComponent.Action.IDLE, definition, 0.6f);
+            // Footsteps run on the same mechanism as an idle moan, with two differences: they only happen
+            // while the entity is actually moving, and their cadence follows how fast it is going.
+            float rate = walkRate(entity);
+            if (rate > 0f) {
+                playIfDue(entity, sc, SoundComponent.Action.WALK, 0.4f, rate);
             }
         }
+    }
+
+    private void playIfDue(Entity entity, SoundComponent sc, SoundComponent.Action action,
+                           float baseVolume, float rate) {
+        SoundDefinition definition = sc.definition(action);
+        if (definition == null) return;
+
+        // Before isDue, so an entity blocked by a full scene does not lose its turn: it will be heard as
+        // soon as a slot frees, rather than having to wait out a whole fresh interval.
+        if (!hasConcurrencySlot(action, definition)) return;
+
+        if (definition.isDue(totalTime, rate)) {
+            play(entity, action, definition, baseVolume);
+        }
+    }
+
+    /**
+     * How fast this entity is moving relative to its own normal speed, or {@code 0} when it is not moving.
+     * <p>
+     * Relative rather than absolute, because a shambler at {@code baseSpeed} 100 and a runner at 220 should
+     * both sound like they are walking normally when they are — the declared interval is the cadence at
+     * normal speed for whatever creature declares it.
+     */
+    private float walkRate(Entity entity) {
+        VelocityComponent velocity = entityManager.getComponent(entity, VelocityComponent.class);
+        if (velocity == null) return 0f;
+
+        float speedSq = velocity.vx * velocity.vx + velocity.vy * velocity.vy;
+        if (speedSq <= MOVING_SPEED_SQ) return 0f;
+        if (velocity.baseSpeed <= 0f) return 1f;
+
+        return (float) Math.sqrt(speedSq) / velocity.baseSpeed;
     }
 
     /**

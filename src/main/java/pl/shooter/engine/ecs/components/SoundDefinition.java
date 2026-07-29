@@ -140,20 +140,42 @@ public class SoundDefinition {
      * @param now seconds since the system started, monotonically increasing
      */
     public boolean isDue(float now) {
+        return isDue(now, 1f);
+    }
+
+    /**
+     * As {@link #isDue(float)}, but with the wait compressed or stretched by {@code rate}.
+     * <p>
+     * This is what makes footsteps follow the legs. A fixed interval gives one rhythm at every speed, so
+     * sneaking and sprinting sound identical — the objection that kept {@code WALK} out of the earlier
+     * cadence work. Dividing the drawn wait by the entity's speed relative to its own {@code baseSpeed}
+     * removes it for the price of one multiplication, with no extra field to configure: the declared
+     * interval is simply what the cadence is at normal speed.
+     *
+     * @param rate speed relative to normal; {@code 1} leaves the declared interval alone, {@code 0.5}
+     *             doubles it. Clamped to a sane band, so a knockback spike cannot machine-gun the sound
+     *             and a crawl cannot silence it for a minute
+     */
+    public boolean isDue(float now, float rate) {
         if (maxInterval <= 0f || paths.isEmpty()) return false;
 
         if (nextPlayTime < 0f) {
-            scheduleNext(now);
+            scheduleNext(now, rate);
             return false;
         }
         if (now < nextPlayTime) return false;
 
-        scheduleNext(now);
+        scheduleNext(now, rate);
         return chance >= 1f || MathUtils.random() < chance;
     }
 
-    private void scheduleNext(float now) {
-        nextPlayTime = now + MathUtils.random(Math.min(minInterval, maxInterval), maxInterval);
+    /** Bounds on {@code rate}, so an extreme velocity cannot turn a cadence into a buzz or a silence. */
+    private static final float MIN_RATE = 0.25f;
+    private static final float MAX_RATE = 3f;
+
+    private void scheduleNext(float now, float rate) {
+        float wait = MathUtils.random(Math.min(minInterval, maxInterval), maxInterval);
+        nextPlayTime = now + wait / MathUtils.clamp(rate, MIN_RATE, MAX_RATE);
     }
 
     /**
