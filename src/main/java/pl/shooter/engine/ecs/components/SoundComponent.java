@@ -8,9 +8,11 @@ import java.util.Map;
 /**
  * Sounds an entity makes, one {@link SoundDefinition} per action.
  * <p>
- * {@code HIT}, {@code DEATH}, {@code TAUNT} and {@code MELEE} are read by {@code SoundSystem};
- * {@code SHOOT}, {@code WALK}, {@code EMPTY_CLICK} and {@code PICKUP} are declared but have no
- * consumer yet — see docs/tasks.md. Firearms carry their own paths on {@code WeaponComponent}
+ * {@code HIT}, {@code DEATH}, {@code TAUNT}, {@code MELEE} and {@code IDLE} are read by
+ * {@code SoundSystem}; {@code SHOOT}, {@code WALK} and {@code PICKUP} are declared but have no
+ * consumer yet — see docs/tasks.md. {@code EMPTY_CLICK} used to sit here and was removed: a dry-fire
+ * click is a property of the mechanism, so it belongs to {@code WeaponComponent.emptySound}, and there
+ * is no sensible per-entity variant of it. Firearms carry their own paths on {@code WeaponComponent}
  * ({@code shootSound}, {@code reloadSound}, {@code emptySound}), which is why {@code MELEE} is its own
  * action rather than an overload of {@code SHOOT}: an unarmed attack belongs to the creature, not to a
  * weapon it does not have.
@@ -26,7 +28,6 @@ public class SoundComponent implements Component {
         HIT,
         DEATH,
         WALK,
-        EMPTY_CLICK,
         PICKUP, // New action for collecting items
         TAUNT,
         MELEE,

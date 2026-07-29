@@ -26,10 +26,16 @@ public class PreloadService {
 
         // 1. Preload fallback global sounds. Paths must match the ones SoundSystem asks for, or the
         // fallback decodes on first use instead of here — see resolveAudioPath, which appends the
-        // name to audio/<category>/global/. "pickup.wav" has no file in the repository yet, so it
-        // resolves to null and is skipped.
+        // name to audio/<category>/global/. Reload is the one that matters here: at 3.3 s it is by far
+        // the longest of the three, so decoding it on first use would stutter mid-reload.
         String fallbackShoot = assetService.resolveAudioPath("weapons/default/shoot.wav", "sfx", null);
         if (fallbackShoot != null) audioService.loadSound(fallbackShoot);
+
+        String fallbackReload = assetService.resolveAudioPath("weapons/default/reload.wav", "sfx", null);
+        if (fallbackReload != null) audioService.loadSound(fallbackReload);
+
+        String fallbackEmpty = assetService.resolveAudioPath("weapons/default/empty.wav", "sfx", null);
+        if (fallbackEmpty != null) audioService.loadSound(fallbackEmpty);
 
         String fallbackPickup = assetService.resolveAudioPath("pickup.wav", "sfx", null);
         if (fallbackPickup != null) audioService.loadSound(fallbackPickup);

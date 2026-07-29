@@ -62,7 +62,7 @@ wszystko poza nią psuje build.
 | Dźwięk | Źródło ścieżki | Stan |
 |---|---|---|
 | strzał | `WeaponComponent.shootSound` | działa; przy braku pliku fallback `sfx/global/weapons/default/shoot.wav` |
-| przeładowanie, pusty magazynek | `WeaponComponent` | działa; **bez** fallbacku |
+| przeładowanie, pusty magazynek | `WeaponComponent`, domyślne ze szablonu | działa; z fallbackiem globalnym |
 | dźwięk ciągły broni | `shootSound` + flaga `isSustained` | działa (miotacz ognia) |
 | buczenie trzymanej broni | `WeaponComponent.idleSound` | działa |
 | trafienie, śmierć | `SoundComponent` (`HIT`, `DEATH`), z wariantami | działa; **bez** fallbacku — bez komponentu nie gra nic |
@@ -76,10 +76,17 @@ wszystko poza nią psuje build.
 | muzyka mapy | `audio.backgroundMusic` | działa, zapętlona |
 | soundscape mapy | `audio.soundscape` | działa (pętle + zdarzenia losowe) |
 
-Akcje `SHOOT`, `WALK`, `EMPTY_CLICK` i `PICKUP` istnieją w `SoundComponent.Action`,
+Akcje `SHOOT`, `WALK` i `PICKUP` istnieją w `SoundComponent.Action`,
 ale **żaden system ich nie czyta** — patrz `tasks.md`. Broń nosi własne ścieżki na
 `WeaponComponent`, dlatego `MELEE` jest osobną akcją, a nie odmianą `SHOOT`: atak bez
 broni należy do stworzenia, nie do broni, której ono nie ma.
+
+`EMPTY_CLICK` **został z enuma usunięty**. Klik pustej broni jest własnością mechanizmu,
+nie trzymającej go postaci, więc nie ma dla niego sensownego wariantu per encja — a broni
+i tak nie da się go dać przez `SoundComponent`, bo **broń po podniesieniu przestaje być
+encją**: `InventoryComponent.weapons` trzyma nagie obiekty `WeaponComponent`, a encja broni
+leżącej na mapie jest usuwana przy podniesieniu. Dźwięk musi więc siedzieć na polu
+`WeaponComponent.emptySound`, które przeżywa w ekwipunku.
 
 Głośność każdego dźwięku to `mnożnik × sfxVolume × masterVolume`
 (muzyka: `musicVolume × masterVolume`). Mnożniki są zaszyte w `SoundSystem`
@@ -392,9 +399,17 @@ Uwagi:
 
 ## 6. Konwencje i szablony
 
-Dźwięki per encja deklaruje się w warstwie szablonów, w katalogu
+Dźwięki deklaruje się w warstwie szablonów, w katalogu
 `assets/entities/templates/sounds/`, a nie w `visuals/` — te odpowiadają za
-wizualia. Szablon dzielony przez wiele jednostek (np.
+wizualia. Mieszkają tam dziś trzy szablony: `zombie_base.json` i `player_base.json`
+(komponent `Sound`, czyli dźwięki encji) oraz **`shooting_weapon_base.json`** — ten
+deklaruje pola `Weapon.emptySound` i `Weapon.reloadSound`, bo dźwięki broni nie idą
+przez `SoundComponent` (patrz sekcja 3). Nazwa mówi wprost „strzelająca", bo
+dziedziczy go **13 broni strzelających**, a nóż i maczeta świadomie nie: broń bez
+magazynka nie może być pusta. `PrefabService`
+scala szablony **polami**, nie całymi komponentami, więc szablon z dwoma polami
+`Weapon` nie wymazuje pozostałych, a deklaracja w samym prefabie wygrywa nad
+szablonem. Szablon dzielony przez wiele jednostek (np.
 `sounds/zombie_base.json` dla siedmiu prefabów zombie) sprawia, że jedna zmiana
 obejmuje wszystkie; różnicowanie pojedynczej jednostki to nadpisanie w jej
 własnym prefabie.

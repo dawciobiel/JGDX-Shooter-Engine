@@ -51,13 +51,13 @@ class AssetReferenceConsistencyTest {
             // Weapons still being built — prefab exists, assets do not. See docs/tasks.md.
             Map.entry("assets/audio/entities/weapons/c4/place.wav", "WEAPON_c4_kit unfinished"),
             Map.entry("assets/audio/entities/weapons/c4/reload.wav", "WEAPON_c4_kit unfinished"),
-            Map.entry("assets/audio/entities/weapons/c4/empty_magazine.wav", "WEAPON_c4_kit unfinished"),
+            Map.entry("assets/audio/entities/weapons/c4/empty.wav", "WEAPON_c4_kit unfinished"),
             Map.entry("assets/audio/entities/weapons/grenade_launcher/shoot.wav", "WEAPON_grenade_launcher unfinished"),
             Map.entry("assets/audio/entities/weapons/grenade_launcher/reload.wav", "WEAPON_grenade_launcher unfinished"),
-            Map.entry("assets/audio/entities/weapons/grenade_launcher/empty_magazine.wav", "WEAPON_grenade_launcher unfinished"),
+            Map.entry("assets/audio/entities/weapons/grenade_launcher/empty.wav", "WEAPON_grenade_launcher unfinished"),
             Map.entry("assets/audio/entities/weapons/landmine/place.wav", "WEAPON_landmine_kit unfinished"),
             Map.entry("assets/audio/entities/weapons/landmine/reload.wav", "WEAPON_landmine_kit unfinished"),
-            Map.entry("assets/audio/entities/weapons/landmine/empty_magazine.wav", "WEAPON_landmine_kit unfinished"),
+            Map.entry("assets/audio/entities/weapons/landmine/empty.wav", "WEAPON_landmine_kit unfinished"),
             // Textures for the same three weapons and their projectiles — no atlases, no icons yet.
             Map.entry("data/textures/entities/weapons/c4_kit.atlas", "WEAPON_c4_kit unfinished"),
             Map.entry("data/textures/entities/weapons/grenade_launcher.atlas", "WEAPON_grenade_launcher unfinished"),

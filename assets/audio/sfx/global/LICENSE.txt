@@ -60,4 +60,4 @@ pickup.wav
 Level measurement uses LUFS (ffmpeg -af ebur128), not peak: at crest factors this
 varied, peak says nothing about perceived loudness. Beware that files shorter than
 400 ms report -70 LUFS, which is a "no data" reading rather than a level — EBU R128
-needs a 400 ms block. empty_magazine.wav in weapons/default/ reads that way.
+needs a 400 ms block. empty.wav in weapons/default/ reads that way.
