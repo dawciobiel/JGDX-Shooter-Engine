@@ -1,3 +1,9 @@
+Covers: death.wav, hit.wav, idle_1.wav, idle_2.wav, stand_1.wav, stomp_1.wav,
+        walk_1.wav .. walk_4.wav
+
+NOT covered: steps.wav and step_*.wav — those are Pixabay, see steps.wav.LICENSE.txt.
+             The distinction matters: the license below REQUIRES attribution, Pixabay does not.
+
 Author: Lee Barkovich
 URL: http://www.archive.org/details/Berklee44Barkovich http://www.lbarkovich.com/
 License: Creative Commons Attribution 3.0

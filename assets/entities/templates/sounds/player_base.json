@@ -2,6 +2,21 @@
   "components": {
     "Sound": {
       "actions": {
+        "WALK": {
+          "paths": [
+            "assets/audio/entities/player/step_1.wav",
+            "assets/audio/entities/player/step_2.wav",
+            "assets/audio/entities/player/step_3.wav",
+            "assets/audio/entities/player/step_4.wav",
+            "assets/audio/entities/player/step_5.wav",
+            "assets/audio/entities/player/step_6.wav",
+            "assets/audio/entities/player/step_7.wav"
+          ],
+          "pitchVariation": 0.07,
+          "minInterval": 0.46,
+          "maxInterval": 0.56,
+          "maxConcurrent": 2
+        },
         "TAUNT": {
           "paths": [
             "assets/audio/entities/player/taunt/evil_jest.wav",

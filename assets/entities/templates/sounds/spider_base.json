@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "components": {
+    "Sound": {
+      "actions": {
+        "WALK": {
+          "paths": [
+            "assets/audio/entities/enemies/spider/step_1.wav",
+            "assets/audio/entities/enemies/spider/step_2.wav",
+            "assets/audio/entities/enemies/spider/step_3.wav",
+            "assets/audio/entities/enemies/spider/step_4.wav",
+            "assets/audio/entities/enemies/spider/step_5.wav"
+          ],
+          "pitchVariation": 0.05,
+          "minInterval": 0.9,
+          "maxInterval": 1.1,
+          "maxConcurrent": 2
+        }
+      }
+    }
+  }
+}

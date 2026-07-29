@@ -69,7 +69,7 @@ wszystko poza nią psuje build.
 | taunt | `SoundComponent` (`TAUNT`), **jawna lista per jednostka** | działa; wyzwalany serią zabójstw, nie każdym |
 | atak wręcz | `SoundComponent` (`MELEE`), zdarzenie `MeleeEvent` | działa; odpalany zamachem, nie trafieniem |
 | pomruk jednostki | `SoundComponent` (`IDLE`), **bez zdarzenia** | działa; planuje się sam, odstęp losowany |
-| kroki | `SoundComponent` (`WALK`), **bez zdarzenia** | mechanizm działa; odstęp skalowany prędkością. **Żadna encja tego nie deklaruje** — nie ma jeszcze nagrań kroków |
+| kroki | `SoundComponent` (`WALK`), **bez zdarzenia** | działa; odstęp skalowany prędkością. Deklaruje gracz (7 wariantów) i pająk (5) |
 | podniesienie przedmiotu | `SoundComponent` (`PICKUP`) **na przedmiocie** | działa; bez globalnego fallbacku |
 | wybuch | globalne `explosion.wav` | działa; wcześniej `handleDetonation` **nie był subskrybowany** |
 | ambient terenu | zaszyty w `getAmbianceForTile` | **nieosiągalny** — `TiledGameMap.getTile()` zwraca `null`, więc `TerrainChangeEvent` nie leci |
@@ -153,6 +153,10 @@ Tempo jest **względne, nie absolutne**: shambler z `baseSpeed` 100 i runner z 2
 brzmieć jak idący normalnie, kiedy idą normalnie. Jest też ograniczone do przedziału
 `[0.25, 3]`, bo kopniak od wybuchu potrafi na klatkę wyrzucić prędkość daleko poza `baseSpeed`
 i bez tego zamieniłby kroki w serię.
+
+Kadencja w konfiguracji jest wzięta **z samego nagrania**: seria kroków gracza ma stąpnięcia
+co 0,51 s, pająka co 1,00 s, więc `minInterval`/`maxInterval` to `0.46–0.56` i `0.9–1.1`.
+Dźwięk trzyma wtedy własny rytm, w jakim został nagrany.
 
 **Markery na animacji zostają lepszym rozwiązaniem docelowym** — wiążą dźwięk z tą samą
 animacją, którą widzi gracz. Odłożone świadomie: obecne animacje są tymczasowe, więc kalibrowanie
@@ -416,8 +420,8 @@ Uwagi:
 
 Dźwięki deklaruje się w warstwie szablonów, w katalogu
 `assets/entities/templates/sounds/`, a nie w `visuals/` — te odpowiadają za
-wizualia. Mieszkają tam dziś cztery szablony. `zombie_base.json` i `player_base.json` deklarują
-komponent `Sound`, czyli dźwięki encji. Dwa pozostałe dotyczą broni i ich podział jest
+wizualia. Mieszkają tam dziś pięć szablonów. `zombie_base.json`, `player_base.json` i
+`spider_base.json` deklarują komponent `Sound`, czyli dźwięki encji. Dwa pozostałe dotyczą broni i ich podział jest
 celowy:
 
 | Szablon | Zawiera | Kto dziedziczy |
