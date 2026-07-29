@@ -310,6 +310,84 @@ class SoundDefinitionTest {
     }
 
     @Test
+    void aFasterRateShortensTheWait() {
+        // The point of speed scaling: footsteps have to follow the legs, or sneaking and sprinting sound
+        // identical — which is the objection that kept WALK out of the earlier cadence work.
+        SoundDefinition slow = new SoundDefinition(A);
+        slow.minInterval = 1.0f;
+        slow.maxInterval = 1.0f;
+
+        SoundDefinition fast = new SoundDefinition(A);
+        fast.minInterval = 1.0f;
+        fast.maxInterval = 1.0f;
+
+        int slowPlays = 0;
+        int fastPlays = 0;
+        slow.isDue(0f, 1f);
+        fast.isDue(0f, 2f);
+        for (float t = 0f; t < 40f; t += 0.25f) {
+            if (slow.isDue(t, 1f)) slowPlays++;
+            if (fast.isDue(t, 2f)) fastPlays++;
+        }
+
+        assertTrue(fastPlays > slowPlays * 1.5f,
+                "rate 2 should roughly double the step count, got " + fastPlays + " against " + slowPlays);
+    }
+
+    @Test
+    void rateOneIsTheDeclaredInterval() {
+        // So the declared numbers mean the cadence at normal speed, with nothing to compensate for.
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.minInterval = 1.0f;
+        definition.maxInterval = 1.0f;
+
+        int played = 0;
+        definition.isDue(0f, 1f);  // first check only draws the wait, by design
+        for (float t = 0f; t < 25f; t += 0.25f) {
+            if (definition.isDue(t, 1f)) played++;
+        }
+
+        // 24, not 25: the poll above consumed t=0 drawing the first wait, so the plays land at
+        // t=1..24 and the last poll is at 24.75. The silent first check is what stops a creature
+        // stepping the instant it spawns.
+        assertEquals(24, played);
+    }
+
+    @Test
+    void anExtremeRateCannotTurnTheCadenceIntoABuzz() {
+        // A knockback spike can push velocity far above baseSpeed for a frame or two. Without a clamp
+        // that would divide the wait to almost nothing and fire on every poll.
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.minInterval = 1.0f;
+        definition.maxInterval = 1.0f;
+
+        int played = 0;
+        definition.isDue(0f, 500f);
+        for (float t = 0f; t < 10f; t += 0.05f) {
+            if (definition.isDue(t, 500f)) played++;
+        }
+
+        // Clamped at rate 3, so at most ~30 in ten seconds rather than one per poll (200).
+        assertTrue(played <= 35, "an extreme rate produced " + played + " plays in 10 s");
+    }
+
+    @Test
+    void aCrawlingRateCannotSilenceTheSoundForMinutes() {
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.minInterval = 1.0f;
+        definition.maxInterval = 1.0f;
+
+        int played = 0;
+        definition.isDue(0f, 0.001f);
+        for (float t = 0f; t < 30f; t += 0.25f) {
+            if (definition.isDue(t, 0.001f)) played++;
+        }
+
+        // Clamped at rate 0.25, so a 4 s cadence: roughly seven plays, not zero.
+        assertTrue(played >= 5, "a crawling rate produced only " + played + " plays in 30 s");
+    }
+
+    @Test
     void separateDefinitionsKeepSeparateIntervals() {
         // Components are rebuilt per entity, so one zombie's grunt must not silence another's.
         SoundDefinition first = new SoundDefinition(A);

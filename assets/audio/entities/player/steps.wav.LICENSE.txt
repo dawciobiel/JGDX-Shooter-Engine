@@ -1,0 +1,25 @@
+Player footsteps — source and license
+=====================================
+
+Covers steps.wav and the step_*.wav files cut from it.
+
+Download link: https://pixabay.com/pl/sound-effects/gospodarstwo-domowe-pasos-steps-40285/
+License:       Pixabay Content License
+               https://pixabay.com/service/license-summary/
+
+Processing applied
+------------------
+
+steps.wav is the download, unchanged: 4.06 s containing seven footsteps about 0.51 s apart.
+
+step_1..7.wav were cut from it, one footstep each. The engine plays a single step and repeats it
+while the entity moves (SoundComponent action WALK), so a recorded series cannot be used directly.
+
+Each cut starts 15 ms before the onset and ends where the envelope falls below 4% of that step's
+peak, between 100 and 450 ms. A 3 ms fade in and 25 ms fade out remove the edge clicks; the first
+and last sample of every file is exactly zero. The whole set shares one gain factor (x0.562) rather
+than being normalised individually, so the natural loudness differences between steps survive and
+serve as variation. Peaks land between -8.9 and -14.7 dBFS, nothing clips.
+
+Levels were matched by RMS, not LUFS: a file under 400 ms cannot be measured by EBU R128, which
+reports -70 LUFS for it — a "no data" reading rather than a level.

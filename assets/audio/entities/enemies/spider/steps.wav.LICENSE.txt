@@ -1,0 +1,25 @@
+Spider footsteps — source and license
+=====================================
+
+Covers steps.wav and the step_*.wav files cut from it.
+
+NOT covered by LICENSE.txt in this directory, which is a different author under a different
+license — see the note at the top of that file.
+
+Download link: https://pixabay.com/pl/sound-effects/filmy-i-efekty-specjalne-heavy-walking-footsteps-352771/
+License:       Pixabay Content License
+               https://pixabay.com/service/license-summary/
+
+Processing applied
+------------------
+
+steps.wav is the download, unchanged: 5.11 s containing five heavy footfalls about 1.00 s apart.
+
+step_1..5.wav were cut from it, one footfall each, by the same recipe as the player's — see
+../../player/steps.wav.LICENSE.txt. They run 270-450 ms rather than around 100 ms, because each
+footfall carries a mechanical tail that belongs to it; the source spacing of 1.00 s is far longer
+than the longest cut, so no footfall bleeds into the next.
+
+The set was attenuated by x0.113 to bring its RMS in line with the player's steps. Note that equal
+RMS does not mean equal loudness here: a 450 ms sustained thud reads louder than a 100 ms transient,
+so these may still need to come down. That is a calculation, not a judgement by ear.
