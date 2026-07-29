@@ -127,6 +127,12 @@
                             "minimum": 0,
                             "default": 0,
                             "description": "Longest gap in seconds for an action that schedules itself instead of reacting to an event, such as an idle vocalisation. Setting it makes the declaration repeating: the wait before each play is drawn fresh from [minInterval, maxInterval]. Zero — the default — keeps the action event-driven. A randomised wait is required rather than chance alone, because a probability evaluated every frame collapses to a fixed cadence at 60 fps."
+                          },
+                          "maxConcurrent": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 0,
+                            "description": "Most instances of this action audible in the whole scene at once; zero imposes no limit. This is the only limit that is NOT per entity, which is the point: twenty creatures each allowed two moans would be forty moans. The budget is shared by every entity declaring the same recordings, so a shared template shares one budget, and variants of one action share it rather than multiplying it. Enforced only for WAV files — the length is read from the file header, and an unmeasurable clip is left unlimited rather than guessed at."
                           }
                         },
                         "required": ["paths"],

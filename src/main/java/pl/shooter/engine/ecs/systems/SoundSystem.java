@@ -6,6 +6,7 @@ import java.util.Map;
 import org.slf4j.Logger;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.utils.FloatArray;
 
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.assets.AudioService;
@@ -56,6 +57,16 @@ public class SoundSystem extends GameSystem {
     private static final float IDLE_POLL_INTERVAL = 0.2f;
 
     private float idlePollTimer = 0f;
+
+    /**
+     * Identifies a concurrency budget: the same action played from the same recordings. Content
+     * equality on the path list is what makes every entity built from one shared template draw on a
+     * single budget — which is the whole point, since a per-entity limit is {@code minInterval}'s job.
+     */
+    private record LimitKey(SoundComponent.Action action, java.util.List<String> paths) {}
+
+    /** When each currently audible instance of a limited action will finish. */
+    private final Map<LimitKey, FloatArray> playingUntil = new HashMap<>();
 
     public SoundSystem(EntityManager entityManager, EventBus eventBus, AudioService audioService, AssetService assetService, pl.shooter.engine.config.models.PlayerConfig playerConfig) {
         super(entityManager);
@@ -109,10 +120,68 @@ public class SoundSystem extends GameSystem {
             HealthComponent health = entityManager.getComponent(entity, HealthComponent.class);
             if (health != null && health.isDead) continue;
 
+            // Before isDue, so a creature blocked by a full scene does not lose its turn: it will be
+            // heard as soon as a slot frees, rather than having to wait out a whole fresh interval.
+            if (!hasConcurrencySlot(SoundComponent.Action.IDLE, definition)) continue;
+
             if (definition.isDue(totalTime)) {
                 play(entity, SoundComponent.Action.IDLE, definition, 0.6f);
             }
         }
+    }
+
+    /**
+     * Whether another instance of this action may be heard right now, given {@link
+     * SoundDefinition#maxConcurrent}.
+     * <p>
+     * Checked <b>before</b> the cadence gates on purpose. Those gates record state — {@code
+     * shouldPlay} stamps the time, {@code isDue} draws the next wait — and letting them run for a play
+     * that the scene limit then rejects would make {@code minInterval} measure from a sound nobody
+     * heard, which is precisely the invariant the cadence work established.
+     * <p>
+     * Needs no duration itself: what is still playing is already known from the end times recorded
+     * when those instances started.
+     */
+    private boolean hasConcurrencySlot(SoundComponent.Action action, SoundDefinition definition) {
+        if (definition.maxConcurrent <= 0) return true;
+
+        FloatArray active = playingUntil.get(new LimitKey(action, definition.paths));
+        if (active == null) return true;
+
+        dropFinished(active);
+        if (active.size < definition.maxConcurrent) return true;
+
+        logger.trace("[SoundSystem] {} skipped: {} of {} instances still playing",
+                action, active.size, definition.maxConcurrent);
+        return false;
+    }
+
+    /** Books the instance just started, so it counts against the budget until it finishes. */
+    private void recordPlay(SoundComponent.Action action, SoundDefinition definition, String path) {
+        if (definition.maxConcurrent <= 0) return;
+
+        float duration = audioService.getDuration(path);
+        if (duration <= 0f) {
+            // Unknown length — anything but WAV. Booking it with a guessed end time would either
+            // release the slot too early or hold it forever, so leave the action effectively unlimited
+            // and say so once per play rather than pretending the limit works.
+            logger.trace("[SoundSystem] {} cannot be limited, duration unknown for {}", action, path);
+            return;
+        }
+
+        playingUntil.computeIfAbsent(new LimitKey(action, definition.paths), k -> new FloatArray(4))
+                .add(totalTime + duration);
+    }
+
+    /** Compacts the end-time list in place, keeping only instances that are still audible. */
+    private void dropFinished(FloatArray endTimes) {
+        int kept = 0;
+        for (int i = 0; i < endTimes.size; i++) {
+            if (endTimes.get(i) > totalTime) {
+                endTimes.set(kept++, endTimes.get(i));
+            }
+        }
+        endTimes.truncate(kept);
     }
 
     /**
@@ -128,6 +197,7 @@ public class SoundSystem extends GameSystem {
         SoundComponent sc = entityManager.getComponent(entity, SoundComponent.class);
         SoundDefinition definition = sc == null ? null : sc.definition(action);
         if (definition == null) return;
+        if (!hasConcurrencySlot(action, definition)) return;
 
         if (!definition.shouldPlay(totalTime)) {
             // Traced because chance and minInterval are tuned by ear: without this, a value set too
@@ -159,6 +229,7 @@ public class SoundSystem extends GameSystem {
         logger.trace("[SoundSystem] {} played for entity {} at volume {} pitch {}: {}",
                 action, entity.getId(), volume, pitch, resolved);
         audioService.playSound(resolved, volume, pitch);
+        recordPlay(action, definition, resolved);
     }
 
     private void handleSustainedSound(SustainedSoundEvent event) {
@@ -300,5 +371,6 @@ public class SoundSystem extends GameSystem {
             audioService.stopInstance(instance.path(), instance.instanceId());
         }
         activeSustainedSounds.clear();
+        playingUntil.clear();
     }
 }

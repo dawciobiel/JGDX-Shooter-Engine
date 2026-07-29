@@ -179,10 +179,12 @@ zakresy**, bo prowadzą do różnych implementacji:
   licznik. Używa go dziś `HIT` zombie (`0.12` s), bo pod ogniem automatycznym
   trafienia lecą co kilka klatek i ten sam pomruk zlewa się w buczenie.
 - **globalnie** — nie więcej niż *N* wystąpień tej akcji w całej scenie naraz. To
-  własność **akcji**, nie pojedynczej encji, więc limit musi być egzekwowany
-  centralnie w `SoundSystem`, kluczowany po `(akcja, ścieżka)`. Wartość z komponentu
-  jest deklaracją tego samego limitu, a nie licznikiem prywatnym encji — inaczej
-  dwadzieścia encji z limitem `2` da czterdzieści dźwięków.
+  własność **akcji**, nie pojedynczej encji. **Zaimplementowane** — `maxConcurrent`,
+  egzekwowane centralnie w `SoundSystem`, kluczowane parą **(akcja, lista ścieżek)**.
+  Równość po zawartości listy sprawia, że wszystkie encje z jednego szablonu dzielą
+  **jeden** budżet, a warianty tej samej akcji go dzielą, zamiast mnożyć. Inaczej
+  dwadzieścia encji z limitem `2` dałoby czterdzieści dźwięków, a trzy warianty —
+  potrojony limit.
 
 Odpowiednikami są „playback limit" w Wwise, „Sound Concurrency" w Unreal i „max
 instances" w FMOD. Te narzędzia mają też **regułę rozstrzygania** przy osiągnięciu
@@ -193,14 +195,23 @@ powtarzalne podlegają limitowi, znaczące (`DEATH`, `HIT`) nie.
 Ta część — limit globalny — jest **jedynym nierozwiązanym punktem** z trzech pierwotnie
 postawionych: wariantów, prawdopodobieństwa i limitu natłoku.
 
-> **Ograniczenie libGDX-a.** `Sound` nie ma **ani callbacku zakończenia, ani gettera
-> długości**, a `AudioService` nie zapamiętuje zwracanych identyfikatorów instancji.
-> „Ile tego dźwięku teraz gra" nie jest więc dziś wiedzą dostępną. Możliwości:
-> (a) globalny minimalny odstęp na akcję — jeden znacznik czasu, efekt praktycznie
-> jak limitu; (b) policzenie długości z **nagłówka WAV** (`rozmiar chunku data /
-> bajty na sekundę`) i księgowanie czasu zakończenia — daje limit dosłownie, a
-> dźwięki encji są w repo `.wav`; (c) deklarowanie długości w configu — działa, ale
-> ta dana może się rozjechać z plikiem.
+> **Jak to obejść bez callbacku.** `Sound` w libGDX-ie nie ma **ani callbacku
+> zakończenia, ani gettera długości**. Ale callback nie jest potrzebny — wystarczy
+> wiedzieć **z góry, kiedy dźwięk się skończy**, a to wynika z nagłówka WAV
+> (`rozmiar chunku data / bajty na sekundę`). Wybrane rozwiązanie: `AudioService`
+> czyta długość raz przy ładowaniu (`WavDuration`), a `SoundSystem` trzyma **listę
+> czasów zakończenia** per budżet; przed sprawdzeniem limitu usuwa wpisy już minione,
+> więc długość listy to liczba dźwięków, które właśnie grają.
+>
+> Odrzucone alternatywy: (a) globalny minimalny odstęp na akcję — tańszy, ale
+> realizuje limit tylko przez przypadek: przy krótkich klipach tłumi za mocno, przy
+> długich wcale; (b) deklarowanie długości w configu — ta liczba rozjedzie się
+> z plikiem przy pierwszej wymianie nagrania i nikt tego nie zauważy.
+>
+> Zastrzeżenie: nagłówek daje długość tylko dla WAV. Klip, którego nie da się
+> zmierzyć, zostaje **bez limitu** — zgadywanie długości albo zwalniałoby miejsce za
+> wcześnie, albo trzymało je na zawsze. Dźwięki encji są w repo `.wav`, a MP3 to
+> wyłącznie muzyka, której limit nie dotyczy.
 
 ### 4.4 Brak przestrzenności
 
@@ -290,7 +301,7 @@ jest bliski zeru. Poprzedni kształt `soundPaths: { AKCJA: "plik.wav" }` **nie j
 obsługiwany** i nie ma dla niego cichego fallbacku — mapowanie po prostu go nie rozpozna,
 a schema go odrzuca.
 
-Stan obecny — zaimplementowane jest wszystko poza `maxConcurrent`:
+Stan obecny — wszystkie pola zaimplementowane:
 
 ```json
 "Sound": {
@@ -326,7 +337,7 @@ Stan obecny — zaimplementowane jest wszystko poza `maxConcurrent`:
 | `chance` | prawdopodobieństwo odtworzenia; `(0..1]` | `1.0` | **działa** |
 | `minInterval` | minimalny odstęp między odtworzeniami tej akcji dla tej encji (s); przy `maxInterval` także dolna granica losowania | `0` | **działa** |
 | `maxInterval` | górna granica losowanego odstępu; ustawienie czyni akcję **samoplanującą się** | `0` (akcja zdarzeniowa) | **działa** |
-| `maxConcurrent` | limit jednoczesnych wystąpień **w całej scenie** | bez limitu | projekt |
+| `maxConcurrent` | limit jednoczesnych wystąpień **w całej scenie**; budżet dzielony przez wszystkie encje z tą samą listą nagrań | `0` (bez limitu) | **działa** |
 
 `paths` jest **listą także dla jednego pliku** — jeden sposób zapisu zamiast dwóch,
 bez przypadku szczególnego w kodzie i w schemacie. Liczba mnoga jest przy tym
@@ -359,7 +370,13 @@ Uwagi:
   wygląda jak błąd, nie jak efekt — tam nie ruszać. Schema odrzuca `0`: wyciszenie akcji
   przez wpisanie zera zostawiłoby deklarację, która wygląda na czynną. Akcję się usuwa.
 - Przy osiągnięciu limitu dźwięk **pomijamy**; wariantu „zastąp najstarszy" nie
-  wprowadzamy, dopóki nie znajdzie się przypadek, który go wymaga.
+  wprowadzamy, dopóki nie znajdzie się przypadek, który go wymaga (`stopInstance`
+  w `AudioService` już istnieje, więc to będzie tania zmiana).
+- **Limit natłoku sprawdzany jest przed bramkami kadencji**, nie po nich. `shouldPlay`
+  zapisuje czas, a `isDue` losuje kolejny odstęp — gdyby wykonały się dla odtworzenia,
+  które limit scenowy zaraz odrzuci, `minInterval` liczyłby się od dźwięku, którego
+  nikt nie usłyszał. Praktyczny skutek: jednostka zablokowana tłokiem nie traci swojej
+  kolejki i zagra, gdy tylko zwolni się miejsce.
 - **Nieznana nazwa akcji wysadza cały prefab**: Jackson rzuca `InvalidFormatException`,
   `ConfigMapper` łapie wyjątek i zwraca `null`, więc encja traci także poprawnie
   zadeklarowane akcje, a w logu ląduje jedna linia `Mapping failed`. Dlatego

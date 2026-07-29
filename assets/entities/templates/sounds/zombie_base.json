@@ -14,7 +14,8 @@
         "MELEE": {
           "paths": ["assets/audio/entities/enemies/zombie/attack.wav"],
           "pitchVariation": 0.1,
-          "chance": 0.7
+          "chance": 0.7,
+          "maxConcurrent": 3
         },
         "IDLE": {
           "paths": [
@@ -24,7 +25,8 @@
           ],
           "pitchVariation": 0.12,
           "minInterval": 4.0,
-          "maxInterval": 11.0
+          "maxInterval": 11.0,
+          "maxConcurrent": 2
         }
       }
     }

@@ -14,6 +14,13 @@ public class AudioService {
     private final String serviceId;
     private final Map<String, Sound> sounds = new HashMap<>();
 
+    /**
+     * How long each loaded sound plays for, read once from the WAV header. libGDX's {@code Sound} has
+     * no duration getter, so without this the engine cannot tell how many instances are still audible
+     * — see {@link WavDuration}.
+     */
+    private final Map<String, Float> durations = new HashMap<>();
+
     public AudioService() {
         this.serviceId = UUID.randomUUID().toString().substring(0, 8);
         Gdx.app.debug("AudioService", "[" + serviceId + "] Created new instance");
@@ -25,6 +32,7 @@ public class AudioService {
         try {
             if (Gdx.files.internal(path).exists()) {
                 sounds.put(path, Gdx.audio.newSound(Gdx.files.internal(path)));
+                durations.put(path, WavDuration.seconds(Gdx.files.internal(path).read()));
             } else {
                 Gdx.app.error("AudioService", "[" + serviceId + "] Sound file missing: " + path);
             }
@@ -99,6 +107,18 @@ public class AudioService {
         }
     }
 
+    /**
+     * Playback length in seconds, or {@link WavDuration#UNKNOWN} when it is not known — for a file that
+     * has not been loaded yet, or one whose header could not be read (any non-WAV).
+     * <p>
+     * Callers must treat {@code UNKNOWN} as "cannot be limited" rather than as zero: zero would read as
+     * "already finished" and turn a concurrency limit into no limit at all, silently.
+     */
+    public float getDuration(String path) {
+        Float duration = path == null ? null : durations.get(path);
+        return duration == null ? WavDuration.UNKNOWN : duration;
+    }
+
     private Sound getOrLoadSound(String path) {
         Sound s = sounds.get(path);
         if (s == null) {
@@ -115,5 +135,6 @@ public class AudioService {
             entry.getValue().dispose();
         }
         sounds.clear();
+        durations.clear();
     }
 }
