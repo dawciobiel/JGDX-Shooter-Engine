@@ -1,0 +1,63 @@
+Global SFX fallbacks — sources and license
+==========================================
+
+Covers the sound files in THIS directory only. The subdirectory weapons/default/
+has its own LICENSE.txt with a different author and license — do not treat this
+file as covering it.
+
+Both files here were downloaded from Pixabay and are covered by the Pixabay
+Content License.
+
+License summary: https://pixabay.com/service/license-summary/
+Full license:    https://pixabay.com/service/license/
+
+Source of each file
+-------------------
+
+pickup.wav
+    https://pixabay.com/pl/sound-effects/filmy-i-efekty-specjalne-item-equip-6904/
+
+explosion.wav
+    https://pixabay.com/pl/sound-effects/filmy-i-efekty-specjalne-medium-explosion-40472/
+
+Key terms (summary — the full license is the binding text)
+----------------------------------------------------------
+
+Permitted:
+  - free use, including commercial use
+  - use without attributing the author (credit is appreciated)
+  - modification and adaptation into new works
+
+Not permitted, among others:
+  - selling or distributing the content on a Standalone basis, meaning in
+    substantially the same form as published on Pixabay, with no creative effort
+    applied
+  - use in a misleading or deceptive way
+  - use as part of a trade mark, design mark, trade name or service mark
+
+Note on redistribution: these files are stored in the repository as raw .wav,
+which is close to the "Standalone" case the license restricts. They are used as
+part of the game, not offered as a sound library — but if the repository is ever
+distributed as an asset pack, review this clause first.
+
+Processing applied
+------------------
+
+explosion.wav
+    Unchanged from the download. At -16.8 LUFS it already sits in the same range
+    as the other action one-shots in the project (default shoot -15.5, zombie hit
+    -13.4, thunder -15.9), so there was nothing to correct.
+
+pickup.wav
+    Gain raised by 12 dB, from -37.1 to -25.1 LUFS (peak -3.6 dBFS, no clipping).
+    As downloaded it was roughly 20 dB quieter than explosion.wav, and the base
+    volume multipliers in SoundSystem widen that gap rather than close it
+    (pickup 0.5, explosion 0.8) — it would have been all but inaudible in play.
+    The new level is deliberately below the action one-shots, around where the
+    player taunts sit (-21.7), because an item blip should not compete with
+    gunfire.
+
+Level measurement uses LUFS (ffmpeg -af ebur128), not peak: at crest factors this
+varied, peak says nothing about perceived loudness. Beware that files shorter than
+400 ms report -70 LUFS, which is a "no data" reading rather than a level — EBU R128
+needs a 400 ms block. empty_magazine.wav in weapons/default/ reads that way.

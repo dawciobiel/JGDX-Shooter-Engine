@@ -48,8 +48,6 @@ class AssetReferenceConsistencyTest {
             Map.entry("audio/ambience/metal_loop.wav", "terrain ambience not recorded yet"),
             Map.entry("audio/ambience/fire_loop.wav", "terrain ambience not recorded yet"),
             Map.entry("audio/sfx/traps/trigger.wav", "TRAP trigger sound not recorded yet"),
-            Map.entry("pickup.wav", "no pickup sound in the repository; resolved under audio/sfx/global/"),
-            Map.entry("explosion.wav", "no explosion sound in the repository; resolved under audio/sfx/global/"),
             // Weapons still being built — prefab exists, assets do not. See docs/tasks.md.
             Map.entry("assets/audio/entities/weapons/c4/place.wav", "WEAPON_c4_kit unfinished"),
             Map.entry("assets/audio/entities/weapons/c4/reload.wav", "WEAPON_c4_kit unfinished"),

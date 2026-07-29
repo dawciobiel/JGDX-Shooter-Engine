@@ -69,9 +69,9 @@ wszystko poza nią psuje build.
 | taunt | `SoundComponent` (`TAUNT`), **jawna lista per jednostka** | działa; wyzwalany serią zabójstw, nie każdym |
 | atak wręcz | `SoundComponent` (`MELEE`), zdarzenie `MeleeEvent` | działa; odpalany zamachem, nie trafieniem |
 | pomruk jednostki | `SoundComponent` (`IDLE`), **bez zdarzenia** | działa; planuje się sam, odstęp losowany |
-| podniesienie przedmiotu | globalne `pickup.wav` | ścieżka żywa, **pliku nie ma** |
-| wybuch | globalne `explosion.wav` | ścieżka żywa, **pliku nie ma** |
-| ambient terenu | zaszyty w `getAmbianceForTile` | ścieżki poprawne, **plików nie ma** |
+| podniesienie przedmiotu | globalne `pickup.wav` | działa |
+| wybuch | globalne `explosion.wav` | działa; wcześniej `handleDetonation` **nie był subskrybowany** |
+| ambient terenu | zaszyty w `getAmbianceForTile` | **nieosiągalny** — `TiledGameMap.getTile()` zwraca `null`, więc `TerrainChangeEvent` nie leci |
 | pogoda | `render.weather.audio` mapy | działa |
 | muzyka mapy | `audio.backgroundMusic` | działa, zapętlona |
 | soundscape mapy | `audio.soundscape` | działa (pętle + zdarzenia losowe) |
@@ -83,8 +83,9 @@ broni należy do stworzenia, nie do broni, której ono nie ma.
 
 Głośność każdego dźwięku to `mnożnik × sfxVolume × masterVolume`
 (muzyka: `musicVolume × masterVolume`). Mnożniki są zaszyte w `SoundSystem`
-i różnicują wagę zdarzeń: śmierć i taunt `0.8`, atak wręcz `0.7`, trafienie i pomruk `0.6`,
-przeładowanie `0.5`, strzał `0.4`, pusty magazynek `0.3`, buczenie broni `0.2`.
+i różnicują wagę zdarzeń: śmierć, taunt i wybuch `0.8`, atak wręcz `0.7`, trafienie i pomruk `0.6`,
+przeładowanie i podniesienie przedmiotu `0.5`, strzał `0.4`, pusty magazynek `0.3`,
+buczenie broni `0.2`.
 
 Atak wręcz stoi **powyżej** trafienia, choć znaczy mniej, bo samo nagranie jest cichsze:
 znormalizowane szczytowo jak pozostałe, niesie mimo to o ~5 dB mniej energii niż `hit.wav`.
