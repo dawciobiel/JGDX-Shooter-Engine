@@ -164,25 +164,64 @@ class SoundDeclarationFilesTest {
 
     private static final String WEAPON_SOUND_TEMPLATE = "entities/templates/sounds/shooting_weapon_base.json";
 
+    /** Sounds every weapon has, blades included: today just the pickup. */
+    private static final String ANY_WEAPON_SOUND_TEMPLATE = "entities/templates/sounds/weapon_base.json";
+
     @Test
     void everyFiringWeaponInheritsTheSharedSoundTemplate() throws IOException {
         // The template is the single place the default dry-fire click and reload live. A new weapon
         // prefab that forgets it is silent on both, and silence is not something a log will mention —
         // which is how ten of the fifteen weapons came to be that way in the first place.
         List<String> missing = new ArrayList<>();
-        try (Stream<Path> dirs = Files.list(repoRoot.resolve("assets/entities/prefabs"))) {
-            for (Path dir : dirs.filter(Files::isDirectory).sorted().toList()) {
-                String name = dir.getFileName().toString();
-                if (!name.startsWith("WEAPON_") || BLADED.contains(name)) continue;
-
-                String config = Files.readString(dir.resolve("config.json"));
-                if (!config.contains(WEAPON_SOUND_TEMPLATE)) missing.add(name);
+        for (Path dir : prefabDirs("WEAPON_")) {
+            String name = dir.getFileName().toString();
+            if (BLADED.contains(name)) continue;
+            if (!Files.readString(dir.resolve("config.json")).contains(WEAPON_SOUND_TEMPLATE)) {
+                missing.add(name);
             }
         }
 
         assertTrue(missing.isEmpty(),
                 "these weapons do not inherit " + WEAPON_SOUND_TEMPLATE + ", so they have no default"
                         + " click or reload: " + missing);
+    }
+
+    @Test
+    void everyWeaponInheritsThePickupSoundTemplate() throws IOException {
+        // Unlike the click and the reload, this one applies to blades too — picking up a machete is
+        // still picking something up. Hence two templates: weapon_base for what every weapon has,
+        // shooting_weapon_base for what only a firing weapon has.
+        List<String> missing = new ArrayList<>();
+        for (Path dir : prefabDirs("WEAPON_")) {
+            if (!Files.readString(dir.resolve("config.json")).contains(ANY_WEAPON_SOUND_TEMPLATE)) {
+                missing.add(dir.getFileName().toString());
+            }
+        }
+
+        assertTrue(missing.isEmpty(), "these weapons make no sound when picked up: " + missing);
+    }
+
+    @Test
+    void everyPickupPrefabDeclaresItsOwnSound() throws IOException {
+        // There is no global pickup sound any more, so a prefab that declares nothing is silent. That
+        // is deliberate — a shared fallback quietly covering for a missing declaration is what made
+        // every pickup in the game sound identical in the first place — and this is what keeps it safe.
+        List<String> missing = new ArrayList<>();
+        for (Path dir : prefabDirs("PICKUP_")) {
+            String config = Files.readString(dir.resolve("config.json"));
+            if (!config.contains("\"PICKUP\"")) missing.add(dir.getFileName().toString());
+        }
+
+        assertTrue(missing.isEmpty(), "these pickups are silent when collected: " + missing);
+    }
+
+    private static List<Path> prefabDirs(String prefix) throws IOException {
+        try (Stream<Path> dirs = Files.list(repoRoot.resolve("assets/entities/prefabs"))) {
+            return dirs.filter(Files::isDirectory)
+                    .filter(p -> p.getFileName().toString().startsWith(prefix))
+                    .sorted()
+                    .toList();
+        }
     }
 
     @Test

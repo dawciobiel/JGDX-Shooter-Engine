@@ -5,6 +5,14 @@
     "entities/templates/base/pickup_default.json"
   ],
   "components": {
+    "Sound": {
+      "actions": {
+        "PICKUP": {
+          "paths": ["assets/audio/entities/pickups/napalm_std/pickup.wav"],
+          "pitchVariation": 0.06
+        }
+      }
+    },
     "Name": { "name": "Napalm Fuel" },
     "AmmoPickup": { "ammoId": "napalm_fuel", "amount": 100 },
     "ObjectRenderer": {

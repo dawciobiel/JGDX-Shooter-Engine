@@ -43,6 +43,37 @@ class ItemPickupSystemTest {
     }
 
     @Test
+    void theItemIsStillReadableWhenThePickupEventIsDelivered() {
+        // The crux of per-item pickup sounds, and easy to undo by accident: removeEntity drops
+        // components synchronously, so publishing after it leaves a listener nothing to read and every
+        // pickup falls silent again. Asserted from inside the handler because that is the only moment
+        // the ordering is observable — a test that publishes the event itself cannot see it.
+        Entity player = createPlayer();
+
+        Entity groundItem = entityManager.createEntity();
+        entityManager.addComponent(groundItem, new TransformComponent(10, 0));
+        entityManager.addComponent(groundItem, new AmmoPickupComponent("9mm_regular", 30));
+        SoundComponent sound = new SoundComponent();
+        sound.addSound(SoundComponent.Action.PICKUP, "assets/audio/entities/pickups/9mm_std/pickup.wav");
+        entityManager.addComponent(groundItem, sound);
+
+        List<String> heard = new java.util.ArrayList<>();
+        eventBus.subscribe(pl.shooter.engine.events.PickupEvent.class, event -> {
+            assertNotNull(event.item, "the event must carry the item, not only the picker");
+            SoundComponent onItem = entityManager.getComponent(event.item, SoundComponent.class);
+            assertNotNull(onItem, "the item was already removed by the time the event was delivered");
+            heard.add(onItem.pick(SoundComponent.Action.PICKUP));
+        });
+
+        when(inputMapper.isJustPressed(GameAction.PICKUP_ITEM)).thenReturn(true);
+        system.update(0.016f);
+
+        assertEquals(List.of("assets/audio/entities/pickups/9mm_std/pickup.wav"), heard);
+        assertNull(entityManager.getComponent(groundItem, SoundComponent.class),
+                "the item should still be removed, just after the event rather than before");
+    }
+
+    @Test
     void testPickupWeaponAddsToInventoryAndAutoEquips() {
         Entity player = createPlayer();
 

@@ -2,7 +2,8 @@
   "version": "1.0",
   "type": "WEAPON",
   "templates": [
-    "entities/templates/sounds/shooting_weapon_base.json"
+    "entities/templates/sounds/shooting_weapon_base.json",
+    "entities/templates/sounds/weapon_base.json"
   ],
   "components": {
     "Weapon": {

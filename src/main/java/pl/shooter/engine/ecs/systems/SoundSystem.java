@@ -390,11 +390,11 @@ public class SoundSystem extends GameSystem {
     }
 
     private void handlePickupSound(PickupEvent event) {
-        String sound = assetService.resolveAudioPath("pickup.wav", "sfx", null);
-        if (sound != null) {
-            float volume = 0.5f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
-            audioService.playSound(sound, volume);
-        }
+        // Read from the item, not the picker: a medkit and an ammo box are different sounds, and the
+        // picker is the same player either way. There is no global fallback — every PICKUP_* prefab and
+        // every weapon declares its own, and SoundDeclarationFilesTest fails the build if one does not,
+        // which is a louder failure than a shared sound quietly covering for a missing declaration.
+        playAction(event.item, SoundComponent.Action.PICKUP, 0.5f);
     }
 
     private void handleDetonation(DetonationEvent event) {

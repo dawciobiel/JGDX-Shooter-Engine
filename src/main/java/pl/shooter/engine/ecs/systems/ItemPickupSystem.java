@@ -114,8 +114,11 @@ public class ItemPickupSystem extends GameSystem {
                 entityManager.addComponent(player, inv.getActiveWeapon());
             }
             logger.debug("Player picked up weapon {} (autoEquip={})", weapon.id, gameplayConfig.autoEquipOnPickup);
+            // Published before removal: the event carries the item so its own pickup sound can be
+            // read, and removeEntity drops components synchronously. SoundSystem is the only
+            // subscriber, so nothing else can be surprised by the item still existing here.
+            eventBus.publish(new PickupEvent(player, item));
             entityManager.removeEntity(item);
-            eventBus.publish(new PickupEvent(player));
             return;
         }
 
@@ -123,8 +126,8 @@ public class ItemPickupSystem extends GameSystem {
         if (usable != null) {
             InventoryComponent inv = entityManager.getComponent(player, InventoryComponent.class);
             if (inv != null) inv.addUsable(usable);
+            eventBus.publish(new PickupEvent(player, item));
             entityManager.removeEntity(item);
-            eventBus.publish(new PickupEvent(player));
             return;
         }
 
@@ -132,8 +135,8 @@ public class ItemPickupSystem extends GameSystem {
         if (ammo != null) {
             InventoryComponent inv = entityManager.getComponent(player, InventoryComponent.class);
             if (inv != null) inv.addAmmo(ammo.ammoId, ammo.amount);
+            eventBus.publish(new PickupEvent(player, item));
             entityManager.removeEntity(item);
-            eventBus.publish(new PickupEvent(player));
             return;
         }
 
@@ -141,8 +144,8 @@ public class ItemPickupSystem extends GameSystem {
         if (healthPickup != null) {
             HealthComponent health = entityManager.getComponent(player, HealthComponent.class);
             if (health != null) health.hp = Math.min(health.maxHp, health.hp + healthPickup.amount);
+            eventBus.publish(new PickupEvent(player, item));
             entityManager.removeEntity(item);
-            eventBus.publish(new PickupEvent(player));
         }
     }
 

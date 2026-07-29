@@ -1,0 +1,36 @@
+Pickup sounds — sources and license
+===================================
+
+Every file in this directory is currently the SAME recording, copied per pickup type as a
+placeholder. They are meant to be replaced one at a time by distinct recordings; until then a
+medkit and an ammo box sound identical, which is a known and accepted state (see the priority
+note in docs/tasks.md).
+
+The recording is from Pixabay and is covered by the Pixabay Content License.
+
+License summary: https://pixabay.com/service/license-summary/
+Full license:    https://pixabay.com/service/license/
+
+Source
+------
+
+9mm_std/pickup.wav
+energy_std/pickup.wav
+health/pickup.wav
+medkit/pickup.wav
+napalm_std/pickup.wav
+rocket_std/pickup.wav
+    https://pixabay.com/pl/sound-effects/filmy-i-efekty-specjalne-item-equip-6904/
+
+    Also copied to ../weapons/pickup.wav, shared by every weapon prefab.
+
+Processing applied
+------------------
+
+Gain raised by 12 dB from the download, to -25.1 LUFS (peak -3.6 dBFS, no clipping). As
+downloaded it was roughly 20 dB quieter than the explosion one-shot, which would have made it
+all but inaudible in play. The level sits deliberately below the action sounds, near where the
+player taunts sit, because an item blip should not compete with gunfire.
+
+When replacing a placeholder, match that level rather than the raw download, and record the
+source URL here at the same time — six weather files already lost theirs.

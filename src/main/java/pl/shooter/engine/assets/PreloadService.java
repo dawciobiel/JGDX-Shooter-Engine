@@ -37,9 +37,6 @@ public class PreloadService {
         String fallbackEmpty = assetService.resolveAudioPath("weapons/default/empty.wav", "sfx", null);
         if (fallbackEmpty != null) audioService.loadSound(fallbackEmpty);
 
-        String fallbackPickup = assetService.resolveAudioPath("pickup.wav", "sfx", null);
-        if (fallbackPickup != null) audioService.loadSound(fallbackPickup);
-
         // 2. Discover and preload global taunt sounds
         String resolvedDir = "assets/audio/sfx/global/taunt"; 
         try {

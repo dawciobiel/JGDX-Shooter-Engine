@@ -69,14 +69,14 @@ wszystko poza nią psuje build.
 | taunt | `SoundComponent` (`TAUNT`), **jawna lista per jednostka** | działa; wyzwalany serią zabójstw, nie każdym |
 | atak wręcz | `SoundComponent` (`MELEE`), zdarzenie `MeleeEvent` | działa; odpalany zamachem, nie trafieniem |
 | pomruk jednostki | `SoundComponent` (`IDLE`), **bez zdarzenia** | działa; planuje się sam, odstęp losowany |
-| podniesienie przedmiotu | globalne `pickup.wav` | działa |
+| podniesienie przedmiotu | `SoundComponent` (`PICKUP`) **na przedmiocie** | działa; bez globalnego fallbacku |
 | wybuch | globalne `explosion.wav` | działa; wcześniej `handleDetonation` **nie był subskrybowany** |
 | ambient terenu | zaszyty w `getAmbianceForTile` | **nieosiągalny** — `TiledGameMap.getTile()` zwraca `null`, więc `TerrainChangeEvent` nie leci |
 | pogoda | `render.weather.audio` mapy | działa |
 | muzyka mapy | `audio.backgroundMusic` | działa, zapętlona |
 | soundscape mapy | `audio.soundscape` | działa (pętle + zdarzenia losowe) |
 
-Akcje `SHOOT`, `WALK` i `PICKUP` istnieją w `SoundComponent.Action`,
+Akcje `SHOOT` i `WALK` istnieją w `SoundComponent.Action`,
 ale **żaden system ich nie czyta** — patrz `tasks.md`. Broń nosi własne ścieżki na
 `WeaponComponent`, dlatego `MELEE` jest osobną akcją, a nie odmianą `SHOOT`: atak bez
 broni należy do stworzenia, nie do broni, której ono nie ma.
@@ -91,7 +91,7 @@ leżącej na mapie jest usuwana przy podniesieniu. Dźwięk musi więc siedzieć
 Głośność każdego dźwięku to `mnożnik × sfxVolume × masterVolume`
 (muzyka: `musicVolume × masterVolume`). Mnożniki są zaszyte w `SoundSystem`
 i różnicują wagę zdarzeń: śmierć, taunt i wybuch `0.8`, atak wręcz `0.7`, trafienie i pomruk `0.6`,
-przeładowanie i podniesienie przedmiotu `0.5`, strzał `0.4`, pusty magazynek `0.3`,
+przeładowanie i podniesienie przedmiotu `0.5`, strzał `0.4`, pusta broń `0.3`,
 buczenie broni `0.2`.
 
 Atak wręcz stoi **powyżej** trafienia, choć znaczy mniej, bo samo nagranie jest cichsze:
@@ -401,12 +401,18 @@ Uwagi:
 
 Dźwięki deklaruje się w warstwie szablonów, w katalogu
 `assets/entities/templates/sounds/`, a nie w `visuals/` — te odpowiadają za
-wizualia. Mieszkają tam dziś trzy szablony: `zombie_base.json` i `player_base.json`
-(komponent `Sound`, czyli dźwięki encji) oraz **`shooting_weapon_base.json`** — ten
-deklaruje pola `Weapon.emptySound` i `Weapon.reloadSound`, bo dźwięki broni nie idą
-przez `SoundComponent` (patrz sekcja 3). Nazwa mówi wprost „strzelająca", bo
-dziedziczy go **13 broni strzelających**, a nóż i maczeta świadomie nie: broń bez
-magazynka nie może być pusta. `PrefabService`
+wizualia. Mieszkają tam dziś cztery szablony. `zombie_base.json` i `player_base.json` deklarują
+komponent `Sound`, czyli dźwięki encji. Dwa pozostałe dotyczą broni i ich podział jest
+celowy:
+
+| Szablon | Zawiera | Kto dziedziczy |
+|---|---|---|
+| `weapon_base.json` | `Sound.actions.PICKUP` | **wszystkie 15** broni, ostrza też — podniesienie maczety to nadal podniesienie |
+| `shooting_weapon_base.json` | `Weapon.emptySound`, `Weapon.reloadSound` | **13** broni strzelających; nóż i maczeta nie, bo broń bez magazynka nie może być pusta |
+
+Różnica w kształcie nie jest przypadkowa: klik i przeładowanie to pola na
+`WeaponComponent`, bo broń **po podniesieniu przestaje być encją**, a podniesienie idzie
+przez `SoundComponent`, bo broń **leżąca na mapie encją jest**. `PrefabService`
 scala szablony **polami**, nie całymi komponentami, więc szablon z dwoma polami
 `Weapon` nie wymazuje pozostałych, a deklaracja w samym prefabie wygrywa nad
 szablonem. Szablon dzielony przez wiele jednostek (np.
