@@ -20,6 +20,12 @@ step_1..5.wav were cut from it, one footfall each, by the same recipe as the pla
 footfall carries a mechanical tail that belongs to it; the source spacing of 1.00 s is far longer
 than the longest cut, so no footfall bleeds into the next.
 
-The set was attenuated by x0.113 to bring its RMS in line with the player's steps. Note that equal
-RMS does not mean equal loudness here: a 450 ms sustained thud reads louder than a 100 ms transient,
-so these may still need to come down. That is a calculation, not a judgement by ear.
+The set was first attenuated by x0.113 to match the player's steps by RMS, then raised again by
+11 dB after listening: the RMS match left these inaudible in play while the player's steps were
+clearly heard. Equal RMS did not mean equal audibility, and the reason is the content — these are
+bass-heavy sustained thuds, the player's are short bright transients, and at the low mixer settings
+the game actually runs at, the bass disappears first. Peaks now sit at -13.5 to -11.7 dBFS, next to
+the player's -14.7 to -8.9; nothing clips.
+
+The lesson for the next replacement: match footsteps by PEAK against the player's, not by RMS, and
+confirm by ear rather than by number.
