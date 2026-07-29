@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -120,6 +121,97 @@ class SoundDefinitionTest {
         }
 
         assertTrue(pitches.size() > 1, "one recording plus variation still produced identical plays");
+    }
+
+    @Test
+    void bothLimitsOffMeansEveryAttemptPlays() {
+        // The default has to be transparent, or declaring only paths would start dropping sounds.
+        SoundDefinition definition = new SoundDefinition(A);
+
+        for (int i = 0; i < 100; i++) {
+            assertTrue(definition.shouldPlay(i * 0.01f), "a default definition suppressed attempt " + i);
+        }
+    }
+
+    @Test
+    void chanceSuppressesRoughlyItsShareOfAttempts() {
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.chance = 0.5f;
+
+        int played = 0;
+        for (int i = 0; i < 4000; i++) {
+            if (definition.shouldPlay(i)) played++;
+        }
+
+        // Wide bounds on purpose: this asserts the parameter is applied, not that the RNG is uniform.
+        assertTrue(played > 1600 && played < 2400, "played " + played + " of 4000 attempts at chance 0.5");
+    }
+
+    @Test
+    void minIntervalDropsAttemptsThatComeTooSoon() {
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.minInterval = 0.5f;
+
+        assertTrue(definition.shouldPlay(10.0f), "the first attempt has no previous play to be too close to");
+        assertFalse(definition.shouldPlay(10.1f));
+        assertFalse(definition.shouldPlay(10.49f));
+        assertTrue(definition.shouldPlay(10.5f), "an attempt exactly one interval later is far enough apart");
+    }
+
+    @Test
+    void theIntervalRunsFromTheLastSoundHeardNotTheLastAttempt() {
+        // What "at most one every N seconds" means to whoever set the number: a suppressed attempt is
+        // not a play, so it must not push the next allowed one further away.
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.minInterval = 1.0f;
+
+        assertTrue(definition.shouldPlay(0f));
+        assertFalse(definition.shouldPlay(0.9f));
+        assertTrue(definition.shouldPlay(1.0f), "the blocked attempt at 0.9 restarted the interval");
+    }
+
+    @Test
+    void aFailedChanceRollDoesNotStartTheInterval() {
+        // Same rule from the other side: nothing was heard, so nothing is being spaced out from.
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.chance = 0.0001f;
+        definition.minInterval = 100f;
+
+        int played = 0;
+        for (int i = 0; i < 200; i++) {
+            if (definition.shouldPlay(0f)) played++;
+        }
+
+        // With the clock frozen, a roll that recorded the time would lock out all 199 later attempts.
+        assertTrue(played < 5, "expected the chance roll to reject nearly everything, got " + played);
+    }
+
+    @Test
+    void theIntervalLetsThroughExactlyItsShareOfASteadyStream() {
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.minInterval = 1.0f;
+
+        int played = 0;
+        for (int i = 0; i < 100; i++) {
+            // 0.25 and 1.0 are exact in binary, so the count is not at the mercy of rounding: a step of
+            // 0.05 accumulates enough error to land a few attempts a hair under the interval.
+            if (definition.shouldPlay(i * 0.25f)) played++;
+        }
+
+        // 100 attempts over 25 s, one allowed per second.
+        assertEquals(25, played);
+    }
+
+    @Test
+    void separateDefinitionsKeepSeparateIntervals() {
+        // Components are rebuilt per entity, so one zombie's grunt must not silence another's.
+        SoundDefinition first = new SoundDefinition(A);
+        SoundDefinition second = new SoundDefinition(A);
+        first.minInterval = 1.0f;
+        second.minInterval = 1.0f;
+
+        assertTrue(first.shouldPlay(0f));
+        assertTrue(second.shouldPlay(0f), "the second entity was blocked by the first entity's play");
     }
 
     @Test

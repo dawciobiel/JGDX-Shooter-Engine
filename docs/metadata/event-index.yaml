@@ -25,6 +25,8 @@ events:
   package: pl.shooter.engine.events
 - name: MapCompletedEvent
   package: pl.shooter.engine.events
+- name: MeleeEvent
+  package: pl.shooter.engine.events
 - name: MessageEvent
   package: pl.shooter.engine.events
 - name: PickupEvent
