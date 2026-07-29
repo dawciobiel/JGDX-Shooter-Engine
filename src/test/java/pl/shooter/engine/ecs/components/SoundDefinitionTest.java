@@ -203,6 +203,113 @@ class SoundDefinitionTest {
     }
 
     @Test
+    void anEventDrivenDefinitionIsNeverDue() {
+        // isDue is polled for every definition, so declaring no maxInterval has to mean "never".
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.minInterval = 1.0f;
+
+        for (int i = 0; i < 100; i++) {
+            assertFalse(definition.isDue(i), "an event-driven definition scheduled itself");
+        }
+    }
+
+    @Test
+    void aScheduledDefinitionStaysQuietOnItsFirstCheck() {
+        // Otherwise a creature vocalises the instant it spawns, and a group spawning together
+        // vocalises in unison.
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.minInterval = 1.0f;
+        definition.maxInterval = 2.0f;
+
+        assertFalse(definition.isDue(0f), "played immediately on spawn instead of waiting");
+    }
+
+    @Test
+    void aScheduledDefinitionComesDueInsideItsWindow() {
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.minInterval = 1.0f;
+        definition.maxInterval = 2.0f;
+
+        definition.isDue(0f); // draws the first wait
+
+        assertFalse(definition.isDue(0.99f), "came due before the shortest declared wait");
+        boolean playedByTheEnd = false;
+        for (float t = 1.0f; t <= 2.0f; t += 0.05f) {
+            if (definition.isDue(t)) {
+                playedByTheEnd = true;
+                break;
+            }
+        }
+        assertTrue(playedByTheEnd, "never came due within the declared window");
+    }
+
+    @Test
+    void successiveWaitsAreNotAllTheSameLength() {
+        // A fixed cadence is what the randomised interval exists to avoid: twenty creatures on a
+        // fixed timer drift into lockstep and read as one source.
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.minInterval = 1.0f;
+        definition.maxInterval = 5.0f;
+
+        Set<Integer> gaps = new HashSet<>();
+        float last = 0f;
+        definition.isDue(0f);
+        for (float t = 0f; t < 400f; t += 0.05f) {
+            if (definition.isDue(t)) {
+                gaps.add(Math.round((t - last) * 10));
+                last = t;
+            }
+        }
+
+        assertTrue(gaps.size() > 3, "waits barely varied: " + gaps);
+    }
+
+    @Test
+    void chanceThinsOutScheduledPlaysWithoutDelayingThem() {
+        // A failed roll must not postpone the next opportunity — otherwise chance and the interval
+        // would compound into a much longer silence than either value suggests.
+        SoundDefinition rarely = new SoundDefinition(A);
+        rarely.minInterval = 1.0f;
+        rarely.maxInterval = 1.0f;
+        rarely.chance = 0.25f;
+
+        SoundDefinition always = new SoundDefinition(A);
+        always.minInterval = 1.0f;
+        always.maxInterval = 1.0f;
+
+        int rare = 0;
+        int certain = 0;
+        rarely.isDue(0f);
+        always.isDue(0f);
+        for (float t = 0f; t < 200f; t += 0.25f) {
+            if (rarely.isDue(t)) rare++;
+            if (always.isDue(t)) certain++;
+        }
+
+        assertTrue(certain > 150, "the unconditional definition should fire on every slot, got " + certain);
+        assertTrue(rare > 0 && rare < certain * 0.6f,
+                "chance 0.25 should thin the slots out, got " + rare + " of " + certain);
+    }
+
+    @Test
+    void aReversedWindowStillProducesWaitsInsideIt() {
+        // minInterval above maxInterval is a config mistake; it must not produce a negative wait,
+        // which would make the sound due on every single poll.
+        SoundDefinition definition = new SoundDefinition(A);
+        definition.minInterval = 9.0f;
+        definition.maxInterval = 2.0f;
+
+        definition.isDue(0f);
+
+        int played = 0;
+        for (float t = 0f; t < 10f; t += 0.05f) {
+            if (definition.isDue(t)) played++;
+        }
+
+        assertTrue(played <= 5, "a reversed window fired " + played + " times in 10 s");
+    }
+
+    @Test
     void separateDefinitionsKeepSeparateIntervals() {
         // Components are rebuilt per entity, so one zombie's grunt must not silence another's.
         SoundDefinition first = new SoundDefinition(A);
