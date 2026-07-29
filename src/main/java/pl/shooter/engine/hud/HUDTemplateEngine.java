@@ -142,6 +142,8 @@ public class HUDTemplateEngine {
         switch (field) {
             case "name":
                 return weapon.name != null ? weapon.name : "";
+            case "ammoText":
+                return ammoText(weapon, inv);
             case "magazineAmmo":
                 return String.valueOf(weapon.magazineAmmo);
             case "reserveAmmo":
@@ -154,6 +156,25 @@ public class HUDTemplateEngine {
             default:
                 return "";
         }
+    }
+
+    /**
+     * The whole ammunition readout, empty for a weapon that spends nothing.
+     * <p>
+     * A single placeholder rather than the two numeric ones, because the layout composes the label, the
+     * counts and the slash into one string — {@code "AMMO: {weapon.magazineAmmo} / {weapon.reserveAmmo}"}
+     * — so substituting only the numbers could never remove {@code "AMMO: "} or the slash. A blade
+     * would read {@code AMMO: 0 / 0} and look like an empty, unusable weapon.
+     * <p>
+     * Empty rather than an infinity sign: the HUD font is generated from
+     * {@code DEFAULT_CHARS} plus the Polish letters, so {@code ∞} has no glyph and would silently
+     * render as nothing at all — which is the same outcome, arrived at by accident.
+     */
+    private String ammoText(WeaponComponent weapon, InventoryComponent inv) {
+        if (!weapon.consumesAmmo) return "";
+
+        int reserve = (weapon.ammoId != null) ? inv.getAmmoCount(weapon.ammoId) : 0;
+        return "AMMO: " + weapon.magazineAmmo + " / " + reserve;
     }
     
     /**

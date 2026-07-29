@@ -440,10 +440,14 @@ public class UISystem extends GameSystem {
             font.setColor(Color.CYAN);
             font.draw(batch, weapon.name, vw - rightOffset, 80 * scale);
             
-            int reserve = (inv != null && weapon.ammoId != null) ? inv.getAmmoCount(weapon.ammoId) : 0;
-            String ammoText = weapon.magazineAmmo + " / " + reserve;
-            font.setColor(Color.WHITE);
-            font.draw(batch, "AMMO: " + ammoText, vw - rightOffset, 55 * scale);
+            // Nothing to report for a weapon that spends nothing: a blade would otherwise read
+            // "AMMO: 0 / 0" and look like an empty, unusable weapon rather than one that never runs out.
+            if (weapon.consumesAmmo) {
+                int reserve = (inv != null && weapon.ammoId != null) ? inv.getAmmoCount(weapon.ammoId) : 0;
+                String ammoText = weapon.magazineAmmo + " / " + reserve;
+                font.setColor(Color.WHITE);
+                font.draw(batch, "AMMO: " + ammoText, vw - rightOffset, 55 * scale);
+            }
 
             if (cachedWeaponIcon != null) {
                 float maxIconSize = 50 * scale; 

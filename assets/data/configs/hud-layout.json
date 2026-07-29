@@ -146,7 +146,7 @@
               "offset_x": 0,
               "offset_y": 0
             },
-            "text": "AMMO: {weapon.magazineAmmo} / {weapon.reserveAmmo}",
+            "text": "{weapon.ammoText}",
             "font_size": 18,
             "color": "#FFFFFF"
           }

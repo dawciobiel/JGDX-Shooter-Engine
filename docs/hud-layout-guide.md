@@ -323,6 +323,10 @@ Szablon tekstowy używa placeholderów w formacie `{zrodlo.pole}`:
 #### player.weapon
 
 - `{weapon.name}` - nazwa broni
+- `{weapon.ammoText}` - **cały** odczyt amunicji, np. `AMMO: 12 / 30`; **pusty** dla broni
+  z `consumesAmmo: false` (ostrze). Używać tego zamiast składania linii z dwóch liczb: przy
+  składaniu nie da się usunąć etykiety ani ukośnika, więc ostrze wyświetlałoby `AMMO: 0 / 0`
+  i wyglądałoby na broń pustą, a nie na taką, która nigdy się nie kończy
 - `{weapon.magazineAmmo}` - amunicja w magazynku
 - `{weapon.reserveAmmo}` - amunicja w rezerwie
 - `{weapon.maxMagazineAmmo}` - pojemność magazynka
@@ -497,7 +501,7 @@ Kompletny przykład konfiguracji HUD odpowiadający domyślnemu układowi:
               "offset_x": 0,
               "offset_y": 25
             },
-            "text": "AMMO: {weapon.magazineAmmo} / {weapon.reserveAmmo}",
+            "text": "{weapon.ammoText}",
             "font_size": 18,
             "color": "#FFFFFF"
           },
