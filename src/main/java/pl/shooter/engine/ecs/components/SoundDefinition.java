@@ -72,6 +72,20 @@ public class SoundDefinition {
      */
     public float maxInterval = 0f;
 
+    /**
+     * Most instances of this action that may be audible <b>in the whole scene</b> at once. Zero — the
+     * default — imposes no limit.
+     * <p>
+     * This is the one limit that is <b>not</b> per entity, and that is the point: twenty zombies each
+     * allowed two moans would be forty moans. {@link #minInterval} stops one creature from repeating
+     * itself; this stops a crowd from becoming noise. The budget is therefore shared by every entity
+     * declaring the same recordings, which is what a shared template naturally produces.
+     * <p>
+     * Enforced by {@code SoundSystem}, which needs each clip's length to know what is still playing —
+     * see {@code WavDuration} for why that has to be read out of the file header.
+     */
+    public int maxConcurrent = 0;
+
     /** Which variant {@link #pick()} returned last, so it is not repeated back to back. */
     @JsonIgnore
     private int lastIndex = -1;
