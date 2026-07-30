@@ -215,6 +215,35 @@ class SoundDeclarationFilesTest {
         assertTrue(missing.isEmpty(), "these pickups are silent when collected: " + missing);
     }
 
+    /** Projectiles fired by something that pulls a trigger, so a shot sound applies to them. */
+    private static final Set<String> PROJECTILES_WITHOUT_A_SHOT = Set.of(
+            // The flamethrower holds a sustained loop on the weapon instead, and SoundSystem returns on
+            // isSustained before it ever looks at the projectile.
+            "PROJECTILE_flame");
+
+    @Test
+    void everyProjectileDeclaresTheSoundOfBeingFired() throws IOException {
+        // The shot sound moved onto the projectile, which means a projectile prefab that declares
+        // nothing is the new way for a weapon to go quiet — and it does so without falling back, because
+        // SoundSystem stops once the projectile has spoken. Blades were the last two to be silent here,
+        // deliberately, until their recordings arrived; nothing should join them unnoticed.
+        List<String> missing = new ArrayList<>();
+        for (Path dir : prefabDirs("PROJECTILE_")) {
+            String name = dir.getFileName().toString();
+            if (PROJECTILES_WITHOUT_A_SHOT.contains(name)) continue;
+
+            String config = Files.readString(dir.resolve("config.json"));
+            // Either declared here or inherited: the four calibre variants get theirs through
+            // PROJECTILE_bullet_std, the rest through the shared template.
+            boolean declares = config.contains("\"SHOOT\"")
+                    || config.contains("sounds/projectile_shot_base.json")
+                    || config.contains("PROJECTILE_bullet_std");
+            if (!declares) missing.add(name);
+        }
+
+        assertTrue(missing.isEmpty(), "these projectiles are fired silently: " + missing);
+    }
+
     private static List<Path> prefabDirs(String prefix) throws IOException {
         try (Stream<Path> dirs = Files.list(repoRoot.resolve("assets/entities/prefabs"))) {
             return dirs.filter(Files::isDirectory)

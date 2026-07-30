@@ -1,3 +1,17 @@
+Covers: empty.wav, pickup.wav, reload.wav, shoot.wav,
+        lightning_gun/*, railgun_std/*
+
+NOT covered:
+  knife_wz98/swing_1.wav          Pixabay — see swing_1.wav.LICENSE.txt in that directory
+  machete_karczownik/swing_1.wav  Pixabay — see swing_1.wav.LICENSE.txt in that directory
+  flamethrower/*.mp3              filenames name Pixabay authors (alex_jauk, floraphonic);
+                                  provenance was not recorded at download time and is unconfirmed
+  flamethrower/*.wav              unconfirmed — likely derived from the .mp3 files beside them
+
+The distinction matters: the license below REQUIRES attribution, Pixabay does not. Anything listed
+as unconfirmed needs its source establishing before release — see the licensing task in
+docs/tasks.md.
+
 Sounds (c) by Michel Baradari apollo-music.de
 
 Licensed under CC BY 3.0 http://creativecommons.org/licenses/by/3.0/

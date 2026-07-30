@@ -5,6 +5,15 @@
     "entities/templates/base/projectile_default.json"
   ],
   "components": {
+    "Sound": {
+      "actions": {
+        "SHOOT": {
+          "paths": ["assets/audio/entities/weapons/machete_karczownik/swing_1.wav"],
+          "pitchVariation": 0.06,
+          "volume": 1.2
+        }
+      }
+    },
     "Name": {
       "name": "Machete Blade"
     },
