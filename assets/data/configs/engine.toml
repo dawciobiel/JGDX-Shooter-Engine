@@ -25,7 +25,7 @@ WEAPON = "weapons"
 # Mapa, na którą gra wchodzi od razu po starcie (pominięcie menu).
 # Mapy pokazowe efektów środowiskowych: weather_rain_night_test (deszcz + cykl
 # dnia i nocy), weather_snow_test (śnieg), weather_fog_test (mgła).
-startMap = "weather_rain_night_test"
+startMap = "spawning_test"
 showHitboxes = false
 showFps = false
 showPaths = false
