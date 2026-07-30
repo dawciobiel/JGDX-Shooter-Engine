@@ -14,6 +14,19 @@
     "ScoreValue": { "value": 100 },
     "Health": { "hp": 80, "maxHp": 80, "bloodColor": "#8B4513" },
     "Renderer": { "properties": { "primaryColor": "#2196F3" } },
+    "Weapon": {
+      "id": "marksman_grot_enemy",
+      "name": "Enemy Marksman Rifle",
+      "attackType": "PROJECTILE",
+      "shootSound": "assets/audio/entities/weapons/shoot.wav",
+      "fireRate": 1.6,
+      "magazineSize": 999,
+      "magazineAmmo": 999,
+      "autoReload": false,
+      "fireModes": {
+        "primary": "entities/prefabs/PROJECTILE_5.56x45mm_NATO_grot/config.json"
+      }
+    },
     "Decision": {
       "actions": [
         { "type": "SHOOT", "weight": 2.0, "minRange": 100, "maxRange": 500 }
