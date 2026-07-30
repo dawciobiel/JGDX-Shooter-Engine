@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.assets.AudioService;
+import pl.shooter.engine.config.models.AudioConfig;
 import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
@@ -56,7 +57,7 @@ class SoundSystemPickupTest {
         audioService = mock(AudioService.class);
         when(audioService.getDuration(anyString())).thenReturn(0.8f);
 
-        new SoundSystem(entityManager, eventBus, audioService, mock(AssetService.class), new PlayerConfig());
+        new SoundSystem(entityManager, eventBus, audioService, mock(AssetService.class), new PlayerConfig(), new AudioConfig());
     }
 
     @AfterEach

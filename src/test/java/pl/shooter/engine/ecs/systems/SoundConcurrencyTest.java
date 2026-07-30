@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.assets.AudioService;
 import pl.shooter.engine.assets.WavDuration;
+import pl.shooter.engine.config.models.AudioConfig;
 import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
@@ -62,7 +63,7 @@ class SoundConcurrencyTest {
         audioService = mock(AudioService.class);
         when(audioService.getDuration(anyString())).thenReturn(CLIP);
 
-        system = new SoundSystem(entityManager, eventBus, audioService, mock(AssetService.class), new PlayerConfig());
+        system = new SoundSystem(entityManager, eventBus, audioService, mock(AssetService.class), new PlayerConfig(), new AudioConfig());
     }
 
     @AfterEach

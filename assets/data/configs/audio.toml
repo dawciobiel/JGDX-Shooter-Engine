@@ -1,0 +1,29 @@
+version = "1.0.0"
+
+# Wzajemna głośność poszczególnych rodzajów dźwięku, przed suwakami gracza
+# z session.toml. Mnożą się: waga * SoundDefinition.volume * sfxVolume * masterVolume.
+#
+# Wartości są strojone uchem, więc liczy się wyłącznie ich stosunek do siebie —
+# ogólną głośność reguluje sfxVolume. Nazwa klucza musi mieć odpowiednie pole
+# w AudioConfig.WeightsConfig ORAZ wpis w ConfigValidator.getAudioSpec():
+# NightConfig usuwa przy walidacji klucze, których nie zna. Pilnuje tego
+# AudioConfigTest.
+[data.weights]
+death = 0.8
+taunt = 0.8
+explosion = 0.8
+melee = 0.7
+hit = 0.6
+idle = 0.6
+pickup = 0.5
+reload = 0.5
+shoot = 0.4
+walk = 0.4
+sustained = 0.4
+
+# Niżej niż shoot, co jest prawdopodobnie zaszłością, a nie decyzją — do
+# przesłuchania. Szczegóły w javadoc pola shootDefault.
+shootDefault = 0.3
+
+empty = 0.3
+weaponIdle = 0.2

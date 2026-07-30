@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.assets.AudioService;
+import pl.shooter.engine.config.models.AudioConfig;
 import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.components.WeaponComponent;
@@ -46,7 +47,7 @@ class SoundSystemShootFallbackTest {
         when(assetService.resolveAudioPath(eq(FALLBACK_NAME), eq("sfx"), eq(null))).thenReturn(RESOLVED);
 
         entityManager = new EntityManager();
-        new SoundSystem(entityManager, eventBus, audioService, assetService, new PlayerConfig());
+        new SoundSystem(entityManager, eventBus, audioService, assetService, new PlayerConfig(), new AudioConfig());
     }
 
     /** A shooter carrying the given weapon, so the fallback can see what fired. */
@@ -134,7 +135,7 @@ class SoundSystemShootFallbackTest {
         when(missing.resolveAudioPath(anyString(), anyString(), eq(null))).thenReturn(null);
         AudioService audio = mock(AudioService.class);
         EventBus bus = new EventBus();
-        new SoundSystem(new EntityManager(), bus, audio, missing, new PlayerConfig());
+        new SoundSystem(new EntityManager(), bus, audio, missing, new PlayerConfig(), new AudioConfig());
 
         bus.publish(new BulletFiredEvent(null, null, null));
 

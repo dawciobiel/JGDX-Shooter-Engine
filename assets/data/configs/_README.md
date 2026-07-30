@@ -6,6 +6,7 @@ Ten katalog zawiera globalne pliki konfiguracyjne silnika i rozgrywki.
 
 | Plik | Format | Opis |
 | :--- | :--- | :--- |
+| `audio.toml` | TOML | **Miks dźwięku**. Wzajemna głośność rodzajów dźwięku (`[data.weights]`) — strona twórcy, nie suwaki gracza z `session.toml`. Opis: [system-dzwieku.md](../../../docs/system-dzwieku.md). |
 | `engine.toml` | TOML | **Główna konfiguracja silnika**. Ścieżki zasobów, role encji, ustawienia debugowania (mapa startowa, hitboxy) i limity wydajności. |
 | `game.json` | JSON | **Parametry rozgrywki**. Trudność gry, ustawienia Multi-Kill, widoczność nazw jednostek. |
 | `input.json` | JSON | **Domyślne mapowanie klawiszy (Fallback)**. Zawiera bazowe kody klawiszy LibGDX dla akcji (ruch, strzał, interakcja). |
@@ -18,4 +19,9 @@ Ten katalog zawiera globalne pliki konfiguracyjne silnika i rozgrywki.
 ## Uwagi techniczne
 
 - Pliki `.toml` są walidowane przez `ConfigValidator.java`.
+- **Uwaga:** walidacja `ConfigSpec.correct()` **usuwa klucze, których specyfikacja nie deklaruje**,
+  i robi to bez ostrzeżenia — wartość z pliku ginie, a zostaje domyślna z klasy modelu. Dodając
+  klucz do pliku `.toml`, trzeba go dopisać **także** do odpowiedniej metody `getXxxSpec()`.
+  Kilka istniejących plików ma z tego powodu klucze, które nic nie robią — spis i plan naprawy
+  w [tasks.md](../../../docs/tasks.md).
 - Zmiany w plikach wymagają restartu gry lub ponownego załadowania stanu (w zależności od implementacji systemu).
