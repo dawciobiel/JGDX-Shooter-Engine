@@ -61,7 +61,7 @@ wszystko poza nią psuje build.
 
 | Dźwięk | Źródło ścieżki | Stan |
 |---|---|---|
-| strzał | `WeaponComponent.shootSound` | działa; przy braku pliku fallback `sfx/global/weapons/default/shoot.wav` |
+| strzał | `WeaponComponent.shootSound` | działa; przy braku pliku fallback `sfx/global/weapons/default/shoot.wav`, **z wyjątkiem broni z `consumesAmmo: false`** — ostrze nie ma wylotu lufy, więc nie pożycza wystrzału |
 | przeładowanie, pusty magazynek | `WeaponComponent`, domyślne ze szablonu | działa; z fallbackiem globalnym |
 | dźwięk ciągły broni | `shootSound` + flaga `isSustained` | działa (miotacz ognia) |
 | buczenie trzymanej broni | `WeaponComponent.idleSound` | działa |
