@@ -67,7 +67,8 @@ wszystko poza nią psuje build.
 | buczenie trzymanej broni | `WeaponComponent.idleSound` | działa |
 | trafienie, śmierć | `SoundComponent` (`HIT`, `DEATH`), z wariantami | działa; **bez** fallbacku — bez komponentu nie gra nic |
 | taunt | `SoundComponent` (`TAUNT`), **jawna lista per jednostka** | działa; wyzwalany serią zabójstw, nie każdym |
-| atak wręcz | `SoundComponent` (`MELEE`), zdarzenie `MeleeEvent` | działa; odpalany zamachem, nie trafieniem |
+| atak wręcz (stworzenie) | `SoundComponent` (`MELEE`), zdarzenie `MeleeEvent` | działa; odpalany zamachem, nie trafieniem |
+| machnięcie ostrzem (broń biała) | `SoundComponent` (`SHOOT`) **na pocisku ostrza** | działa; nóż i maczeta strzelają `PROJECTILE_*_blade`, więc idą zwykłą drogą wystrzału, nie przez `MELEE` |
 | pomruk jednostki | `SoundComponent` (`IDLE`), **bez zdarzenia** | działa; planuje się sam, odstęp losowany |
 | kroki | `SoundComponent` (`WALK`), **bez zdarzenia** | działa; odstęp skalowany prędkością. Deklaruje gracz (7 wariantów) i pająk (3) |
 | podniesienie przedmiotu | `SoundComponent` (`PICKUP`) **na przedmiocie** | działa; bez globalnego fallbacku |

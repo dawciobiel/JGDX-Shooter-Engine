@@ -1,0 +1,22 @@
+Source: Pixabay
+Download link: https://pixabay.com/pl/sound-effects/filmy-i-efekty-specjalne-knife-slice-41231/
+
+Pixabay content license — attribution NOT required. This is deliberately kept apart from the
+directory LICENSE.txt, which is CC BY 3.0 and DOES require attribution; mixing the two in one
+directory without saying which covers what is how an attribution obligation gets lost.
+
+Processing applied to the downloaded file (2026-07-30)
+-----------------------------------------------------
+
+Cut from 0.984 s to 0.508 s, keeping 0.151 s .. 0.659 s of the original, with a 3 ms fade in and a
+25 ms fade out, first and last sample exactly zero.
+
+Why: the download carried 151 ms of silence before the swing, which would have made the sound
+lag that far behind the attack. The tail was also longer than the weapon's fire interval, so a
+second swing would have started over the first one still playing.
+
+Levels were NOT touched. The recording arrived peak-normalised and its loudness in play is set by
+the volume field on the projectile prefab instead — editing the file spends headroom that cannot be
+recovered without downloading it again, while a config value can be changed by ear between two runs
+of the game. Measured at 99% of its power above 300 Hz, which is why it carries in the mix at a peak
+that looks low on a meter.

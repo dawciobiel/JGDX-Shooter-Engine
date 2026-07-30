@@ -5,6 +5,15 @@
     "entities/templates/base/projectile_default.json"
   ],
   "components": {
+    "Sound": {
+      "actions": {
+        "SHOOT": {
+          "paths": ["assets/audio/entities/weapons/knife_wz98/swing_1.wav"],
+          "pitchVariation": 0.08,
+          "volume": 1.8
+        }
+      }
+    },
     "Name": {
       "name": "Knife Blade"
     },
