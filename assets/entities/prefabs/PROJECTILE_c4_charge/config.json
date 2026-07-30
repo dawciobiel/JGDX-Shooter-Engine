@@ -6,6 +6,13 @@
     "entities/templates/visuals/projectile_rocket.json"
   ],
   "components": {
+    "Sound": {
+      "actions": {
+        "SHOOT": {
+          "paths": ["assets/audio/entities/weapons/c4/place.wav"]
+        }
+      }
+    },
     "Name": {
       "name": "C4 Explosive Charge"
     },

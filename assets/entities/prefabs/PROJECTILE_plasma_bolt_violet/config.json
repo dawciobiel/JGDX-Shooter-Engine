@@ -3,7 +3,8 @@
   "type": "PROJECTILE",
   "templates": [
     "entities/templates/base/projectile_default.json",
-    "entities/templates/visuals/projectile_bullet.json"
+    "entities/templates/visuals/projectile_bullet.json",
+    "entities/templates/sounds/projectile_shot_base.json"
   ],
   "components": {
     "Name": {

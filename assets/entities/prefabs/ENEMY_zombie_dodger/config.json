@@ -25,7 +25,6 @@
       "id": "dodger_pistol",
       "name": "Dodger Pistol",
       "attackType": "PROJECTILE",
-      "shootSound": "assets/audio/entities/weapons/shoot.wav",
       "fireRate": 1.0,
       "magazineSize": 999,
       "magazineAmmo": 999,

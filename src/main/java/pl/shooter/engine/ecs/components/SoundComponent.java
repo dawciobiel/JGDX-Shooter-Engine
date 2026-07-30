@@ -8,9 +8,11 @@ import java.util.Map;
 /**
  * Sounds an entity makes, one {@link SoundDefinition} per action.
  * <p>
- * All of these are read by {@code SoundSystem} except {@code SHOOT}, which is declared and has no
- * consumer — see docs/tasks.md, where moving the firing sound onto the projectile entity is the step
- * that will give it one. {@code EMPTY_CLICK} used to sit here and was removed: a dry-fire
+ * All of these are read by {@code SoundSystem}. {@code SHOOT} is declared on the <b>projectile</b>
+ * prefab rather than on whoever fires it: what a shot sounds like is a property of what leaves the
+ * barrel, so two weapons chambered for the same round share one recording without either declaring it.
+ * A weapon that fires no projectile — a raycast or a lightning arc — still carries its own
+ * {@code WeaponComponent.shootSound}, which also remains the fallback for anything not migrated. {@code EMPTY_CLICK} used to sit here and was removed: a dry-fire
  * click is a property of the mechanism, so it belongs to {@code WeaponComponent.emptySound}, and there
  * is no sensible per-entity variant of it. Firearms carry their own paths on {@code WeaponComponent}
  * ({@code shootSound}, {@code reloadSound}, {@code emptySound}), which is why {@code MELEE} is its own

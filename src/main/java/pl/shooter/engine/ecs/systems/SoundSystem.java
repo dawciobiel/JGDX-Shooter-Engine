@@ -100,7 +100,7 @@ public class SoundSystem extends GameSystem {
         this.weights = (audioConfig == null ? new pl.shooter.engine.config.models.AudioConfig() : audioConfig).weights;
 
         eventBus.subscribe(BulletFiredEvent.class, this::handleBulletFired);
-        eventBus.subscribe(pl.shooter.engine.events.RaycastEvent.class, event -> handleBulletFired(new BulletFiredEvent(null, event.soundPath, null)));
+        eventBus.subscribe(pl.shooter.engine.events.RaycastEvent.class, this::handleRaycast);
         eventBus.subscribe(HitEvent.class, this::handleHitSound);
         eventBus.subscribe(DeathEvent.class, this::handleDeathSound);
         eventBus.subscribe(EmptyWeaponEvent.class, this::handleEmptyClick);
@@ -365,6 +365,24 @@ public class SoundSystem extends GameSystem {
         playAction(event.attacker, SoundComponent.Action.MELEE, weights.melee);
     }
 
+    /**
+     * A beam's sound, when it declares one. A {@code RaycastEvent} carrying no path is <b>silent</b>,
+     * not a candidate for the shared default.
+     * <p>
+     * That distinction has to be made here, because this event carries no shooter — so
+     * {@link #handleBulletFired} has no weapon to inspect and cannot tell "declares nothing, use the
+     * default" apart from "deliberately silent". Two things were relying on the wrong answer. A weapon
+     * holding a sustained loop had its beam sound suppressed at the source, only to have the global
+     * default gunshot play over the loop instead. And chain lightning publishes one event per arc for the
+     * visuals alone, each with no path — so every link in the chain fired a default gunshot, which is
+     * how a single trigger pull on the lightning gun could produce a loop plus one shot per chained
+     * target.
+     */
+    private void handleRaycast(pl.shooter.engine.events.RaycastEvent event) {
+        if (event.soundPath == null) return;
+        handleBulletFired(new BulletFiredEvent(null, event.soundPath, null));
+    }
+
     private void handleBulletFired(BulletFiredEvent event) {
         WeaponComponent weapon = event.shooter == null
                 ? null
@@ -372,6 +390,20 @@ public class SoundSystem extends GameSystem {
 
         if (weapon != null && weapon.isSustained) {
             return; // Sustained sounds are handled via SustainedSoundEvent
+        }
+
+        // The projectile speaks first. What a shot sounds like is a property of what leaves the barrel,
+        // not of who pulled the trigger: two weapons chambered for the same round share one recording
+        // without either declaring it, and that round fired by a zombie sounds like the round. Reading it
+        // from the entity rather than a path is what gives a gunshot the whole declaration format —
+        // variants, pitch variation, a scene-wide concurrency budget — none of which a single
+        // WeaponComponent.shootSound string could express.
+        if (event.projectile != null) {
+            SoundComponent sc = entityManager.getComponent(event.projectile, SoundComponent.class);
+            if (sc != null && sc.definition(SoundComponent.Action.SHOOT) != null) {
+                playAction(event.projectile, SoundComponent.Action.SHOOT, weights.shoot);
+                return;
+            }
         }
 
         if (event.soundPath != null && !event.soundPath.equals("null")) {

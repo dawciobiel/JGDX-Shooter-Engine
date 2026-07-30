@@ -17,6 +17,7 @@
       },
       "fireRate": 0.05,
       "isAutomatic": true,
+      "isSustained": true,
       "spread": 12.0,
       "iconPath": "flamethrower.png",
       "shootSound": "assets/audio/entities/weapons/flamethrower/shoot.wav",

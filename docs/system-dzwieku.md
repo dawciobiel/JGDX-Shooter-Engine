@@ -61,9 +61,9 @@ wszystko poza nią psuje build.
 
 | Dźwięk | Źródło ścieżki | Stan |
 |---|---|---|
-| strzał | `WeaponComponent.shootSound` | działa; przy braku pliku fallback `sfx/global/weapons/default/shoot.wav`, **z wyjątkiem broni z `consumesAmmo: false`** — ostrze nie ma wylotu lufy, więc nie pożycza wystrzału |
+| strzał | `SoundComponent` (`SHOOT`) **na pocisku**, `WeaponComponent.shootSound` jako fallback | działa; kolejno: deklaracja pocisku → ścieżka broni → `sfx/global/weapons/default/shoot.wav`. **Z wyjątkiem broni z `consumesAmmo: false`** — ostrze nie ma wylotu lufy, więc nie pożycza wystrzału |
 | przeładowanie, pusty magazynek | `WeaponComponent`, domyślne ze szablonu | działa; z fallbackiem globalnym |
-| dźwięk ciągły broni | `shootSound` + flaga `isSustained` | działa (miotacz ognia) |
+| dźwięk ciągły broni | `shootSound` + flaga `isSustained` | działa (miotacz ognia, działo błyskawic) |
 | buczenie trzymanej broni | `WeaponComponent.idleSound` | działa |
 | trafienie, śmierć | `SoundComponent` (`HIT`, `DEATH`), z wariantami | działa; **bez** fallbacku — bez komponentu nie gra nic |
 | taunt | `SoundComponent` (`TAUNT`), **jawna lista per jednostka** | działa; wyzwalany serią zabójstw, nie każdym |
@@ -77,10 +77,17 @@ wszystko poza nią psuje build.
 | muzyka mapy | `audio.backgroundMusic` | działa, zapętlona |
 | soundscape mapy | `audio.soundscape` | działa (pętle + zdarzenia losowe) |
 
-Akcja `SHOOT` istnieje w `SoundComponent.Action`,
-ale **żaden system jej nie czyta** — patrz `tasks.md`. Broń nosi własne ścieżki na
-`WeaponComponent`, dlatego `MELEE` jest osobną akcją, a nie odmianą `SHOOT`: atak bez
-broni należy do stworzenia, nie do broni, której ono nie ma.
+Akcja `SHOOT` jest deklarowana **na prefabie pocisku**, nie na strzelcu. To, jak brzmi strzał, jest
+własnością tego, co wylatuje z lufy: dwie bronie na ten sam nabój dzielą jedno nagranie, choć żadna go
+nie deklaruje, a ten sam nabój wystrzelony przez zombie brzmi jak ten nabój. Broń, która nie wypuszcza
+pocisku — raycast albo łuk błyskawicy — nosi własny `WeaponComponent.shootSound`, i to samo pole zostaje
+fallbackiem dla czegokolwiek, czego nie przeniesiono. Dlatego `MELEE` jest osobną akcją, a nie odmianą
+`SHOOT`: atak bez broni należy do stworzenia, nie do broni, której ono nie ma.
+
+Odczyt z **encji**, a nie z pola tekstowego, daje wystrzałowi cały format deklaracji: warianty,
+`pitchVariation`, `maxConcurrent`. Pojedynczy `String` na `WeaponComponent` nie potrafiłby wyrazić
+żadnej z tych rzeczy — a przy broni automatycznej to właśnie one decydują, czy seria brzmi jak seria,
+czy jak jeden plik puszczony dwadzieścia razy.
 
 `EMPTY_CLICK` **został z enuma usunięty**. Klik pustej broni jest własnością mechanizmu,
 nie trzymającej go postaci, więc nie ma dla niego sensownego wariantu per encja — a broni
@@ -358,6 +365,43 @@ dodatkowo rozdzieleniem rzeczy, które konfiguruje się razem.
 `audio/sfx/global/taunt/`, który był ostatnią ścieżką dźwiękową, jakiej nie mógł
 sprawdzić test spójności — i który grał dla każdej encji, chcianej czy nie. Encja bez
 zadeklarowanego `TAUNT` po prostu nie taunt'uje.
+
+---
+
+### 4.8 Jeden strzał, dwa odtworzenia — i dlaczego żaden test tego nie widział
+
+Przez cały czas istnienia `CombatSystem` **każdy strzał w grze odtwarzał swoje nagranie dwa razy**.
+`BulletFiredEvent` był publikowany w dwóch miejscach osiągalnych z jednego pociągnięcia spustu: w pętli
+`update` i w `fireProjectile`, do którego prowadzi opublikowany chwilę wcześniej `ShootEvent` — a
+`EventBus` jest **synchroniczny**, więc oba trafiały do `SoundSystem` w tej samej klatce. Bronie raycast
+dublowały się inną drogą: `BulletFiredEvent` z pętli plus `RaycastEvent` publikowany dla wiązki.
+
+Ten sam plik zagrany dwukrotnie w odstępie milisekund to nie głośniejszy strzał, tylko strzał i jego
+własne echo — plus filtracja grzebieniowa, bo dwie kopie tego samego przebiegu interferują. Objawia się
+to jako „dźwięk brzmi jakoś tanio", nigdy jako „coś gra dwa razy", i dlatego podnoszenie głośności nigdy
+nie dawało oczekiwanego efektu.
+
+**Dlaczego nie wyszło to w testach.** Każdy test na tej ścieżce sam publikował `BulletFiredEvent` i
+liczył, co wróciło. To mierzy **obsługę** zdarzenia i nigdy nie mierzy tego, ile razy zdarzenie zostaje
+wysłane. Błąd był w wywołującym, a testy stały po stronie odbiorcy. Jedyny sposób, żeby go zobaczyć, to
+pociągnąć spust — czyli wywołać `CombatSystem.update` i policzyć wywołania `AudioService`. Stąd
+`CombatSystemShotSoundTest` konstruuje oba systemy na jednej szynie i nie publikuje niczego samodzielnie.
+
+Wniosek ogólniejszy niż dźwięk: **test, który sam wywołuje zdarzenie, nie jest w stanie wykryć podwójnej
+publikacji.** Przy każdym zdarzeniu, które ma zachodzić dokładnie raz, potrzebny jest przynajmniej jeden
+test wchodzący od strony sprawcy.
+
+**Dwa pokrewne przypadki z tej samej rodziny**, znalezione przy okazji:
+
+- **Miotacz ognia nie miał flagi `isSustained`**, choć i ta dokumentacja, i komentarz w `CombatSystem`
+  twierdziły, że to on jest bronią z dźwiękiem ciągłym. Przy `fireRate 0.05` dawało to razem z
+  podwojeniem **40 jednorazowych odtworzeń na sekundę**. Mechanizm był sprawny — flaga siedziała tylko na
+  działie błyskawic.
+- **`RaycastEvent` bez ścieżki dźwięku wpadał w globalny fallback.** Zdarzenie nie nosi strzelca, więc
+  `SoundSystem` nie miał czego zapytać o `isSustained` i nie odróżniał „nic nie zadeklarowano" od
+  „celowa cisza". Skutki: pętla działa błyskawic grała razem z domyślnym strzałem, a łańcuch błyskawicy
+  publikuje po jednym zdarzeniu na każde ogniwo **wyłącznie dla wizualizacji** — każde z nich odpalało
+  domyślny wystrzał. Od teraz brak ścieżki w `RaycastEvent` znaczy cisza.
 
 ---
 

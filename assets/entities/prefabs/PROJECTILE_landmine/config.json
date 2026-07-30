@@ -6,6 +6,13 @@
     "entities/templates/visuals/projectile_rocket.json"
   ],
   "components": {
+    "Sound": {
+      "actions": {
+        "SHOOT": {
+          "paths": ["assets/audio/entities/weapons/landmine/place.wav"]
+        }
+      }
+    },
     "Name": {
       "name": "Anti-Personnel Landmine"
     },

@@ -18,7 +18,6 @@
       "fireRate": 1.5,
       "magazineSize": 3,
       "reloadTime": 3.0,
-      "shootSound": "assets/audio/entities/weapons/landmine/place.wav",
       "reloadSound": "assets/audio/entities/weapons/landmine/reload.wav",
       "emptySound": "assets/audio/entities/weapons/landmine/empty.wav",
       "iconPath": "landmine_kit.png",
