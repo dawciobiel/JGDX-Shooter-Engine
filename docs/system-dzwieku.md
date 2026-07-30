@@ -150,7 +150,15 @@ używa do wejścia w stan `MOVE`, żeby dźwięk i animacja zgadzały się co do
 się skończyło.
 
 Tempo jest **względne, nie absolutne**: shambler z `baseSpeed` 100 i runner z 220 mają obaj
-brzmieć jak idący normalnie, kiedy idą normalnie. Jest też ograniczone do przedziału
+brzmieć jak idący normalnie, kiedy idą normalnie.
+
+> **Pułapka, na którą trzeba uważać przy ustawianiu odstępu.** Zadeklarowany odstęp to kadencja
+> **przy `baseSpeed`**, a nie ta, którą realnie usłyszysz. Wędrujące AI rusza się na **ułamku**
+> swojej prędkości maksymalnej — pomierzone na pająku w grze: ~0,285 — więc `minInterval: 1.0`
+> dawało jeden krok na **3,5 s** i brzmiało jak cisza. Liczbę w configu trzeba więc dobierać do
+> **typowej** prędkości danej jednostki, nie do maksymalnej; przy pająku 0,30–0,40 daje ~1,1–1,4 s
+> podczas wędrowania i 0,30–0,40 s w pogoni za graczem. Ograniczenie tempa od dołu do `0.25` dodatkowo
+> spłaszcza to dla bardzo wolnych jednostek. Jest też ograniczone do przedziału
 `[0.25, 3]`, bo kopniak od wybuchu potrafi na klatkę wyrzucić prędkość daleko poza `baseSpeed`
 i bez tego zamieniłby kroki w serię.
 

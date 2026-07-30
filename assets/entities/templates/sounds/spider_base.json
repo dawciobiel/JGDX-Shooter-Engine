@@ -12,8 +12,8 @@
             "assets/audio/entities/enemies/spider/step_5.wav"
           ],
           "pitchVariation": 0.05,
-          "minInterval": 0.9,
-          "maxInterval": 1.1,
+          "minInterval": 0.3,
+          "maxInterval": 0.4,
           "maxConcurrent": 2
         }
       }

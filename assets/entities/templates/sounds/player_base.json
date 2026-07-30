@@ -13,8 +13,8 @@
             "assets/audio/entities/player/step_7.wav"
           ],
           "pitchVariation": 0.07,
-          "minInterval": 0.46,
-          "maxInterval": 0.56,
+          "minInterval": 0.34,
+          "maxInterval": 0.42,
           "maxConcurrent": 2
         },
         "TAUNT": {
