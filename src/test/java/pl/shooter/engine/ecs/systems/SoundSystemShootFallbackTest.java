@@ -6,6 +6,7 @@ import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.assets.AudioService;
 import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.ecs.EntityManager;
+import pl.shooter.engine.ecs.components.WeaponComponent;
 import pl.shooter.engine.events.BulletFiredEvent;
 import pl.shooter.engine.events.EventBus;
 
@@ -34,6 +35,7 @@ class SoundSystemShootFallbackTest {
     private AssetService assetService;
     private AudioService audioService;
     private EventBus eventBus;
+    private EntityManager entityManager;
 
     @BeforeEach
     void setUp() {
@@ -43,7 +45,67 @@ class SoundSystemShootFallbackTest {
         // Mirror the repository: only the real subpath resolves, anything else comes back null.
         when(assetService.resolveAudioPath(eq(FALLBACK_NAME), eq("sfx"), eq(null))).thenReturn(RESOLVED);
 
-        new SoundSystem(new EntityManager(), eventBus, audioService, assetService, new PlayerConfig());
+        entityManager = new EntityManager();
+        new SoundSystem(entityManager, eventBus, audioService, assetService, new PlayerConfig());
+    }
+
+    /** A shooter carrying the given weapon, so the fallback can see what fired. */
+    private pl.shooter.engine.ecs.Entity shooterWith(WeaponComponent weapon) {
+        pl.shooter.engine.ecs.Entity entity = entityManager.createEntity();
+        entityManager.addComponent(entity, weapon);
+        return entity;
+    }
+
+    private WeaponComponent firearm() {
+        WeaponComponent weapon = new WeaponComponent();
+        weapon.id = "glock_17";
+        weapon.ammoId = "9mm_regular";
+        return weapon;
+    }
+
+    private WeaponComponent blade() {
+        WeaponComponent weapon = new WeaponComponent();
+        weapon.id = "machete_karczownik";
+        weapon.ammoId = "blade";
+        weapon.consumesAmmo = false;
+        return weapon;
+    }
+
+    @Test
+    void aBladeDoesNotBorrowTheDefaultGunshot() {
+        // It was doing exactly that: a blade fires a projectile like any other weapon, declares no
+        // shootSound, and fell through to the default — so a machete swing sounded like a pistol.
+        eventBus.publish(new BulletFiredEvent(shooterWith(blade()), null, null));
+
+        verify(audioService, never()).playSound(anyString(), anyFloat());
+    }
+
+    @Test
+    void aBladeStillPlaysASoundOfItsOwnWhenItHasOne() {
+        // The guard refuses the borrowed default, not the blade's own sound — which is what the real
+        // recordings will use once they exist.
+        String own = "assets/audio/entities/weapons/machete_karczownik/swing.wav";
+        com.badlogic.gdx.Files files = mock(com.badlogic.gdx.Files.class);
+        com.badlogic.gdx.files.FileHandle present = mock(com.badlogic.gdx.files.FileHandle.class);
+        when(present.exists()).thenReturn(true);
+        when(files.internal(anyString())).thenReturn(present);
+        com.badlogic.gdx.Files original = com.badlogic.gdx.Gdx.files;
+        com.badlogic.gdx.Gdx.files = files;
+        try {
+            eventBus.publish(new BulletFiredEvent(shooterWith(blade()), own, null));
+            verify(audioService).playSound(eq(own), anyFloat());
+        } finally {
+            com.badlogic.gdx.Gdx.files = original;
+        }
+    }
+
+    @Test
+    void aFirearmWithNoSoundOfItsOwnStillGetsTheDefault() {
+        // The guard has to be specific to weapons that spend nothing, or it would silence the ten
+        // firearms that rely on the default.
+        eventBus.publish(new BulletFiredEvent(shooterWith(firearm()), null, null));
+
+        verify(audioService).playSound(eq(RESOLVED), anyFloat());
     }
 
     /** A shot from a weapon with no own sound: no shooter entity, no per-weapon path. */

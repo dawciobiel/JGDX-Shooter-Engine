@@ -350,11 +350,12 @@ public class SoundSystem extends GameSystem {
     }
 
     private void handleBulletFired(BulletFiredEvent event) {
-        if (event.shooter != null) {
-            WeaponComponent weapon = entityManager.getComponent(event.shooter, WeaponComponent.class);
-            if (weapon != null && weapon.isSustained) {
-                return; // Sustained sounds are handled via SustainedSoundEvent
-            }
+        WeaponComponent weapon = event.shooter == null
+                ? null
+                : entityManager.getComponent(event.shooter, WeaponComponent.class);
+
+        if (weapon != null && weapon.isSustained) {
+            return; // Sustained sounds are handled via SustainedSoundEvent
         }
 
         if (event.soundPath != null && !event.soundPath.equals("null")) {
@@ -365,7 +366,18 @@ public class SoundSystem extends GameSystem {
                 return;
             }
         }
-        
+
+        // A weapon that consumes no ammunition has no muzzle, so it must not borrow a gunshot. Blades
+        // were doing exactly that: they fire a projectile like any other weapon, declare no shootSound
+        // of their own, and so fell through to the default — a machete swing sounded like a pistol.
+        //
+        // Checked here rather than above, so a blade that later declares its own sound still plays it.
+        // Only the borrowed default is refused.
+        if (weapon != null && !weapon.consumesAmmo) {
+            logger.trace("[SoundSystem] no default shot sound for {}, which spends no ammunition", weapon.id);
+            return;
+        }
+
         // Fallback to the global shoot sound if any. See DEFAULT_SHOOT for why the subpath is part
         // of the name: a bare "shoot.wav" resolved to null and every weapon without its own
         // shootSound stayed silent.
