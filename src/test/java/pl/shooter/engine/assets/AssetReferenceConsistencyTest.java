@@ -10,6 +10,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -49,13 +50,10 @@ class AssetReferenceConsistencyTest {
             Map.entry("audio/ambience/fire_loop.wav", "terrain ambience not recorded yet"),
             Map.entry("audio/sfx/traps/trigger.wav", "TRAP trigger sound not recorded yet"),
             // Weapons still being built — prefab exists, assets do not. See docs/tasks.md.
-            Map.entry("assets/audio/entities/weapons/c4/place.wav", "WEAPON_c4_kit unfinished"),
             Map.entry("assets/audio/entities/weapons/c4/reload.wav", "WEAPON_c4_kit unfinished"),
             Map.entry("assets/audio/entities/weapons/c4/empty.wav", "WEAPON_c4_kit unfinished"),
-            Map.entry("assets/audio/entities/weapons/grenade_launcher/shoot.wav", "WEAPON_grenade_launcher unfinished"),
             Map.entry("assets/audio/entities/weapons/grenade_launcher/reload.wav", "WEAPON_grenade_launcher unfinished"),
             Map.entry("assets/audio/entities/weapons/grenade_launcher/empty.wav", "WEAPON_grenade_launcher unfinished"),
-            Map.entry("assets/audio/entities/weapons/landmine/place.wav", "WEAPON_landmine_kit unfinished"),
             Map.entry("assets/audio/entities/weapons/landmine/reload.wav", "WEAPON_landmine_kit unfinished"),
             Map.entry("assets/audio/entities/weapons/landmine/empty.wav", "WEAPON_landmine_kit unfinished"),
             // Textures for the same three weapons and their projectiles — no atlases, no icons yet.
@@ -352,6 +350,59 @@ class AssetReferenceConsistencyTest {
                 to ACCEPTED_GAPS in this test with a reason.
 
                 %s""".formatted(broken.size(), String.join("\n", broken)));
+    }
+
+    /**
+     * Files that exist only so a weapon is not silent, each a byte-for-byte copy of what it borrows.
+     * <p>
+     * The mirror of {@link #ACCEPTED_GAPS}: that list holds references with no file, this one holds
+     * files with no recording of their own. Both exist because the honest state of an unfinished weapon
+     * has to be written down somewhere a test can read it — a placeholder is indistinguishable from
+     * finished work by inspection, which is the whole problem with placeholders.
+     * <p>
+     * These three lost their previous stand-in when the shot sound moved onto the projectile. Before
+     * that, their declared paths were missing, the existence check failed, and the shared default gunshot
+     * played instead; afterwards {@code SoundSystem} stops once the projectile has spoken, so the same
+     * missing file meant silence. Copying the default to where each weapon already points restores the
+     * sound without a fallback branch in the engine, and means replacing a placeholder is a file
+     * operation rather than a config change.
+     */
+    private static final Map<String, String> PLACEHOLDER_COPIES = Map.ofEntries(
+            Map.entry("assets/audio/entities/weapons/grenade_launcher/shoot.wav",
+                    "WEAPON_grenade_launcher unfinished; a launcher should thump, not crack"),
+            Map.entry("assets/audio/entities/weapons/c4/place.wav",
+                    "WEAPON_c4_kit unfinished; planting a charge should click, not fire"),
+            Map.entry("assets/audio/entities/weapons/landmine/place.wav",
+                    "WEAPON_landmine_kit unfinished; arming a mine should click, not fire"));
+
+    /** What every entry in {@link #PLACEHOLDER_COPIES} is a copy of. */
+    private static final String BORROWED_FROM = "assets/audio/entities/weapons/shoot.wav";
+
+    @Test
+    void placeholdersAreStillPlaceholders() throws IOException {
+        // Fires the moment a real recording lands, which is the point: the entry then has to go, and
+        // whoever dropped the file in gets told so instead of leaving a stale note behind. The opposite
+        // failure — a placeholder quietly becoming the permanent sound of a weapon because nobody
+        // remembered it was borrowed — is the one this catches.
+        byte[] borrowed = Files.readAllBytes(repoRoot.resolve(BORROWED_FROM));
+
+        Set<String> replaced = new LinkedHashSet<>();
+        Set<String> vanished = new LinkedHashSet<>();
+        for (String path : PLACEHOLDER_COPIES.keySet()) {
+            Path file = repoRoot.resolve(path);
+            if (!Files.exists(file)) {
+                vanished.add(path);
+            } else if (!Arrays.equals(Files.readAllBytes(file), borrowed)) {
+                replaced.add(path);
+            }
+        }
+
+        assertTrue(vanished.isEmpty(),
+                () -> "these placeholders are gone, so their weapons are silent again — either restore"
+                        + " them or move the entries back to ACCEPTED_GAPS: " + vanished);
+        assertTrue(replaced.isEmpty(),
+                () -> "these are no longer copies of " + BORROWED_FROM + ", so a real recording has"
+                        + " landed — remove them from PLACEHOLDER_COPIES: " + replaced);
     }
 
     @Test
