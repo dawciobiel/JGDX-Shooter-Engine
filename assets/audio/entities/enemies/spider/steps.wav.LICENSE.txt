@@ -1,31 +1,26 @@
-Spider footsteps — source and license
+Spider steps.wav — source and license
 =====================================
 
-Covers steps.wav and the step_*.wav files cut from it.
-
-NOT covered by LICENSE.txt in this directory, which is a different author under a different
-license — see the note at the top of that file.
+Covers steps.wav only. The step_*.wav files are NO LONGER cut from this recording — see
+LICENSE.txt in this directory, which is a different author under a license that requires
+attribution.
 
 Download link: https://pixabay.com/pl/sound-effects/filmy-i-efekty-specjalne-heavy-walking-footsteps-352771/
 License:       Pixabay Content License
                https://pixabay.com/service/license-summary/
 
-Processing applied
-------------------
+Unchanged from the download: 5.11 s containing five heavy footfalls about 1.00 s apart.
 
-steps.wav is the download, unchanged: 5.11 s containing five heavy footfalls about 1.00 s apart.
+Kept, but unusable as a footstep
+--------------------------------
 
-step_1..5.wav were cut from it, one footfall each, by the same recipe as the player's — see
-../../player/steps.wav.LICENSE.txt. They run 270-450 ms rather than around 100 ms, because each
-footfall carries a mechanical tail that belongs to it; the source spacing of 1.00 s is far longer
-than the longest cut, so no footfall bleeds into the next.
+Measured: 100% of its power sits below 300 Hz, and above 300 Hz it is roughly 100x weaker than the
+player's footstep. On ordinary speakers, at the volumes the game mixes at, it cannot be heard —
+the ear needs far more pressure down there, and small speakers often will not reproduce it at all.
 
-The set was first attenuated by x0.113 to match the player's steps by RMS, then raised again by
-11 dB after listening: the RMS match left these inaudible in play while the player's steps were
-clearly heard. Equal RMS did not mean equal audibility, and the reason is the content — these are
-bass-heavy sustained thuds, the player's are short bright transients, and at the low mixer settings
-the game actually runs at, the bass disappears first. Peaks now sit at -13.5 to -11.7 dBFS, next to
-the player's -14.7 to -8.9; nothing clips.
+Gain does not fix this and neither does EQ, because there is nothing above 300 Hz to lift. Three
+attempts were made before measuring properly: matching the player by RMS, then by peak, then a
+high-pass with a presence boost. All three failed for the same reason.
 
-The lesson for the next replacement: match footsteps by PEAK against the player's, not by RMS, and
-confirm by ear rather than by number.
+Left in the repository as the source of that finding, and as a reminder to measure the band above
+300 Hz before deciding a recording is a footstep.

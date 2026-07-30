@@ -44,6 +44,9 @@ class SoundSystemWalkTest {
     /** One footstep per second at normal speed, with no randomness, so counts are predictable. */
     private static final float CADENCE = 1.0f;
 
+    /** What the default PlayerConfig applies on top: sfxVolume times masterVolume. */
+    private static final float MIXER = new PlayerConfig().audio.sfxVolume * new PlayerConfig().audio.masterVolume;
+
     private Files originalFiles;
     private EntityManager entityManager;
     private AudioService audioService;
@@ -111,6 +114,36 @@ class SoundSystemWalkTest {
                 .filter(i -> i.getMethod().getName().equals("playSound"))
                 .filter(i -> STEP.equals(i.getArgument(0)))
                 .toList().size();
+    }
+
+    @Test
+    void aDeclaredVolumeScalesTheActionsWeight() {
+        // The lever for "too quiet" — a config change instead of a recompile.
+        Entity walker = walker(100f);
+        entityManager.getComponent(walker, SoundComponent.class)
+                .definition(SoundComponent.Action.WALK).volume = 2f;
+        moveAt(walker, 100f);
+
+        advance(2f);
+
+        // WALK carries a weight of 0.4, so x2 gives 0.8, and the player's mixer scales that down.
+        verify(audioService, atLeast(1)).playSound(eq(STEP), eq(0.8f * MIXER), anyFloat());
+    }
+
+    @Test
+    void aVolumeThatWouldExceedFullScaleIsClamped() {
+        // libGDX ignores a volume above 1 silently, so without the clamp an over-eager config value
+        // would look like it worked and simply stop having an effect.
+        Entity walker = walker(100f);
+        entityManager.getComponent(walker, SoundComponent.class)
+                .definition(SoundComponent.Action.WALK).volume = 50f;
+        moveAt(walker, 100f);
+
+        advance(2f);
+
+        // Clamped to 1 before the mixer, so the mixer can still bring it down — clamping after it
+        // would make sfxVolume unable to reduce an over-eager declaration.
+        verify(audioService, atLeast(1)).playSound(eq(STEP), eq(1.0f * MIXER), anyFloat());
     }
 
     @Test
