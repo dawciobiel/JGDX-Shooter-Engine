@@ -1,5 +1,8 @@
 Covers: empty.wav, pickup.wav, reload.wav, shoot.wav,
-        lightning_gun/*, railgun_std/*
+        lightning_gun/*, railgun_std/*,
+        grenade_launcher/shoot.wav, c4/place.wav, landmine/place.wav
+          -- byte-for-byte copies of shoot.wav, standing in until those three weapons get
+             recordings of their own, so the same license applies to them unchanged
 
 NOT covered:
   knife_wz98/swing_1.wav          Pixabay — see swing_1.wav.LICENSE.txt in that directory
