@@ -128,6 +128,12 @@
                             "default": 0,
                             "description": "Longest gap in seconds for an action that schedules itself instead of reacting to an event, such as an idle vocalisation. Setting it makes the declaration repeating: the wait before each play is drawn fresh from [minInterval, maxInterval]. Zero — the default — keeps the action event-driven. A randomised wait is required rather than chance alone, because a probability evaluated every frame collapses to a fixed cadence at 60 fps."
                           },
+                          "volume": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "default": 1,
+                            "description": "Loudness of this action relative to the weight SoundSystem gives it, as a multiplier; 1 leaves it alone. Use this rather than re-editing a recording when a sound sits too low or too high: the recording's headroom is finite and spending it cannot be undone without re-cutting the file. The final volume is clamped to 1, because libGDX ignores anything above it without complaining, so a value of 4 would quietly stop getting louder rather than fail."
+                          },
                           "maxConcurrent": {
                             "type": "integer",
                             "minimum": 0,

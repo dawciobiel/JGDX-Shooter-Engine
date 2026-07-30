@@ -7,14 +7,13 @@
           "paths": [
             "assets/audio/entities/enemies/spider/step_1.wav",
             "assets/audio/entities/enemies/spider/step_2.wav",
-            "assets/audio/entities/enemies/spider/step_3.wav",
-            "assets/audio/entities/enemies/spider/step_4.wav",
-            "assets/audio/entities/enemies/spider/step_5.wav"
+            "assets/audio/entities/enemies/spider/step_3.wav"
           ],
           "pitchVariation": 0.05,
           "minInterval": 0.3,
           "maxInterval": 0.4,
-          "maxConcurrent": 2
+          "maxConcurrent": 2,
+          "volume": 3.0
         }
       }
     }

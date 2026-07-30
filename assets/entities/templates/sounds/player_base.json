@@ -15,7 +15,8 @@
           "pitchVariation": 0.07,
           "minInterval": 0.34,
           "maxInterval": 0.42,
-          "maxConcurrent": 2
+          "maxConcurrent": 2,
+          "volume": 2.0
         },
         "TAUNT": {
           "paths": [

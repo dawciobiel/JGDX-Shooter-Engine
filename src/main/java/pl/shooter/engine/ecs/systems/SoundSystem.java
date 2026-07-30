@@ -277,7 +277,10 @@ public class SoundSystem extends GameSystem {
             return;
         }
 
-        float volume = baseVolume * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+        // Clamped because libGDX ignores anything above 1 without complaining, so an over-eager
+        // volume in a config would quietly stop having an effect instead of erroring.
+        float volume = Math.min(1f, baseVolume * definition.volume)
+                * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
         float pitch = definition.rollPitch();
         logger.trace("[SoundSystem] {} played for entity {} at volume {} pitch {}: {}",
                 action, entity.getId(), volume, pitch, resolved);

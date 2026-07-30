@@ -86,6 +86,21 @@ public class SoundDefinition {
      */
     public int maxConcurrent = 0;
 
+    /**
+     * Loudness of this action relative to the weight {@code SoundSystem} gives it, as a multiplier;
+     * {@code 1} leaves it alone, which is why it is the default.
+     * <p>
+     * Exists so that "too quiet" is a configuration change rather than a recompile. The per-action
+     * weights in {@code SoundSystem} set how much an action matters against the others — a death
+     * against a footstep — and are tuned once; this is the per-entity correction on top, for when a
+     * particular recording sits too low or too high inside that weight. The alternative, editing the
+     * recordings, spends their headroom and cannot be undone without re-cutting them.
+     * <p>
+     * The final volume is clamped to 1: libGDX rejects anything above it, and silently, so a value of
+     * 4 here would not fail — it would just stop getting louder.
+     */
+    public float volume = 1f;
+
     /** Which variant {@link #pick()} returned last, so it is not repeated back to back. */
     @JsonIgnore
     private int lastIndex = -1;

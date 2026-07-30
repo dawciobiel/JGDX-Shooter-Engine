@@ -69,7 +69,7 @@ wszystko poza nią psuje build.
 | taunt | `SoundComponent` (`TAUNT`), **jawna lista per jednostka** | działa; wyzwalany serią zabójstw, nie każdym |
 | atak wręcz | `SoundComponent` (`MELEE`), zdarzenie `MeleeEvent` | działa; odpalany zamachem, nie trafieniem |
 | pomruk jednostki | `SoundComponent` (`IDLE`), **bez zdarzenia** | działa; planuje się sam, odstęp losowany |
-| kroki | `SoundComponent` (`WALK`), **bez zdarzenia** | działa; odstęp skalowany prędkością. Deklaruje gracz (7 wariantów) i pająk (5) |
+| kroki | `SoundComponent` (`WALK`), **bez zdarzenia** | działa; odstęp skalowany prędkością. Deklaruje gracz (7 wariantów) i pająk (3) |
 | podniesienie przedmiotu | `SoundComponent` (`PICKUP`) **na przedmiocie** | działa; bez globalnego fallbacku |
 | wybuch | globalne `explosion.wav` | działa; wcześniej `handleDetonation` **nie był subskrybowany** |
 | ambient terenu | zaszyty w `getAmbianceForTile` | **nieosiągalny** — `TiledGameMap.getTile()` zwraca `null`, więc `TerrainChangeEvent` nie leci |
@@ -94,6 +94,14 @@ Głośność każdego dźwięku to `mnożnik × sfxVolume × masterVolume`
 i różnicują wagę zdarzeń: śmierć, taunt i wybuch `0.8`, atak wręcz `0.7`, trafienie i pomruk `0.6`,
 przeładowanie i podniesienie przedmiotu `0.5`, strzał `0.4`, pusta broń `0.3`,
 buczenie broni `0.2`.
+
+Te mnożniki są **wagami akcji** — mówią, ile dana akcja znaczy względem innych, i dobiera się je raz.
+Korektę per encja robi się polem **`volume`** w deklaracji dźwięku (mnożnik, domyślnie `1`), i to jest
+właściwe miejsce na odpowiedź „za cicho": zmiana w configu zamiast rekompilacji, bez wydawania zapasu
+w samym nagraniu, którego nie da się odzyskać bez ponownego cięcia pliku. Wypadkowa jest **ograniczana
+do 1** przed miksem gracza — libGDX ignoruje wyższe wartości i robi to bez ostrzeżenia, więc `volume: 4`
+nie zgłosiłoby błędu, tylko przestałoby działać. Ograniczenie przed miksem, a nie po nim, jest celowe:
+inaczej `sfxVolume` nie mógłby już ściszyć zbyt śmiałej deklaracji.
 
 Atak wręcz stoi **powyżej** trafienia, choć znaczy mniej, bo samo nagranie jest cichsze:
 znormalizowane szczytowo jak pozostałe, niesie mimo to o ~5 dB mniej energii niż `hit.wav`.
@@ -150,21 +158,30 @@ używa do wejścia w stan `MOVE`, żeby dźwięk i animacja zgadzały się co do
 się skończyło.
 
 Tempo jest **względne, nie absolutne**: shambler z `baseSpeed` 100 i runner z 220 mają obaj
-brzmieć jak idący normalnie, kiedy idą normalnie.
+brzmieć jak idący normalnie, kiedy idą normalnie. Jest też ograniczone do przedziału
+`[0.25, 3]`, bo kopniak od wybuchu potrafi na klatkę wyrzucić prędkość daleko poza `baseSpeed`
+i bez tego zamieniłby kroki w serię.
 
 > **Pułapka, na którą trzeba uważać przy ustawianiu odstępu.** Zadeklarowany odstęp to kadencja
 > **przy `baseSpeed`**, a nie ta, którą realnie usłyszysz. Wędrujące AI rusza się na **ułamku**
 > swojej prędkości maksymalnej — pomierzone na pająku w grze: ~0,285 — więc `minInterval: 1.0`
 > dawało jeden krok na **3,5 s** i brzmiało jak cisza. Liczbę w configu trzeba więc dobierać do
 > **typowej** prędkości danej jednostki, nie do maksymalnej; przy pająku 0,30–0,40 daje ~1,1–1,4 s
-> podczas wędrowania i 0,30–0,40 s w pogoni za graczem. Ograniczenie tempa od dołu do `0.25` dodatkowo
-> spłaszcza to dla bardzo wolnych jednostek. Jest też ograniczone do przedziału
-`[0.25, 3]`, bo kopniak od wybuchu potrafi na klatkę wyrzucić prędkość daleko poza `baseSpeed`
-i bez tego zamieniłby kroki w serię.
+> podczas wędrowania i 0,30–0,40 s w pogoni za graczem. Ograniczenie tempa od dołu do `0.25`
+> dodatkowo spłaszcza to dla bardzo wolnych jednostek.
 
-Kadencja w konfiguracji jest wzięta **z samego nagrania**: seria kroków gracza ma stąpnięcia
-co 0,51 s, pająka co 1,00 s, więc `minInterval`/`maxInterval` to `0.46–0.56` i `0.9–1.1`.
-Dźwięk trzyma wtedy własny rytm, w jakim został nagrany.
+**Jak mierzyć, czy krok będzie słyszalny.** Nie po RMS i nie po szczycie — obie te miary zawiodły
+tu po kolei. Decyduje **energia powyżej ~300 Hz**, bo tam ucho jest najczulsze, a bas wymaga
+znacznie wyższego ciśnienia i małe głośniki często go nie oddają wcale. Pomiar: **moc** (`|X|²`,
+nie amplituda — to był błąd pierwszego podejścia) w pasmie `>300 Hz`, porównana z krokiem gracza.
+Nagranie `steps.wav` pająka miało **100% mocy poniżej 300 Hz** i było w pasmie słyszalnym ~100×
+słabsze od kroku gracza, czyli nie do uratowania ani wzmocnieniem, ani korekcją — nie ma tam czego
+podnosić. Kroki pająka pochodzą więc z `stomp_1.wav` i `walk_4.wav`, które mają tam realną treść,
+i są przeskalowane do **1,3× słyszalności kroku gracza**.
+
+Kadencja u gracza wyszła z tempa jego własnego nagrania (stąpnięcia co 0,51 s), a potem została
+przyspieszona po odsłuchu do `0.34–0.42`. U pająka **tempo nagrania okazało się nieistotne** —
+liczy się prędkość, z jaką jednostka realnie się rusza, dlatego `0.30–0.40` (patrz pułapka wyżej).
 
 **Markery na animacji zostają lepszym rozwiązaniem docelowym** — wiążą dźwięk z tą samą
 animacją, którą widzi gracz. Odłożone świadomie: obecne animacje są tymczasowe, więc kalibrowanie
@@ -372,6 +389,7 @@ Stan obecny — wszystkie pola zaimplementowane:
 | `maxInterval` | górna granica losowanego odstępu; ustawienie czyni akcję **samoplanującą się** | `0` (akcja zdarzeniowa) | **działa** |
 | — | *(nie jest polem konfiguracji)* tempo: przy `WALK` odstęp jest dzielony przez prędkość encji względem jej `baseSpeed`, z ograniczeniem do `[0.25, 3]` | — | **działa** |
 | `maxConcurrent` | limit jednoczesnych wystąpień **w całej scenie**; budżet dzielony przez wszystkie encje z tą samą listą nagrań | `0` (bez limitu) | **działa** |
+| `volume` | korekta głośności per encja, mnożnik wagi akcji; wypadkowa ograniczana do `1` | `1` | **działa** |
 
 `paths` jest **listą także dla jednego pliku** — jeden sposób zapisu zamiast dwóch,
 bez przypadku szczególnego w kodzie i w schemacie. Liczba mnoga jest przy tym
