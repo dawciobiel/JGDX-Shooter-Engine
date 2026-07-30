@@ -17,7 +17,6 @@
       },
       "fireRate": 1.5,
       "magazineSize": 1,
-      "shootSound": "assets/audio/entities/weapons/shoot.wav",
       "iconPath": "m1_bazooka.png", "muzzleOffset": { "x": 60.0, "y": 0.0 }
     },
     "Renderer": {

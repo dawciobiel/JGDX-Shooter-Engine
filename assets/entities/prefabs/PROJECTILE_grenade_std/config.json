@@ -6,6 +6,13 @@
     "entities/templates/visuals/projectile_rocket.json"
   ],
   "components": {
+    "Sound": {
+      "actions": {
+        "SHOOT": {
+          "paths": ["assets/audio/entities/weapons/grenade_launcher/shoot.wav"]
+        }
+      }
+    },
     "Name": {
       "name": "Standard Grenade"
     },

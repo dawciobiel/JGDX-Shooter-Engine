@@ -135,8 +135,13 @@ Format wpisu:
   `7059fb1`. `fireContinuous()` **od początku był pustym stubem** — mechaniki
   nigdy nie zaimplementowano. Pusty stub usunięto w `8df908b6`, zostawiając
   samą wartość enuma (w enumie + `weapon.schema.json`) jako placeholder na
-  przyszłą wiązkę. Ciągły ogień, który realnie istnieje (miotacz ognia), używa
-  `PROJECTILE` + flagi `isSustained`. Żaden prefab nie deklaruje `CONTINUOUS`.
+  przyszłą wiązkę. Ciągły ogień, który realnie istnieje, używa zwykłej ścieżki
+  ognia plus flagi `isSustained`: miotacz na `PROJECTILE`, działo błyskawic na
+  `LIGHTNING`. Uwaga: do 2026-07-30 to zdanie mówiło o miotaczu **nieprawdę** —
+  prefab nie miał `isSustained` wcale, więc miotacz odtwarzał dźwięki
+  jednorazowe w tempie `fireRate 0.05`. Flaga została dodana; szczegóły w
+  [system-dzwieku.md, sekcja 4.8](system-dzwieku.md). Żaden prefab nie
+  deklaruje `CONTINUOUS`.
 - **Wyzwalacz rewizji**: (a) ktoś chce realnej broni-wiązki → zaimplementować
   `case CONTINUOUS`; albo (b) porządki w enumach/schematach → usunąć wartość
   z `AttackType` i `weapon.schema.json` (bezpieczne — nic jej nie używa).

@@ -18,7 +18,6 @@
       "fireRate": 2.0,
       "magazineSize": 2,
       "reloadTime": 4.0,
-      "shootSound": "assets/audio/entities/weapons/c4/place.wav",
       "reloadSound": "assets/audio/entities/weapons/c4/reload.wav",
       "emptySound": "assets/audio/entities/weapons/c4/empty.wav",
       "iconPath": "c4_kit.png",

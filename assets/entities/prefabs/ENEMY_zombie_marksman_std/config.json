@@ -18,7 +18,6 @@
       "id": "marksman_grot_enemy",
       "name": "Enemy Marksman Rifle",
       "attackType": "PROJECTILE",
-      "shootSound": "assets/audio/entities/weapons/shoot.wav",
       "fireRate": 1.6,
       "magazineSize": 999,
       "magazineAmmo": 999,

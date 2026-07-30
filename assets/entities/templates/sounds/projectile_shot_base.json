@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "components": {
+    "Sound": {
+      "actions": {
+        "SHOOT": {
+          "paths": ["assets/audio/entities/weapons/shoot.wav"]
+        }
+      }
+    }
+  }
+}

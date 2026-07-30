@@ -104,9 +104,14 @@ public class CombatSystem extends GameSystem {
                 boolean hasShot = !weapon.consumesAmmo || weapon.magazineAmmo > 0;
                 if (!weapon.isReloading && hasShot && (totalTime - weapon.lastShotTime) >= weapon.fireRate) {
                     weapon.triggerShoot(totalTime);
+                    // The one publish that starts a shot. BulletFiredEvent is NOT published here: the
+                    // ShootEvent above reaches handleShoot synchronously on this same bus, and each fire
+                    // path publishes its own — fireProjectile with the projectile it just created, the
+                    // raycast paths through RaycastEvent. Publishing here as well is what made every
+                    // gunshot play twice per trigger pull, one frame apart, for as long as this method
+                    // has existed.
                     eventBus.publish(new ShootEvent(entity, ic.targetX, ic.targetY, weapon.id));
-                    eventBus.publish(new BulletFiredEvent(entity, weapon.shootSound, null));
-                    
+
                     // Sustained sound start
                     if (weapon.isSustained && !weapon.isSustainedSoundPlaying) {
                         weapon.isSustainedSoundPlaying = true;
@@ -245,8 +250,11 @@ public class CombatSystem extends GameSystem {
             // ("// Implementation for CONTINUOUS (e.g. Beam)"), so CONTINUOUS never had any
             // behaviour. The empty stub method was deleted in 8df908b6, leaving this no-op
             // case; the enum value is kept as a placeholder. Sustained fire that actually
-            // exists (the flamethrower) uses PROJECTILE + the isSustained flag for looping
-            // audio. No weapon prefab declares CONTINUOUS. See docs/known-issues.md.
+            // exists uses an ordinary fire path plus the isSustained flag for looping audio:
+            // the flamethrower on PROJECTILE, the lightning gun on LIGHTNING. This comment
+            // asserted the flamethrower did so long before it was true — the prefab carried
+            // no isSustained at all, so it fired one-shots at its 0.05 s fire rate instead.
+            // No weapon prefab declares CONTINUOUS. See docs/known-issues.md.
             case CONTINUOUS -> {}
         }
     }
@@ -293,7 +301,21 @@ public class CombatSystem extends GameSystem {
         }
 
         String color = weapon.fireModes.getOrDefault("laserColor", "#00FFFF");
-        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(muzzlePos.x, muzzlePos.y, visualEndX, visualEndY, weapon.shootSound, color, weapon.beamWidth, pl.shooter.engine.events.RaycastEvent.Type.LIGHTNING));
+        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(muzzlePos.x, muzzlePos.y, visualEndX, visualEndY, shotSoundFor(weapon), color, weapon.beamWidth, pl.shooter.engine.events.RaycastEvent.Type.LIGHTNING));
+    }
+
+    /**
+     * The path a beam weapon's {@code RaycastEvent} should carry: its {@code shootSound}, or nothing at
+     * all when the weapon holds a sustained loop.
+     * <p>
+     * A sustained weapon must not also produce a per-shot sound, and {@code SoundSystem} cannot decide
+     * that on its own here: it reaches this path through a {@code RaycastEvent}, which carries no
+     * shooter, so its {@code isSustained} guard has nothing to inspect. The lightning gun fired both for
+     * exactly that reason — the loop from {@code SustainedSoundEvent} and a one-shot from the beam, layered
+     * on top of each other every time the trigger was held.
+     */
+    private String shotSoundFor(WeaponComponent weapon) {
+        return weapon.isSustained ? null : weapon.shootSound;
     }
 
     private void applyLightningEffect(Entity shooter, Entity target, WeaponComponent weapon) {
@@ -354,8 +376,6 @@ public class CombatSystem extends GameSystem {
             anim.stateTime = 0;
         }
 
-        eventBus.publish(new BulletFiredEvent(shooter, weapon.shootSound, weapon.muzzleFlashParticle));
-
         String projPath = weapon.fireModes.get("primary");
         TransformComponent shooterTransform = entityManager.getComponent(shooter, TransformComponent.class);
         
@@ -370,8 +390,15 @@ public class CombatSystem extends GameSystem {
         boolean isPlayer = entityManager.hasComponent(shooter, PlayerComponent.class);
         int category = isPlayer ? pl.shooter.engine.ecs.CollisionLayers.PLAYER_PROJ : pl.shooter.engine.ecs.CollisionLayers.ENEMY_PROJ;
 
-        entityFactory.createProjectile(projPath, shooter, muzzlePos.x, muzzlePos.y, finalAngle, category);
+        Entity projectile = entityFactory.createProjectile(projPath, shooter, muzzlePos.x, muzzlePos.y, finalAngle, category);
         entityFactory.createMuzzleFlash(shooter, muzzleX, muzzleY);
+
+        // After creation, not before, because the projectile is what the shot now sounds like: a rifle
+        // round and a rocket differ by what leaves the barrel, not by who pulled the trigger. Two
+        // weapons firing the same round therefore share one recording without either declaring it, and
+        // the same round fired by a zombie sounds like the round. The weapon's own shootSound stays as
+        // the fallback for anything not migrated.
+        eventBus.publish(new BulletFiredEvent(shooter, weapon.shootSound, weapon.muzzleFlashParticle, projectile));
 
         if (entityManager.hasComponent(shooter, PlayerComponent.class)) {
             eventBus.publish(new pl.shooter.engine.events.CameraShakeEvent(weapon.shakeIntensity, weapon.shakeDuration));
@@ -398,7 +425,7 @@ public class CombatSystem extends GameSystem {
         }
 
         String color = weapon.fireModes.get("laserColor") != null ? weapon.fireModes.get("laserColor") : "#FF0000";
-        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(muzzlePos.x, muzzlePos.y, visualEndX, visualEndY, weapon.shootSound, color, weapon.beamWidth));
+        eventBus.publish(new pl.shooter.engine.events.RaycastEvent(muzzlePos.x, muzzlePos.y, visualEndX, visualEndY, shotSoundFor(weapon), color, weapon.beamWidth));
     }
 
     private Entity performRaycast(float x1, float y1, float x2, float y2, Entity shooter, float maxRange, Vector2 outHitPoint) {

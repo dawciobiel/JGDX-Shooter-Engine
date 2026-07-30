@@ -9,8 +9,7 @@
       "autoReload": true,
       "reloadTime": 1.0,
       "recoil": 0.2,
-      "maxRange": 500,
-      "shootSound": "assets/audio/entities/weapons/shoot.wav"
+      "maxRange": 500
     }
   }
 }
