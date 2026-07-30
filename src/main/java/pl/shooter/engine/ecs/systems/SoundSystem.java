@@ -42,6 +42,16 @@ public class SoundSystem extends GameSystem {
     private final AudioService audioService;
     private final AssetService assetService;
     private final pl.shooter.engine.config.models.PlayerConfig playerConfig;
+
+    /**
+     * How loud each kind of sound is against the others, from data/configs/audio.toml.
+     * <p>
+     * These were literals in this class until the mix turned out to need several listening passes,
+     * each of which cost a recompile. Judging a footstep against a death means hearing both within
+     * seconds, so the numbers belong somewhere they can be changed between two runs of the game.
+     */
+    private final pl.shooter.engine.config.models.AudioConfig.WeightsConfig weights;
+
     private final Map<Integer, IdleSoundInstance> activeIdleSounds = new HashMap<>();
     private final Map<Integer, IdleSoundInstance> activeSustainedSounds = new HashMap<>();
 
@@ -78,11 +88,16 @@ public class SoundSystem extends GameSystem {
     /** When each currently audible instance of a limited action will finish. */
     private final Map<LimitKey, FloatArray> playingUntil = new HashMap<>();
 
-    public SoundSystem(EntityManager entityManager, EventBus eventBus, AudioService audioService, AssetService assetService, pl.shooter.engine.config.models.PlayerConfig playerConfig) {
+    public SoundSystem(EntityManager entityManager, EventBus eventBus, AudioService audioService, AssetService assetService,
+                       pl.shooter.engine.config.models.PlayerConfig playerConfig,
+                       pl.shooter.engine.config.models.AudioConfig audioConfig) {
         super(entityManager);
         this.audioService = audioService;
         this.assetService = assetService;
         this.playerConfig = playerConfig;
+        // Defaulted rather than required, so a caller that has no opinion on the mix — every test that
+        // is not about volume — gets exactly the numbers that used to be compiled in here.
+        this.weights = (audioConfig == null ? new pl.shooter.engine.config.models.AudioConfig() : audioConfig).weights;
 
         eventBus.subscribe(BulletFiredEvent.class, this::handleBulletFired);
         eventBus.subscribe(pl.shooter.engine.events.RaycastEvent.class, event -> handleBulletFired(new BulletFiredEvent(null, event.soundPath, null)));
@@ -135,13 +150,13 @@ public class SoundSystem extends GameSystem {
             HealthComponent health = entityManager.getComponent(entity, HealthComponent.class);
             if (health != null && health.isDead) continue;
 
-            playIfDue(entity, sc, SoundComponent.Action.IDLE, 0.6f, 1f);
+            playIfDue(entity, sc, SoundComponent.Action.IDLE, weights.idle, 1f);
 
             // Footsteps run on the same mechanism as an idle moan, with two differences: they only happen
             // while the entity is actually moving, and their cadence follows how fast it is going.
             float rate = walkRate(entity);
             if (rate > 0f) {
-                playIfDue(entity, sc, SoundComponent.Action.WALK, 0.4f, rate);
+                playIfDue(entity, sc, SoundComponent.Action.WALK, weights.walk, rate);
             }
         }
     }
@@ -242,7 +257,8 @@ public class SoundSystem extends GameSystem {
      * play through.
      *
      * @param baseVolume loudness of this action relative to the others, before the player's mixer
-     *                   settings; the numbers are tuned by ear against each other
+     *                   settings; comes from the weights in data/configs/audio.toml, which are tuned
+     *                   by ear against each other
      */
     private void playAction(Entity entity, SoundComponent.Action action, float baseVolume) {
         if (entity == null) return;
@@ -304,7 +320,7 @@ public class SoundSystem extends GameSystem {
         if (activeSustainedSounds.containsKey(entityId)) return;
 
         if (event.soundPath != null && Gdx.files.internal(event.soundPath).exists()) {
-            float volume = 0.4f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+            float volume = weights.sustained * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
             long instanceId = audioService.playLoop(event.soundPath, volume);
             logger.trace("[SoundSystem] Started sustained sound instance {} for entity {} (path: {})", instanceId, entityId, event.soundPath);
             activeSustainedSounds.put(entityId, new IdleSoundInstance(event.soundPath, instanceId));
@@ -330,7 +346,7 @@ public class SoundSystem extends GameSystem {
 
         WeaponComponent weapon = entityManager.getComponent(event.entity, WeaponComponent.class);
         if (weapon != null && weapon.idleSound != null && Gdx.files.internal(weapon.idleSound).exists()) {
-            float volume = 0.2f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+            float volume = weights.weaponIdle * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
             long instanceId = audioService.playLoop(weapon.idleSound, volume);
             activeIdleSounds.put(entityId, new IdleSoundInstance(weapon.idleSound, instanceId));
         }
@@ -340,13 +356,13 @@ public class SoundSystem extends GameSystem {
         // No global fallback on purpose: taunts are declared per entity as an explicit list of paths,
         // so the asset-consistency test can verify them. The directory scan this replaced was the last
         // audio path nothing could check — and it played for every entity, wanted or not.
-        playAction(event.taunter, SoundComponent.Action.TAUNT, 0.8f);
+        playAction(event.taunter, SoundComponent.Action.TAUNT, weights.taunt);
     }
 
     private void handleMeleeSound(MeleeEvent event) {
-        // Above the 0.6 of a hit despite an attack mattering less, because the recording is quieter:
-        // peak-normalised like the others, it still carries ~5 dB less energy than hit.wav.
-        playAction(event.attacker, SoundComponent.Action.MELEE, 0.7f);
+        // Sits above hit even though an attack matters less than being wounded — see the melee weight
+        // in AudioConfig for why the recording needs the compensation.
+        playAction(event.attacker, SoundComponent.Action.MELEE, weights.melee);
     }
 
     private void handleBulletFired(BulletFiredEvent event) {
@@ -361,7 +377,7 @@ public class SoundSystem extends GameSystem {
         if (event.soundPath != null && !event.soundPath.equals("null")) {
             // Path should be already resolved by EntityFactory/CombatSystem
             if (Gdx.files.internal(event.soundPath).exists()) {
-                float volume = 0.4f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+                float volume = weights.shoot * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
                 audioService.playSound(event.soundPath, volume);
                 return;
             }
@@ -383,23 +399,23 @@ public class SoundSystem extends GameSystem {
         // shootSound stayed silent.
         String fallback = assetService.resolveAudioPath(DEFAULT_SHOOT, "sfx", null);
         if (fallback != null) {
-            float volume = 0.3f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+            float volume = weights.shootDefault * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
             audioService.playSound(fallback, volume);
         }
     }
 
     private void handleHitSound(HitEvent event) {
-        playAction(event.victim, SoundComponent.Action.HIT, 0.6f);
+        playAction(event.victim, SoundComponent.Action.HIT, weights.hit);
     }
 
     private void handleDeathSound(DeathEvent event) {
-        playAction(event.victim, SoundComponent.Action.DEATH, 0.8f);
+        playAction(event.victim, SoundComponent.Action.DEATH, weights.death);
     }
 
     private void handleReloadSound(ReloadEvent event) {
         if (event.shooter == null) return;
         WeaponComponent weapon = entityManager.getComponent(event.shooter, WeaponComponent.class);
-        playWeaponSound(weapon == null ? null : weapon.reloadSound, DEFAULT_RELOAD, 0.5f);
+        playWeaponSound(weapon == null ? null : weapon.reloadSound, DEFAULT_RELOAD, weights.reload);
     }
 
     private void handleEmptyClick(EmptyWeaponEvent event) {
@@ -409,7 +425,7 @@ public class SoundSystem extends GameSystem {
         // second-guessing combat; the branch itself is now gated on the weapon actually using
         // ammunition, so the event no longer arrives for a blade at all.
         WeaponComponent weapon = entityManager.getComponent(event.entity, WeaponComponent.class);
-        playWeaponSound(weapon == null ? null : weapon.emptySound, DEFAULT_EMPTY, 0.3f);
+        playWeaponSound(weapon == null ? null : weapon.emptySound, DEFAULT_EMPTY, weights.empty);
     }
 
     /**
@@ -448,13 +464,13 @@ public class SoundSystem extends GameSystem {
         // picker is the same player either way. There is no global fallback — every PICKUP_* prefab and
         // every weapon declares its own, and SoundDeclarationFilesTest fails the build if one does not,
         // which is a louder failure than a shared sound quietly covering for a missing declaration.
-        playAction(event.item, SoundComponent.Action.PICKUP, 0.5f);
+        playAction(event.item, SoundComponent.Action.PICKUP, weights.pickup);
     }
 
     private void handleDetonation(DetonationEvent event) {
         String sound = assetService.resolveAudioPath("explosion.wav", "sfx", null);
         if (sound != null) {
-            float volume = 0.8f * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
+            float volume = weights.explosion * playerConfig.audio.sfxVolume * playerConfig.audio.masterVolume;
             audioService.playSound(sound, volume);
         }
     }

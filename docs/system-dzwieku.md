@@ -89,13 +89,35 @@ encją**: `InventoryComponent.weapons` trzyma nagie obiekty `WeaponComponent`, a
 leżącej na mapie jest usuwana przy podniesieniu. Dźwięk musi więc siedzieć na polu
 `WeaponComponent.emptySound`, które przeżywa w ekwipunku.
 
-Głośność każdego dźwięku to `mnożnik × sfxVolume × masterVolume`
-(muzyka: `musicVolume × masterVolume`). Mnożniki są zaszyte w `SoundSystem`
-i różnicują wagę zdarzeń: śmierć, taunt i wybuch `0.8`, atak wręcz `0.7`, trafienie i pomruk `0.6`,
-przeładowanie i podniesienie przedmiotu `0.5`, strzał `0.4`, pusta broń `0.3`,
-buczenie broni `0.2`.
+Głośność każdego dźwięku to `waga × volume × sfxVolume × masterVolume`
+(muzyka: `musicVolume × masterVolume`). Wagi żyją w **`assets/data/configs/audio.toml`**,
+w sekcji `[data.weights]` — do 2026-07-30 były zaszyte w `SoundSystem`, co przy strojeniu
+uchem oznaczało rekompilację na każdą próbę:
 
-Te mnożniki są **wagami akcji** — mówią, ile dana akcja znaczy względem innych, i dobiera się je raz.
+| Klucz | Wartość | Co to jest |
+|---|---|---|
+| `death`, `taunt`, `explosion` | `0.8` | śmierć, taunt, wybuch — najgłośniejsze i rzadkie |
+| `melee` | `0.7` | atak wręcz |
+| `hit`, `idle` | `0.6` | trafienie, pomruk jednostki |
+| `pickup`, `reload` | `0.5` | podniesienie przedmiotu, przeładowanie |
+| `shoot`, `walk`, `sustained` | `0.4` | strzał z własnym nagraniem, kroki, pętla miotacza |
+| `shootDefault`, `empty` | `0.3` | strzał z globalnego fallbacku, pusta broń |
+| `weaponIdle` | `0.2` | buczenie trzymanej broni |
+
+Dwie pułapki przy dodawaniu klucza. Nazwa musi mieć **pole w `AudioConfig.WeightsConfig`**,
+bo Jackson jest tu ustawiony na ignorowanie nieznanych właściwości i literówkę po prostu
+wyrzuci. Klucz musi też być zadeklarowany w **`ConfigValidator.getAudioSpec()`**, bo
+NightConfigowe `correct()` usuwa wszystko, czego specyfikacja nie zna, **zanim** Jackson to
+zobaczy. W obu przypadkach dźwięk gra dalej domyślną wartością z Javy, a plik konfiguracyjny
+wygląda, jakby o czymś decydował. `AudioConfigTest` sprawdza więc wszystkie trzy strony —
+plik, model i specyfikację — plus zamrożoną tabelę wartości z czasów, gdy siedziały w kodzie.
+
+`shootDefault` jest **niżej** niż `shoot`, czyli ta sama akcja jest cichsza, gdy broń nie ma
+własnego nagrania. To zaszłość przeniesiona bez zmiany, żeby wyjęcie wag z Javy było naprawdę
+bezgłośne; czy oba mają być równe, rozstrzyga się przy odsłuchu — i dopiero teraz da się o to
+zapytać, bo obie liczby stoją obok siebie w jednym pliku.
+
+Wagi są **wagami akcji** — mówią, ile dana akcja znaczy względem innych, i dobiera się je raz.
 Korektę per encja robi się polem **`volume`** w deklaracji dźwięku (mnożnik, domyślnie `1`), i to jest
 właściwe miejsce na odpowiedź „za cicho": zmiana w configu zamiast rekompilacji, bez wydawania zapasu
 w samym nagraniu, którego nie da się odzyskać bez ponownego cięcia pliku. Wypadkowa jest **ograniczana
@@ -105,7 +127,7 @@ inaczej `sfxVolume` nie mógłby już ściszyć zbyt śmiałej deklaracji.
 
 Atak wręcz stoi **powyżej** trafienia, choć znaczy mniej, bo samo nagranie jest cichsze:
 znormalizowane szczytowo jak pozostałe, niesie mimo to o ~5 dB mniej energii niż `hit.wav`.
-Mnożniki są dobierane słuchem względem siebie, nie z poziomów plików.
+Wagi są dobierane słuchem względem siebie, nie z poziomów plików.
 
 ---
 

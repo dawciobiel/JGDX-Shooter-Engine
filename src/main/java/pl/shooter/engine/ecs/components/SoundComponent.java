@@ -8,9 +8,9 @@ import java.util.Map;
 /**
  * Sounds an entity makes, one {@link SoundDefinition} per action.
  * <p>
- * {@code HIT}, {@code DEATH}, {@code TAUNT}, {@code MELEE} and {@code IDLE} are read by
- * {@code SoundSystem}; {@code SHOOT}, {@code WALK} and {@code PICKUP} are declared but have no
- * consumer yet — see docs/tasks.md. {@code EMPTY_CLICK} used to sit here and was removed: a dry-fire
+ * All of these are read by {@code SoundSystem} except {@code SHOOT}, which is declared and has no
+ * consumer — see docs/tasks.md, where moving the firing sound onto the projectile entity is the step
+ * that will give it one. {@code EMPTY_CLICK} used to sit here and was removed: a dry-fire
  * click is a property of the mechanism, so it belongs to {@code WeaponComponent.emptySound}, and there
  * is no sensible per-entity variant of it. Firearms carry their own paths on {@code WeaponComponent}
  * ({@code shootSound}, {@code reloadSound}, {@code emptySound}), which is why {@code MELEE} is its own

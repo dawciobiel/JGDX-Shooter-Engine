@@ -1,4 +1,5 @@
 configurations:
+- assets/data/configs/audio.toml
 - assets/data/configs/engine.toml
 - assets/data/configs/game.json
 - assets/data/configs/hud-layout.json

@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.assets.AudioService;
+import pl.shooter.engine.config.models.AudioConfig;
 import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
@@ -65,7 +66,7 @@ class SoundSystemWeaponFallbackTest {
         when(assetService.resolveAudioPath(eq(EMPTY_NAME), eq("sfx"), eq(null))).thenReturn(EMPTY_RESOLVED);
         when(assetService.resolveAudioPath(eq(RELOAD_NAME), eq("sfx"), eq(null))).thenReturn(RELOAD_RESOLVED);
 
-        new SoundSystem(entityManager, eventBus, audioService, assetService, new PlayerConfig());
+        new SoundSystem(entityManager, eventBus, audioService, assetService, new PlayerConfig(), new AudioConfig());
     }
 
     @AfterEach

@@ -30,6 +30,7 @@ public class ConfigService {
     private EngineConfig engineConfig;
     private RenderingConfig renderingConfig;
     private PhysicsConfig physicsConfig;
+    private AudioConfig audioConfig;
     private InputConfig userInputConfig;
     private GameplayConfig gameplayConfig;
     private InputConfig defaultInputConfig;
@@ -153,6 +154,33 @@ public class ConfigService {
             }
         }
         return physicsConfig;
+    }
+
+    /**
+     * The audio mix — how loud each kind of sound is against the others. See {@link AudioConfig} for
+     * how it combines with the player's volume sliders in session.toml.
+     */
+    public AudioConfig getAudioConfig() {
+        if (audioConfig == null) {
+            String fullPath = "assets/data/configs/audio.toml";
+            try {
+                ConfigNode node = loader.load(fullPath);
+                ConfigValidator.getAudioSpec().correct(node.getConfig());
+                Object data = node.getConfig().get("data");
+                if (data != null) {
+                    audioConfig = mapper.map(data, AudioConfig.class);
+                } else {
+                    audioConfig = mapper.map(node.getConfig(), AudioConfig.class);
+                }
+            } catch (Exception e) {
+                // The compiled defaults are the same numbers the file ships with, so falling back
+                // here changes the mix by nothing — but it does mean an unreadable file is only ever
+                // visible in the log, which is why it is logged at error rather than swallowed.
+                EngineLoggers.ENGINE.error("Error loading audio config: {}", e.getMessage());
+                audioConfig = new AudioConfig();
+            }
+        }
+        return audioConfig;
     }
 
     public InputConfig getUserInputConfig() {

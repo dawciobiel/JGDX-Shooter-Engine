@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pl.shooter.engine.assets.AssetService;
 import pl.shooter.engine.assets.AudioService;
+import pl.shooter.engine.config.models.AudioConfig;
 import pl.shooter.engine.config.models.PlayerConfig;
 import pl.shooter.engine.ecs.Entity;
 import pl.shooter.engine.ecs.EntityManager;
@@ -47,6 +48,13 @@ class SoundSystemWalkTest {
     /** What the default PlayerConfig applies on top: sfxVolume times masterVolume. */
     private static final float MIXER = new PlayerConfig().audio.sfxVolume * new PlayerConfig().audio.masterVolume;
 
+    /**
+     * Read from the config rather than written in, so retuning footsteps by ear does not fail these
+     * tests — they are about the {@code volume} multiplier and the clamp, not about the weight's value.
+     * That the weight is what it is belongs to {@code AudioConfigTest}.
+     */
+    private static final float WALK_WEIGHT = new AudioConfig().weights.walk;
+
     private Files originalFiles;
     private EntityManager entityManager;
     private AudioService audioService;
@@ -75,7 +83,7 @@ class SoundSystemWalkTest {
         when(audioService.getDuration(anyString())).thenReturn(0.15f);
 
         system = new SoundSystem(entityManager, new EventBus(), audioService,
-                mock(AssetService.class), new PlayerConfig());
+                mock(AssetService.class), new PlayerConfig(), new AudioConfig());
     }
 
     @AfterEach
@@ -126,8 +134,8 @@ class SoundSystemWalkTest {
 
         advance(2f);
 
-        // WALK carries a weight of 0.4, so x2 gives 0.8, and the player's mixer scales that down.
-        verify(audioService, atLeast(1)).playSound(eq(STEP), eq(0.8f * MIXER), anyFloat());
+        // Twice the WALK weight, with the player's mixer scaling that down.
+        verify(audioService, atLeast(1)).playSound(eq(STEP), eq(WALK_WEIGHT * 2f * MIXER), anyFloat());
     }
 
     @Test

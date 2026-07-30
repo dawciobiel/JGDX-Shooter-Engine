@@ -57,6 +57,38 @@ public class ConfigValidator {
         return spec;
     }
 
+    /**
+     * Spec for data/configs/audio.toml — the relative loudness of each kind of sound.
+     * <p>
+     * Every key has to be listed here as well as on {@code AudioConfig.WeightsConfig}: NightConfig's
+     * {@code correct()} drops entries the spec does not declare, so a weight present in the file and
+     * missing from this method would be read as absent and quietly fall back to the compiled default.
+     * {@code AudioConfigTest} walks the TOML and fails on any key that is not on both sides.
+     * <p>
+     * The defaults given here are only what {@code correct()} substitutes for a malformed entry; the
+     * values that actually ship are in the TOML, and the model's field initialisers are what applies
+     * if the file cannot be read at all.
+     */
+    public static ConfigSpec getAudioSpec() {
+        ConfigSpec spec = new ConfigSpec();
+        spec.define("version", "1.0.0");
+        spec.define("data.weights.death", 0.8);
+        spec.define("data.weights.taunt", 0.8);
+        spec.define("data.weights.explosion", 0.8);
+        spec.define("data.weights.melee", 0.7);
+        spec.define("data.weights.hit", 0.6);
+        spec.define("data.weights.idle", 0.6);
+        spec.define("data.weights.pickup", 0.5);
+        spec.define("data.weights.reload", 0.5);
+        spec.define("data.weights.shoot", 0.4);
+        spec.define("data.weights.walk", 0.4);
+        spec.define("data.weights.sustained", 0.4);
+        spec.define("data.weights.shootDefault", 0.3);
+        spec.define("data.weights.empty", 0.3);
+        spec.define("data.weights.weaponIdle", 0.2);
+        return spec;
+    }
+
     public static ConfigSpec getInputSpec() {
         ConfigSpec spec = new ConfigSpec();
         spec.define("data.moveUpKeys", Arrays.asList(51, 19));
