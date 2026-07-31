@@ -63,6 +63,7 @@ import pl.shooter.engine.ecs.systems.WaveSystem;
 import pl.shooter.engine.events.MapCompletedEvent;
 import pl.shooter.engine.events.MessageEvent;
 import pl.shooter.engine.graphics.AmbientSettings;
+import pl.shooter.engine.hud.RunSummary;
 import pl.shooter.engine.graphics.DayNightCycle;
 import pl.shooter.engine.graphics.WeatherType;
 import pl.shooter.engine.input.InputMapper;
@@ -325,7 +326,13 @@ public class PlayState extends GameState {
         
         if (dead && !isGameOver) {
             isGameOver = true;
-            context.eventBus.publish(new MessageEvent("GAME OVER! Press SPACE to restart", 9999f));
+            context.eventBus.publish(new MessageEvent(buildGameOverSummary(), 9999f));
+            // Freeze the world for the same reason the end-of-map summary does. Without this the
+            // gameplay systems kept running behind the message: enemies went on swarming and
+            // shooting the corpse, spawners kept spawning, and the corpse faded out from under the
+            // summary. Restarting builds a fresh Engine in LoadingState, so the flag cannot leak
+            // into the next run.
+            context.engine.setPaused(true);
         }
     }
 
@@ -353,8 +360,16 @@ public class PlayState extends GameState {
         return players.isEmpty() ? null : players.getFirst();
     }
 
-    /** End-of-map summary text: total session score plus this map's kills and accuracy. */
-    private String buildMapSummary(boolean finalMap) {
+    /** What both end-of-run screens report: session score plus this map's kills and accuracy. */
+    private record RunStats(int score, int kills, int accuracyPercent) {
+    }
+
+    /**
+     * Reads the numbers off the player. Zeros when there is no player or the components are missing —
+     * a summary with zeros is still a summary, and this runs at moments (death, map end) where
+     * failing to show anything would be worse than showing nothing interesting.
+     */
+    private RunStats collectRunStats() {
         int score = 0;
         int kills = 0;
         int accuracy = 0;
@@ -368,10 +383,19 @@ public class PlayState extends GameState {
                 accuracy = Math.round(ps.getAccuracy() * 100f);
             }
         }
-        String header = finalMap ? "GAME COMPLETE!" : "MAP COMPLETE!";
-        return header + "\n\nScore: " + score
-                + "\nKills: " + kills + "   Accuracy: " + accuracy + "%"
-                + "\n\nPress SPACE to continue";
+        return new RunStats(score, kills, accuracy);
+    }
+
+    /** End-of-map summary text: total session score plus this map's kills and accuracy. */
+    private String buildMapSummary(boolean finalMap) {
+        RunStats stats = collectRunStats();
+        return RunSummary.mapCompleted(finalMap, stats.score(), stats.kills(), stats.accuracyPercent());
+    }
+
+    /** Death summary: the same numbers as the end-of-map screen, so both endings read alike. */
+    private String buildGameOverSummary() {
+        RunStats stats = collectRunStats();
+        return RunSummary.gameOver(stats.score(), stats.kills(), stats.accuracyPercent());
     }
 
     private void setHelpOpen(boolean open) {

@@ -71,13 +71,40 @@ Frame loop:
      - Nasłuchuje TriggerEvent → ustawia playerInExitZone = true/false
      - Każdą klatkę sprawdza warunki (KILL_ALL_ENEMIES liczy żywych AI)
      - Gdy conditions spełnione AND playerInExitZone → publikuje MapCompletedEvent(nextMap)
-  3. PlayState → obsługuje MapCompletedEvent → LoadingState(nextMap)
+  3. PlayState → obsługuje MapCompletedEvent → zamraża świat, pokazuje podsumowanie
+     → SPACE → LoadingState(nextMap) albo MenuState, gdy nextMap == null
 ```
+
+## Ekran podsumowania
+
+Bieg kończy się na jeden z dwóch sposobów i **oba** pokazują to samo podsumowanie:
+
+| Zakończenie | Nagłówek | Stopka |
+| --- | --- | --- |
+| mapa ukończona, jest następna | `MAP COMPLETE!` | `Press SPACE to continue` |
+| mapa ukończona, nie ma następnej | `GAME COMPLETE!` | `Press SPACE to continue` |
+| gracz zginął | `GAME OVER!` | `Press SPACE to restart` |
+
+Środek jest wspólny — `Score` (wynik sesji, przenoszony między mapami), `Kills`
+i `Accuracy` z `PlayerStatsComponent`. Tekst składa `RunSummary`
+(`pl.shooter.engine.hud`), poza `PlayState`, bo `PlayState` wymaga kontekstu
+OpenGL i nie da się go pokryć testem. Ekran śmierci przez długi czas był gołym
+jednolinijkowcem właśnie dlatego, że nikt go nie sprawdzał —
+`RunSummaryTest` pilnuje teraz parytetu obu zakończeń.
+
+Oba zakończenia **zamrażają świat** (`Engine.setPaused(true)`). Bez tego systemy
+rozgrywki chodzą dalej za komunikatem: przeciwnicy nadal atakują zwłoki,
+spawnery nadal spawnują, a zwłoki gracza znikają w trakcie czytania
+podsumowania (`RenderSystem` wygasza je po `deathTimer`). Pauza nie wyłącza
+`UISystem`, `RenderSystem` ani `DialogueInputSystem`, więc komunikat i obraz
+zostają na ekranie. Flaga nie wycieka do następnego biegu, bo `LoadingState`
+tworzy nowy `Engine`.
 
 ## Przypadki szczególne
 
 - **Brak warunku (conditions = [])**: wystarczy wejść do strefy wyjścia.
-- **Brak `nextMap`**: wyświetla "LEVEL COMPLETE!" i traktuje grę jako zakończoną (ekran końcowy).
+- **Brak `nextMap`**: wyświetla `GAME COMPLETE!` i traktuje grę jako zakończoną — SPACE wraca do menu
+  i zeruje wynik sesji.
 - **Brak `completion` w configu mapy**: system nie jest rejestrowany, mapa działa bez warunków przejścia (sandbox/tryb testowy).
 - **Spawner/WaveSystem + KILL_ALL_ENEMIES**: warunek sprawdza AKTUALNIE żywych wrogów. Jeśli spawner
   generuje nieskończenie, warunek nigdy nie będzie spełniony — projektant mapy musi to uwzględnić
@@ -92,3 +119,4 @@ Frame loop:
 | `MapCompletedEvent` | Zdarzenie informujące o ukończeniu mapy |
 | `TriggerComponent.TriggerType.EXIT_ZONE` | Nowy typ triggera — strefa wyjścia |
 | `TriggerEvent.Type.EXIT_ZONE` | Typ zdarzenia triggera dla stref wyjścia |
+| `RunSummary` | Składanie tekstu podsumowania — wspólne dla ukończenia mapy i śmierci gracza |
