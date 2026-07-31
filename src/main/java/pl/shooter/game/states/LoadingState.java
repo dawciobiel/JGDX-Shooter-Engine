@@ -237,13 +237,21 @@ public class LoadingState extends GameState {
         stage.act(deltaTime);
     }
 
+    /**
+     * Lists the files that failed to load. This is the only place the game says which asset is
+     * missing, so the lines have to be readable: the entries ran at font scale 0.7 — roughly 11 px on
+     * the 1920x1080 virtual viewport — which made the one screen carrying actionable detail the
+     * smallest text in the game. Entries are now 1.0 and the heading 1.2, keeping the heading larger
+     * than the list the way 1.0-over-0.7 did.
+     */
     private void updateErrorDisplay(List<String> errors) {
         errorTable.clear();
         Label errorTitle = new Label("ERROR: Failed to load some files:", skin, "error");
+        errorTitle.setFontScale(1.2f);
         errorTable.add(errorTitle).padBottom(5).row();
         for (String error : errors) {
             Label errLabel = new Label(error, skin, "error");
-            errLabel.setFontScale(0.7f);
+            errLabel.setFontScale(1.0f);
             errorTable.add(errLabel).row();
         }
     }
