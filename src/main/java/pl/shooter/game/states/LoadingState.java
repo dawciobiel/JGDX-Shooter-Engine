@@ -86,7 +86,7 @@ public class LoadingState extends GameState {
 
     private Skin createLoadingSkin() {
         Skin newSkin = new Skin();
-        BitmapFont font = new BitmapFont();
+        BitmapFont font = createFont();
         newSkin.add("default", font);
         Pixmap pixmap = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         pixmap.setColor(Color.WHITE);
@@ -111,6 +111,38 @@ public class LoadingState extends GameState {
         return newSkin;
     }
 
+    /**
+     * The loading screen's font, generated the same way {@code MenuState} and {@code UISystem} do
+     * theirs.
+     * <p>
+     * This used to be {@code new BitmapFont()} — libGDX's built-in 15 px bitmap Arial. Two problems
+     * came with it. Raising the status line's size meant upscaling a fixed low-resolution bitmap on a
+     * 1920x1080 virtual viewport, which gets soft fast; and the built-in font has no glyphs for
+     * Polish diacritics, so any ą/ę/ł reaching this screen — the error list interpolates whatever
+     * paths failed — would have rendered as blanks. Generating at a real size solves both and makes
+     * the loading screen match every other screen in the game.
+     * <p>
+     * Disposal is handled by {@code skin.dispose()} in {@link #dispose()}: a {@code Skin} disposes
+     * the fonts registered in it.
+     */
+    private BitmapFont createFont() {
+        String fontPath = (renderingConfig != null && renderingConfig.getUi().dialogueFontPath != null)
+                          ? renderingConfig.getUi().dialogueFontPath
+                          : "data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
+
+        com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator generator =
+            new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator(
+                com.badlogic.gdx.Gdx.files.internal("assets/" + fontPath));
+        com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter parameter =
+            new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter();
+        parameter.size = 16;
+        parameter.characters = com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.DEFAULT_CHARS
+                + "ąĄćĆęĘłŁńŃóÓśŚźŹżŻ";
+        BitmapFont font = generator.generateFont(parameter);
+        generator.dispose();
+        return font;
+    }
+
     private void initUI() {
         Table root = new Table();
         root.setFillParent(true);
@@ -124,7 +156,10 @@ public class LoadingState extends GameState {
         root.add(progressBar).width(400).height(20).padBottom(10).row();
 
         statusLabel = new Label("Preparing engine...", skin);
-        statusLabel.setFontScale(0.8f);
+        // 1.3 rather than the old 0.8, which put the one line that says what is actually happening
+        // below the font's own size — roughly 12 px on a 1920x1080 viewport. Matches the secondary
+        // text in MenuState, and stays clearly under the 1.5 title above it.
+        statusLabel.setFontScale(1.3f);
         root.add(statusLabel).padBottom(20).row();
         
         errorTable = new Table();
@@ -202,13 +237,21 @@ public class LoadingState extends GameState {
         stage.act(deltaTime);
     }
 
+    /**
+     * Lists the files that failed to load. This is the only place the game says which asset is
+     * missing, so the lines have to be readable: the entries ran at font scale 0.7 — roughly 11 px on
+     * the 1920x1080 virtual viewport — which made the one screen carrying actionable detail the
+     * smallest text in the game. Entries are now 1.0 and the heading 1.2, keeping the heading larger
+     * than the list the way 1.0-over-0.7 did.
+     */
     private void updateErrorDisplay(List<String> errors) {
         errorTable.clear();
         Label errorTitle = new Label("ERROR: Failed to load some files:", skin, "error");
+        errorTitle.setFontScale(1.2f);
         errorTable.add(errorTitle).padBottom(5).row();
         for (String error : errors) {
             Label errLabel = new Label(error, skin, "error");
-            errLabel.setFontScale(0.7f);
+            errLabel.setFontScale(1.0f);
             errorTable.add(errLabel).row();
         }
     }
