@@ -5,6 +5,7 @@
     "Renderer": {
       "mode": "SPRITE",
       "properties": {
+        "primaryColor": "#B0BEC5",
         "radius": 8,
         "isCircle": true,
         "useWeaponGraphic": true,

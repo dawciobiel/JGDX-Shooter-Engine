@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "type": "OBJECT",
+  "components": {
+    "Name": { "name": "Render Probe" },
+    "Transform": {},
+    "Renderer": {
+      "mode": "PROCEDURAL",
+      "properties": {
+        "primaryColor": "#7C4DFF",
+        "accentColor": "#FFEB3B",
+        "radius": 20,
+        "isCircle": true,
+        "useWeaponGraphic": true,
+        "atlasPath": "data/textures/entities/pickups/health_and_ammo.atlas",
+        "regionName": "health-green",
+        "width": 40,
+        "height": 40,
+        "rotationOffset": 0.0
+      }
+    }
+  }
+}
