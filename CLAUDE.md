@@ -1608,6 +1608,19 @@ Avoid replacing libGDX collections with Java collections without a reason.
 # Rendering Rules
 
 
+When changing how entities are drawn, read first:
+
+```
+
+docs/system-renderowania.md
+
+```
+
+It covers which setting decides the renderer mode (the global one wins over the
+entity's own declaration), and the rule that an entity with no usable atlas
+degrades to procedural drawing instead of throwing.
+
+
 Rendering code should:
 
 - reuse SpriteBatch,

@@ -24,6 +24,8 @@
       "mode": "SPRITE",
       "blendMode": "ADDITIVE",
       "properties": {
+        "primaryColor": "#FF7043",
+        "radius": 24,
         "atlasPath": "data/textures/entities/projectiles/flame/flame.atlas",
         "regionName": "flame",
         "width": 128,

@@ -3,6 +3,8 @@
     "Renderer": {
       "mode": "SPRITE",
       "properties": {
+        "primaryColor": "#FFC107",
+        "radius": 10,
         "isCircle": false,
         "width": 32,
         "height": 16,
