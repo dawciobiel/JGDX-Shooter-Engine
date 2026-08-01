@@ -28,7 +28,7 @@
     "Health": {
       "bloodColor": "#00008B",
       "hasBlood": true,
-      "bloodSize": 150.0,
+      "bloodSize": 97.5,
       "bloodDecalDuration": 45.0
     }
   }
