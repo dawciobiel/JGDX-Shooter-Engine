@@ -7,7 +7,7 @@
     "version": {
       "type": "string",
       "default": "1.0.0",
-      "description": "Every config file in assets/data/configs/ carries \"1.0.0\" as a string. Note that RenderingConfig.version and DataWrapper.version are declared int, so the value is silently dropped when mapped there; nothing depends on it today."
+      "description": "Every config file in assets/data/configs/ carries \"1.0.0\" as a string, and the specs in ConfigValidator declare it as one, so the value reaches the model intact. It was declared int on both sides until 2026-08-01, which made correct() replace it with 1 before Jackson saw it. Nothing reads it."
     },
     "screen": {
       "type": "object",
