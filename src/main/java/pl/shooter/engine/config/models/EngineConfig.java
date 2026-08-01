@@ -75,8 +75,13 @@ public class EngineConfig {
         @JsonProperty("showProfiler")
         public boolean showProfiler = false;
         
-        @JsonProperty("showPlayerStats")
-        public boolean showPlayerStats = false;
+        /**
+         * Writes the player's stats to the log on every death event involving them — their own and
+         * each of their kills. Not an on-screen overlay, unlike every {@code show*} key here; the
+         * output is a pair of DEBUG lines from {@code PlayerStatsSystem.logDebugStats}.
+         */
+        @JsonProperty("logPlayerStats")
+        public boolean logPlayerStats = false;
         
         @JsonProperty("startMap")
         public String startMap = null;

@@ -25,7 +25,7 @@ import static org.mockito.Mockito.when;
  * NightConfig's {@code correct()} <em>deletes</em> every entry the spec does not declare, and
  * {@code ConfigService} calls it on each {@code .toml} before Jackson maps the result. A key missing
  * from the spec therefore reads as absent, the model keeps its compiled default, and nothing reports
- * it — the file looks like it works and does not. That is how {@code showPlayerStats = true} sat in
+ * it — the file looks like it works and does not. That is how {@code logPlayerStats = true} sat in
  * {@code engine.toml} doing nothing.
  * <p>
  * <b>Why a list rather than full parity.</b> Asserting that every key in every TOML survives is the
@@ -42,7 +42,7 @@ class ConfigSpecSurvivalTest {
 
     /** Keys confirmed safe to honour, with the file they live in. */
     private static final List<String> ENGINE_KEYS_THAT_MUST_SURVIVE = List.of(
-            "data.debug.showPlayerStats",
+            "data.debug.logPlayerStats",
             // The ones that already worked; here so a future spec edit cannot quietly drop them.
             "data.debug.showHitboxes",
             "data.debug.showFps",
@@ -67,14 +67,14 @@ class ConfigSpecSurvivalTest {
     }
 
     @Test
-    void showPlayerStatsFromTheFileReachesTheModel() throws IOException {
+    void logPlayerStatsFromTheFileReachesTheModel() throws IOException {
         // End to end through the real loader rather than the spec alone: this is the behaviour that was
         // broken. Compares against whatever the file says, so flipping the flag does not break the test.
         Path engineToml = repoRoot().resolve("assets/data/configs/engine.toml");
         Config raw = parse(engineToml);
-        Object inFile = raw.get("data.debug.showPlayerStats");
+        Object inFile = raw.get("data.debug.logPlayerStats");
         assertTrue(inFile instanceof Boolean,
-                "engine.toml no longer carries data.debug.showPlayerStats as a boolean");
+                "engine.toml no longer carries data.debug.logPlayerStats as a boolean");
 
         // ConfigService reads through Gdx.files, which is null in a unit test unless something sets it.
         // Point it at the real file and put it back afterwards, the way AudioConfigTest does. The first
@@ -86,7 +86,7 @@ class ConfigSpecSurvivalTest {
             when(files.internal(anyString())).thenReturn(new FileHandle(engineToml.toFile()));
             com.badlogic.gdx.Gdx.files = files;
 
-            boolean loaded = new ConfigService().getEngineConfig().debug.showPlayerStats;
+            boolean loaded = new ConfigService().getEngineConfig().debug.logPlayerStats;
 
             assertEquals(inFile, loaded,
                     "the value in engine.toml did not survive into EngineConfig");
