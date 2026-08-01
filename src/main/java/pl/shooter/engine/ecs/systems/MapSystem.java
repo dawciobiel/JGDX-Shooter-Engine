@@ -56,6 +56,12 @@ public class MapSystem extends GameSystem {
         if (terrainState.currentTile != currentTile) {
             Tile oldTile = terrainState.currentTile;
             terrainState.currentTile = currentTile;
+            // Worth a trace: until the terrain layer existed this branch could never be reached, since
+            // TiledGameMap.getTile returned null unconditionally.
+            pl.shooter.engine.logging.EngineLoggers.ECS.debug(
+                    "Terrain change for entity {}: {} -> {} (speed x{})",
+                    entity.getId(), oldTile, currentTile,
+                    currentTile != null ? currentTile.speedMultiplier : 1.0f);
             eventBus.publish(new TerrainChangeEvent(entity, oldTile, currentTile));
         }
     }
