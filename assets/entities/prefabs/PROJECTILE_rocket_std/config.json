@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "type": "PROJECTILE",
   "templates": [
-    "entities/templates/base/projectile_default.json",
-    "entities/templates/visuals/projectile_rocket.json",
-    "entities/templates/sounds/projectile_shot_base.json"
+    "assets/entities/templates/base/projectile_default.json",
+    "assets/entities/templates/visuals/projectile_rocket.json",
+    "assets/entities/templates/sounds/projectile_shot_base.json"
   ],
   "components": {
     "Name": {

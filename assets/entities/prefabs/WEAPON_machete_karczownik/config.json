@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "type": "WEAPON",
   "templates": [
-    "entities/templates/base/weapon_default.json",
-    "entities/templates/combat/weapon_melee_base.json",
-    "entities/templates/sounds/weapon_base.json"
+    "assets/entities/templates/base/weapon_default.json",
+    "assets/entities/templates/combat/weapon_melee_base.json",
+    "assets/entities/templates/sounds/weapon_base.json"
   ],
   "components": {
     "Weapon": {
       "id": "machete_karczownik", "crosshairPath": "assets/ui/crosshairs/image0013.png",
       "name": "Maczeta Karczownik",
-      "fireModes": { "primary": "entities/prefabs/PROJECTILE_machete_blade/config.json" },
+      "fireModes": { "primary": "assets/entities/prefabs/PROJECTILE_machete_blade/config.json" },
       "fireRate": 0.7,
       "iconPath": "assets/ui/icons/machete_karczownik.png"
     },

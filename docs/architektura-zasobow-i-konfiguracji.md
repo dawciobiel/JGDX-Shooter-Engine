@@ -147,9 +147,17 @@ Wszystkie 104 odwołania relatywne zostały przepisane na pełne ścieżki, dwa
 resolvery usunięte, a `AssetReferenceConsistencyTest.everyAssetReferenceIsAFullPath`
 wywala build przy pierwszym nawrocie.
 
-Osobna sprawa, **nieobjęta** tą regułą: ścieżki do **configów** (`templates`,
-prefaby, mapy) idą przez `ConfigLoader` i `PrefabService`, które nadal przyjmują
-wartość jak jest albo doklejają `assets/`.
+**Ta sama reguła obowiązuje ścieżki do configów** — `templates`, prefaby, mapy.
+Do 2026-08-01 `ConfigLoader` przyjmował wartość jak jest albo doklejał `assets/`,
+więc obie formy były poprawne i obie występowały: 280 odwołań krótkich wobec
+dziewięciu długich, bez sposobu odróżnienia, która była zamierzona. Dziś
+`ConfigLoader` **odrzuca** ścieżkę relatywną i loguje błąd.
+
+Odwołania do prefabów siedzą w trzech miejscach i wszystkie trzy są objęte:
+wartości w JSON-ie, **klucze** w JSON-ie (loadouty map mają ścieżki jako klucze
+mapy amunicji) oraz właściwości obiektów w plikach **`.tmx`**. Nie dotyczy to
+atrybutów `source=` w `.tmx` — te wskazują tilesety względem samego pliku mapy
+i rozwiązuje je loader Tiled.
 
 Zostaje też `resolveAudioPath(nazwa, kategoria, mapId)` — ale on nie rozwiązuje
 odwołań z configu, tylko **składa** nazwy zaszyte w kodzie (domyślny strzał,

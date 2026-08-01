@@ -149,9 +149,11 @@ public class PrefabService {
     /**
      * Reads one prefab file, before any template or parent merging.
      * <p>
-     * A path ending in {@code .json} is used as given, with {@code assets/} prepended when it is
-     * missing. That is how every reference in the repository is written — all 16 of them — so it is
-     * the path that matters.
+     * A path ending in {@code .json} is a full path from the repository root and is used as given.
+     * That is how every reference in the repository is written, so it is the path that matters. Until
+     * 2026-08-01 this also prepended {@code assets/} when it was missing, which is why 280 references
+     * in the data had been written the short way and nine the long way, with nothing to say which was
+     * intended.
      * <p>
      * A bare id such as {@code ENEMY_zombie_runner} resolves to the one directory prefabs live in.
      * This used to compose the directory from an {@code entityRoles} table in {@code engine.toml}
@@ -161,8 +163,8 @@ public class PrefabService {
      */
     private EntityPrefab loadPrefabRaw(String prefabId) {
         if (prefabId.endsWith(".json")) {
-            String path = prefabId.startsWith("assets/") ? prefabId : "assets/" + prefabId;
-            return configService.loadAssetConfig(path, EntityPrefab.class);
+            // Full path, like every other reference; ConfigLoader rejects a relative one.
+            return configService.loadAssetConfig(prefabId, EntityPrefab.class);
         }
 
         var paths = configService.getEngineConfig().paths;

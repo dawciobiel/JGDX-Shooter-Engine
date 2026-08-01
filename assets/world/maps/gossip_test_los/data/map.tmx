@@ -59,19 +59,19 @@
  <objectgroup id="3" name="entities">
   <object id="10" name="player_start" type="spawn" x="100" y="100" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/prefabs/PLAYER_soldier/config.json"/>
+    <property name="prefab" value="assets/entities/prefabs/PLAYER_soldier/config.json"/>
     <property name="role" value="PLAYER"/>
    </properties>
   </object>
   <object id="20" name="zombie_standard" type="spawn" x="608" y="549" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_zombie_shouter/config.json"/>
+    <property name="prefab" value="assets/entities/prefabs/ENEMY_zombie_shouter/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
   <object id="30" name="spawner_wave" x="645" y="929" width="32" height="32">
    <properties>
-    <property name="enemyPool" value="entities/prefabs/ENEMY_zombie_runner/config.json"/>
+    <property name="enemyPool" value="assets/entities/prefabs/ENEMY_zombie_runner/config.json"/>
     <property name="interval" type="float" value="5"/>
     <property name="maxActive" type="int" value="2"/>
     <property name="requiresSighting" type="bool" value="true"/>

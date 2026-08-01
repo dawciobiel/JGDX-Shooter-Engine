@@ -2,8 +2,8 @@
   "version": "1.0.0",
   "type": "AMMUNITION",
   "templates": [
-    "entities/templates/base/pickup_default.json",
-    "entities/templates/visuals/pickup_box.json"
+    "assets/entities/templates/base/pickup_default.json",
+    "assets/entities/templates/visuals/pickup_box.json"
   ],
   "components": {
     "Sound": {

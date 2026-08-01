@@ -17,11 +17,27 @@ public class ConfigLoader {
         parsers.add(new TomlConfigParser());
     }
 
+    /**
+     * Loads and parses one config file.
+     * <p>
+     * The path is a full path from the repository root, starting with {@code assets/} — the same rule
+     * asset references follow. It used to accept either form and prepend {@code assets/} when it was
+     * missing, which meant a config path could be written two ways and neither was wrong, so both
+     * appeared: 280 references in the data and eight literals in Java were relative while nine were
+     * not. {@code AssetReferenceConsistencyTest} now fails the build on a relative one.
+     * <p>
+     * A relative path is reported and rejected rather than repaired, for the same reason
+     * {@code AssetService.resolvePath} rejects one: repairing it is what allowed two forms to coexist.
+     */
     public ConfigNode load(String path) {
         try {
-            String internalPath = path.startsWith("assets/") ? path : "assets/" + path;
+            if (path != null && !path.startsWith("assets/")) {
+                EngineLoggers.ENGINE.error("Config path is not a full path from the repository root: {}", path);
+                throw new RuntimeException("Config path must start with \"assets/\": " + path);
+            }
+            String internalPath = path;
             FileHandle handle;
-            
+
             if (Gdx.files != null) {
                 handle = Gdx.files.internal(internalPath);
             } else {

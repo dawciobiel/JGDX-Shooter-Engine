@@ -2,13 +2,13 @@
   "version": "1.0.0",
   "type": "ENEMY",
   "templates": [
-    "entities/templates/base/enemy_default.json",
-    "entities/templates/stats/medium_health.json",
-    "entities/templates/movement/standard_walker.json",
-    "entities/templates/visuals/spider_robot.json",
-    "entities/templates/ai/passive_wander.json",
-    "entities/templates/combat/melee_basic.json",
-    "entities/templates/sounds/spider_base.json"
+    "assets/entities/templates/base/enemy_default.json",
+    "assets/entities/templates/stats/medium_health.json",
+    "assets/entities/templates/movement/standard_walker.json",
+    "assets/entities/templates/visuals/spider_robot.json",
+    "assets/entities/templates/ai/passive_wander.json",
+    "assets/entities/templates/combat/melee_basic.json",
+    "assets/entities/templates/sounds/spider_base.json"
   ],
   "components": {
     "Name": { "name": "Spider Robot" },
@@ -27,7 +27,7 @@
       "magazineAmmo": 999,
       "autoReload": false,
       "fireModes": {
-        "primary": "entities/prefabs/PROJECTILE_bullet_std/config.json"
+        "primary": "assets/entities/prefabs/PROJECTILE_bullet_std/config.json"
       }
     },
     "Decision": {

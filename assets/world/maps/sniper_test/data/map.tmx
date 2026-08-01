@@ -56,19 +56,19 @@
  <objectgroup id="3" name="entities">
   <object id="10" name="player_start" type="spawn" x="200" y="600" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/prefabs/PLAYER_soldier/config.json"/>
+    <property name="prefab" value="assets/entities/prefabs/PLAYER_soldier/config.json"/>
     <property name="role" value="PLAYER"/>
    </properties>
   </object>
   <object id="20" name="zombie_sniper_1" type="spawn" x="1500" y="400" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_zombie_sniper/config.json"/>
+    <property name="prefab" value="assets/entities/prefabs/ENEMY_zombie_sniper/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
   <object id="21" name="zombie_sniper_2" type="spawn" x="1500" y="800" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_zombie_sniper/config.json"/>
+    <property name="prefab" value="assets/entities/prefabs/ENEMY_zombie_sniper/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>

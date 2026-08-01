@@ -257,7 +257,7 @@ class DamageSystemTest {
         damageSystem.update(0.016f);
 
         verify(entityFactory).instantiate(EntityRole.PICKUP,
-                "entities/prefabs/PICKUP_9mm_std/config.json", 100f, 100f);
+                "assets/entities/prefabs/PICKUP_9mm_std/config.json", 100f, 100f);
     }
 
     @Test
@@ -287,9 +287,9 @@ class DamageSystemTest {
 
         // Health drops; ammo path is skipped (single pickup per kill).
         verify(entityFactory).instantiate(EntityRole.PICKUP,
-                "entities/prefabs/PICKUP_health/config.json", 100f, 100f);
+                "assets/entities/prefabs/PICKUP_health/config.json", 100f, 100f);
         verify(entityFactory, never()).instantiate(EntityRole.PICKUP,
-                "entities/prefabs/PICKUP_9mm_std/config.json", 100f, 100f);
+                "assets/entities/prefabs/PICKUP_9mm_std/config.json", 100f, 100f);
     }
 
     @Test
@@ -301,7 +301,7 @@ class DamageSystemTest {
         TransformComponent t = new TransformComponent(50, 60);
 
         LootDropComponent drop = new LootDropComponent();
-        drop.prefab = "entities/prefabs/PICKUP_energy_std/config.json";
+        drop.prefab = "assets/entities/prefabs/PICKUP_energy_std/config.json";
         drop.chance = 1.0f;
 
         when(entityManager.getEntitiesWithComponents(DamageRequest.class))
@@ -316,7 +316,7 @@ class DamageSystemTest {
         damageSystem.update(0.016f);
 
         verify(entityFactory).instantiate(EntityRole.PICKUP,
-                "entities/prefabs/PICKUP_energy_std/config.json", 50f, 60f);
+                "assets/entities/prefabs/PICKUP_energy_std/config.json", 50f, 60f);
         // Override path must not fall through to the killer's weapon.
         verify(entityManager, never()).getComponent(attacker, WeaponComponent.class);
     }

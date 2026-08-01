@@ -56,7 +56,7 @@
  <objectgroup id="3" name="entities">
   <object id="10" name="player_start" type="spawn" x="200" y="600" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/prefabs/PLAYER_soldier/config.json"/>
+    <property name="prefab" value="assets/entities/prefabs/PLAYER_soldier/config.json"/>
     <property name="role" value="PLAYER"/>
    </properties>
   </object>

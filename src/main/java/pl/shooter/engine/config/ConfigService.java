@@ -204,7 +204,7 @@ public class ConfigService {
 
     public GameplayConfig getGameplayConfig() {
         if (gameplayConfig == null) {
-            gameplayConfig = loadAssetConfig("data/configs/game.json", GameplayConfig.class);
+            gameplayConfig = loadAssetConfig("assets/data/configs/game.json", GameplayConfig.class);
             if (gameplayConfig == null) gameplayConfig = new GameplayConfig();
         }
         return gameplayConfig;
@@ -212,7 +212,7 @@ public class ConfigService {
 
     public InputConfig getDefaultInputConfig() {
         if (defaultInputConfig == null) {
-            defaultInputConfig = loadAssetConfig("data/configs/input.json", InputConfig.class);
+            defaultInputConfig = loadAssetConfig("assets/data/configs/input.json", InputConfig.class);
             if (defaultInputConfig == null) defaultInputConfig = new InputConfig();
         }
         return defaultInputConfig;

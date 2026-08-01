@@ -109,13 +109,14 @@ class AssetReferenceConsistencyTest {
     }
 
     /**
-     * The rule for <em>configuration</em> paths, which is a different one and stays: {@code ConfigLoader}
-     * and {@code PrefabService} accept a path as given or prepend {@code assets/}. Used here for prefab
-     * and template references, not for asset references — those are full paths and checked literally.
+     * Configuration paths follow the same single rule as asset references as of 2026-08-01: a full path
+     * from the repository root. {@code ConfigLoader} used to accept either form and prepend
+     * {@code assets/} when it was missing, so both forms appeared in the data — 280 references written
+     * short against nine written long, with nothing to say which was meant. It now rejects a relative
+     * path instead of repairing it.
      */
     private static List<String> configPathCandidates(String value) {
-        if (value.startsWith(ASSETS_ROOT + "/")) return List.of(value);
-        return List.of(value, ASSETS_ROOT + "/" + value);
+        return List.of(value);
     }
 
     private static void collectFromJson(JsonNode node, String key, String origin, List<Reference> out) {
@@ -190,6 +191,35 @@ class AssetReferenceConsistencyTest {
                         continue;
                     }
                     collectPrefabPaths(tree, repoRoot.relativize(file).toString(), out);
+                }
+            }
+        }
+        out.addAll(tmxPrefabReferences());
+        return out;
+    }
+
+    /**
+     * Prefab paths carried by map files as Tiled object properties.
+     * <p>
+     * These are the ones nothing checked. A JSON walk does not reach them, so 44 references across 15
+     * {@code .tmx} files stayed relative through the migration and only surfaced when the game refused
+     * to load them — {@code ConfigLoader} logged every one. A regex is enough here: the value sits in a
+     * {@code value="..."} attribute, and Tiled's own {@code source="..."} attributes are deliberately
+     * left alone, being relative to the map file rather than to the repository root.
+     */
+    private static List<Reference> tmxPrefabReferences() throws IOException {
+        List<Reference> out = new ArrayList<>();
+        Path maps = repoRoot.resolve("assets/world/maps");
+        if (!Files.isDirectory(maps)) return out;
+        Pattern value = Pattern.compile("value=\"([^\"]*\\.(?:json|tmx|tree))\"");
+        try (Stream<Path> files = Files.walk(maps)) {
+            for (Path file : files.filter(p -> p.toString().endsWith(".tmx")).toList()) {
+                Matcher matcher = value.matcher(Files.readString(file));
+                while (matcher.find()) {
+                    String raw = matcher.group(1);
+                    if (!looksLikePrefabPath(raw)) continue;
+                    out.add(new Reference(raw, repoRoot.relativize(file) + " (tmx property)",
+                            configPathCandidates(raw)));
                 }
             }
         }
@@ -288,6 +318,22 @@ class AssetReferenceConsistencyTest {
      * references go through {@code ConfigLoader}, which still accepts either form. See
      * {@link #configPathCandidates}.
      */
+    @Test
+    void everyConfigPathIsAFullPath() throws IOException {
+        // Prefab, template and map references, i.e. everything ConfigLoader and PrefabService read.
+        // Same rule, same reason: two accepted forms meant neither was wrong and both were used.
+        List<String> relative = prefabReferences().stream()
+                .filter(r -> !r.raw().startsWith(ASSETS_ROOT + "/"))
+                .map(r -> "  " + r.origin() + ": \"" + r.raw() + "\"")
+                .sorted()
+                .toList();
+
+        assertTrue(relative.isEmpty(),
+                () -> relative.size() + " config path(s) are not full paths.\n\n"
+                      + "ConfigLoader rejects a path that does not start with \"" + ASSETS_ROOT + "/\".\n\n"
+                      + String.join("\n", relative));
+    }
+
     @Test
     void everyAssetReferenceIsAFullPath() throws IOException {
         List<String> relative = configReferences().stream()

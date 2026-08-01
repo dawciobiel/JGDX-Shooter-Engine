@@ -2,13 +2,13 @@
   "version": "1.0.0",
   "type": "ENEMY",
   "templates": [
-    "entities/templates/base/enemy_default.json",
-    "entities/templates/stats/medium_health.json",
-    "entities/templates/movement/fast_runner.json",
-    "entities/templates/visuals/zombie_base.json",
-    "entities/templates/sounds/zombie_base.json",
-    "entities/templates/ai/passive_wander.json",
-    "entities/templates/combat/melee_basic.json"
+    "assets/entities/templates/base/enemy_default.json",
+    "assets/entities/templates/stats/medium_health.json",
+    "assets/entities/templates/movement/fast_runner.json",
+    "assets/entities/templates/visuals/zombie_base.json",
+    "assets/entities/templates/sounds/zombie_base.json",
+    "assets/entities/templates/ai/passive_wander.json",
+    "assets/entities/templates/combat/melee_basic.json"
   ],
   "components": {
     "Name": { "name": "Zombie Runner" },

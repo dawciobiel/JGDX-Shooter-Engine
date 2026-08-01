@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "type": "PROJECTILE",
   "templates": [
-    "entities/prefabs/PROJECTILE_bullet_std/config.json"
+    "assets/entities/prefabs/PROJECTILE_bullet_std/config.json"
   ],
   "components": {
     "Name": {

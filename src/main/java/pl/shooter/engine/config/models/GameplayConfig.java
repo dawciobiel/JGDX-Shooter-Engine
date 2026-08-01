@@ -111,9 +111,9 @@ public class GameplayConfig {
     /** Maps a weapon's ammoId to the pickup prefab that replenishes it (used by the default drop path). */
     @JsonProperty("ammoPickups")
     public Map<String, String> ammoPickups = new HashMap<>(Map.of(
-        "9mm_regular", "entities/prefabs/PICKUP_9mm_std/config.json",
-        "energy_cell", "entities/prefabs/PICKUP_energy_std/config.json",
-        "napalm_fuel", "entities/prefabs/PICKUP_napalm_std/config.json"
+        "9mm_regular", "assets/entities/prefabs/PICKUP_9mm_std/config.json",
+        "energy_cell", "assets/entities/prefabs/PICKUP_energy_std/config.json",
+        "napalm_fuel", "assets/entities/prefabs/PICKUP_napalm_std/config.json"
     ));
 
     /** Chance [0..1] that a player kill drops a health pickup, checked before the ammo drop. */
@@ -122,7 +122,7 @@ public class GameplayConfig {
 
     /** Pickup prefab used by the health-drop path. */
     @JsonProperty("healthPickup")
-    public String healthPickup = "entities/prefabs/PICKUP_health/config.json";
+    public String healthPickup = "assets/entities/prefabs/PICKUP_health/config.json";
 
     // Wave settings
     /** When true, WaveSystem spawns survival waves of enemies around the player. Off by default;

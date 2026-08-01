@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "type": "WEAPON",
   "templates": [
-    "entities/templates/base/weapon_default.json",
-    "entities/templates/combat/weapon_raycast_base.json",
-    "entities/templates/sounds/shooting_weapon_base.json",
-    "entities/templates/sounds/weapon_base.json"
+    "assets/entities/templates/base/weapon_default.json",
+    "assets/entities/templates/combat/weapon_raycast_base.json",
+    "assets/entities/templates/sounds/shooting_weapon_base.json",
+    "assets/entities/templates/sounds/weapon_base.json"
   ],
   "components": {
     "Weapon": {
