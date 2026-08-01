@@ -54,16 +54,8 @@ public class MenuState extends GameState {
         
         String fontPath = (renderingConfig != null && renderingConfig.getUi().dialogueFontPath != null)
                           ? renderingConfig.getUi().dialogueFontPath
-                          : "assets/data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
-        
-        com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator generator = 
-            new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator(Gdx.files.internal(fontPath));
-        com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter parameter = 
-            new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter();
-        parameter.size = 16;
-        parameter.characters = com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.DEFAULT_CHARS + "ąĄćĆęĘłŁńŃóÓśŚźŹżŻ";
-        BitmapFont font = generator.generateFont(parameter);
-        generator.dispose();
+                          : pl.shooter.engine.graphics.FontFactory.DEFAULT_PATH;
+        BitmapFont font = pl.shooter.engine.graphics.FontFactory.generate(fontPath, 16);
         
         newSkin.add("default", font);
 

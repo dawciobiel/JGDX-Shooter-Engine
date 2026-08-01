@@ -4,7 +4,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import pl.shooter.engine.assets.AssetService;
@@ -22,7 +21,6 @@ public class DialogueRenderer {
     private final DialogueUIStyle style;
     private final AssetService assetService;
     private final BitmapFont font;
-    private final FreeTypeFontGenerator generator;
     private float cursorBlinkTimer = 0f;
 public DialogueRenderer(DialogueSystem dialogueSystem, I18nService i18nService, AssetService assetService, DialogueUIStyle style, pl.shooter.engine.config.models.RenderingConfig renderingConfig) {
     this.dialogueSystem = dialogueSystem;
@@ -35,11 +33,7 @@ public DialogueRenderer(DialogueSystem dialogueSystem, I18nService i18nService, 
                       ? renderingConfig.getUi().dialogueFontPath 
                       : style.fontPath;
 
-    this.generator = new FreeTypeFontGenerator(Gdx.files.internal(fontPath));
-    FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
-    parameter.size = 20;
-    parameter.characters = FreeTypeFontGenerator.DEFAULT_CHARS + "ąęćśżźłńóĄĘĆŚŻŹŁŃÓ";
-    this.font = generator.generateFont(parameter);
+    this.font = pl.shooter.engine.graphics.FontFactory.generate(fontPath, 20);
 }
 
     public void render(SpriteBatch batch, ShapeRenderer shapeRenderer, Viewport viewport) {
@@ -117,7 +111,7 @@ public DialogueRenderer(DialogueSystem dialogueSystem, I18nService i18nService, 
     }
     
     public void dispose() {
+        // The generator is no longer held: FontFactory disposes it as soon as the font is built.
         font.dispose();
-        generator.dispose();
     }
 }

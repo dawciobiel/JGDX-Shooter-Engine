@@ -66,16 +66,10 @@ public class UISystem extends GameSystem {
         this.eventBus = eventBus;
         this.viewport = new FitViewport(renderingConfig.getWidth(), renderingConfig.getHeight());
         
-        String fontPath = (renderingConfig != null && renderingConfig.getUi().dialogueFontPath != null) 
-                          ? renderingConfig.getUi().dialogueFontPath 
-                          : "assets/data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
-        
-        com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator generator = new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator(Gdx.files.internal(fontPath));
-        com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter parameter = new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter();
-        parameter.size = 19;
-        parameter.characters = com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.DEFAULT_CHARS + "ąĄćĆęĘłŁńŃóÓśŚźŹżŻ";
-        this.font = generator.generateFont(parameter);
-        generator.dispose();
+        String fontPath = (renderingConfig != null && renderingConfig.getUi().dialogueFontPath != null)
+                          ? renderingConfig.getUi().dialogueFontPath
+                          : pl.shooter.engine.graphics.FontFactory.DEFAULT_PATH;
+        this.font = pl.shooter.engine.graphics.FontFactory.generate(fontPath, 19);
         
         this.dialogueRenderer = new DialogueRenderer(dialogueSystem, i18nService, assetService, new DialogueUIStyle(), renderingConfig);
         
