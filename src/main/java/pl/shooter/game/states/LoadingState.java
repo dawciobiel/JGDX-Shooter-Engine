@@ -112,15 +112,13 @@ public class LoadingState extends GameState {
     }
 
     /**
-     * The loading screen's font, generated the same way {@code MenuState} and {@code UISystem} do
-     * theirs.
+     * The loading screen's font.
      * <p>
      * This used to be {@code new BitmapFont()} — libGDX's built-in 15 px bitmap Arial. Two problems
      * came with it. Raising the status line's size meant upscaling a fixed low-resolution bitmap on a
      * 1920x1080 virtual viewport, which gets soft fast; and the built-in font has no glyphs for
      * Polish diacritics, so any ą/ę/ł reaching this screen — the error list interpolates whatever
-     * paths failed — would have rendered as blanks. Generating at a real size solves both and makes
-     * the loading screen match every other screen in the game.
+     * paths failed — would have rendered as blanks.
      * <p>
      * Disposal is handled by {@code skin.dispose()} in {@link #dispose()}: a {@code Skin} disposes
      * the fonts registered in it.
@@ -128,19 +126,8 @@ public class LoadingState extends GameState {
     private BitmapFont createFont() {
         String fontPath = (renderingConfig != null && renderingConfig.getUi().dialogueFontPath != null)
                           ? renderingConfig.getUi().dialogueFontPath
-                          : "assets/data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
-
-        com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator generator =
-            new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator(
-                com.badlogic.gdx.Gdx.files.internal(fontPath));
-        com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter parameter =
-            new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter();
-        parameter.size = 16;
-        parameter.characters = com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.DEFAULT_CHARS
-                + "ąĄćĆęĘłŁńŃóÓśŚźŹżŻ";
-        BitmapFont font = generator.generateFont(parameter);
-        generator.dispose();
-        return font;
+                          : pl.shooter.engine.graphics.FontFactory.DEFAULT_PATH;
+        return pl.shooter.engine.graphics.FontFactory.generate(fontPath, 16);
     }
 
     private void initUI() {
