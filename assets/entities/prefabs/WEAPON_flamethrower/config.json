@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "type": "WEAPON",
   "templates": [
-    "entities/templates/base/weapon_procedural_base.json",
-    "entities/templates/combat/weapon_projectile_base.json",
-    "entities/templates/sounds/shooting_weapon_base.json",
-    "entities/templates/sounds/weapon_base.json"
+    "assets/entities/templates/base/weapon_procedural_base.json",
+    "assets/entities/templates/combat/weapon_projectile_base.json",
+    "assets/entities/templates/sounds/shooting_weapon_base.json",
+    "assets/entities/templates/sounds/weapon_base.json"
   ],
   "components": {
     "Weapon": {
@@ -13,7 +13,7 @@
       "name": "Miotacz Płomieni",
       "ammoId": "napalm_fuel",
       "fireModes": {
-        "primary": "entities/prefabs/PROJECTILE_flame/config.json"
+        "primary": "assets/entities/prefabs/PROJECTILE_flame/config.json"
       },
       "fireRate": 0.05,
       "isAutomatic": true,

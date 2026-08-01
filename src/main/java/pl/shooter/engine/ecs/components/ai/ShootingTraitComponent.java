@@ -7,7 +7,14 @@ public class ShootingTraitComponent implements Component {
     public float maxRange = 500f;
     public float cooldown = 1.0f;
     public float lastShotTime = 0f;
-    public String projectilePrefab = "entities/prefabs/PROJECTILE_bullet/config.json";
+    /**
+     * Fallback projectile for an AI unit that does not name one.
+     * <p>
+     * Was {@code entities/prefabs/PROJECTILE_bullet/config.json} — a prefab that does not exist; the
+     * one in the repository is {@code PROJECTILE_bullet_std}. Harmless so far only because no prefab
+     * declares a {@code ShootingTrait} at all, so this default is unreachable from data.
+     */
+    public String projectilePrefab = "assets/entities/prefabs/PROJECTILE_bullet_std/config.json";
 
     public ShootingTraitComponent() {}
 }

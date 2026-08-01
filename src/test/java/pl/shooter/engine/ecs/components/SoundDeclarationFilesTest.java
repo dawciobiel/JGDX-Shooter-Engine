@@ -162,10 +162,10 @@ class SoundDeclarationFilesTest {
     /** Weapons that have no magazine, so no dry-fire click and no reload apply to them. */
     private static final Set<String> BLADED = Set.of("WEAPON_knife_wz98", "WEAPON_machete_karczownik");
 
-    private static final String WEAPON_SOUND_TEMPLATE = "entities/templates/sounds/shooting_weapon_base.json";
+    private static final String WEAPON_SOUND_TEMPLATE = "assets/entities/templates/sounds/shooting_weapon_base.json";
 
     /** Sounds every weapon has, blades included: today just the pickup. */
-    private static final String ANY_WEAPON_SOUND_TEMPLATE = "entities/templates/sounds/weapon_base.json";
+    private static final String ANY_WEAPON_SOUND_TEMPLATE = "assets/entities/templates/sounds/weapon_base.json";
 
     @Test
     void everyFiringWeaponInheritsTheSharedSoundTemplate() throws IOException {
@@ -256,7 +256,7 @@ class SoundDeclarationFilesTest {
     @Test
     void theSharedWeaponSoundsPointAtFilesThatExist() throws IOException {
         // Resolved through resolveByConfigKey, which takes an assets/-prefixed value as written.
-        JsonNode weapon = MAPPER.readTree(Files.readAllBytes(repoRoot.resolve("assets/" + WEAPON_SOUND_TEMPLATE)))
+        JsonNode weapon = MAPPER.readTree(Files.readAllBytes(repoRoot.resolve(WEAPON_SOUND_TEMPLATE)))
                 .path("components").path("Weapon");
 
         for (String key : List.of("emptySound", "reloadSound")) {

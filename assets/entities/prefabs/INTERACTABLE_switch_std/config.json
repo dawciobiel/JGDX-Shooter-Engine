@@ -2,8 +2,8 @@
   "version": "1.0.0",
   "type": "OBJECT",
   "templates": [
-    "entities/templates/base/prop_default.json",
-    "entities/templates/visuals/prop_primitive_circle.json"
+    "assets/entities/templates/base/prop_default.json",
+    "assets/entities/templates/visuals/prop_primitive_circle.json"
   ],
   "components": {
     "Name": { "name": "Wall Switch" },

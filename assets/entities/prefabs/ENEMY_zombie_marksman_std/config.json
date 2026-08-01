@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "type": "ENEMY",
   "templates": [
-    "entities/templates/base/enemy_default.json",
-    "entities/templates/stats/medium_health.json",
-    "entities/templates/movement/standard_walker.json",
-    "entities/templates/visuals/zombie_base.json",
-    "entities/templates/sounds/zombie_base.json",
-    "entities/templates/ai/passive_wander.json"
+    "assets/entities/templates/base/enemy_default.json",
+    "assets/entities/templates/stats/medium_health.json",
+    "assets/entities/templates/movement/standard_walker.json",
+    "assets/entities/templates/visuals/zombie_base.json",
+    "assets/entities/templates/sounds/zombie_base.json",
+    "assets/entities/templates/ai/passive_wander.json"
   ],
   "components": {
     "Name": { "name": "Zombie Marksman" },
@@ -23,7 +23,7 @@
       "magazineAmmo": 999,
       "autoReload": false,
       "fireModes": {
-        "primary": "entities/prefabs/PROJECTILE_5.56x45mm_NATO_grot/config.json"
+        "primary": "assets/entities/prefabs/PROJECTILE_5.56x45mm_NATO_grot/config.json"
       }
     },
     "Decision": {

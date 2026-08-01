@@ -8,7 +8,7 @@ import pl.shooter.engine.ecs.Component;
  * default behaviour (dropping ammo matching the weapon the player killed with).
  *
  * <p>Data-driven: declared in a prefab as
- * {@code "LootDrop": { "prefab": "entities/prefabs/PICKUP_9mm_std/config.json", "chance": 0.5 }}.</p>
+ * {@code "LootDrop": { "prefab": "assets/entities/prefabs/PICKUP_9mm_std/config.json", "chance": 0.5 }}.</p>
  */
 public class LootDropComponent implements Component {
     /** Pickup prefab path to spawn on death. */

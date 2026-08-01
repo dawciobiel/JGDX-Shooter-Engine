@@ -59,13 +59,13 @@
  <objectgroup id="3" name="entities">
   <object id="10" name="player_start" type="spawn" x="100" y="100" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/prefabs/PLAYER_soldier/config.json"/>
+    <property name="prefab" value="assets/entities/prefabs/PLAYER_soldier/config.json"/>
     <property name="role" value="PLAYER"/>
    </properties>
   </object>
   <object id="30" name="spawner_wave" x="623.16" y="572.838" width="32" height="32">
    <properties>
-    <property name="enemyPool" value="entities/prefabs/ENEMY_slow_raiden/ENEMY_slow_raiden.json"/>
+    <property name="enemyPool" value="assets/entities/prefabs/ENEMY_slow_raiden/ENEMY_slow_raiden.json"/>
     <property name="interval" type="float" value="0.5"/>
     <property name="maxActive" type="int" value="7"/>
     <property name="requiresSighting" type="bool" value="false"/>

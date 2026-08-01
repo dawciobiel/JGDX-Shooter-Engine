@@ -126,7 +126,8 @@ class RendererDeclarationFilesTest {
         JsonNode templates = config.get("templates");
         if (templates != null) {
             for (JsonNode template : templates) {
-                Path path = repoRoot.resolve("assets").resolve(template.asText());
+                // Template references are full paths from the repository root as of 2026-08-01.
+                Path path = repoRoot.resolve(template.asText());
                 if (!Files.exists(path)) continue;
                 JsonNode components = MAPPER.readTree(Files.readString(path)).get("components");
                 if (components != null && components.has(component)) {

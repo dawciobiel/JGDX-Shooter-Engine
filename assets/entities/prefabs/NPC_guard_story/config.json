@@ -2,8 +2,8 @@
   "version": "1.0.0",
   "type": "NEUTRAL",
   "templates": [
-    "entities/templates/base/npc_default.json",
-    "entities/templates/visuals/npc_neutral_standard.json"
+    "assets/entities/templates/base/npc_default.json",
+    "assets/entities/templates/visuals/npc_neutral_standard.json"
   ],
   "components": {
     "Name": { "name": "Story Guard" },

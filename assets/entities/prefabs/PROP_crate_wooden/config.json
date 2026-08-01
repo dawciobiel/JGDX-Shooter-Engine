@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "type": "OBJECT",
   "templates": [
-    "entities/templates/base/prop_default.json",
-    "entities/templates/stats/destructible_light.json",
-    "entities/templates/visuals/prop_primitive_square.json"
+    "assets/entities/templates/base/prop_default.json",
+    "assets/entities/templates/stats/destructible_light.json",
+    "assets/entities/templates/visuals/prop_primitive_square.json"
   ],
   "components": {
     "Name": { "name": "Wooden Crate" },

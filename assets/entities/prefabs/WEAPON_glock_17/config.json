@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "type": "WEAPON",
   "templates": [
-    "entities/templates/base/weapon_default.json",
-    "entities/templates/combat/weapon_projectile_base.json",
-    "entities/templates/sounds/shooting_weapon_base.json",
-    "entities/templates/sounds/weapon_base.json"
+    "assets/entities/templates/base/weapon_default.json",
+    "assets/entities/templates/combat/weapon_projectile_base.json",
+    "assets/entities/templates/sounds/shooting_weapon_base.json",
+    "assets/entities/templates/sounds/weapon_base.json"
   ],
   "components": {
     "Weapon": {
       "id": "glock_17", "crosshairPath": "assets/ui/crosshairs/image0001.png",
       "name": "Glock 17",
       "ammoId": "9mm_regular",
-      "fireModes": { "primary": "entities/prefabs/PROJECTILE_9x19mm_Para_std/config.json" },
+      "fireModes": { "primary": "assets/entities/prefabs/PROJECTILE_9x19mm_Para_std/config.json" },
       "iconPath": "assets/ui/icons/glock_17.png", "muzzleOffset": { "x": 35.0, "y": 0.0 }
     },
     "Renderer": {

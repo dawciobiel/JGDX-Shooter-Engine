@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "type": "WEAPON",
   "templates": [
-    "entities/templates/base/weapon_default.json",
-    "entities/templates/combat/weapon_melee_base.json",
-    "entities/templates/sounds/weapon_base.json"
+    "assets/entities/templates/base/weapon_default.json",
+    "assets/entities/templates/combat/weapon_melee_base.json",
+    "assets/entities/templates/sounds/weapon_base.json"
   ],
   "components": {
     "Weapon": {
       "id": "knife_wz98", "crosshairPath": "assets/ui/crosshairs/image0013.png",
       "name": "Nóż szturmowy Wz. 98",
-      "fireModes": { "primary": "entities/prefabs/PROJECTILE_knife_blade/config.json" },
+      "fireModes": { "primary": "assets/entities/prefabs/PROJECTILE_knife_blade/config.json" },
       "fireRate": 0.5,
       "iconPath": "assets/ui/icons/knife_wz98.png"
     },

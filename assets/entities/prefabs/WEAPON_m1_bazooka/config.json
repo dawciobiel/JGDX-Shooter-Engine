@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "type": "WEAPON",
   "templates": [
-    "entities/templates/base/weapon_default.json",
-    "entities/templates/combat/weapon_projectile_base.json",
-    "entities/templates/sounds/shooting_weapon_base.json",
-    "entities/templates/sounds/weapon_base.json"
+    "assets/entities/templates/base/weapon_default.json",
+    "assets/entities/templates/combat/weapon_projectile_base.json",
+    "assets/entities/templates/sounds/shooting_weapon_base.json",
+    "assets/entities/templates/sounds/weapon_base.json"
   ],
   "components": {
     "Weapon": {
@@ -13,7 +13,7 @@
       "name": "M1 Bazooka",
       "ammoId": "AMMUNITION_60mm_warhead",
       "fireModes": {
-        "primary": "entities/prefabs/PROJECTILE_rocket_std/config.json"
+        "primary": "assets/entities/prefabs/PROJECTILE_rocket_std/config.json"
       },
       "fireRate": 1.5,
       "magazineSize": 1,

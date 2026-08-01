@@ -76,7 +76,7 @@ public class LoadingState extends GameState {
         this.gameplayConfig = configService.getGameplayConfig();
         this.defaultInputConfig = configService.getDefaultInputConfig();
         this.userInputConfig = configService.getUserInputConfig();
-        this.playerConfig = configService.loadAssetConfig("data/configs/session.toml", PlayerConfig.class);
+        this.playerConfig = configService.loadAssetConfig("assets/data/configs/session.toml", PlayerConfig.class);
         if (this.playerConfig == null) this.playerConfig = new PlayerConfig();
 
         this.stage = new Stage(new FitViewport(renderingConfig.getWidth(), renderingConfig.getHeight()));

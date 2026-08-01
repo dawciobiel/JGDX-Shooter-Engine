@@ -31,19 +31,19 @@
  <objectgroup id="3" name="entities">
   <object id="5" name="player_start" type="spawn" x="502.87" y="248.213" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/prefabs/PLAYER_soldier/config.json"/>
+    <property name="prefab" value="assets/entities/prefabs/PLAYER_soldier/config.json"/>
     <property name="role" value="PLAYER"/>
    </properties>
   </object>
   <object id="6" name="enemy_guard" type="spawn" x="198.6" y="245.648" width="64" height="64">
    <properties>
-    <property name="prefab" value="entities/prefabs/ENEMY_zombie_shambler/config.json"/>
+    <property name="prefab" value="assets/entities/prefabs/ENEMY_zombie_shambler/config.json"/>
     <property name="role" value="ENEMY"/>
    </properties>
   </object>
   <object id="7" name="exit_zone_wenus" type="spawn" x="92.1507" y="230.746" width="80" height="80">
    <properties>
-    <property name="prefab" value="entities/prefabs/TRIGGER_exit_zone_to_wenus/config.json"/>
+    <property name="prefab" value="assets/entities/prefabs/TRIGGER_exit_zone_to_wenus/config.json"/>
     <property name="role" value="OBJECT"/>
    </properties>
   </object>

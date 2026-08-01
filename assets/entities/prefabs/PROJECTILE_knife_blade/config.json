@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "type": "PROJECTILE",
   "templates": [
-    "entities/templates/base/projectile_default.json"
+    "assets/entities/templates/base/projectile_default.json"
   ],
   "components": {
     "Sound": {
