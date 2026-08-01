@@ -100,11 +100,12 @@ wchodzi bez schematu i nikt tego nie widzi: dokładnie tak stało się z
 | `game.json` | `gameplay_config.schema.json` | `GameplayConfig` | `data` |
 | `hud-layout.json` | `hud-layout.schema.json` | `HUDLayoutConfig` | brak |
 
-Uwaga na `version`: wszystkie pliki mają `"1.0.0"` jako **łańcuch**, ale
-`RenderingConfig.version` i `DataWrapper.version` są typu `int`, więc wartość
-jest przy mapowaniu po cichu odrzucana i zostaje domyślna. Sprawdzone:
-`rendering.toml` wczytuje się poprawnie (1920×1080, fullscreen), a `version`
-pozostaje `1`. Dziś nic od tego pola nie zależy.
+Uwaga na `version`: wszystkie pliki mają `"1.0.0"` jako **łańcuch** i tak samo
+deklarują to specyfikacje w `ConfigValidator`, więc wartość dochodzi do modelu
+nietknięta. Do 2026-08-01 było inaczej — `spec.define("version", 1)` deklarował
+liczbę, więc `correct()` podmieniał łańcuch na `1`, zanim Jackson go zobaczył.
+Sprawdzone po naprawie: `version=1.0.0` z pliku, `width=1920`, `fullscreen=true`.
+Pola nie czyta dziś żaden kod.
 
 > **Trzeci kontrakt, niezależny od schematów.** Dla plików TOML `ConfigValidator`
 > trzyma specyfikacje NightConfig, a ich `correct()` **usuwa klucze, których
