@@ -28,12 +28,15 @@ import static org.mockito.Mockito.when;
  * it — the file looks like it works and does not. That is how {@code logPlayerStats = true} sat in
  * {@code engine.toml} doing nothing.
  * <p>
- * <b>Why a list rather than full parity.</b> Asserting that every key in every TOML survives is the
- * right end state but cannot be turned on yet: {@code data.entityRoles} maps roles onto directories
- * such as {@code assets/entities/enemies/} which do not exist — prefabs live in
- * {@code assets/entities/prefabs/} — so making that table survive would stop every prefab from
- * loading. The deletion is accidentally load-bearing. Until that is decided (docs/tasks.md), keys get
- * added here as each is confirmed safe, and this test states plainly which ones are covered.
+ * <b>Why a list rather than full parity.</b> The remaining specs are incomplete in ways that have not
+ * each been checked, so keys are added here as each is confirmed to be safe rather than all at once.
+ * <p>
+ * An earlier version of this comment claimed that letting {@code data.entityRoles} survive would stop
+ * every prefab from loading, and that its deletion was accidentally load-bearing. That was wrong,
+ * and measured wrong: every one of the 16 prefab references in the assets ends in {@code .json}, so
+ * {@code PrefabService.loadPrefabRaw} returns on its first branch and never consults the table.
+ * Declaring all seven entries in the spec and running the game changed nothing — no load failures,
+ * every entity spawned. The table is unreachable, not dangerous.
  * <p>
  * The assertion is on the key still being <em>present</em>, not on its value, so it holds whichever way
  * the flag is currently set in the file.

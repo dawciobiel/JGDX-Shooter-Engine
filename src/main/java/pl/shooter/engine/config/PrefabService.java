@@ -93,11 +93,10 @@ public class PrefabService {
     /**
      * Loads a prefab and resolves its composition/inheritance.
      * Supports both 'templates' (composition) and 'parent' (inheritance).
-     * @param prefabId Path to the prefab file.
-     * @param role Entity role for path resolution.
+     * @param prefabId Path to the prefab file, or a bare prefab directory name.
      * @return Fully merged EntityPrefab.
      */
-    public EntityPrefab getPrefab(String prefabId, String role) {
+    public EntityPrefab getPrefab(String prefabId) {
         if (prefabCache.containsKey(prefabId)) {
             return prefabCache.get(prefabId);
         }
@@ -109,7 +108,7 @@ public class PrefabService {
 
         loadingStack.get().add(prefabId);
         try {
-            EntityPrefab rawPrefab = loadPrefabRaw(prefabId, role);
+            EntityPrefab rawPrefab = loadPrefabRaw(prefabId);
             if (rawPrefab == null) {
                 return null;
             }
@@ -121,7 +120,7 @@ public class PrefabService {
 
             // 1. Resolve 'parent' (Legacy support)
             if (rawPrefab.parent != null && !rawPrefab.parent.isEmpty()) {
-                EntityPrefab parent = getPrefab(rawPrefab.parent, role);
+                EntityPrefab parent = getPrefab(rawPrefab.parent);
                 if (parent != null) {
                     merged = mergePrefabs(merged, parent);
                 }
@@ -130,7 +129,7 @@ public class PrefabService {
             // 2. Resolve 'templates' (Modern compositional support)
             if (rawPrefab.templates != null && !rawPrefab.templates.isEmpty()) {
                 for (String templateId : rawPrefab.templates) {
-                    EntityPrefab template = getPrefab(templateId, role);
+                    EntityPrefab template = getPrefab(templateId);
                     if (template != null) {
                         merged = mergePrefabs(merged, template);
                     }
@@ -147,25 +146,27 @@ public class PrefabService {
         }
     }
 
-    private EntityPrefab loadPrefabRaw(String prefabId, String role) {
+    /**
+     * Reads one prefab file, before any template or parent merging.
+     * <p>
+     * A path ending in {@code .json} is used as given, with {@code assets/} prepended when it is
+     * missing. That is how every reference in the repository is written — all 16 of them — so it is
+     * the path that matters.
+     * <p>
+     * A bare id such as {@code ENEMY_zombie_runner} resolves to the one directory prefabs live in.
+     * This used to compose the directory from an {@code entityRoles} table in {@code engine.toml}
+     * ({@code ENEMY → enemies}) and append {@code /data/config.json}, which was wrong twice over: the
+     * role directories were never created, and prefab files are named {@code config.json} directly.
+     * Neither branch could ever load anything; nothing noticed because nothing uses bare ids.
+     */
+    private EntityPrefab loadPrefabRaw(String prefabId) {
         if (prefabId.endsWith(".json")) {
             String path = prefabId.startsWith("assets/") ? prefabId : "assets/" + prefabId;
             return configService.loadAssetConfig(path, EntityPrefab.class);
         }
 
-        var config = configService.getEngineConfig();
-        String assetsRoot = config.paths.assetsRoot;
-        String entitiesDir = config.paths.entities;
-        
-        String roleDir = config.entityRoles.getOrDefault(role != null ? role.toUpperCase() : "OBJECT", "");
-        
-        String fullPath;
-        if (!roleDir.isEmpty()) {
-            fullPath = assetsRoot + "/" + entitiesDir + "/" + roleDir + "/" + prefabId + "/data/config.json";
-        } else {
-            fullPath = assetsRoot + "/" + entitiesDir + "/" + prefabId + "/data/config.json";
-        }
-
+        var paths = configService.getEngineConfig().paths;
+        String fullPath = paths.assetsRoot + "/" + paths.entities + "/prefabs/" + prefabId + "/config.json";
         return configService.loadAssetConfig(fullPath, EntityPrefab.class);
     }
 

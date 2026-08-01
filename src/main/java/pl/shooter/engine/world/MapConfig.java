@@ -1,7 +1,6 @@
 package pl.shooter.engine.world;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import pl.shooter.engine.world.tmj.TmjMap;
 import java.util.List;
 import java.util.Map;
 
@@ -15,7 +14,6 @@ public class MapConfig {
     public TileLayer tileLayer = new TileLayer();
     public List<EntityEntry> entities;
     public SpawnPoint playerSpawn;
-    public TmjMap tmjMap;
 
     /**
      * Transport struct, not a configuration format: {@code MapService} copies these two values out

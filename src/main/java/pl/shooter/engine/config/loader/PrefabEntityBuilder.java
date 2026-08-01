@@ -50,7 +50,7 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
     @Override
     public Entity build(ConfigNode node, AssetLoader assets, Map<String, Object> componentOverrides) {
         // Get the fully resolved prefab from PrefabService using the node's path
-        EntityPrefab config = prefabService.getPrefab(node.getPath(), role);
+        EntityPrefab config = prefabService.getPrefab(node.getPath());
         
         if (config == null) {
             logger.error("Failed to resolve prefab for path: {} and role: {}. Falling back to raw mapping.", node.getPath(), role);

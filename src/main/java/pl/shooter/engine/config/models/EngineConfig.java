@@ -14,9 +14,6 @@ public class EngineConfig {
     @JsonProperty("paths")
     public PathsConfig paths = new PathsConfig();
     
-    @JsonProperty("entityRoles")
-    public Map<String, String> entityRoles = new HashMap<>();
-    
     @JsonProperty("debug")
     public DebugConfig debug = new DebugConfig();
     

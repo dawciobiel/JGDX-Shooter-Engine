@@ -12,15 +12,6 @@ shaders = "shaders"
 fonts = "fonts"
 configs = "data/configs"
 
-[data.entityRoles]
-PLAYER = "characters"
-ENEMY = "enemies"
-NEUTRAL = "neutrals"
-OBJECT = "props"
-AMMUNITION = "ammunitions"
-PROJECTILE = "projectiles"
-WEAPON = "weapons"
-
 [data.debug]
 # Mapa, na którą gra wchodzi od razu po starcie (pominięcie menu).
 # Mapy pokazowe efektów środowiskowych: weather_rain_night_test (deszcz + cykl
@@ -34,7 +25,7 @@ showProfiler = false
 # Statystyki gracza (zabicia, zgony, strzały, celność) trafiają do logu na
 # poziomie DEBUG przy każdym zdarzeniu śmierci z jego udziałem — własnej
 # i każdego zabójstwa. To nie jest nakładka na ekranie.
-logPlayerStats = true
+logPlayerStats = false
 
 [data.performance]
 targetFps = 60
