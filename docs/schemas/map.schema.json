@@ -2,9 +2,11 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "map.schema.json",
   "title": "Map Metadata",
-  "description": "Engine metadata of a single map, stored in assets/world/maps/<map>/data/config.json and deserialized into MapMetadata. Tile layers and the 'entities' object layer live in map.tmx, not here.",
+  "description": "Engine metadata of a single map, stored in assets/world/maps/<map>/data/config.json and deserialized into MapMetadata. What lives in map.tmx instead of here: tile layers, the 'entities' object layer, the 'walls' object layer, and the optional 'terrain' object layer that declares surface types (MUD, WATER, METAL, FIRE) as rectangles carrying a Tiled class. Terrain is XML, not JSON, so this schema does not describe it — see docs/architektura-map.md.",
   "type": "object",
-  "required": ["version"],
+  "required": [
+    "version"
+  ],
   "properties": {
     "version": {
       "type": "string",
@@ -15,9 +17,12 @@
       "type": "string",
       "description": "Stable identifier of the map. Note: MapData.mapId is not populated from it — read metadata.mapId (see docs/known-issues.md)."
     },
-    "displayName": { "type": "string" },
-    "description": { "type": "string" },
-
+    "displayName": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
     "render": {
       "type": "object",
       "description": "Lighting of the map. Resolved by AmbientSettings and applied to LightSystem.",
@@ -26,10 +31,26 @@
           "type": "object",
           "description": "Base ambient light of this map. Takes precedence over [screen.ambientColor] in data/configs/rendering.toml, which stays as the fallback for maps without metadata.",
           "properties": {
-            "r": { "type": "number", "minimum": 0, "maximum": 1 },
-            "g": { "type": "number", "minimum": 0, "maximum": 1 },
-            "b": { "type": "number", "minimum": 0, "maximum": 1 },
-            "a": { "type": "number", "minimum": 0, "maximum": 1 },
+            "r": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "g": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "b": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "a": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
             "brightness": {
               "type": "number",
               "minimum": 0,
@@ -52,7 +73,10 @@
           "type": "object",
           "description": "Day/night cycle. Disabled by default; a map that omits it keeps the static ambientColor.",
           "properties": {
-            "enabled": { "type": "boolean", "default": false },
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
             "dayLengthSeconds": {
               "type": "number",
               "exclusiveMinimum": 0,
@@ -78,12 +102,30 @@
                     "maximum": 1,
                     "description": "Point of the day: 0.0 = midnight, 0.5 = noon."
                   },
-                  "r": { "type": "number", "minimum": 0, "description": "Red multiplier over the map's base ambientColor." },
-                  "g": { "type": "number", "minimum": 0, "description": "Green multiplier over the map's base ambientColor." },
-                  "b": { "type": "number", "minimum": 0, "description": "Blue multiplier over the map's base ambientColor." },
-                  "brightness": { "type": "number", "minimum": 0, "description": "Brightness multiplier over the map's base brightness." }
+                  "r": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Red multiplier over the map's base ambientColor."
+                  },
+                  "g": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Green multiplier over the map's base ambientColor."
+                  },
+                  "b": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Blue multiplier over the map's base ambientColor."
+                  },
+                  "brightness": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Brightness multiplier over the map's base brightness."
+                  }
                 },
-                "required": ["time"],
+                "required": [
+                  "time"
+                ],
                 "additionalProperties": false
               }
             }
@@ -96,7 +138,12 @@
           "properties": {
             "type": {
               "type": "string",
-              "enum": ["NONE", "RAIN", "SNOW", "FOG"],
+              "enum": [
+                "NONE",
+                "RAIN",
+                "SNOW",
+                "FOG"
+              ],
               "default": "NONE"
             },
             "intensity": {
@@ -125,7 +172,10 @@
               "description": "Looping ambience played while this weather is active. Single thunder claps and other one-shots belong in audio.soundscape.randomEvents, which already handles randomized ambience.",
               "properties": {
                 "loop": {
-                  "type": ["string", "null"],
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "description": "Ambience path, resolved directly or relative to the assets root (e.g. audio/ambience/weather/rain_loop.wav). null keeps the weather silent."
                 },
                 "volume": {
@@ -142,9 +192,21 @@
               "type": "object",
               "description": "Colour and opacity of the FOG haze; ignored by the other types.",
               "properties": {
-                "r": { "type": "number", "minimum": 0, "maximum": 1 },
-                "g": { "type": "number", "minimum": 0, "maximum": 1 },
-                "b": { "type": "number", "minimum": 0, "maximum": 1 },
+                "r": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "g": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "b": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
                 "density": {
                   "type": "number",
                   "minimum": 0,
@@ -161,21 +223,31 @@
       },
       "additionalProperties": false
     },
-
     "audio": {
       "type": "object",
       "description": "Music and ambience of the map, consumed by AmbientSoundSystem.",
       "properties": {
         "backgroundMusic": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "description": "Music started when the map loads and looped for as long as the map runs — no trigger zone needed. Path resolved directly or relative to the assets root (e.g. audio/music/track.mp3). Played at musicVolume * masterVolume from session.toml. null means the map is silent and also stops music left over from a previous map."
         },
         "ambientSounds": {
-          "type": ["array", "null"],
-          "items": { "type": "string" }
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
         },
         "soundscape": {
-          "type": ["object", "null"],
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
             "loops": {
               "type": "array",
@@ -183,10 +255,18 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "path": { "type": "string" },
-                  "volume": { "type": "number", "minimum": 0, "maximum": 1 }
+                  "path": {
+                    "type": "string"
+                  },
+                  "volume": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
                 },
-                "required": ["path"],
+                "required": [
+                  "path"
+                ],
                 "additionalProperties": false
               }
             },
@@ -196,12 +276,26 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "path": { "type": "string" },
-                  "minInterval": { "type": "number", "minimum": 0 },
-                  "maxInterval": { "type": "number", "minimum": 0 },
-                  "volume": { "type": "number", "minimum": 0, "maximum": 1 }
+                  "path": {
+                    "type": "string"
+                  },
+                  "minInterval": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "maxInterval": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "volume": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
                 },
-                "required": ["path"],
+                "required": [
+                  "path"
+                ],
                 "additionalProperties": false
               }
             }
@@ -211,13 +305,18 @@
       },
       "additionalProperties": false
     },
-
     "gameplay": {
       "type": "object",
       "properties": {
-        "maxPlayers": { "type": "integer", "minimum": 1 },
+        "maxPlayers": {
+          "type": "integer",
+          "minimum": 1
+        },
         "characterPrefab": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "description": "Player prefab path, e.g. entities/prefabs/PLAYER_soldier/config.json."
         },
         "startingEquipment": {
@@ -225,12 +324,17 @@
           "properties": {
             "weapons": {
               "type": "array",
-              "items": { "type": "string" }
+              "items": {
+                "type": "string"
+              }
             },
             "ammo": {
               "type": "object",
               "description": "Pickup prefab path -> amount granted at spawn.",
-              "additionalProperties": { "type": "integer", "minimum": 0 }
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
             }
           },
           "additionalProperties": false
@@ -238,27 +342,45 @@
       },
       "additionalProperties": false
     },
-
     "completion": {
       "$ref": "map_completion.schema.json",
       "description": "Map completion condition (exit zone -> next map). See docs/system-map-completion.md."
     },
-
     "scripts": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "description": "Not implemented — no scripting hooks exist and MapMetadata does not declare this section, so the engine ignores it. Present in every map as a placeholder (see docs/known-issues.md).",
       "properties": {
-        "init": { "type": ["string", "null"] },
-        "onUpdate": { "type": ["string", "null"] }
+        "init": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "onUpdate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       },
       "additionalProperties": false
     },
-
     "ui": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "description": "Not implemented — the dialogue font is read only from [screen.ui] in data/configs/rendering.toml, never per map (see docs/known-issues.md).",
       "properties": {
-        "dialogueFontPath": { "type": ["string", "null"] }
+        "dialogueFontPath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       },
       "additionalProperties": false
     }

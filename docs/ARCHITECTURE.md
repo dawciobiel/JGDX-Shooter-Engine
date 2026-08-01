@@ -238,8 +238,13 @@ field on `GameContext`.
   struct: `MapService` copies `characterPrefab` and `startingEquipment` out of the
   2.x metadata into `MapConfig.LevelSettings` for the entity spawner.
 - **`GameMap` interface:** `isWalkable(tileX, tileY)`,
-  `isAreaWalkable(worldX, worldY, radius)`, tile dimensions, `getTileSize()`.
+  `isAreaWalkable(worldX, worldY, radius)`, `getTile(x, y)`,
+  `getSpeedMultiplier(x, y)`, tile dimensions, `getTileSize()`.
   Implementations: `TiledGameMap`, `StaticMap`, `ProceduralMap`, `TestingMap`.
+  The last two were one-line stubs in `TiledGameMap` until 2026-08-01, so terrain
+  had no effect on any real map; they now read the optional `terrain` object layer
+  (see `docs/architektura-map.md`). `getSpeedMultiplier` also weights edges in
+  `NavigationGraph`, so AI paths avoid slow ground.
 
 ## Data Flow
 

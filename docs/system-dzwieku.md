@@ -73,7 +73,7 @@ wszystko poza nią psuje build.
 | kroki | `SoundComponent` (`WALK`), **bez zdarzenia** | działa; odstęp skalowany prędkością. Deklaruje gracz (7 wariantów) i pająk (3) |
 | podniesienie przedmiotu | `SoundComponent` (`PICKUP`) **na przedmiocie** | działa; bez globalnego fallbacku |
 | wybuch | globalne `explosion.wav` | działa; wcześniej `handleDetonation` **nie był subskrybowany** |
-| ambient terenu | zaszyty w `getAmbianceForTile` | **nieosiągalny** — `TiledGameMap.getTile()` zwraca `null`, więc `TerrainChangeEvent` nie leci |
+| ambient terenu | zaszyty w `getAmbianceForTile` | mechanizm **działa od 2026-08-01** — mapa z warstwą `terrain` publikuje `TerrainChangeEvent`; brakuje samych nagrań (`mud_loop.wav` itd.) |
 | pogoda | `render.weather.audio` mapy | działa |
 | muzyka mapy | `audio.backgroundMusic` | działa, zapętlona |
 | soundscape mapy | `audio.soundscape` | działa (pętle + zdarzenia losowe) |
