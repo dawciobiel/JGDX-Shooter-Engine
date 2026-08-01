@@ -93,7 +93,7 @@
 - [x] **Upgrade do rozdzielczości 1080p** (Dynamiczne skalowanie HUD i czcionek)
 - [x] **Model Hybrydowy Renderera** (Pełna zgodność wszystkich 11 prefabów z trybem PROCEDURAL i SPRITE)
 - [x] **Refaktoryzacja Stanów Animacji** (Ujednolicenie MOVE, MELEE, SHOOT, DIE w kodzie i konfigach)
-- [x] **System Balansu Obrażeń** (Komponent Attack z mnożnikiem `damageMultiplier`)
+- [x] **System Balansu Obrażeń** (Komponent Attack z mnożnikiem `damageMultiplier`) — *mechanizm usunięty 2026-08-01.* Był czytany w dwóch miejscach (`CombatSystem` przy ciosie, `EntityFactory` przy powoływaniu pocisku), przestał w `8df908b` jako skutek uboczny refaktoryzacji broni i amunicji, i przez dwa miesiące był deklarowany w danych bez działania. Wpis zostaje, bo opisuje, co wtedy zrobiono.
 - [x] **Usprawnienia AI dużych jednostek** (Dynamiczna separacja kolizji, auto-przeładowanie broni)
 - [x] **Wizualny wskaźnik orientacji (Debug Forward Line)**
 - [x] **Nowe narzędzie: AtlasBuilder** (Automatyczne pakowanie tekstur przy użyciu libGDX TexturePacker)

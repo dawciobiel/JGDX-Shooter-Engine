@@ -11,8 +11,6 @@ components:
   package: pl.shooter.engine.ecs.components
 - name: AttachedToComponent
   package: pl.shooter.engine.ecs.components
-- name: AttackComponent
-  package: pl.shooter.engine.ecs.components
 - name: BurningComponent
   package: pl.shooter.engine.ecs.components
 - name: CameraShakeComponent

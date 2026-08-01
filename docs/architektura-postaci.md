@@ -24,9 +24,12 @@ przełączanie trybu w `engine.toml` bez zmiany prefabów.
 Postacie (ENEMY) wykorzystują system komponentów do definiowania zachowań (Traits):
 
 * **DecisionComponent**: Przechowuje aktualne intencje jednostki (np. `wantsToShoot`).
-* **TraitComponents**: (np. `ShootingTrait`, `MeleeTrait`, `AttackComponent`) przechowują dane konfiguracyjne (zasięg, cooldowny, mnożniki obrażeń).
+* **TraitComponents**: (np. `ShootingTrait`, `MeleeTrait`) przechowują dane konfiguracyjne (zasięg, cooldowny, obrażenia).
 * **DecisionSystem**: Główny system AI, który analizuje otoczenie i aktualizuje `DecisionComponent`.
-* **CombatSystem**: Wykonawca akcji walki, który czyta intencje, obsługuje auto-przeładowanie oraz mnożniki obrażeń.
+* **CombatSystem**: Wykonawca akcji walki, który czyta intencje i obsługuje
+  auto-przeładowanie. Obrażenia zadaje wprost, bez mnożnika — komponent `Attack`
+  z polem `damageMultiplier` został usunięty 2026-08-01, a przestał być czytany
+  już w maju, przy refaktoryzacji architektury broni i amunicji.
 
 ---
 
@@ -54,7 +57,6 @@ System animacji korzysta z ujednoliconych stanów w kodzie (Java) i konfigu (JSO
   "type": "ENEMY",
   "components": {
     "Name": { "name": "Spider robot" },
-    "Attack": { "damageMultiplier": 1.0 },
     "Renderer": { 
       "mode": "SPRITE", 
       "properties": { 

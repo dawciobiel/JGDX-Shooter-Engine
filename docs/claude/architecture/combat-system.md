@@ -44,8 +44,6 @@ ProjectileComponent
 
 DamageRequest
 
-AttackComponent
-
 ActiveWeaponState
 
 AmmoPickupComponent
