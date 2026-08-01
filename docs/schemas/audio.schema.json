@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Audio Mix Configuration",
+  "description": "assets/data/configs/audio.toml — how loud each kind of sound is against the others. Model: AudioConfig. Every key also has to be declared in ConfigValidator.getAudioSpec(): NightConfig's correct() drops entries the spec does not list, so a weight present in the file and missing from the spec reads as absent and falls back to the compiled default. AudioConfigTest walks the TOML and fails on any key missing from either side.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "default": "1.0.0",
+      "description": "Every config file in assets/data/configs/ carries \"1.0.0\" as a string. Note that RenderingConfig.version and DataWrapper.version are declared int, so the value is silently dropped when mapped there; nothing depends on it today."
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "weights": {
+          "type": "object",
+          "properties": {
+            "death": {
+              "type": "number"
+            },
+            "taunt": {
+              "type": "number"
+            },
+            "explosion": {
+              "type": "number"
+            },
+            "melee": {
+              "type": "number"
+            },
+            "hit": {
+              "type": "number"
+            },
+            "idle": {
+              "type": "number"
+            },
+            "pickup": {
+              "type": "number"
+            },
+            "reload": {
+              "type": "number"
+            },
+            "shoot": {
+              "type": "number"
+            },
+            "shootDefault": {
+              "type": "number"
+            },
+            "walk": {
+              "type": "number"
+            },
+            "sustained": {
+              "type": "number"
+            },
+            "empty": {
+              "type": "number"
+            },
+            "weaponIdle": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "data"
+  ],
+  "additionalProperties": false
+}

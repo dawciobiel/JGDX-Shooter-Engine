@@ -20,15 +20,35 @@
             },
             "world": {
               "type": "string"
+            },
+            "ui": {
+              "type": "string"
+            },
+            "audio": {
+              "type": "string"
+            },
+            "shaders": {
+              "type": "string"
+            },
+            "fonts": {
+              "type": "string"
+            },
+            "configs": {
+              "type": "string"
             }
-          }
+          },
+          "additionalProperties": false
+        },
+        "entityRoles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "EntityRole name -> prefab subdirectory under assets/entities/prefabs. Present in engine.toml and read by EngineConfig, but undescribed here until now."
         },
         "debug": {
           "type": "object",
           "properties": {
-            "startMap": {
-              "type": "string"
-            },
             "showHitboxes": {
               "type": "boolean"
             },
@@ -40,8 +60,27 @@
             },
             "showEnemySight": {
               "type": "boolean"
+            },
+            "showProfiler": {
+              "type": "boolean"
+            },
+            "showPlayerStats": {
+              "type": "boolean"
+            },
+            "startMap": {
+              "type": "string"
+            },
+            "forceRendererMode": {
+              "type": "string"
+            },
+            "invinciblePlayer": {
+              "type": "boolean"
+            },
+            "infiniteAmmo": {
+              "type": "boolean"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "performance": {
           "type": "object",
@@ -52,7 +91,8 @@
             "maxGlobalEntities": {
               "type": "integer"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "combat": {
           "type": "object",
@@ -60,7 +100,8 @@
             "minEmptyClickDelay": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "rendererMode": {
           "type": "string",
@@ -69,7 +110,9 @@
             "SPRITE"
           ]
         }
-      }
+      },
+      "additionalProperties": false,
+      "description": "Engine settings. engine.toml wraps them in a [data] table, which ConfigService maps onto EngineConfig."
     }
   },
   "required": [

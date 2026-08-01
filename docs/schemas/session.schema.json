@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Player Session Configuration",
+  "description": "assets/data/configs/session.toml — the player's own settings for a session: identity, volumes and the debug switches used while testing. Model: PlayerConfig, loaded through ConfigService.loadAssetConfig, which maps the whole document because there is no 'data' table. This file carries no 'version' key, unlike every other config here.",
+  "type": "object",
+  "properties": {
+    "nickname": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "initialScore": {
+      "type": "number"
+    },
+    "invincible": {
+      "type": "boolean"
+    },
+    "infiniteAmmo": {
+      "type": "boolean"
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "masterVolume": {
+          "type": "number"
+        },
+        "sfxVolume": {
+          "type": "number"
+        },
+        "musicVolume": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

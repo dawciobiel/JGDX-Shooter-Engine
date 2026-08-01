@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Physics Configuration",
+  "description": "assets/data/configs/physics.toml — physics engine settings. Model: PhysicsConfig, spec: ConfigValidator.getPhysicsSpec().",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "default": "1.0.0",
+      "description": "Every config file in assets/data/configs/ carries \"1.0.0\" as a string. Note that RenderingConfig.version and DataWrapper.version are declared int, so the value is silently dropped when mapped there; nothing depends on it today."
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "gravity": {
+          "type": "number"
+        },
+        "friction": {
+          "type": "number"
+        },
+        "restitution": {
+          "type": "number"
+        },
+        "pushForceMultiplier": {
+          "type": "number"
+        },
+        "baseKnockbackForce": {
+          "type": "number"
+        },
+        "knockbackDamping": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "data"
+  ],
+  "additionalProperties": false
+}
