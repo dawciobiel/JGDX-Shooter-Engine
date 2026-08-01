@@ -10,7 +10,7 @@ public class ConfigValidator {
 
     public static ConfigSpec getEngineSpec() {
         ConfigSpec spec = new ConfigSpec();
-        spec.define("version", 1);
+        spec.define("version", "1.0.0");
         spec.define("data.paths.assetsRoot", "assets");
         spec.define("data.paths.entities", "entities");
         spec.define("data.paths.world", "world");
@@ -34,13 +34,14 @@ public class ConfigValidator {
         
         spec.define("data.performance.targetFps", 60);
         spec.define("data.performance.maxGlobalEntities", 100);
+        spec.define("data.combat.minEmptyClickDelay", 0.250);
         spec.define("data.rendererMode", "SPRITE");
         return spec;
     }
 
     public static ConfigSpec getRenderingSpec() {
         ConfigSpec spec = new ConfigSpec();
-        spec.define("version", 1);
+        spec.define("version", "1.0.0");
         spec.define("screen.width", 1024);
         spec.define("screen.height", 768);
         spec.define("screen.fullscreen", false);
@@ -51,12 +52,24 @@ public class ConfigValidator {
         spec.define("screen.ui.crosshairSize", 32.0);
         spec.define("screen.ui.cursorSize", 32.0);
         spec.define("screen.ui.crosshairColor", "#FFFFFF");
+        spec.define("screen.ui.hudBackgroundColor", "#333333AA");
+        spec.define("screen.ui.dialogueFontPath", "assets/data/fonts/Noto_Sans/static/NotoSans-Regular.ttf");
+        spec.define("screen.ui.crosshairMap.default", "assets/ui/crosshairs/image0000.png");
+        spec.define("screen.ambientColor.r", 1.0);
+        spec.define("screen.ambientColor.g", 1.0);
+        spec.define("screen.ambientColor.b", 1.0);
+        spec.define("screen.ambientColor.a", 1.0);
+        spec.define("screen.ambientColor.brightness", 1.0);
         return spec;
     }
 
     public static ConfigSpec getPhysicsSpec() {
         ConfigSpec spec = new ConfigSpec();
+        spec.define("version", "1.0.0");
         spec.define("data.gravity", 0.0);
+        spec.define("data.friction", 0.8);
+        spec.define("data.restitution", 0.2);
+        spec.define("data.pushForceMultiplier", 1.0);
         spec.define("data.baseKnockbackForce", 400.0);
         spec.define("data.knockbackDamping", 0.9);
         return spec;
@@ -94,12 +107,43 @@ public class ConfigValidator {
         return spec;
     }
 
+    /**
+     * Spec for data/configs/input.toml — the player's key overrides.
+     * <p>
+     * Only five keys used to be declared here, so {@code correct()} deleted the other 21 and the file
+     * could rebind nothing but movement and the fire button. Completing it revealed one genuine
+     * mistake in the file: {@code reloadKeys = [19]}, where 19 is {@code Input.Keys.UP} — the arrow
+     * that already moves the player. It had been harmless only because the key never survived; it is
+     * now 46 ({@code R}), matching input.json and the compiled default.
+     */
     public static ConfigSpec getInputSpec() {
         ConfigSpec spec = new ConfigSpec();
+        spec.define("version", "1.0.0");
         spec.define("data.moveUpKeys", Arrays.asList(51, 19));
         spec.define("data.moveDownKeys", Arrays.asList(47, 20));
         spec.define("data.moveLeftKeys", Arrays.asList(29, 21));
         spec.define("data.moveRightKeys", Arrays.asList(32, 22));
+        spec.define("data.prevWeaponKeys", Arrays.asList(45));
+        spec.define("data.nextWeaponKeys", Arrays.asList(33));
+        spec.define("data.reloadKeys", Arrays.asList(46));
+        spec.define("data.interactKeys", Arrays.asList(34));
+        spec.define("data.pickupItemKeys", Arrays.asList(35));
+        spec.define("data.dropItemKeys", Arrays.asList(36));
+        spec.define("data.useItemKeys", Arrays.asList(31));
+        spec.define("data.itemNextKeys", Arrays.asList(52));
+        spec.define("data.pauseKeys", Arrays.asList(111));
+        spec.define("data.restartKeys", Arrays.asList(62));
+        spec.define("data.helpKeys", Arrays.asList(131));
+        spec.define("data.weapon1Keys", Arrays.asList(8));
+        spec.define("data.weapon2Keys", Arrays.asList(9));
+        spec.define("data.weapon3Keys", Arrays.asList(10));
+        spec.define("data.weapon4Keys", Arrays.asList(11));
+        spec.define("data.weapon5Keys", Arrays.asList(12));
+        spec.define("data.weapon6Keys", Arrays.asList(13));
+        spec.define("data.weapon7Keys", Arrays.asList(14));
+        spec.define("data.weapon8Keys", Arrays.asList(15));
+        spec.define("data.weapon9Keys", Arrays.asList(16));
+        spec.define("data.weapon0Keys", Arrays.asList(7));
         spec.define("data.shootButtons", Arrays.asList(0));
         return spec;
     }
