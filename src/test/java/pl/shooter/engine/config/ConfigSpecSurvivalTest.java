@@ -2,6 +2,7 @@ package pl.shooter.engine.config;
 
 import com.badlogic.gdx.files.FileHandle;
 import com.electronwill.nightconfig.core.Config;
+import com.electronwill.nightconfig.core.ConfigSpec;
 import com.electronwill.nightconfig.toml.TomlParser;
 import org.junit.jupiter.api.Test;
 
@@ -12,6 +13,9 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.function.Supplier;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -20,59 +24,65 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 /**
- * Checks that specific keys in a TOML config survive {@code ConfigSpec.correct()}.
+ * Checks that <b>every</b> key in every TOML config survives {@code ConfigSpec.correct()}.
  * <p>
- * NightConfig's {@code correct()} <em>deletes</em> every entry the spec does not declare, and
+ * NightConfig's {@code correct()} <em>deletes</em> entries the spec does not declare, and
  * {@code ConfigService} calls it on each {@code .toml} before Jackson maps the result. A key missing
  * from the spec therefore reads as absent, the model keeps its compiled default, and nothing reports
- * it — the file looks like it works and does not. That is how {@code logPlayerStats = true} sat in
- * {@code engine.toml} doing nothing.
+ * it — the file looks like it works and does not.
  * <p>
- * <b>Why a list rather than full parity.</b> The remaining specs are incomplete in ways that have not
- * each been checked, so keys are added here as each is confirmed to be safe rather than all at once.
- * <p>
- * An earlier version of this comment claimed that letting {@code data.entityRoles} survive would stop
- * every prefab from loading, and that its deletion was accidentally load-bearing. That was wrong,
- * and measured wrong: every one of the 16 prefab references in the assets ends in {@code .json}, so
- * {@code PrefabService.loadPrefabRaw} returns on its first branch and never consults the table.
- * Declaring all seven entries in the spec and running the game changed nothing — no load failures,
- * every entity spawned. The table is unreachable, not dangerous.
- * <p>
- * The assertion is on the key still being <em>present</em>, not on its value, so it holds whichever way
- * the flag is currently set in the file.
+ * This began as a hand-kept list of a few keys, because full parity could not be switched on: the
+ * specs were missing 35 keys between them and one of the gaps was believed to be load-bearing. That
+ * belief turned out to be false (docs/tasks.md), the specs are complete as of 2026-08-01, and the
+ * assertion is now the real one — a new key in a TOML fails the build until the spec declares it.
  */
 class ConfigSpecSurvivalTest {
 
-    /** Keys confirmed safe to honour, with the file they live in. */
-    private static final List<String> ENGINE_KEYS_THAT_MUST_SURVIVE = List.of(
-            "data.debug.logPlayerStats",
-            // The ones that already worked; here so a future spec edit cannot quietly drop them.
-            "data.debug.showHitboxes",
-            "data.debug.showFps",
-            "data.debug.startMap",
-            "data.rendererMode",
-            "data.performance.targetFps");
+    /** Each TOML config and the spec that {@code ConfigService} applies to it. */
+    private static final Map<String, Supplier<ConfigSpec>> SPECS = Map.of(
+            "engine.toml", ConfigValidator::getEngineSpec,
+            "rendering.toml", ConfigValidator::getRenderingSpec,
+            "physics.toml", ConfigValidator::getPhysicsSpec,
+            "audio.toml", ConfigValidator::getAudioSpec,
+            "input.toml", ConfigValidator::getInputSpec);
 
     @Test
-    void theEngineSpecKeepsTheKeysWeDependOn() throws IOException {
-        Config config = parse(repoRoot().resolve("assets/data/configs/engine.toml"));
-        ConfigValidator.getEngineSpec().correct(config);
-
+    void everyKeyInEveryTomlSurvivesCorrect() throws IOException {
         List<String> deleted = new ArrayList<>();
-        for (String key : ENGINE_KEYS_THAT_MUST_SURVIVE) {
-            Object value = config.get(key);
-            if (value == null) deleted.add(key);
+
+        for (Map.Entry<String, Supplier<ConfigSpec>> entry : new TreeMap<>(SPECS).entrySet()) {
+            Path file = repoRoot().resolve("assets/data/configs/" + entry.getKey());
+            List<String> before = flatten(parse(file));
+            Config corrected = parse(file);
+            entry.getValue().get().correct(corrected);
+
+            Config original = parse(file);
+            for (String key : before) {
+                // Both assigned to Object first: Config.get is generic, so passing the call straight
+                // into String.valueOf makes javac infer char[] and throw ClassCastException at runtime.
+                Object was = original.get(key);
+                Object after = corrected.get(key);
+                if (after == null) {
+                    deleted.add(entry.getKey() + " -> " + key + " (deleted)");
+                } else if (!String.valueOf(was).equals(String.valueOf(after))) {
+                    // correct() also substitutes the spec's default when the declared type does not
+                    // match, which is a quieter failure than deletion: the key is there, the value is
+                    // not the one in the file. A Double declared for an int field does this.
+                    deleted.add(entry.getKey() + " -> " + key + " (value replaced: "
+                            + was + " became " + after + ")");
+                }
+            }
         }
 
         assertEquals(List.of(), deleted,
-                "correct() deleted these keys, so their value in engine.toml never reaches the model "
-                + "and the compiled default wins silently; add each to ConfigValidator.getEngineSpec()");
+                "correct() deleted these keys, so their value never reaches the model and the compiled "
+                + "default wins silently; declare each in the matching ConfigValidator spec");
     }
 
     @Test
     void logPlayerStatsFromTheFileReachesTheModel() throws IOException {
-        // End to end through the real loader rather than the spec alone: this is the behaviour that was
-        // broken. Compares against whatever the file says, so flipping the flag does not break the test.
+        // One end-to-end case through the real loader, kept because this is the behaviour that was
+        // broken first and the one that proves the chain, not just the spec.
         Path engineToml = repoRoot().resolve("assets/data/configs/engine.toml");
         Config raw = parse(engineToml);
         Object inFile = raw.get("data.debug.logPlayerStats");
@@ -91,11 +101,27 @@ class ConfigSpecSurvivalTest {
 
             boolean loaded = new ConfigService().getEngineConfig().debug.logPlayerStats;
 
-            assertEquals(inFile, loaded,
-                    "the value in engine.toml did not survive into EngineConfig");
+            assertEquals(inFile, loaded, "the value in engine.toml did not survive into EngineConfig");
         } finally {
             com.badlogic.gdx.Gdx.files = original;
         }
+    }
+
+    /** Every leaf key in dotted form, which is what {@code ConfigSpec} declares and looks up. */
+    private static List<String> flatten(Config config) {
+        List<String> keys = new ArrayList<>();
+        collect(config, "", keys);
+        return keys;
+    }
+
+    private static void collect(Config config, String prefix, List<String> out) {
+        config.valueMap().forEach((key, value) -> {
+            if (value instanceof Config nested) {
+                collect(nested, prefix + key + ".", out);
+            } else {
+                out.add(prefix + key);
+            }
+        });
     }
 
     private static Config parse(Path file) throws IOException {

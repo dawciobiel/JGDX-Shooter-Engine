@@ -7,7 +7,10 @@ moveLeftKeys = [29, 21]
 moveRightKeys = [32, 22]
 prevWeaponKeys = [45]
 nextWeaponKeys = [33]
-reloadKeys = [19]
+# 19 to strzałka w górę (Input.Keys.UP), która służy już do ruchu — to była
+# literówka, nieszkodliwa tylko dlatego, że ConfigValidator wycinał ten klucz
+# i nigdy nie docierał do modelu. 46 = R, tak jak input.json i domyślna w Javie.
+reloadKeys = [46]
 interactKeys = [34]
 pickupItemKeys = [35]
 dropItemKeys = [36]

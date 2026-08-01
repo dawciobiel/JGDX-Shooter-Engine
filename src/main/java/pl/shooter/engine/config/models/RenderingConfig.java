@@ -10,7 +10,13 @@ import java.util.Map;
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class RenderingConfig {
-    public int version = 1;
+    /**
+     * Every config file in assets/data/configs/ carries "1.0.0" as a string. This was declared
+     * {@code int}, so NightConfig's correct() replaced the file value with the spec default before
+     * Jackson ever saw it. Nothing reads this field; the type is fixed so the file and the model
+     * agree rather than to make anything work.
+     */
+    public String version = "1.0.0";
 
     @JsonProperty("screen")
     private ScreenConfig screen = new ScreenConfig();
