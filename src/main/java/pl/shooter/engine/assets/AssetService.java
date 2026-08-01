@@ -67,6 +67,20 @@ public class AssetService implements AssetErrorListener {
 
     public List<String> getLoadingErrors() { return loadingErrors; }
     
+    /**
+     * Records which map is loading. Both fields it sets are currently write-only: the one reader was
+     * {@code resolveEntityAsset}, removed 2026-08-01 together with {@code resolveMapAsset} — two
+     * resolvers with no callers at all. They described a layout that was never built:
+     * {@code assets/entities/<id>/<type>/<file>} (that directory holds only ai, data, prefabs,
+     * scripts and templates) and a per-map override under {@code <map>/local/entities/…}, of which
+     * no {@code local/} directory exists anywhere.
+     * <p>
+     * Per-map assets are real — 362 files live under {@code assets/world/maps/<map>/audio/} — they
+     * just reach the engine through {@code resolvePath}, not through these.
+     * <p>
+     * This method and the fields behind it are kept only until the fate of {@code MapServiceV2} is
+     * settled; see docs/tasks.md.
+     */
     public void setCurrentMap(String mapId, String folderPath) { 
         this.currentMapId = mapId;
         this.currentMapFolder = folderPath; 
@@ -76,26 +90,6 @@ public class AssetService implements AssetErrorListener {
     public boolean update() { return manager.update(); }
 
     /**
-     * Resolves a path for an entity-specific asset (sprites, audio).
-     * Rule: entities/[id]/[type]/[file]
-     */
-    public String resolveEntityAsset(String entityId, String fileName, String type) {
-        if (entityId == null || fileName == null) return null;
-
-        // 1. Map-Local override: world/maps/[map]/local/entities/[id]/[type]/[file]
-        if (currentMapFolder != null) {
-            String mapLocalPath = currentMapFolder + "/local/entities/" + entityId + "/" + type + "/" + fileName;
-            if (Gdx.files.internal(mapLocalPath).exists()) return mapLocalPath;
-        }
-
-        // 2. Shared Entity: assets/entities/[id]/[type]/[file]
-        String sharedPath = "assets/" + config.paths.entities + "/" + entityId + "/" + type + "/" + fileName;
-        if (Gdx.files.internal(sharedPath).exists()) return sharedPath;
-
-        return null;
-    }
-
-    /**
      * Resolves a UI asset (icons, crosshairs).
      * Rule: assets/ui/[id]/[file]
      */
@@ -103,22 +97,6 @@ public class AssetService implements AssetErrorListener {
         if (relativePath == null) return null;
         String fullPath = "assets/" + config.paths.ui + "/" + relativePath;
         if (Gdx.files.internal(fullPath).exists()) return fullPath;
-        return null;
-    }
-
-    /**
-     * Resolves a map asset (tilesets, backgrounds).
-     * Rule: world/maps/[id]/[type]/[file]
-     */
-    public String resolveMapAsset(String mapId, String fileName, String type) {
-        // 1. Specific to this map
-        String fullPath = "assets/" + config.paths.world + "/maps/" + mapId + "/" + type + "/" + fileName;
-        if (Gdx.files.internal(fullPath).exists()) return fullPath;
-        
-        // 2. Common fallback: world/[type]/common/
-        String commonPath = "assets/" + config.paths.world + "/" + type + "/common/" + fileName;
-        if (Gdx.files.internal(commonPath).exists()) return commonPath;
-
         return null;
     }
 
