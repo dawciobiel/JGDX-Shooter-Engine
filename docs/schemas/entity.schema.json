@@ -3,29 +3,7 @@
   "title": "Universal Entity Prefab",
   "description": "Base schema for all ECS entities in the engine",
   "type": "object",
-  "properties": {
-    "version": {
-      "type": "string",
-      "default": "1.0.0"
-    },
-    "type": {
-      "type": "string",
-      "enum": [
-        "PLAYER",
-        "ENEMY",
-        "NEUTRAL",
-        "OBJECT",
-        "AMMUNITION",
-        "PROJECTILE",
-        "WEAPON",
-        "PICKUP",
-        "CHARACTER"
-      ]
-    },
-    "parent": {
-      "type": "string",
-      "description": "Path to the parent prefab for inheritance"
-    },
+  "definitions": {
     "components": {
       "type": "object",
       "properties": {
@@ -41,7 +19,8 @@
             "rotation": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Velocity": {
           "type": "object",
@@ -49,7 +28,8 @@
             "baseSpeed": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Health": {
           "type": "object",
@@ -84,7 +64,8 @@
             "bloodDecalDuration": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Renderer": {
           "type": "object",
@@ -138,7 +119,8 @@
                 "ADDITIVE"
               ]
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Animation": {
           "type": "object",
@@ -199,7 +181,8 @@
             "looping": {
               "type": "boolean"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Sound": {
           "type": "object",
@@ -285,7 +268,8 @@
             "damageMultiplier": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Collider": {
           "type": "object",
@@ -318,7 +302,8 @@
           },
           "required": [
             "radius"
-          ]
+          ],
+          "additionalProperties": false
         },
         "Weapon": {
           "type": "object",
@@ -397,9 +382,16 @@
             },
             "muzzleOffset": {
               "type": "object",
-              "additionalProperties": {
-                "type": "number"
-              }
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "description": "Vector2: offset of the muzzle from the entity's origin."
             },
             "shootSound": {
               "type": "string"
@@ -437,7 +429,8 @@
             "isSustained": {
               "type": "boolean"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Decision": {
           "type": "object",
@@ -477,7 +470,8 @@
             "wantsToFlee": {
               "type": "boolean"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Inventory": {
           "type": "object",
@@ -521,7 +515,8 @@
             "currentItemIndex": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "BehaviorTree": {
           "type": "object",
@@ -532,7 +527,8 @@
                 "type": "string"
               }
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Dialogue": {
           "type": "object",
@@ -558,7 +554,8 @@
           },
           "required": [
             "dialogueId"
-          ]
+          ],
+          "additionalProperties": false
         },
         "Interactable": {
           "type": "object",
@@ -583,7 +580,8 @@
             "onceOnly": {
               "type": "boolean"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "UsableItem": {
           "type": "object",
@@ -615,7 +613,8 @@
           },
           "required": [
             "effect"
-          ]
+          ],
+          "additionalProperties": false
         },
         "AI": {
           "type": "object",
@@ -649,7 +648,8 @@
             "attackRate": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "ActiveWeaponState": {
           "type": "object",
@@ -660,7 +660,8 @@
             "activeAmmoId": {
               "type": "string"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "AimProfile": {
           "type": "object",
@@ -668,7 +669,8 @@
             "profile": {
               "type": "string"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "AmmoPickup": {
           "type": "object",
@@ -679,7 +681,8 @@
             "ammoId": {
               "type": "string"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Burning": {
           "type": "object",
@@ -699,7 +702,8 @@
             "attackerId": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Destructible": {
           "type": "object",
@@ -707,7 +711,8 @@
             "blocksMovement": {
               "type": "boolean"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Door": {
           "type": "object",
@@ -727,7 +732,8 @@
             "openTexture": {
               "type": "string"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "HealthPickup": {
           "type": "object",
@@ -735,7 +741,8 @@
             "amount": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Intent": {
           "type": "object",
@@ -755,7 +762,8 @@
             "targetY": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "LootDrop": {
           "type": "object",
@@ -766,7 +774,8 @@
             "chance": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "MeleeTrait": {
           "type": "object",
@@ -783,7 +792,8 @@
             "lastAttackTime": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Metadata": {
           "type": "object",
@@ -804,7 +814,8 @@
             "prefabPath": {
               "type": "string"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "MovementTrait": {
           "type": "object",
@@ -818,7 +829,8 @@
             "canFlee": {
               "type": "boolean"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Name": {
           "type": "object",
@@ -826,7 +838,8 @@
             "name": {
               "type": "string"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "ObjectRenderer": {
           "type": "object",
@@ -854,10 +867,12 @@
             "isCircle": {
               "type": "boolean"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Obstacle": {
-          "type": "object"
+          "type": "object",
+          "additionalProperties": false
         },
         "Particle": {
           "type": "object",
@@ -871,7 +886,8 @@
             "scaleSpeed": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Player": {
           "type": "object",
@@ -888,7 +904,8 @@
             "infiniteAmmo": {
               "type": "boolean"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Projectile": {
           "type": "object",
@@ -954,7 +971,8 @@
             "fuseTimer": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Pushable": {
           "type": "object",
@@ -971,7 +989,8 @@
             "playerOnly": {
               "type": "boolean"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Score": {
           "type": "object",
@@ -985,7 +1004,8 @@
             "wave": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "ScoreValue": {
           "type": "object",
@@ -993,7 +1013,8 @@
             "value": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "ShootingTrait": {
           "type": "object",
@@ -1013,7 +1034,8 @@
             "projectilePrefab": {
               "type": "string"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Steering": {
           "type": "object",
@@ -1030,7 +1052,8 @@
             "maxAngularAcceleration": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Texture": {
           "type": "object",
@@ -1044,7 +1067,8 @@
             "height": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Trigger": {
           "type": "object",
@@ -1074,12 +1098,39 @@
             "volume": {
               "type": "number"
             }
-          }
+          },
+          "additionalProperties": false
         }
       },
-      "additionalProperties": {
-        "type": "object"
-      }
+      "additionalProperties": false,
+      "description": "Component blocks keyed by the alias registered in PrefabService. additionalProperties is false so a misspelled alias fails validation instead of being dropped at load time with a WARN."
+    }
+  },
+  "properties": {
+    "version": {
+      "type": "string",
+      "default": "1.0.0"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "PLAYER",
+        "ENEMY",
+        "NEUTRAL",
+        "OBJECT",
+        "AMMUNITION",
+        "PROJECTILE",
+        "WEAPON",
+        "PICKUP",
+        "CHARACTER"
+      ]
+    },
+    "parent": {
+      "type": "string",
+      "description": "Path to the parent prefab for inheritance"
+    },
+    "components": {
+      "$ref": "#/definitions/components"
     }
   },
   "required": [

@@ -63,8 +63,11 @@ class EntitySchemaParityTest {
 
         JsonNode schema = MAPPER.readTree(
                 Files.readString(repoRoot.resolve("docs/schemas/entity.schema.json")));
-        schemaComponents = schema.path("properties").path("components").path("properties");
-        assertTrue(schemaComponents.isObject(), "entity.schema.json has no components.properties block");
+        // The component block lives under definitions so entity_template.schema.json can $ref it;
+        // properties.components is only a pointer at it.
+        schemaComponents = schema.path("definitions").path("components").path("properties");
+        assertTrue(schemaComponents.isObject(),
+                "entity.schema.json has no definitions/components/properties block");
 
         registry = registeredComponents();
         assertTrue(registry.size() > 30, "expected the full component registry, got " + registry.size());

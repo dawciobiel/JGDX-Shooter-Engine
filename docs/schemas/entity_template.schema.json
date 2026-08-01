@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Entity Template Fragment",
+  "description": "A reusable component fragment from assets/entities/templates/**, deep-merged into prefabs that list it. Unlike a prefab it needs no 'type' at the top level, which is why entity.schema.json rejected these files instead of checking them. The component block itself is the same contract, referenced from entity.schema.json so the two cannot drift.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "default": "1.0.0"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["PLAYER", "ENEMY", "NEUTRAL", "OBJECT", "AMMUNITION", "PROJECTILE", "WEAPON", "PICKUP", "CHARACTER"],
+      "description": "Optional. A template may state the role it is meant for; a prefab listing it can still override the value."
+    },
+    "components": {
+      "$ref": "entity.schema.json#/definitions/components"
+    }
+  },
+  "required": ["components"],
+  "additionalProperties": false
+}

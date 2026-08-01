@@ -1068,6 +1068,8 @@ engine_config.schema.json
 
 entity.schema.json
 
+entity_template.schema.json
+
 gameplay_config.schema.json
 
 i18n.schema.json

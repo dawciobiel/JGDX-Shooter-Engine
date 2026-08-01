@@ -75,7 +75,14 @@ loader (component-class ↔ alias mapping, see below).
   spawn transform, and records the source prefab on dropped/ground weapons.
 - **Schema:** `docs/schemas/entity.schema.json` (plus `weapon`, `ammo`,
   `projectile`, `character` schemas). Example prefabs live under
-  `assets/entities/prefabs/`.
+  `assets/entities/prefabs/`. The component block lives in that file under
+  `definitions/components` and is `$ref`-ed by
+  `docs/schemas/entity_template.schema.json`, which covers the fragments in
+  `assets/entities/templates/**` — those carry no top-level `type`, so the prefab
+  schema alone rejects them instead of checking them. Both contracts are enforced
+  by tests rather than by a validator: `EntitySchemaParityTest` ties the schema to
+  the registered components, `EntityAssetSchemaTest` ties every prefab and
+  template to the schema.
 
 ### AI — Behavior Tree
 

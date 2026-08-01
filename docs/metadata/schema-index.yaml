@@ -11,6 +11,8 @@ schemas:
   file: docs/schemas/engine_config.schema.json
 - name: entity
   file: docs/schemas/entity.schema.json
+- name: entity_template
+  file: docs/schemas/entity_template.schema.json
 - name: gameplay_config
   file: docs/schemas/gameplay_config.schema.json
 - name: hud-layout
