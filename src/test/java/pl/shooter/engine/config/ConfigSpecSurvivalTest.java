@@ -1,5 +1,6 @@
 package pl.shooter.engine.config;
 
+import com.badlogic.gdx.files.FileHandle;
 import com.electronwill.nightconfig.core.Config;
 import com.electronwill.nightconfig.toml.TomlParser;
 import org.junit.jupiter.api.Test;
@@ -14,6 +15,9 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 /**
  * Checks that specific keys in a TOML config survive {@code ConfigSpec.correct()}.
@@ -66,15 +70,29 @@ class ConfigSpecSurvivalTest {
     void showPlayerStatsFromTheFileReachesTheModel() throws IOException {
         // End to end through the real loader rather than the spec alone: this is the behaviour that was
         // broken. Compares against whatever the file says, so flipping the flag does not break the test.
-        Config raw = parse(repoRoot().resolve("assets/data/configs/engine.toml"));
+        Path engineToml = repoRoot().resolve("assets/data/configs/engine.toml");
+        Config raw = parse(engineToml);
         Object inFile = raw.get("data.debug.showPlayerStats");
         assertTrue(inFile instanceof Boolean,
                 "engine.toml no longer carries data.debug.showPlayerStats as a boolean");
 
-        boolean loaded = new ConfigService().getEngineConfig().debug.showPlayerStats;
+        // ConfigService reads through Gdx.files, which is null in a unit test unless something sets it.
+        // Point it at the real file and put it back afterwards, the way AudioConfigTest does. The first
+        // version of this test skipped that and passed locally only because another test had left a
+        // mock behind — CI runs tests in a different order and caught it.
+        com.badlogic.gdx.Files original = com.badlogic.gdx.Gdx.files;
+        try {
+            com.badlogic.gdx.Files files = mock(com.badlogic.gdx.Files.class);
+            when(files.internal(anyString())).thenReturn(new FileHandle(engineToml.toFile()));
+            com.badlogic.gdx.Gdx.files = files;
 
-        assertEquals(inFile, loaded,
-                "the value in engine.toml did not survive into EngineConfig");
+            boolean loaded = new ConfigService().getEngineConfig().debug.showPlayerStats;
+
+            assertEquals(inFile, loaded,
+                    "the value in engine.toml did not survive into EngineConfig");
+        } finally {
+            com.badlogic.gdx.Gdx.files = original;
+        }
     }
 
     private static Config parse(Path file) throws IOException {
