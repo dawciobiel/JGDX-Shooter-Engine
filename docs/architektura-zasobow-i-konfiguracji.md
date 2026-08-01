@@ -71,7 +71,7 @@ Wszystkie konfiguracje silnika i gry znajdują się w `assets/data/configs/`:
 
 | Plik                      | Zawartość                                                                        |
 | :------------------------ | :------------------------------------------------------------------------------- |
-| `engine.toml`             | `[data.paths]`, `[data.entityRoles]`, `[data.debug]`, `[data.performance]`, `[data.combat]` |
+| `engine.toml`             | `[data.paths]`, `[data.debug]`, `[data.performance]`, `[data.combat]`, `rendererMode` |
 | `rendering.toml`          | Rozdzielczość, kolor ambient, HUD, kursor                                        |
 | `physics.toml`            | Parametry fizyki / kolizji                                                       |
 | `input.toml` / `input.json` | Mapowanie akcji (użytkownika / domyślne)                                       |
@@ -115,14 +115,20 @@ pozostaje `1`. Dziś nic od tego pola nie zależy.
 Konfiguracja mapy jest osobna i leży przy samej mapie:
 `assets/world/maps/<id>/data/config.json` (model `MapMetadata`).
 
-### `engine.toml` → `[data.paths]` i `[data.entityRoles]`
+### `engine.toml` → `[data.paths]`
 
 - **paths**: `assetsRoot="assets"`, `entities="entities"`, `world="world"`,
   `ui="ui"`, `audio="audio"`, `shaders="shaders"`, `fonts="fonts"`,
   `configs="data/configs"`.
-- **entityRoles** (rola → podkatalog w `entities/`): `PLAYER→characters`,
-  `ENEMY→enemies`, `NEUTRAL→neutrals`, `OBJECT→props`,
-  `AMMUNITION→ammunitions`, `PROJECTILE→projectiles`, `WEAPON→weapons`.
+
+> **Usunięte 2026-08-01: `[data.entityRoles]`.** Sekcja mapowała rolę encji na
+> podkatalog (`ENEMY → enemies`), z którego `PrefabService` składał ścieżkę
+> `assets/entities/<rola>/<nazwa>/data/config.json`. Ani te katalogi, ani taka
+> nazwa pliku nigdy nie istniały — prefaby leżą w jednym katalogu
+> `assets/entities/prefabs/<nazwa>/config.json`. Gałąź była **nieosiągalna**,
+> bo wszystkie odwołania kończą się na `.json`; sprawdzone eksperymentem.
+> Rolę encji deklaruje pole `type` w samym prefabie, a grupowanie w listingach
+> daje prefiks nazwy — podkatalogi nie wnosiłyby nic poza drugim źródłem prawdy.
 
 ## 4. Rozwiązywanie zasobów binarnych (AssetService)
 

@@ -156,7 +156,7 @@ public class PreloadService {
         if (!visitedPrefabs.add(prefabPath)) return; // Already visited/loaded
 
         try {
-            EntityPrefab prefab = prefabService.getPrefab(prefabPath, role);
+            EntityPrefab prefab = prefabService.getPrefab(prefabPath);
             if (prefab != null && prefab.components != null) {
                 scanAndEnqueue(prefab.components, assetService, audioService, visitedPrefabs, prefabService);
             }

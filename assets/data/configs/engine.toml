@@ -12,15 +12,6 @@ shaders = "shaders"
 fonts = "fonts"
 configs = "data/configs"
 
-[data.entityRoles]
-PLAYER = "characters"
-ENEMY = "enemies"
-NEUTRAL = "neutrals"
-OBJECT = "props"
-AMMUNITION = "ammunitions"
-PROJECTILE = "projectiles"
-WEAPON = "weapons"
-
 [data.debug]
 # Mapa, na którą gra wchodzi od razu po starcie (pominięcie menu).
 # Mapy pokazowe efektów środowiskowych: weather_rain_night_test (deszcz + cykl

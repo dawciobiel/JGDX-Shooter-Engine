@@ -27,8 +27,8 @@ public class ConfigValidator {
         spec.define("data.debug.showProfiler", false);
         // Without this line the key is deleted by correct() before Jackson sees it, so
         // logPlayerStats = true in engine.toml had no effect at all: the model kept its compiled
-        // default of false. See docs/tasks.md — the same is still true of minEmptyClickDelay,
-        // forceRendererMode and the whole entityRoles table, which are not safe to add blindly.
+        // default of false. See docs/tasks.md — the same is still true of minEmptyClickDelay and
+        // forceRendererMode, and of most keys in the other four TOML specs.
         spec.define("data.debug.logPlayerStats", false);
         spec.define("data.debug.startMap", "rocket_test");
         

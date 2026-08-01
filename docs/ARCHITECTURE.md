@@ -49,10 +49,14 @@ loader (component-class ↔ alias mapping, see below).
 ### Prefab System
 
 - JSON-based, resolved and cached by `PrefabService`.
-- **Location / path resolution:**
-  `assets/entities/prefabs/<PREFIX>_<name>/data/config.json`. The path is built
-  from `engine.toml` (`paths.assetsRoot`, `paths.entities`, and the
-  `entityRoles` role→directory map). A `.json` path may also be given directly.
+- **Location:** `assets/entities/prefabs/<PREFIX>_<name>/config.json` — one flat
+  directory for every role; the `PREFIX_` in the name is what groups them, and the
+  role is declared inside the file as `type`. References are written as full paths
+  ending in `.json`, which is how all of them are written today. A bare directory
+  name also resolves, to that same one location.
+  *Removed 2026-08-01: an `entityRoles` table in `engine.toml` that composed
+  `assets/entities/<role-dir>/<name>/data/config.json`. Neither the role
+  directories nor that filename ever existed, and no reference reached the branch.*
 - **Two composition mechanisms**, merged in this order:
   1. `parent` — legacy single-parent inheritance
   2. `templates` — modern list-based composition
@@ -61,7 +65,7 @@ loader (component-class ↔ alias mapping, see below).
   Merging is a recursive **deep merge** (`mergePrefabs` / `deepMerge`): nested
   maps merge key-by-key; for lists, primitives, or type mismatches the overlay
   wins.
-- **Loading strategy:** lazy, on first `getPrefab(prefabId, role)`. The
+- **Loading strategy:** lazy, on first `getPrefab(prefabId)`. The
   fully-merged prefab is cached in an in-memory `prefabCache` (`HashMap`).
   A `ThreadLocal` loading stack detects and rejects circular dependencies.
 - **Component registry:** `PrefabService` maps JSON component aliases (e.g.

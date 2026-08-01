@@ -39,13 +39,6 @@
           },
           "additionalProperties": false
         },
-        "entityRoles": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          },
-          "description": "EntityRole name -> prefab subdirectory under assets/entities/prefabs. Present in engine.toml and read by EngineConfig, but undescribed here until now."
-        },
         "debug": {
           "type": "object",
           "properties": {
