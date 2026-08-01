@@ -1063,6 +1063,8 @@ Available schemas:
 
 ammo.schema.json
 
+audio.schema.json
+
 character.schema.json
 
 config_wrapper.schema.json
@@ -1077,13 +1079,23 @@ entity_template.schema.json
 
 gameplay_config.schema.json
 
+hud-layout.schema.json
+
 i18n.schema.json
+
+input.schema.json
 
 map.schema.json
 
 map_completion.schema.json
 
+physics.schema.json
+
 projectile.schema.json
+
+rendering.schema.json
+
+session.schema.json
 
 weapon.schema.json
 

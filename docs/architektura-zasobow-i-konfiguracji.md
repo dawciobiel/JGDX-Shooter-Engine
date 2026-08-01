@@ -78,6 +78,39 @@ Wszystkie konfiguracje silnika i gry znajdują się w `assets/data/configs/`:
 | `game.json`               | Reguły rozgrywki (patrz 5.1)                                                     |
 | `session.toml`            | Konfiguracja gracza                                                              |
 | `hud-layout.json`         | Układ elementów HUD                                                              |
+| `audio.toml`              | Względna głośność rodzajów dźwięku (`[data.weights]`)                            |
+
+### Schemat i model dla każdego pliku
+
+Każdy plik ma schemat JSON w `docs/schemas/` i klasę modelu, która go czyta.
+Parytetu pilnuje `ConfigSchemaParityTest` — w obie strony, plus sprawdzenie, że
+**każdy** plik z tego katalogu jest w tabeli. Bez tego ostatniego nowy config
+wchodzi bez schematu i nikt tego nie widzi: dokładnie tak stało się z
+`audio.toml`.
+
+| Plik | Schemat | Model | Opakowanie |
+| :--- | :--- | :--- | :--- |
+| `engine.toml` | `engine_config.schema.json` | `EngineConfig` | `[data]` |
+| `rendering.toml` | `rendering.schema.json` | `RenderingConfig` | brak — sekcje na wierzchu |
+| `physics.toml` | `physics.schema.json` | `PhysicsConfig` | `[data]` |
+| `audio.toml` | `audio.schema.json` | `AudioConfig` | `[data]` |
+| `input.toml` | `input.schema.json` | `InputConfig` | `[data]` |
+| `input.json` | `input.schema.json` | `InputConfig` | `data` |
+| `session.toml` | `session.schema.json` | `PlayerConfig` | brak; **nie ma też `version`** |
+| `game.json` | `gameplay_config.schema.json` | `GameplayConfig` | `data` |
+| `hud-layout.json` | `hud-layout.schema.json` | `HUDLayoutConfig` | brak |
+
+Uwaga na `version`: wszystkie pliki mają `"1.0.0"` jako **łańcuch**, ale
+`RenderingConfig.version` i `DataWrapper.version` są typu `int`, więc wartość
+jest przy mapowaniu po cichu odrzucana i zostaje domyślna. Sprawdzone:
+`rendering.toml` wczytuje się poprawnie (1920×1080, fullscreen), a `version`
+pozostaje `1`. Dziś nic od tego pola nie zależy.
+
+> **Trzeci kontrakt, niezależny od schematów.** Dla plików TOML `ConfigValidator`
+> trzyma specyfikacje NightConfig, a ich `correct()` **usuwa klucze, których
+> spec nie deklaruje**. Te specyfikacje są mocno niekompletne i dwie luki są
+> działającymi błędami — opis z dowodami w [tasks.md](tasks.md). Schemat JSON
+> tego nie wyłapie, bo opisuje kształt pliku, a nie to, co przeżyje `correct()`.
 
 Konfiguracja mapy jest osobna i leży przy samej mapie:
 `assets/world/maps/<id>/data/config.json` (model `MapMetadata`).

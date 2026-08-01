@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Rendering Configuration",
+  "description": "assets/data/configs/rendering.toml — visual and display settings. Model: RenderingConfig, whose 'screen' field is private and mapped through @JsonProperty. Note this file is NOT wrapped in a 'data' table: ConfigService maps the whole document, so the sections sit at the top level. Spec: ConfigValidator.getRenderingSpec().",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "default": "1.0.0",
+      "description": "Every config file in assets/data/configs/ carries \"1.0.0\" as a string. Note that RenderingConfig.version and DataWrapper.version are declared int, so the value is silently dropped when mapped there; nothing depends on it today."
+    },
+    "screen": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "fullscreen": {
+          "type": "boolean"
+        },
+        "ambientColor": {
+          "type": "object",
+          "properties": {
+            "r": {
+              "type": "number"
+            },
+            "g": {
+              "type": "number"
+            },
+            "b": {
+              "type": "number"
+            },
+            "a": {
+              "type": "number"
+            },
+            "brightness": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "ui": {
+          "type": "object",
+          "properties": {
+            "useCustomCursor": {
+              "type": "boolean"
+            },
+            "cursorImagePath": {
+              "type": "string"
+            },
+            "defaultCrosshair": {
+              "type": "string"
+            },
+            "defaultWeaponIconPath": {
+              "type": "string"
+            },
+            "dialogueFontPath": {
+              "type": "string"
+            },
+            "crosshairSize": {
+              "type": "number"
+            },
+            "cursorSize": {
+              "type": "number"
+            },
+            "crosshairColor": {
+              "type": "string"
+            },
+            "hudBackgroundColor": {
+              "type": "string"
+            },
+            "crosshairMap": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

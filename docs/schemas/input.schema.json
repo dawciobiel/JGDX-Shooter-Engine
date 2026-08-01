@@ -1,0 +1,198 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Input Bindings",
+  "description": "assets/data/configs/input.json (defaults) and assets/data/configs/input.toml (user overrides) — both map onto InputConfig, so one schema covers both. Values are libGDX Input.Keys codes for keyboard actions and Input.Buttons codes for shootButtons. Spec: ConfigValidator.getInputSpec().",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "default": "1.0.0",
+      "description": "Every config file in assets/data/configs/ carries \"1.0.0\" as a string. Note that RenderingConfig.version and DataWrapper.version are declared int, so the value is silently dropped when mapped there; nothing depends on it today."
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "moveUpKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "moveDownKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "moveLeftKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "moveRightKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "prevWeaponKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "nextWeaponKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "reloadKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "interactKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "pickupItemKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "dropItemKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "useItemKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "itemNextKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "detonateKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "pauseKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "restartKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "quickSaveKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "helpKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "quickLoadKeys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "weapon1Keys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "weapon2Keys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "weapon3Keys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "weapon4Keys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "weapon5Keys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "weapon6Keys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "weapon7Keys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "weapon8Keys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "weapon9Keys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "weapon0Keys": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "shootButtons": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "data"
+  ],
+  "additionalProperties": false
+}

@@ -1,6 +1,8 @@
 schemas:
 - name: ammo
   file: docs/schemas/ammo.schema.json
+- name: audio
+  file: docs/schemas/audio.schema.json
 - name: character
   file: docs/schemas/character.schema.json
 - name: config_wrapper
@@ -19,11 +21,19 @@ schemas:
   file: docs/schemas/hud-layout.schema.json
 - name: i18n
   file: docs/schemas/i18n.schema.json
+- name: input
+  file: docs/schemas/input.schema.json
 - name: map
   file: docs/schemas/map.schema.json
 - name: map_completion
   file: docs/schemas/map_completion.schema.json
+- name: physics
+  file: docs/schemas/physics.schema.json
 - name: projectile
   file: docs/schemas/projectile.schema.json
+- name: rendering
+  file: docs/schemas/rendering.schema.json
+- name: session
+  file: docs/schemas/session.schema.json
 - name: weapon
   file: docs/schemas/weapon.schema.json
