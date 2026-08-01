@@ -1127,7 +1127,14 @@
     },
     "parent": {
       "type": "string",
-      "description": "Path to the parent prefab for inheritance"
+      "description": "Path to a parent prefab for single inheritance. Still read by PrefabService, but no prefab in the repository uses it — prefer \"templates\"."
+    },
+    "templates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Template fragments to deep-merge in declaration order, before this prefab's own components are applied. Paths are relative to assets/, e.g. entities/templates/visuals/pickup_box.json. This is how 54 of the 55 prefabs are composed; \"parent\" is the older single-inheritance mechanism and is used by none of them, though the loader still reads it."
     },
     "components": {
       "$ref": "#/definitions/components"
@@ -1136,5 +1143,6 @@
   "required": [
     "type",
     "components"
-  ]
+  ],
+  "additionalProperties": false
 }

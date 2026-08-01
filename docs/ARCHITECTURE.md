@@ -82,7 +82,9 @@ loader (component-class ↔ alias mapping, see below).
   schema alone rejects them instead of checking them. Both contracts are enforced
   by tests rather than by a validator: `EntitySchemaParityTest` ties the schema to
   the registered components, `EntityAssetSchemaTest` ties every prefab and
-  template to the schema.
+  template to the schema. The per-role schemas (`weapon`, `ammo`, `projectile`,
+  `character`) fix the expected `type` and `$ref` the same shared definition — they
+  hold no component list of their own.
 
 ### AI — Behavior Tree
 

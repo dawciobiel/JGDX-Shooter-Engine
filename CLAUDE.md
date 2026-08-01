@@ -821,6 +821,11 @@ docs/schemas/projectile.schema.json
 
 ```
 
+These per-role schemas only fix the expected `type` and then `$ref` the one
+component contract in `entity.schema.json` under `definitions/components`.
+They must never list components themselves — each of them used to keep a partial
+copy and every copy had drifted. `EntityAssetSchemaTest` enforces this.
+
 
 Related assets:
 

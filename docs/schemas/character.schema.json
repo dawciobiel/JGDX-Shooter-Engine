@@ -1,64 +1,39 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Character Prefab (Player or Enemy)",
+  "description": "A character prefab: the player, an enemy, or a neutral NPC. The previous version of this file described \"Sound\": { \"soundPaths\": ... }, the pre-rewrite sound format that SoundComponent explicitly dropped without backward compatibility — sounds are declared under \"actions\" now, so anything following the old shape would have been silently ignored. This file is a per-role entry point: it fixes the expected \"type\" and otherwise defers to the one component contract in entity.schema.json via $ref, so it cannot drift from what the engine actually registers. It used to keep its own partial copy of the component list, which is exactly how it did drift.",
   "type": "object",
   "properties": {
-    "version": { "type": "string" },
-    "type": { "type": "string", "enum": ["CHARACTER", "PLAYER", "ENEMY"] },
-    "parent": { "type": "string" },
+    "version": {
+      "type": "string",
+      "default": "1.0.0"
+    },
+    "type": {
+      "enum": [
+        "CHARACTER",
+        "PLAYER",
+        "ENEMY",
+        "NEUTRAL"
+      ]
+    },
+    "parent": {
+      "type": "string",
+      "description": "Older single-inheritance mechanism; prefer \"templates\"."
+    },
+    "templates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Template fragments to deep-merge in declaration order, relative to assets/."
+    },
     "components": {
-      "type": "object",
-      "properties": {
-        "Transform": { "type": "object" },
-        "Velocity": { 
-          "type": "object",
-          "properties": {
-            "baseSpeed": { "type": "number" }
-          }
-        },
-        "Health": { 
-          "type": "object",
-          "properties": {
-            "hp": { "type": "number" },
-            "maxHp": { "type": "number" },
-            "canBeDestroyed": { "type": "boolean" },
-            "isIndestructible": { "type": "boolean" },
-            "corpseDuration": { "type": "number" },
-            "corpseStayPermanent": { "type": "boolean" },
-            "hasBlood": { "type": "boolean" },
-            "bloodColor": { "type": "string", "description": "Hex color string (e.g. #FF0000)" },
-            "bloodSize": { "type": "number" },
-            "bloodDecalDuration": { "type": "number" }
-          },
-          "required": ["hp", "maxHp"]
-        },
-        "AI": {
-          "type": "object",
-          "properties": {
-            "behavior": { "type": "string", "enum": ["STATIONARY", "CHASE", "WANDER"] },
-            "detectRange": { "type": "number" },
-            "attackRange": { "type": "number" }
-          }
-        },
-        "Steering": {
-          "type": "object",
-          "properties": {
-            "maxLinearSpeed": { "type": "number" },
-            "maxLinearAcceleration": { "type": "number" }
-          }
-        },
-        "Player": { "type": "object" },
-        "Sound": {
-          "type": "object",
-          "properties": {
-            "soundPaths": {
-              "type": "object",
-              "additionalProperties": { "type": "string" }
-            }
-          }
-        }
-      }
+      "$ref": "entity.schema.json#/definitions/components"
     }
   },
-  "required": ["type", "components"]
+  "required": [
+    "type",
+    "components"
+  ],
+  "additionalProperties": false
 }
