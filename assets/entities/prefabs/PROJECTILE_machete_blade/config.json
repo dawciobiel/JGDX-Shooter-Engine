@@ -43,7 +43,7 @@
         "isCircle": true,
         "radius": 3.0,
         "primaryColor": "#C8B48C",
-        "atlasPath": "data/textures/entities/weapons/machete_karczownik.atlas",
+        "atlasPath": "assets/data/textures/entities/weapons/machete_karczownik.atlas",
         "regionName": "idle",
         "width": 46,
         "height": 46,

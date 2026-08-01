@@ -8,15 +8,15 @@
   ],
   "components": {
     "Weapon": {
-      "id": "knife_wz98", "crosshairPath": "crosshairs/image0013.png",
+      "id": "knife_wz98", "crosshairPath": "assets/ui/crosshairs/image0013.png",
       "name": "Nóż szturmowy Wz. 98",
       "fireModes": { "primary": "entities/prefabs/PROJECTILE_knife_blade/config.json" },
       "fireRate": 0.5,
-      "iconPath": "knife_wz98.png"
+      "iconPath": "assets/ui/icons/knife_wz98.png"
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/knife_wz98.atlas",
+        "atlasPath": "assets/data/textures/entities/weapons/knife_wz98.atlas",
         "regionName": "idle"
       }
     }

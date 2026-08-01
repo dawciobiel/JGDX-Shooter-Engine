@@ -51,7 +51,7 @@ class CharacterRendererFactoryTest {
     /** An AssetService that resolves the atlas and finds the region — the everything-present case. */
     private static AssetService workingAssets() {
         AssetService assets = mock(AssetService.class);
-        when(assets.resolvePath(anyString(), anyString())).thenReturn("assets/" + ATLAS);
+        when(assets.resolvePath(anyString())).thenReturn("assets/" + ATLAS);
         when(assets.getAtlasRegion(anyString(), anyString()))
                 .thenReturn(mock(com.badlogic.gdx.graphics.g2d.TextureRegion.class));
         return assets;
@@ -83,7 +83,7 @@ class CharacterRendererFactoryTest {
         // The three unfinished weapons are in this state: the prefab names an atlas, the file is not
         // in the repository. Declaring one was never a workaround for the case above.
         AssetService assets = mock(AssetService.class);
-        when(assets.resolvePath(anyString(), anyString())).thenReturn(null);
+        when(assets.resolvePath(anyString())).thenReturn(null);
         RendererComponent component = renderer("SPRITE",
                 "{\"atlasPath\":\"data/textures/entities/weapons/c4_kit.atlas\",\"regionName\":\"idle\"}");
 
@@ -97,7 +97,7 @@ class CharacterRendererFactoryTest {
         // AssetService.getAtlasRegion throws "Region not found" here, which used to be just as fatal
         // as a missing file — an empty atlas would only have changed the message.
         AssetService assets = mock(AssetService.class);
-        when(assets.resolvePath(anyString(), anyString())).thenReturn("assets/" + ATLAS);
+        when(assets.resolvePath(anyString())).thenReturn("assets/" + ATLAS);
         when(assets.getAtlasRegion(anyString(), anyString()))
                 .thenThrow(new IllegalStateException("Region 'walk' not found in atlas: " + ATLAS));
         RendererComponent component = renderer("SPRITE",

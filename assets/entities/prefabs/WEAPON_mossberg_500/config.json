@@ -9,7 +9,7 @@
   ],
   "components": {
     "Weapon": {
-      "id": "mossberg_500", "crosshairPath": "crosshairs/image0006.png",
+      "id": "mossberg_500", "crosshairPath": "assets/ui/crosshairs/image0006.png",
       "name": "Mossberg 500",
       "ammoId": "9mm_regular",
       "fireModes": {
@@ -19,11 +19,11 @@
       "magazineSize": 8,
       "spread": 15.0,
       "maxRange": 300,
-      "iconPath": "mossberg_500.png", "muzzleOffset": { "x": 55.0, "y": 0.0 }
+      "iconPath": "assets/ui/icons/mossberg_500.png", "muzzleOffset": { "x": 55.0, "y": 0.0 }
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/mossberg_500.atlas",
+        "atlasPath": "assets/data/textures/entities/weapons/mossberg_500.atlas",
         "regionName": "idle"
       }
     }

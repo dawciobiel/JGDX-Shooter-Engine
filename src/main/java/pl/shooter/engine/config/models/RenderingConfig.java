@@ -48,10 +48,10 @@ public class RenderingConfig {
 
     public static class UIConfig {
         public boolean useCustomCursor = true;
-        public String cursorImagePath = "crosshairs/image0000.png";
-        public String defaultCrosshair = "crosshairs/image0000.png";
-        public String defaultWeaponIconPath = "icons/weapon_default.png";
-        public String dialogueFontPath = "data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
+        public String cursorImagePath = "assets/ui/crosshairs/image0000.png";
+        public String defaultCrosshair = "assets/ui/crosshairs/image0000.png";
+        public String defaultWeaponIconPath = "assets/ui/icons/default.png";
+        public String dialogueFontPath = "assets/data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
         
         public float crosshairSize = 32f;
         public float cursorSize = 32f;

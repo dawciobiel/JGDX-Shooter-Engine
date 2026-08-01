@@ -15,7 +15,7 @@
     "Health": { "hp": 80, "maxHp": 80, "bloodColor": "#8B4513" },
     "Renderer": { "properties": { "primaryColor": "#2196F3" } },
     "BehaviorTree": {
-      "treePaths": ["entities/ai/zombie_sniper.tree"]
+      "treePaths": ["assets/entities/ai/zombie_sniper.tree"]
     },
     "AI": {
       "behavior": "WANDER",

@@ -8,7 +8,7 @@
         "radius": 18,
         "isCircle": true,
         "useWeaponGraphic": true,
-        "atlasPath": "data/textures/entities/player/soldier.atlas",
+        "atlasPath": "assets/data/textures/entities/player/soldier.atlas",
         "regionName": "idle",
         "width": 64,
         "height": 64,
@@ -17,9 +17,9 @@
     },
     "Animation": {
       "config": {
-        "IDLE": { "type": "ATLAS", "path": "data/textures/entities/player/soldier.atlas", "region": "idle", "frameDuration": 0.1 },
-        "MOVE": { "type": "ATLAS", "path": "data/textures/entities/player/walk_E.atlas", "region": "walk_E", "frameDuration": 0.1 },
-        "DIE": { "type": "ATLAS", "path": "data/textures/entities/player/soldier.atlas", "region": "die", "frameDuration": 0.1 }
+        "IDLE": { "type": "ATLAS", "path": "assets/data/textures/entities/player/soldier.atlas", "region": "idle", "frameDuration": 0.1 },
+        "MOVE": { "type": "ATLAS", "path": "assets/data/textures/entities/player/walk_E.atlas", "region": "walk_E", "frameDuration": 0.1 },
+        "DIE": { "type": "ATLAS", "path": "assets/data/textures/entities/player/soldier.atlas", "region": "die", "frameDuration": 0.1 }
       },
       "width": 64,
       "height": 64

@@ -14,10 +14,10 @@ brightness = 1.0
 
 [screen.ui]
 useCustomCursor = true
-cursorImagePath = "crosshairs/image0000.png"
-defaultCrosshair = "crosshairs/image0000.png"
-defaultWeaponIconPath = "icons/default.png"
-dialogueFontPath = "data/fonts/Noto_Sans/static/NotoSans-Regular.ttf"
+cursorImagePath = "assets/ui/crosshairs/image0000.png"
+defaultCrosshair = "assets/ui/crosshairs/image0000.png"
+defaultWeaponIconPath = "assets/ui/icons/default.png"
+dialogueFontPath = "assets/data/fonts/Noto_Sans/static/NotoSans-Regular.ttf"
 hudBackgroundColor = "#333333AA"
 crosshairSize = 48.0
 cursorSize = 48.0
@@ -26,4 +26,4 @@ crosshairColor = "#00FF00"
 [screen.ui.crosshairMap]
 # Zdefiniowane w broniach (crosshairPath)
 # Tutaj można dodać jedynie profile ogólne dla AimProfileComponent
-default = "crosshairs/image0000.png"
+default = "assets/ui/crosshairs/image0000.png"

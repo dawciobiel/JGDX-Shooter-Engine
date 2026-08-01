@@ -231,12 +231,8 @@ public class SlotListElement extends HUDElement {
         if (iconPath == null || iconPath.isEmpty()) return null;
         if (textureCache.containsKey(iconPath)) return textureCache.get(iconPath);
 
-        String resolved = iconPath;
-        if (!iconPath.contains("assets/")) {
-            resolved = assetService.resolveUIAsset(iconPath);
-            if (resolved == null) resolved = assetService.resolveUIAsset("icons/" + iconPath);
-        }
-        Texture tex = resolved != null ? assetService.getTexture(resolved) : null;
+        // Full path from the prefab or the HUD layout; no prefix guessing here any more.
+        Texture tex = assetService.getTexture(iconPath);
         textureCache.put(iconPath, tex);
         return tex;
     }

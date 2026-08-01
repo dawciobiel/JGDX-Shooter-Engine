@@ -158,7 +158,7 @@ public class SaveService {
                         pl.shooter.engine.ecs.components.AnimationComponent.State state = entry.getKey();
                         pl.shooter.engine.ecs.components.AnimationComponent.AnimationData data = entry.getValue();
                         if ("ATLAS".equalsIgnoreCase(data.type)) {
-                            String resolvedPath = assetService.resolvePath(data.path, "sprites");
+                            String resolvedPath = assetService.resolvePath(data.path);
                             if (resolvedPath != null) {
                                 com.badlogic.gdx.graphics.g2d.TextureAtlas atlas = assetService.getAtlas(resolvedPath);
                                 com.badlogic.gdx.utils.Array<com.badlogic.gdx.graphics.g2d.TextureAtlas.AtlasRegion> regions = atlas.findRegions(data.region);

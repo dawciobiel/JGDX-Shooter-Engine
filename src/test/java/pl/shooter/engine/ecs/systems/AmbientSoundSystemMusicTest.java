@@ -41,7 +41,7 @@ class AmbientSoundSystemMusicTest {
         audioService = mock(AudioService.class);
         AssetService assetService = mock(AssetService.class);
         // The real resolver looks the file up on disk; here every path resolves to itself.
-        when(assetService.resolvePath(anyString(), anyString())).thenAnswer(call -> call.getArgument(0));
+        when(assetService.resolvePath(anyString())).thenAnswer(call -> call.getArgument(0));
         when(audioService.playLoop(anyString(), anyFloat())).thenReturn(11L);
 
         system = new AmbientSoundSystem(new EntityManager(), new EventBus(), audioService, assetService);

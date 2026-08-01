@@ -9,7 +9,7 @@
   ],
   "components": {
     "Weapon": {
-      "id": "railgun_std", "crosshairPath": "crosshairs/image0004.png",
+      "id": "railgun_std", "crosshairPath": "assets/ui/crosshairs/image0004.png",
       "name": "Railgun X1",
       "ammoId": "energy_cell",
       "fireModes": {
@@ -18,11 +18,11 @@
       },
       "beamWidth": 4.0,
       "shootSound": "assets/audio/entities/weapons/railgun_std/shoot.wav",
-      "iconPath": "railgun_std.png", "muzzleOffset": { "x": 50.0, "y": 0.0 }
+      "iconPath": "assets/ui/icons/railgun_std.png", "muzzleOffset": { "x": 50.0, "y": 0.0 }
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/railgun_std.atlas",
+        "atlasPath": "assets/data/textures/entities/weapons/railgun_std.atlas",
         "regionName": "idle",
         "width": 32,
         "height": 16,

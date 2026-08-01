@@ -27,27 +27,27 @@ sam pyta, czy już czas (sekcja 4.2).
 
 ## 2. Rozwiązywanie ścieżek — najczęstsze źródło cichych błędów
 
-**To najważniejsza sekcja tego dokumentu.** Silnik ma **cztery** różne reguły
-rozwiązywania ścieżek do assetów i piąty przypadek, w którym nie rozwiązuje ich
-wcale. Pomyłka nie kończy się wyjątkiem — resolver zwraca `null`, wołający
-sprawdza `!= null` i idzie dalej, więc **dźwięku po prostu nie ma**.
+**Od 2026-08-01 reguła jest jedna.** Wcześniej silnik miał **cztery** różne
+reguły rozwiązywania ścieżek i piąty przypadek, w którym nie rozwiązywał ich
+wcale — a pomyłka nie kończyła się wyjątkiem, tylko cichym `null`, więc dźwięku
+po prostu nie było.
 
 | Reguła | Buduje | Używana przez |
 |---|---|---|
-| `resolvePath(v, _)` | `v`, potem `assets/v` — **drugi argument jest ignorowany** | soundscape mapy, pętla pogody, ambient terenu, muzyka mapy |
-| `resolveByConfigKey(k, v)` | `assets/<kategoria z KEY_TO_CATEGORY>/v` | pola prefabów: `shootSound`, `reloadSound`, `iconPath`, … |
-| `resolveAudioPath(f, kat, mapId)` | `assets/audio/<kat>/global/f` (lub `…/maps/<mapId>/f`) | globalne fallbacki: domyślny strzał, `pickup`, `explosion` |
-| `resolveUIAsset(v)` | `assets/ui/v` | `default_icon` w `hud-layout.json` |
-| **brak** | wartość używana **dosłownie** | `SoundDefinition.paths` — wprost do `Gdx.files.internal` |
+| `resolvePath(v)` | **nic** — `v` musi być pełną ścieżką od korzenia repo; sprawdzane jest tylko istnienie pliku | wszystkie odwołania do assetów w konfiguracji |
+| `resolveAudioPath(f, kat, mapId)` | `assets/audio/<kat>/global/f` | **wyłącznie** zaszyte w kodzie fallbacki: domyślny strzał, `pickup`, `explosion` |
 
 Wnioski praktyczne:
 
-- W `SoundComponent` ścieżki **muszą** zawierać prefiks `assets/`. To jedyne pola
-  dźwiękowe bez resolvera.
-- `resolvePath` ignoruje drugi argument, więc `resolvePath("water_loop.wav", "audio/ambience")`
-  szuka `water_loop.wav` i `assets/water_loop.wav` — **nie** w `audio/ambience/`.
-  Ścieżkę trzeba podać od korzenia assetów.
-- `resolveAudioPath` przyjmuje w nazwie podścieżkę, bo katalogi globalne są
+- **Każde** odwołanie do assetu w configu zaczyna się od `assets/`. Pilnuje tego
+  `AssetReferenceConsistencyTest.everyAssetReferenceIsAFullPath` — pierwsza
+  relatywna ścieżka wywala build.
+- `SoundDefinition.paths` nie jest już wyjątkiem: wcześniej było jedynym polem
+  bez resolvera, dziś wszystkie działają tak samo.
+- `resolvePath` **nie naprawia** ścieżki relatywnej — loguje ostrzeżenie
+  i zwraca `null`. Zgadywanie prefiksu to właśnie to, co zostało usunięte.
+- `resolveAudioPath` zostaje, bo nie rozwiązuje odwołań z configu, a **składa**
+  nazwy zaszyte w kodzie. Przyjmuje w nazwie podścieżkę, bo katalogi globalne są
   wewnątrz dalej podzielone (`weapons/default/shoot.wav`).
 
 Te reguły były już źródłem czterech osobnych usterek — dlatego pilnuje ich

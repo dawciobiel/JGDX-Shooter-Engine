@@ -26,7 +26,7 @@
       "properties": {
         "primaryColor": "#FF7043",
         "radius": 24,
-        "atlasPath": "data/textures/entities/projectiles/flame/flame.atlas",
+        "atlasPath": "assets/data/textures/entities/projectiles/flame/flame.atlas",
         "regionName": "flame",
         "width": 128,
         "height": 128,
@@ -37,7 +37,7 @@
       "config": {
         "IDLE": {
           "type": "ATLAS",
-          "path": "data/textures/entities/projectiles/flame/flame.atlas",
+          "path": "assets/data/textures/entities/projectiles/flame/flame.atlas",
           "region": "flame",
           "frameDuration": 0.025,
           "looping": true

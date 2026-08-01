@@ -43,7 +43,7 @@
         "isCircle": true,
         "radius": 3.0,
         "primaryColor": "#B0B8C0",
-        "atlasPath": "data/textures/entities/weapons/knife_wz98.atlas",
+        "atlasPath": "assets/data/textures/entities/weapons/knife_wz98.atlas",
         "regionName": "idle",
         "width": 36,
         "height": 36,

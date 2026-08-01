@@ -9,7 +9,7 @@
   ],
   "components": {
     "Weapon": {
-      "id": "m1_bazooka", "crosshairPath": "crosshairs/image0003.png",
+      "id": "m1_bazooka", "crosshairPath": "assets/ui/crosshairs/image0003.png",
       "name": "M1 Bazooka",
       "ammoId": "AMMUNITION_60mm_warhead",
       "fireModes": {
@@ -17,11 +17,11 @@
       },
       "fireRate": 1.5,
       "magazineSize": 1,
-      "iconPath": "m1_bazooka.png", "muzzleOffset": { "x": 60.0, "y": 0.0 }
+      "iconPath": "assets/ui/icons/m1_bazooka.png", "muzzleOffset": { "x": 60.0, "y": 0.0 }
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/m1_bazooka.atlas",
+        "atlasPath": "assets/data/textures/entities/weapons/m1_bazooka.atlas",
         "regionName": "idle",
         "width": 32,
         "height": 16

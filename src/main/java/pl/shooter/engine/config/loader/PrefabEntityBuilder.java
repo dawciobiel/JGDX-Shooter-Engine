@@ -141,7 +141,7 @@ public class PrefabEntityBuilder implements EntityBuilder<Entity> {
                     throw new IllegalStateException("Animation state '" + state + "' of type 'ATLAS' is missing 'region' (region name prefix).");
                 }
 
-                String resolvedPath = assetService.resolvePath(data.path, "sprites");
+                String resolvedPath = assetService.resolvePath(data.path);
                 if (resolvedPath == null) {
                     throw new IllegalStateException("Animation atlas file not found for state '" + state + "': " + data.path);
                 }

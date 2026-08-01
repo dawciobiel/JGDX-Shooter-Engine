@@ -44,11 +44,11 @@ class AssetReferenceConsistencyTest {
      */
     private static final Map<String, String> ACCEPTED_GAPS = Map.ofEntries(
             // Missing recordings. The paths are shaped correctly, so dropping the files in is enough.
-            Map.entry("audio/ambience/water_loop.wav", "terrain ambience not recorded yet"),
-            Map.entry("audio/ambience/mud_loop.wav", "terrain ambience not recorded yet"),
-            Map.entry("audio/ambience/metal_loop.wav", "terrain ambience not recorded yet"),
-            Map.entry("audio/ambience/fire_loop.wav", "terrain ambience not recorded yet"),
-            Map.entry("audio/sfx/traps/trigger.wav", "TRAP trigger sound not recorded yet"),
+            Map.entry("assets/audio/ambience/water_loop.wav", "terrain ambience not recorded yet"),
+            Map.entry("assets/audio/ambience/mud_loop.wav", "terrain ambience not recorded yet"),
+            Map.entry("assets/audio/ambience/metal_loop.wav", "terrain ambience not recorded yet"),
+            Map.entry("assets/audio/ambience/fire_loop.wav", "terrain ambience not recorded yet"),
+            Map.entry("assets/audio/sfx/traps/trigger.wav", "TRAP trigger sound not recorded yet"),
             // Weapons still being built — prefab exists, assets do not. See docs/tasks.md.
             Map.entry("assets/audio/entities/weapons/c4/reload.wav", "WEAPON_c4_kit unfinished"),
             Map.entry("assets/audio/entities/weapons/c4/empty.wav", "WEAPON_c4_kit unfinished"),
@@ -57,55 +57,19 @@ class AssetReferenceConsistencyTest {
             Map.entry("assets/audio/entities/weapons/landmine/reload.wav", "WEAPON_landmine_kit unfinished"),
             Map.entry("assets/audio/entities/weapons/landmine/empty.wav", "WEAPON_landmine_kit unfinished"),
             // Textures for the same three weapons and their projectiles — no atlases, no icons yet.
-            Map.entry("data/textures/entities/weapons/c4_kit.atlas", "WEAPON_c4_kit unfinished"),
-            Map.entry("data/textures/entities/weapons/grenade_launcher.atlas", "WEAPON_grenade_launcher unfinished"),
-            Map.entry("data/textures/entities/weapons/landmine_kit.atlas", "WEAPON_landmine_kit unfinished"),
-            Map.entry("c4_kit.png", "WEAPON_c4_kit unfinished; HUD icon, resolved under assets/ui/icons/"),
-            Map.entry("grenade_launcher.png", "WEAPON_grenade_launcher unfinished; HUD icon"),
-            Map.entry("landmine_kit.png", "WEAPON_landmine_kit unfinished; HUD icon"),
-            Map.entry("data/textures/entities/projectiles/c4_charge/c4_charge.atlas", "PROJECTILE_c4_charge unfinished"),
-            Map.entry("data/textures/entities/projectiles/grenade_std/grenade_std.atlas", "PROJECTILE_grenade_std unfinished"),
-            Map.entry("data/textures/entities/projectiles/landmine/landmine.atlas", "PROJECTILE_landmine unfinished"));
+            Map.entry("assets/data/textures/entities/weapons/c4_kit.atlas", "WEAPON_c4_kit unfinished"),
+            Map.entry("assets/data/textures/entities/weapons/grenade_launcher.atlas", "WEAPON_grenade_launcher unfinished"),
+            Map.entry("assets/data/textures/entities/weapons/landmine_kit.atlas", "WEAPON_landmine_kit unfinished"),
+            Map.entry("assets/ui/icons/c4_kit.png", "WEAPON_c4_kit unfinished; HUD icon, resolved under assets/ui/icons/"),
+            Map.entry("assets/ui/icons/grenade_launcher.png", "WEAPON_grenade_launcher unfinished; HUD icon"),
+            Map.entry("assets/ui/icons/landmine_kit.png", "WEAPON_landmine_kit unfinished; HUD icon"),
+            Map.entry("assets/data/textures/entities/projectiles/c4_charge/c4_charge.atlas", "PROJECTILE_c4_charge unfinished"),
+            Map.entry("assets/data/textures/entities/projectiles/grenade_std/grenade_std.atlas", "PROJECTILE_grenade_std unfinished"),
+            Map.entry("assets/data/textures/entities/projectiles/landmine/landmine.atlas", "PROJECTILE_landmine unfinished"));
 
     /** Extensions treated as asset references. */
     private static final List<String> ASSET_EXTENSIONS = List.of(".wav", ".mp3", ".ogg", ".png", ".atlas");
 
-    /**
-     * JSON keys whose value is resolved through {@code AssetService.resolveByConfigKey}, i.e. built
-     * as {@code assets/<category>/<value>} rather than taken relative to the assets root.
-     * <p>
-     * Deliberately narrower than the production map, which also lists {@code backgroundMusic}: the
-     * only place that key appears is a map config, and those are read through {@code resolvePath}
-     * (in {@code PreloadService} and {@code AmbientSoundSystem}), never through
-     * {@code resolveByConfigKey}. Modelling it as a keyed lookup here would build
-     * {@code assets/audio/audio/music/…} and report a working path as broken.
-     */
-    private static final Map<String, String> KEY_TO_CATEGORY = Map.ofEntries(
-            Map.entry("shootSound", "audio"),
-            Map.entry("reloadSound", "audio"),
-            Map.entry("emptySound", "audio"),
-            Map.entry("idleSound", "audio"),
-            Map.entry("hitSound", "audio"),
-            Map.entry("deathSound", "audio"),
-            Map.entry("walkSound", "audio"),
-            Map.entry("crosshairPath", "ui"),
-            Map.entry("iconPath", "ui/icons"));
-
-    /** Keys read through {@code AssetService.resolveUIAsset}, which prefixes {@code assets/ui/}. */
-    private static final Set<String> UI_ASSET_KEYS = Set.of("default_icon");
-
-    /**
-     * {@code SoundDefinition.paths} entries. These go through no resolver at all — {@code
-     * SoundSystem} hands the value straight to {@code Gdx.files.internal}, so the path has to be
-     * usable as written, including the {@code assets/} prefix. Checking only the literal candidate
-     * makes the test reject a path that {@code resolvePath} would have accepted but the runtime
-     * would not.
-     * <p>
-     * Deliberately the plural {@code paths}: the singular {@code path} is taken by animation configs,
-     * which <em>are</em> resolved relative to the assets root, so sharing the key would make one of
-     * the two wrong.
-     */
-    private static final Set<String> LITERAL_PATH_KEYS = Set.of("paths");
 
     private static final String ASSETS_ROOT = "assets";
 
@@ -139,30 +103,19 @@ class AssetReferenceConsistencyTest {
         return ASSET_EXTENSIONS.stream().anyMatch(lower::endsWith);
     }
 
-    /** Mirrors {@code AssetService.resolvePath}: the value as-is, then under the assets root. */
-    private static List<String> genericCandidates(String value) {
-        return List.of(value, ASSETS_ROOT + "/" + value);
-    }
-
-    /** Mirrors {@code AssetService.resolveByConfigKey} for a known key. */
-    private static List<String> byKeyCandidates(String value, String category) {
-        if (value.startsWith(ASSETS_ROOT + "/")) {
-            return List.of(value);
-        }
-        return List.of(ASSETS_ROOT + "/" + category + "/" + value);
-    }
-
     /** Mirrors {@code AssetService.resolveAudioPath} with a null map id. */
     private static List<String> audioCandidates(String fileName, String category) {
         return List.of(ASSETS_ROOT + "/audio/" + category + "/global/" + fileName);
     }
 
-    /** Mirrors {@code AssetService.resolveUIAsset}, which also accepts an already-absolute path. */
-    private static List<String> uiCandidates(String value) {
-        if (value.contains(ASSETS_ROOT + "/")) {
-            return List.of(value);
-        }
-        return List.of(ASSETS_ROOT + "/ui/" + value);
+    /**
+     * The rule for <em>configuration</em> paths, which is a different one and stays: {@code ConfigLoader}
+     * and {@code PrefabService} accept a path as given or prepend {@code assets/}. Used here for prefab
+     * and template references, not for asset references — those are full paths and checked literally.
+     */
+    private static List<String> configPathCandidates(String value) {
+        if (value.startsWith(ASSETS_ROOT + "/")) return List.of(value);
+        return List.of(value, ASSETS_ROOT + "/" + value);
     }
 
     private static void collectFromJson(JsonNode node, String key, String origin, List<Reference> out) {
@@ -171,19 +124,11 @@ class AssetReferenceConsistencyTest {
         } else if (node.isArray()) {
             node.forEach(child -> collectFromJson(child, key, origin, out));
         } else if (node.isTextual() && looksLikeAsset(node.asText())) {
+            // One rule: the reference is a full path from the repository root, and it either exists
+            // or it does not. Modelling the old three rules meant this test had to know which JSON key
+            // a value sat under before it could say where the file should be.
             String value = node.asText();
-            String category = KEY_TO_CATEGORY.get(key);
-            List<String> candidates;
-            if (LITERAL_PATH_KEYS.contains(key)) {
-                candidates = List.of(value);
-            } else if (UI_ASSET_KEYS.contains(key)) {
-                candidates = uiCandidates(value);
-            } else if (category != null) {
-                candidates = byKeyCandidates(value, category);
-            } else {
-                candidates = genericCandidates(value);
-            }
-            out.add(new Reference(value, origin + " (" + key + ")", candidates));
+            out.add(new Reference(value, origin + " (" + key + ")", List.of(value)));
         }
     }
 
@@ -260,14 +205,14 @@ class AssetReferenceConsistencyTest {
         if (node.isObject()) {
             node.fields().forEachRemaining(e -> {
                 if (looksLikePrefabPath(e.getKey())) {
-                    out.add(new Reference(e.getKey(), origin + " (key)", genericCandidates(e.getKey())));
+                    out.add(new Reference(e.getKey(), origin + " (key)", configPathCandidates(e.getKey())));
                 }
                 collectPrefabPaths(e.getValue(), origin, out);
             });
         } else if (node.isArray()) {
             node.forEach(child -> collectPrefabPaths(child, origin, out));
         } else if (node.isTextual() && looksLikePrefabPath(node.asText())) {
-            out.add(new Reference(node.asText(), origin, genericCandidates(node.asText())));
+            out.add(new Reference(node.asText(), origin, configPathCandidates(node.asText())));
         }
     }
 
@@ -300,7 +245,7 @@ class AssetReferenceConsistencyTest {
                 while (generic.find()) {
                     String value = generic.group(1);
                     if (!looksLikeAsset(value)) continue;
-                    out.add(new Reference(value, origin + " (resolvePath)", genericCandidates(value)));
+                    out.add(new Reference(value, origin + " (resolvePath)", configPathCandidates(value)));
                 }
             }
         }
@@ -327,6 +272,35 @@ class AssetReferenceConsistencyTest {
                 %d prefab/template reference(s) point at a file that does not exist:
 
                 %s""".formatted(broken.size(), String.join("\n", broken)));
+    }
+
+    /**
+     * Every asset reference in the configuration is a full path from the repository root.
+     * <p>
+     * This is what keeps the single rule single. Three resolvers used to differ by which prefix they
+     * guessed — {@code assets/} for one, {@code assets/ui/} for another, a directory from a table keyed
+     * by JSON field name for the third — so a reference could not be read without knowing which key it
+     * sat under, and several call sites carried their own {@code "icons/" +} fallbacks to cover the
+     * difference. All of that collapsed once every value became a full path; the first relative value to
+     * come back would make a second rule necessary again, so it fails here instead.
+     * <p>
+     * Configuration paths are a separate matter and are not covered: {@code templates}, prefab and map
+     * references go through {@code ConfigLoader}, which still accepts either form. See
+     * {@link #configPathCandidates}.
+     */
+    @Test
+    void everyAssetReferenceIsAFullPath() throws IOException {
+        List<String> relative = configReferences().stream()
+                .filter(r -> !r.raw().startsWith(ASSETS_ROOT + "/"))
+                .map(r -> "  " + r.origin() + ": \"" + r.raw() + "\"")
+                .sorted()
+                .toList();
+
+        assertTrue(relative.isEmpty(),
+                () -> relative.size() + " asset reference(s) are not full paths.\n\n"
+                      + "Every reference must start with \"" + ASSETS_ROOT + "/\" so that one rule "
+                      + "resolves all of them: verify the file exists, nothing else.\n\n"
+                      + String.join("\n", relative));
     }
 
     @Test
@@ -412,7 +386,7 @@ class AssetReferenceConsistencyTest {
         Set<String> resolvedAnyway = new LinkedHashSet<>();
         for (String raw : ACCEPTED_GAPS.keySet()) {
             boolean exists = Stream.concat(
-                            genericCandidates(raw).stream(),
+                            configPathCandidates(raw).stream(),
                             Stream.of(ASSETS_ROOT + "/audio/sfx/global/" + raw))
                     .anyMatch(c -> Files.exists(repoRoot.resolve(c)));
             if (exists) resolvedAnyway.add(raw);

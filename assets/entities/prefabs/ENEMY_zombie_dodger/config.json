@@ -15,7 +15,7 @@
     "Health": { "hp": 100, "maxHp": 100, "bloodColor": "#8B0000" },
     "Renderer": { "properties": { "primaryColor": "#00FF00" } },
     "BehaviorTree": {
-      "treePaths": ["entities/ai/zombie_dodger.tree"]
+      "treePaths": ["assets/entities/ai/zombie_dodger.tree"]
     },
     "AI": {
       "behavior": "WANDER",

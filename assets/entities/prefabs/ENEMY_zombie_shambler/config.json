@@ -19,7 +19,7 @@
       "detectRange": 500
     },
     "BehaviorTree": {
-      "treePaths": ["entities/ai/zombie_standard.tree"]
+      "treePaths": ["assets/entities/ai/zombie_standard.tree"]
     }
   }
 }

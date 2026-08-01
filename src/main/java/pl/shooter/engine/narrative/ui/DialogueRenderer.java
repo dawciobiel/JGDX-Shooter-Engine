@@ -32,7 +32,7 @@ public DialogueRenderer(DialogueSystem dialogueSystem, I18nService i18nService, 
 
     // Prefer font path from renderingConfig (map specific), fallback to style (default)
     String fontPath = (renderingConfig != null && renderingConfig.getUi().dialogueFontPath != null) 
-                      ? "assets/" + renderingConfig.getUi().dialogueFontPath 
+                      ? renderingConfig.getUi().dialogueFontPath 
                       : style.fontPath;
 
     this.generator = new FreeTypeFontGenerator(Gdx.files.internal(fontPath));

@@ -50,7 +50,7 @@ class PreloadServiceWeatherTest {
         prefabService = mock(PrefabService.class);
         // Only the weather loop exists on disk; everything else (terrain loops, global fallbacks)
         // resolves to null, exactly as it does in the repository today.
-        when(assetService.resolvePath(eq(LOOP), anyString())).thenReturn(RESOLVED);
+        when(assetService.resolvePath(eq(LOOP))).thenReturn(RESOLVED);
     }
 
     private MapData mapWithWeatherLoop(String loop) {
@@ -74,7 +74,7 @@ class PreloadServiceWeatherTest {
         // entry and leave the loop to decode during play anyway.
         PreloadService.preloadMapAssets(mapWithWeatherLoop(LOOP), assetService, audioService, prefabService);
 
-        verify(assetService).resolvePath(LOOP, "audio/ambience");
+        verify(assetService).resolvePath(LOOP);
     }
 
     @Test

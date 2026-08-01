@@ -36,6 +36,6 @@
     "onUpdate": null
   },
   "ui": {
-    "dialogueFontPath": "data/fonts/Roboto/static/Roboto-Regular.ttf"
+    "dialogueFontPath": "assets/data/fonts/Roboto/static/Roboto-Regular.ttf"
   }
 }

@@ -128,11 +128,11 @@ public class LoadingState extends GameState {
     private BitmapFont createFont() {
         String fontPath = (renderingConfig != null && renderingConfig.getUi().dialogueFontPath != null)
                           ? renderingConfig.getUi().dialogueFontPath
-                          : "data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
+                          : "assets/data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
 
         com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator generator =
             new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator(
-                com.badlogic.gdx.Gdx.files.internal("assets/" + fontPath));
+                com.badlogic.gdx.Gdx.files.internal(fontPath));
         com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter parameter =
             new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter();
         parameter.size = 16;
@@ -186,7 +186,7 @@ public class LoadingState extends GameState {
         
         // Use RenderingConfig for UI cursor
         if (renderingConfig.getUi().useCustomCursor && renderingConfig.getUi().cursorImagePath != null) {
-            String resolved = assetService.resolveUIAsset(renderingConfig.getUi().cursorImagePath);
+            String resolved = renderingConfig.getUi().cursorImagePath;
             if (resolved != null) assetService.loadTexture(resolved);
         }
         

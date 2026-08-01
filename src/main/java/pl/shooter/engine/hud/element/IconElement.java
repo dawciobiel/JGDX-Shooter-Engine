@@ -142,29 +142,15 @@ public class IconElement extends HUDElement {
     
     private Texture loadWeaponTexture(WeaponComponent weapon) {
         if (weapon.iconPath == null) return null;
-        
-        String iconPath = weapon.iconPath;
-        
-        if (!iconPath.contains("assets/")) {
-            iconPath = assetService.resolveUIAsset(iconPath);
-            if (iconPath == null) {
-                iconPath = assetService.resolveUIAsset("icons/" + weapon.iconPath);
-            }
-        }
-        
-        if (iconPath != null) {
-            return assetService.getTexture(iconPath);
-        }
-
-        return null;
+        // A full path straight from the prefab. The two resolveUIAsset attempts that used to sit here —
+        // the value as given, then with "icons/" glued in front — existed only because some references
+        // were relative and some were not.
+        return assetService.getTexture(weapon.iconPath);
     }
 
-    /** Resolve the default-icon path via the UI resolver ("icons/default.png" -> "assets/ui/icons/default.png"). */
+    /** The default icon, declared in hud-layout.json as a full path like every other reference. */
     private String resolveDefaultIcon() {
-        if (defaultIcon == null) return null;
-        if (defaultIcon.contains("assets/")) return defaultIcon;
-        String resolved = assetService.resolveUIAsset(defaultIcon);
-        return resolved != null ? resolved : defaultIcon;
+        return defaultIcon;
     }
 
     public void clearCache() {

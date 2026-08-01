@@ -132,16 +132,27 @@ Konfiguracja mapy jest osobna i leży przy samej mapie:
 
 ## 4. Rozwiązywanie zasobów binarnych (AssetService)
 
-`AssetService` rozwiązuje ścieżki kaskadowo (map-local → współdzielone →
-globalne):
+**Jedna reguła:** odwołanie do assetu w konfiguracji jest **pełną ścieżką od
+korzenia repozytorium**, zaczynającą się od `assets/`. `AssetService.resolvePath`
+sprawdza wyłącznie, czy plik istnieje — ścieżki relatywnej nie naprawia, tylko
+loguje ostrzeżenie i zwraca `null`.
 
-1. **Map-local**: `world/maps/<id>/local/...`
-2. **Współdzielona encja**: `assets/entities/<id>/<type>/<file>`
-3. **Wspólne dla świata**: `world/<type>/common/<file>`
-4. **Globalne kategorie**: `ui/`, `audio/` itd.
+Do 2026-08-01 były trzy reguły, różniące się tym, jaki prefiks zgadywały:
+`resolvePath` próbował wartości i `assets/` + wartość, `resolveUIAsset` doklejał
+`assets/ui/`, a `resolveByConfigKey` wybierał katalog z tabeli kluczowanej nazwą
+pola JSON. Skutek: nie dało się przeczytać odwołania, nie wiedząc, pod jakim
+kluczem stoi, a połowa wołających nosiła własne awaryjne doklejki `"icons/" +`.
+Wszystkie 104 odwołania relatywne zostały przepisane na pełne ścieżki, dwa
+resolvery usunięte, a `AssetReferenceConsistencyTest.everyAssetReferenceIsAFullPath`
+wywala build przy pierwszym nawrocie.
 
-Audio: `audio/<kategoria>/maps/<mapId>/<file>` → fallback
-`audio/<kategoria>/global/<file>`.
+Osobna sprawa, **nieobjęta** tą regułą: ścieżki do **configów** (`templates`,
+prefaby, mapy) idą przez `ConfigLoader` i `PrefabService`, które nadal przyjmują
+wartość jak jest albo doklejają `assets/`.
+
+Zostaje też `resolveAudioPath(nazwa, kategoria, mapId)` — ale on nie rozwiązuje
+odwołań z configu, tylko **składa** nazwy zaszyte w kodzie (domyślny strzał,
+`pickup`, `explosion`).
 
 ## 5. Korzyści
 
