@@ -1,66 +1,34 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Projectile Prefab",
+  "description": "A projectile prefab, e.g. assets/entities/prefabs/PROJECTILE_rocket_std. This file is a per-role entry point: it fixes the expected \"type\" and otherwise defers to the one component contract in entity.schema.json via $ref, so it cannot drift from what the engine actually registers. It used to keep its own partial copy of the component list, which is exactly how it did drift.",
   "type": "object",
   "properties": {
-    "version": { "type": "string" },
-    "type": { "type": "string", "const": "PROJECTILE" },
-    "components": {
-      "type": "object",
-      "properties": {
-        "Projectile": {
-          "type": "object",
-          "properties": {
-            "damage":        { "type": "number" },
-            "speed":         { "type": "number" },
-            "lifetime":      { "type": "number" },
-            "piercing":      { "type": "boolean", "description": "Deprecated: użyj behavior=PIERCING" },
-            "knockbackForce":{ "type": "number" },
-            "behavior": {
-              "type": "string",
-              "enum": ["STANDARD", "PIERCING", "BOUNCING", "EXPLODING", "SPLITTING"],
-              "description": "Strategia pocisku przy kontakcie ze ścianą lub encją."
-            },
-            "maxBounces": {
-              "type": "integer",
-              "minimum": 0,
-              "description": "BOUNCING: maksymalna liczba odbić przed śmiercią pocisku."
-            },
-            "bounceDamping": {
-              "type": "number",
-              "minimum": 0.0,
-              "maximum": 1.0,
-              "description": "BOUNCING: mnożnik prędkości po każdym odbiciu (0=brak energii, 1=brak strat)."
-            },
-            "fuseTimer": {
-              "type": "number",
-              "minimum": 0.0,
-              "description": "Czas (sekundy) do wymuszonego zniszczenia pocisku. Wartość <= 0 wyłącza zapalnik."
-            },
-            "tags": {
-              "type": "array",
-              "items": { "type": "string" },
-              "description": "Lista tagów identyfikujących właściwości pocisku (np. 'fire', 'plasma')."
-            },
-            "statusEffectType": {
-              "type": "string",
-              "enum": ["BURNING", "SLOW", "STUN"],
-              "description": "Typ efektu statusu nakładanego przy trafieniu."
-            },
-            "statusEffectValue": {
-              "type": "number",
-              "description": "Wartość efektu (np. DPS dla BURNING, procent spowolnienia dla SLOW)."
-            },
-            "statusEffectDuration": {
-              "type": "number",
-              "description": "Czas trwania efektu statusu w sekundach."
-            }
-          },
-          "required": ["damage", "speed"]
-        }
+    "version": {
+      "type": "string",
+      "default": "1.0.0"
+    },
+    "type": {
+      "const": "PROJECTILE"
+    },
+    "parent": {
+      "type": "string",
+      "description": "Older single-inheritance mechanism; prefer \"templates\"."
+    },
+    "templates": {
+      "type": "array",
+      "items": {
+        "type": "string"
       },
-      "required": ["Projectile"]
+      "description": "Template fragments to deep-merge in declaration order, relative to assets/."
+    },
+    "components": {
+      "$ref": "entity.schema.json#/definitions/components"
     }
   },
-  "required": ["type", "components"]
+  "required": [
+    "type",
+    "components"
+  ],
+  "additionalProperties": false
 }

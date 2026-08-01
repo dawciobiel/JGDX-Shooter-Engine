@@ -166,6 +166,73 @@ class EntityAssetSchemaTest {
                 "the template schema no longer references the shared component definition");
     }
 
+    /**
+     * Every per-role prefab schema must defer to the shared contract rather than list components itself.
+     * <p>
+     * These four are the reason this assertion exists. Each kept its own partial copy of the component
+     * list and every one of them had drifted: {@code weapon} described 26 of 33 fields, {@code
+     * projectile} 13 of 17, {@code character} listed {@code Sound.soundPaths} — the pre-rewrite sound
+     * format {@code SoundComponent} dropped without backward compatibility — and {@code ammo} described
+     * an {@code Ammo} component with five fields that exist on no registered component and in no asset.
+     * A prefab author following either of the last two would have written a block the engine discards
+     * without a word.
+     */
+    @Test
+    void everyPerRoleSchemaDefersToTheSharedComponentContract() throws IOException {
+        List<String> problems = new ArrayList<>();
+
+        for (String name : List.of("ammo", "character", "projectile", "weapon")) {
+            JsonNode schema = MAPPER.readTree(
+                    Files.readString(repoRoot.resolve("docs/schemas/" + name + ".schema.json")));
+            JsonNode components = schema.path("properties").path("components");
+
+            if (!components.has("$ref")) {
+                problems.add(name + ".schema.json describes components itself instead of $ref-ing "
+                        + "entity.schema.json#/definitions/components");
+            } else if (!"entity.schema.json#/definitions/components".equals(components.get("$ref").asText())) {
+                problems.add(name + ".schema.json points its $ref somewhere else: "
+                        + components.get("$ref").asText());
+            }
+        }
+
+        assertEquals(List.of(), problems, "a second copy of the component list is how these drifted before");
+    }
+
+    @Test
+    void theSchemaDescribesTheCompositionMechanismThePrefabsActuallyUse() throws IOException {
+        // 54 of the 55 prefabs are composed with "templates" and none use "parent", yet the schema
+        // described only "parent" — so the one key every prefab depends on was undocumented, and
+        // tightening additionalProperties at the file level would have rejected all of them.
+        JsonNode schema = MAPPER.readTree(
+                Files.readString(repoRoot.resolve("docs/schemas/entity.schema.json")));
+        JsonNode properties = schema.path("properties");
+
+        assertTrue(properties.has("templates"), "entity.schema.json does not describe 'templates'");
+        assertEquals("array", properties.path("templates").path("type").asText());
+        assertTrue(properties.has("parent"), "entity.schema.json stopped describing 'parent', "
+                + "which PrefabService still reads");
+    }
+
+    @Test
+    void noPrefabCarriesATopLevelKeyTheSchemaDoesNotDescribe() throws IOException {
+        // entity.schema.json now sets additionalProperties: false at the file level, so this is the
+        // asset-side half of that claim: it only holds because every prefab sticks to the five keys
+        // EntityPrefab declares.
+        Set<String> allowed = new LinkedHashSet<>();
+        MAPPER.readTree(Files.readString(repoRoot.resolve("docs/schemas/entity.schema.json")))
+                .path("properties").fieldNames().forEachRemaining(allowed::add);
+
+        List<String> unexpected = new ArrayList<>();
+        for (Path file : prefabFiles()) {
+            JsonNode root = MAPPER.readTree(Files.readString(file));
+            root.fieldNames().forEachRemaining(key -> {
+                if (!allowed.contains(key)) unexpected.add(relative(file) + " has '" + key + "'");
+            });
+        }
+
+        assertEquals(List.of(), unexpected, "top-level prefab keys must be ones the schema describes");
+    }
+
     @Test
     void everyTemplateMatchesTheShapeTheTemplateSchemaDeclares() throws IOException {
         // Deliberately narrow: components is required, and nothing beyond version/type/components is
@@ -195,12 +262,15 @@ class EntityAssetSchemaTest {
 
     /** Prefab configs and template fragments — everything carrying a components block. */
     private static List<Path> entityFiles() throws IOException {
-        List<Path> files = new ArrayList<>();
-        try (Stream<Path> walk = Files.walk(repoRoot.resolve("assets/entities/prefabs"))) {
-            walk.filter(p -> p.getFileName().toString().equals("config.json")).sorted().forEach(files::add);
-        }
+        List<Path> files = new ArrayList<>(prefabFiles());
         files.addAll(templateFiles());
         return files;
+    }
+
+    private static List<Path> prefabFiles() throws IOException {
+        try (Stream<Path> walk = Files.walk(repoRoot.resolve("assets/entities/prefabs"))) {
+            return walk.filter(p -> p.getFileName().toString().equals("config.json")).sorted().toList();
+        }
     }
 
     private static List<Path> templateFiles() throws IOException {

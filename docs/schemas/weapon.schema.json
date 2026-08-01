@@ -1,54 +1,34 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Weapon Prefab",
+  "description": "A weapon prefab, e.g. assets/entities/prefabs/WEAPON_glock_17. This file is a per-role entry point: it fixes the expected \"type\" and otherwise defers to the one component contract in entity.schema.json via $ref, so it cannot drift from what the engine actually registers. It used to keep its own partial copy of the component list, which is exactly how it did drift.",
   "type": "object",
   "properties": {
-    "version": { "type": "string" },
-    "type": { "type": "string", "const": "WEAPON" },
-    "components": {
-      "type": "object",
-      "properties": {
-        "Weapon": {
-          "type": "object",
-          "properties": {
-          "id": { "type": "string" },
-          "name": { "type": "string" },
-          "attackType": { "type": "string", "enum": ["PROJECTILE", "RAYCAST", "CONTINUOUS", "LIGHTNING"] },
-          "ammoId": { "type": ["string", "null"] },
-          "fireModes": { "type": "object" },
-          "fireRate": { "type": "number" },
-          "spread": { "type": "number" },
-          "magazineSize": { "type": "integer" },
-          "consumesAmmo": { "type": "boolean", "default": true, "description": "Whether firing depletes the magazine. false makes the weapon inexhaustible while still naming an ammoId \u2014 a blade, whose ammunition is the blade itself. Kept separate from ammoId so every weapon has the same shape: the id says what strikes the target, this says whether striking uses something up." },
-          "isAutomatic": { "type": "boolean" },
-          "autoReload": { "type": "boolean" },
-          "reloadTime": { "type": "number" },
-          "recoil": { "type": "number" },
-          "maxRange": { "type": "number" },
-          "chainRadius": { "type": "number" },
-          "maxChainTargets": { "type": "integer" },
-          "shakeIntensity": { "type": "number" },
-          "shakeDuration": { "type": "number" },
-          "beamWidth": { "type": "number" },
-          "crosshairPath": { "type": ["string", "null"] },
-          "iconPath": { "type": ["string", "null"] },
-          "muzzleFlashParticle": { "type": ["string", "null"] },
-          "muzzleOffset": {
-            "type": "object",
-            "properties": {
-              "x": { "type": "number" },
-              "y": { "type": "number" }
-            }
-          },
-          "shootSound": { "type": ["string", "null"] },
-          "reloadSound": { "type": ["string", "null"] },
-          "emptySound": { "type": ["string", "null"] }
-        },
-        "required": ["id", "name"]
-        }
+    "version": {
+      "type": "string",
+      "default": "1.0.0"
+    },
+    "type": {
+      "const": "WEAPON"
+    },
+    "parent": {
+      "type": "string",
+      "description": "Older single-inheritance mechanism; prefer \"templates\"."
+    },
+    "templates": {
+      "type": "array",
+      "items": {
+        "type": "string"
       },
-      "required": ["Weapon"]
+      "description": "Template fragments to deep-merge in declaration order, relative to assets/."
+    },
+    "components": {
+      "$ref": "entity.schema.json#/definitions/components"
     }
   },
-  "required": ["type", "components"]
+  "required": [
+    "type",
+    "components"
+  ],
+  "additionalProperties": false
 }
