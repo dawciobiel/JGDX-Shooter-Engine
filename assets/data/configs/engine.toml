@@ -34,7 +34,7 @@ showProfiler = false
 # Statystyki gracza (zabicia, zgony, strzały, celność) trafiają do logu na
 # poziomie DEBUG przy każdym zdarzeniu śmierci z jego udziałem — własnej
 # i każdego zabójstwa. To nie jest nakładka na ekranie.
-logPlayerStats = true
+logPlayerStats = false
 
 [data.performance]
 targetFps = 60
