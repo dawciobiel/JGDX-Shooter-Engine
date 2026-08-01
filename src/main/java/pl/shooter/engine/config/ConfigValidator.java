@@ -25,6 +25,11 @@ public class ConfigValidator {
         spec.define("data.debug.showPaths", false);
         spec.define("data.debug.showEnemySight", false);
         spec.define("data.debug.showProfiler", false);
+        // Without this line the key is deleted by correct() before Jackson sees it, so
+        // showPlayerStats = true in engine.toml had no effect at all: the model kept its compiled
+        // default of false. See docs/tasks.md — the same is still true of minEmptyClickDelay,
+        // forceRendererMode and the whole entityRoles table, which are not safe to add blindly.
+        spec.define("data.debug.showPlayerStats", false);
         spec.define("data.debug.startMap", "rocket_test");
         
         spec.define("data.performance.targetFps", 60);
