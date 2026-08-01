@@ -179,8 +179,6 @@ public class LoadingState extends GameState {
         this.entityFactory = new EntityFactory(engine.getEntityManager(), configService, prefabService, assetService);
         this.mapService = new MapService(entityFactory, assetService, configService, prefabService);
         
-        String fullMapFolder = "assets/world/maps/" + mapPath;
-        assetService.setCurrentMap(mapPath, fullMapFolder);
         this.mapData = mapService.loadMap(mapPath);
         
         // Eagerly preload all assets for the map and its entities

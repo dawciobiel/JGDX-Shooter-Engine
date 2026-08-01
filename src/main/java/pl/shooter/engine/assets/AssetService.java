@@ -48,8 +48,6 @@ public class AssetService implements AssetErrorListener {
 
     private final AssetManager manager;
     private final EngineConfig config;
-    private String currentMapId = null;
-    private String currentMapFolder = null;
     private final List<String> loadingErrors = new ArrayList<>();
 
     public AssetService(EngineConfig config) {
@@ -66,25 +64,6 @@ public class AssetService implements AssetErrorListener {
     }
 
     public List<String> getLoadingErrors() { return loadingErrors; }
-    
-    /**
-     * Records which map is loading. Both fields it sets are currently write-only: the one reader was
-     * {@code resolveEntityAsset}, removed 2026-08-01 together with {@code resolveMapAsset} — two
-     * resolvers with no callers at all. They described a layout that was never built:
-     * {@code assets/entities/<id>/<type>/<file>} (that directory holds only ai, data, prefabs,
-     * scripts and templates) and a per-map override under {@code <map>/local/entities/…}, of which
-     * no {@code local/} directory exists anywhere.
-     * <p>
-     * Per-map assets are real — 362 files live under {@code assets/world/maps/<map>/audio/} — they
-     * just reach the engine through {@code resolvePath}, not through these.
-     * <p>
-     * This method and the fields behind it are kept only until the fate of {@code MapServiceV2} is
-     * settled; see docs/tasks.md.
-     */
-    public void setCurrentMap(String mapId, String folderPath) { 
-        this.currentMapId = mapId;
-        this.currentMapFolder = folderPath; 
-    }
     
     public float getProgress() { return manager.getProgress(); }
     public boolean update() { return manager.update(); }
@@ -229,7 +208,4 @@ public class AssetService implements AssetErrorListener {
 
     public void dispose() { manager.dispose(); }
 
-    public void setCurrentMapFolder(String folder) {
-        this.currentMapFolder = folder;
-    }
 }
