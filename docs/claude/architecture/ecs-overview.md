@@ -273,8 +273,6 @@ WeaponComponent
 
 WeaponStats
 
-AttackComponent
-
 ProjectileComponent
 
 DamageRequest
@@ -569,7 +567,6 @@ Uses:
 ```
 WeaponComponent
 
-AttackComponent
 ```
 
 Responsible for:

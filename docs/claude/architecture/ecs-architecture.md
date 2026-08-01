@@ -465,8 +465,6 @@ Different entities reuse the same components.
 Components:
 
 ```
-AttackComponent
-
 WeaponComponent
 
 ProjectileComponent

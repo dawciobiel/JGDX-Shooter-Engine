@@ -9,7 +9,6 @@
     "assets/entities/templates/sounds/player_base.json"
   ],
   "components": {
-    "Name": { "name": "Elite Soldier" },
-    "Attack": { "damageMultiplier": 1.5 }
+    "Name": { "name": "Elite Soldier" }
   }
 }

@@ -6,9 +6,6 @@
     "Collider": {
       "radius": 32,
       "category": "ENEMY"
-    },
-    "Attack": {
-      "damageMultiplier": 1.0
     }
   }
 }

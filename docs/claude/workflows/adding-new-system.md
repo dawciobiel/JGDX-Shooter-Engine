@@ -230,8 +230,6 @@ WeaponComponent
 
 *
 
-AttackComponent
-
 ```
 
 AI:

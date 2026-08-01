@@ -262,15 +262,6 @@
           },
           "additionalProperties": false
         },
-        "Attack": {
-          "type": "object",
-          "properties": {
-            "damageMultiplier": {
-              "type": "number"
-            }
-          },
-          "additionalProperties": false
-        },
         "Collider": {
           "type": "object",
           "properties": {

@@ -59,7 +59,6 @@ public class PrefabService {
         registerComponent("UsableItem", UsableItemComponent.class);
         registerComponent("LootDrop", LootDropComponent.class);
         registerComponent("Destructible", DestructibleComponent.class);
-        registerComponent("Attack", AttackComponent.class);
         registerComponent("Dialogue", DialogueComponent.class);
         registerComponent("Burning", BurningComponent.class);
 
