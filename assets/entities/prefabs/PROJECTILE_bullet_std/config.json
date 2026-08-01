@@ -23,7 +23,7 @@
     "Collider": { "radius": 8, "category": "PLAYER_PROJ", "mask": ["WALL", "ENEMY"] },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/projectiles/bullet_std/bullet_std.atlas",
+        "atlasPath": "assets/data/textures/entities/projectiles/bullet_std/bullet_std.atlas",
         "regionName": "idle",
         "rotationOffset": 270.0,
         "primaryColor": "#FFFF00",

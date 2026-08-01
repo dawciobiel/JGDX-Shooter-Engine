@@ -7,11 +7,11 @@
   ],
   "components": {
     "Weapon": {
-      "id": "lightning_gun", "crosshairPath": "crosshairs/image0004.png",
+      "id": "lightning_gun", "crosshairPath": "assets/ui/crosshairs/image0004.png",
       "name": "Lightning Gun",
       "attackType": "LIGHTNING",
       "ammoId": "energy_cell",
-      "iconPath": "lightning_gun.png",
+      "iconPath": "assets/ui/icons/lightning_gun.png",
       "reloadSound": "assets/audio/entities/weapons/lightning_gun/reload.wav",
       "shootSound": "assets/audio/entities/weapons/lightning_gun/shoot.wav",
       "muzzleOffset": { "x": 40.0, "y": 0.0 },

@@ -116,7 +116,7 @@
               "offset_y": 0
             },
             "size": 58,
-            "default_icon": "icons/default.png",
+            "default_icon": "assets/ui/icons/default.png",
             "tint": "#FFFFFF",
             "preserve_aspect_ratio": true
           },
@@ -180,7 +180,7 @@
         "background_color": "#000000AA",
         "show_count": false,
         "show_index": true,
-        "default_icon": "icons/default.png"
+        "default_icon": "assets/ui/icons/default.png"
       },
       {
         "id": "consumable_hotbar",

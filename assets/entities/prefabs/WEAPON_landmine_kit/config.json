@@ -20,13 +20,13 @@
       "reloadTime": 3.0,
       "reloadSound": "assets/audio/entities/weapons/landmine/reload.wav",
       "emptySound": "assets/audio/entities/weapons/landmine/empty.wav",
-      "iconPath": "landmine_kit.png",
-      "crosshairPath": "crosshairs/image0001.png",
+      "iconPath": "assets/ui/icons/landmine_kit.png",
+      "crosshairPath": "assets/ui/crosshairs/image0001.png",
       "muzzleOffset": { "x": 30.0, "y": 0.0 }
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/landmine_kit.atlas",
+        "atlasPath": "assets/data/textures/entities/weapons/landmine_kit.atlas",
         "regionName": "idle",
         "width": 24,
         "height": 16

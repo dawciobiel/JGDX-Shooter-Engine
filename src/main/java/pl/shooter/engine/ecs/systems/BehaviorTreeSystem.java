@@ -75,7 +75,7 @@ public class BehaviorTreeSystem extends GameSystem {
             Selector<AIBlackboard> rootSelector = new Selector<>();
             
             for (String path : btc.treePaths) {
-                String resolvedPath = assetService.resolvePath(path, "ai");
+                String resolvedPath = assetService.resolvePath(path);
                 if (resolvedPath == null) {
                     throw new IllegalStateException("Behavior Tree file not found: " + path);
                 }

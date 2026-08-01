@@ -20,8 +20,8 @@
     },
     "BehaviorTree": {
       "treePaths": [
-        "entities/ai/zombie_standard.tree",
-        "entities/ai/modules/alert_los.tree"
+        "assets/entities/ai/zombie_standard.tree",
+        "assets/entities/ai/modules/alert_los.tree"
       ]
     }
   }

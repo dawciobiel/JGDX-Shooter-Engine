@@ -20,13 +20,13 @@
       "reloadTime": 4.0,
       "reloadSound": "assets/audio/entities/weapons/c4/reload.wav",
       "emptySound": "assets/audio/entities/weapons/c4/empty.wav",
-      "iconPath": "c4_kit.png",
-      "crosshairPath": "crosshairs/image0001.png",
+      "iconPath": "assets/ui/icons/c4_kit.png",
+      "crosshairPath": "assets/ui/crosshairs/image0001.png",
       "muzzleOffset": { "x": 30.0, "y": 0.0 }
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/c4_kit.atlas",
+        "atlasPath": "assets/data/textures/entities/weapons/c4_kit.atlas",
         "regionName": "idle",
         "width": 24,
         "height": 16

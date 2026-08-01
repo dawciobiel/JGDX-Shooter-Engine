@@ -38,7 +38,7 @@
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/projectiles/c4_charge/c4_charge.atlas",
+        "atlasPath": "assets/data/textures/entities/projectiles/c4_charge/c4_charge.atlas",
         "regionName": "idle",
         "primaryColor": "#FFD700",
         "radius": 10.0,

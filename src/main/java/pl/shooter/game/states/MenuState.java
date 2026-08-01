@@ -54,10 +54,10 @@ public class MenuState extends GameState {
         
         String fontPath = (renderingConfig != null && renderingConfig.getUi().dialogueFontPath != null)
                           ? renderingConfig.getUi().dialogueFontPath
-                          : "data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
+                          : "assets/data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
         
         com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator generator = 
-            new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator(Gdx.files.internal("assets/" + fontPath));
+            new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator(Gdx.files.internal(fontPath));
         com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter parameter = 
             new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter();
         parameter.size = 16;

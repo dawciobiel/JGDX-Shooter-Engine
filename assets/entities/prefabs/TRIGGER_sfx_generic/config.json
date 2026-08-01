@@ -5,7 +5,7 @@
   "components": {
     "Trigger": {
       "type": "AMBIENT_PLAY",
-      "value": "audio/ambience/weather/wind_loop.wav"
+      "value": "assets/audio/ambience/weather/wind_loop.wav"
     }
   }
 }

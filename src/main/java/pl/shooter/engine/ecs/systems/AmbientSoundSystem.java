@@ -62,7 +62,7 @@ public class AmbientSoundSystem extends GameSystem {
             return;
         }
 
-        String resolved = assetService.resolvePath(path, "audio/ambience");
+        String resolved = assetService.resolvePath(path);
         if (resolved == null) {
             EngineLoggers.ENGINE.warn("Weather audio asset not found: {}", path);
             stopWeatherLoop();
@@ -115,7 +115,7 @@ public class AmbientSoundSystem extends GameSystem {
             float timer = randomEventTimers.get(i) - deltaTime;
             if (timer <= 0) {
                 MapMetadata.AudioSettings.Soundscape.RandomAmbientEvent event = soundscapeConfig.randomEvents.get(i);
-                String resolved = assetService.resolvePath(event.path, "audio/ambience");
+                String resolved = assetService.resolvePath(event.path);
                 if (resolved != null) {
                     audioService.playSound(resolved, event.volume);
                 }
@@ -157,7 +157,7 @@ public class AmbientSoundSystem extends GameSystem {
                 break;
             case TRAP:
                 if (event.state == TriggerEvent.State.ENTER) {
-                    audioService.playSound(assetService.resolvePath("audio/sfx/traps/trigger.wav", "audio/sfx"), 1.0f);
+                    audioService.playSound(assetService.resolvePath("assets/audio/sfx/traps/trigger.wav"), 1.0f);
                 }
                 break;
         }
@@ -173,17 +173,17 @@ public class AmbientSoundSystem extends GameSystem {
     private String getAmbianceForTile(Tile tile) {
         if (tile == null) return null;
         return switch (tile) {
-            case WATER -> assetService.resolvePath("audio/ambience/water_loop.wav", "audio/ambience");
-            case MUD -> assetService.resolvePath("audio/ambience/mud_loop.wav", "audio/ambience");
-            case METAL -> assetService.resolvePath("audio/ambience/metal_loop.wav", "audio/ambience");
-            case FIRE -> assetService.resolvePath("audio/ambience/fire_loop.wav", "audio/ambience");
+            case WATER -> assetService.resolvePath("assets/audio/ambience/water_loop.wav");
+            case MUD -> assetService.resolvePath("assets/audio/ambience/mud_loop.wav");
+            case METAL -> assetService.resolvePath("assets/audio/ambience/metal_loop.wav");
+            case FIRE -> assetService.resolvePath("assets/audio/ambience/fire_loop.wav");
             default -> null;
         };
     }
 
     private void startAmbiance(String path, float volume, boolean loop) {
         if (path == null) return;
-        String resolved = assetService.resolvePath(path, "audio/ambience");
+        String resolved = assetService.resolvePath(path);
         if (activeLoops.containsKey(resolved)) return;
 
         long id;
@@ -200,7 +200,7 @@ public class AmbientSoundSystem extends GameSystem {
 
     private void stopAmbiance(String path) {
         if (path == null) return;
-        String resolved = assetService.resolvePath(path, "audio/ambience");
+        String resolved = assetService.resolvePath(path);
         Long id = activeLoops.remove(resolved);
         if (id != null) audioService.stopInstance(resolved, id);
     }
@@ -229,7 +229,7 @@ public class AmbientSoundSystem extends GameSystem {
 
     private void playMusic(String path, float volume, boolean loop) {
         if (path == null) return;
-        String resolved = assetService.resolvePath(path, "audio/music");
+        String resolved = assetService.resolvePath(path);
         
         if (resolved == null) {
             EngineLoggers.COMBAT.error("Failed to resolve music asset: {}", path);

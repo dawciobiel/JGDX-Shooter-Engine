@@ -68,9 +68,9 @@ public class UISystem extends GameSystem {
         
         String fontPath = (renderingConfig != null && renderingConfig.getUi().dialogueFontPath != null) 
                           ? renderingConfig.getUi().dialogueFontPath 
-                          : "data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
+                          : "assets/data/fonts/Noto_Sans/static/NotoSans-Regular.ttf";
         
-        com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator generator = new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator(Gdx.files.internal("assets/" + fontPath));
+        com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator generator = new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator(Gdx.files.internal(fontPath));
         com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter parameter = new com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter();
         parameter.size = 19;
         parameter.characters = com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.DEFAULT_CHARS + "ąĄćĆęĘłŁńŃóÓśŚźŹżŻ";
@@ -322,19 +322,12 @@ public class UISystem extends GameSystem {
         
         if (weapon != null && (lastWeaponId == null || !lastWeaponId.equals(weapon.id))) {
             lastWeaponId = weapon.id;
-            String resolvedIcon = null;
+            // Both are full paths now — the weapon's own icon from its prefab, the fallback from
+            // rendering.toml — so there is nothing to prefix and nothing to guess.
             if (weapon.iconPath != null) {
-                resolvedIcon = weapon.iconPath.contains("assets/") ? weapon.iconPath : assetService.resolveUIAsset(weapon.iconPath);
-                if (resolvedIcon == null) {
-                    resolvedIcon = assetService.resolveUIAsset("icons/" + weapon.iconPath);
-                }
-            }
-            
-            if (resolvedIcon != null) {
-                cachedWeaponIcon = assetService.getTexture(resolvedIcon);
+                cachedWeaponIcon = assetService.getTexture(weapon.iconPath);
             } else if (renderingConfig != null) {
-                String resolvedDefault = assetService.resolveUIAsset(renderingConfig.getUi().defaultWeaponIconPath);
-                cachedWeaponIcon = assetService.getTexture(resolvedDefault);
+                cachedWeaponIcon = assetService.getTexture(renderingConfig.getUi().defaultWeaponIconPath);
             }
         }
     }
@@ -362,10 +355,7 @@ public class UISystem extends GameSystem {
 
             if (lastCrosshairProfile == null || !lastCrosshairProfile.equals(path)) {
                 lastCrosshairProfile = path;
-                String fullPath = assetService.resolveUIAsset(path);
-                if (fullPath != null) {
-                    cachedCrosshair = assetService.getTexture(fullPath);
-                }
+                cachedCrosshair = assetService.getTexture(path);
             }
         }
     }

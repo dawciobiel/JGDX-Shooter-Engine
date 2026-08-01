@@ -9,7 +9,7 @@
   ],
   "components": {
     "Weapon": {
-      "id": "plasma_gun", "crosshairPath": "crosshairs/image0005.png",
+      "id": "plasma_gun", "crosshairPath": "assets/ui/crosshairs/image0005.png",
       "name": "Plasma Gun",
       "ammoId": "energy_cell",
       "fireModes": {
@@ -18,11 +18,11 @@
       "fireRate": 0.15,
       "isAutomatic": true,
       "spread": 0.5,
-      "iconPath": "plasma_gun.png", "muzzleOffset": { "x": 40.0, "y": 0.0 }
+      "iconPath": "assets/ui/icons/plasma_gun.png", "muzzleOffset": { "x": 40.0, "y": 0.0 }
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/plasma_gun.atlas",
+        "atlasPath": "assets/data/textures/entities/weapons/plasma_gun.atlas",
         "regionName": "idle",
         "primaryColor": "#00FF00"
       }

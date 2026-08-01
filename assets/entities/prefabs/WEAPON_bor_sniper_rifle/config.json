@@ -9,7 +9,7 @@
   ],
   "components": {
     "Weapon": {
-      "id": "bor_sniper_rifle", "crosshairPath": "crosshairs/image0002.png",
+      "id": "bor_sniper_rifle", "crosshairPath": "assets/ui/crosshairs/image0002.png",
       "name": "7.62mm Bor Sniper Rifle",
       "ammoId": "9mm_regular",
       "fireModes": {
@@ -20,14 +20,14 @@
       "spread": 0.1,
       "recoil": 1.0,
       "maxRange": 1000,
-      "iconPath": "bor_sniper_rifle.png", "muzzleOffset": { "x": 65.0, "y": 0.0 }
+      "iconPath": "assets/ui/icons/bor_sniper_rifle.png", "muzzleOffset": { "x": 65.0, "y": 0.0 }
     },
     "Name": {
       "name": "Bor Sniper Rifle"
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/bor_sniper_rifle.atlas",
+        "atlasPath": "assets/data/textures/entities/weapons/bor_sniper_rifle.atlas",
         "regionName": "idle"
       }
     }

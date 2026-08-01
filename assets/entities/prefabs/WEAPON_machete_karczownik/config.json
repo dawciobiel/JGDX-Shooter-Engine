@@ -8,15 +8,15 @@
   ],
   "components": {
     "Weapon": {
-      "id": "machete_karczownik", "crosshairPath": "crosshairs/image0013.png",
+      "id": "machete_karczownik", "crosshairPath": "assets/ui/crosshairs/image0013.png",
       "name": "Maczeta Karczownik",
       "fireModes": { "primary": "entities/prefabs/PROJECTILE_machete_blade/config.json" },
       "fireRate": 0.7,
-      "iconPath": "machete_karczownik.png"
+      "iconPath": "assets/ui/icons/machete_karczownik.png"
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/machete_karczownik.atlas",
+        "atlasPath": "assets/data/textures/entities/weapons/machete_karczownik.atlas",
         "regionName": "idle"
       }
     }

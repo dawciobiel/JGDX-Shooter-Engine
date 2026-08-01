@@ -9,7 +9,7 @@
   ],
   "components": {
     "Weapon": {
-      "id": "pistol_vis100", "crosshairPath": "crosshairs/image0000.png",
+      "id": "pistol_vis100", "crosshairPath": "assets/ui/crosshairs/image0000.png",
       "name": "VIS 100",
       "ammoId": "9mm_regular",
       "fireModes": {
@@ -18,11 +18,11 @@
       "fireRate": 0.3,
       "magazineSize": 15,
       "spread": 2.0,
-      "iconPath": "pistol_vis100.png", "muzzleOffset": { "x": 35.0, "y": 0.0 }
+      "iconPath": "assets/ui/icons/pistol_vis100.png", "muzzleOffset": { "x": 35.0, "y": 0.0 }
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/pistol_vis100.atlas",
+        "atlasPath": "assets/data/textures/entities/weapons/pistol_vis100.atlas",
         "regionName": "idle"
       }
     }

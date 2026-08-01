@@ -15,7 +15,7 @@
     "Health": { "hp": 300, "maxHp": 300, "bloodColor": "#4A4A4A" },
     "ScoreValue": { "value": 300 },
     "BehaviorTree": {
-      "treePaths": ["entities/ai/spider_robot.tree"]
+      "treePaths": ["assets/entities/ai/spider_robot.tree"]
     },
     "Collider": { "radius": 96 },
     "Weapon": {

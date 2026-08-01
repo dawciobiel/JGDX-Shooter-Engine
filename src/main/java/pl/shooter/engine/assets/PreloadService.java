@@ -52,12 +52,15 @@ public class PreloadService {
             // Silently ignore if directory doesn't exist
         }
 
-        // 3. Preload terrain sound loops
+        // 3. Preload terrain sound loops. Full paths, matching what AmbientSoundSystem asks for at
+        // play time — these were bare file names, which resolved to nothing on either side and so
+        // preloaded nothing. None of the four files exists yet (see docs/tasks.md, terrain types).
         String[] terrainLoops = {
-            "water_loop.wav", "mud_loop.wav", "metal_loop.wav", "fire_loop.wav"
+            "assets/audio/ambience/water_loop.wav", "assets/audio/ambience/mud_loop.wav",
+            "assets/audio/ambience/metal_loop.wav", "assets/audio/ambience/fire_loop.wav"
         };
         for (String loop : terrainLoops) {
-            String resolved = assetService.resolvePath(loop, "audio/ambience");
+            String resolved = assetService.resolvePath(loop);
             if (resolved != null) {
                 audioService.loadSound(resolved);
             }
@@ -68,25 +71,25 @@ public class PreloadService {
             MapMetadata.AudioSettings audioSettings = mapData.metadata.audio;
             if (audioSettings != null) {
                 if (audioSettings.backgroundMusic != null) {
-                    String resolved = assetService.resolvePath(audioSettings.backgroundMusic, "audio/music");
+                    String resolved = assetService.resolvePath(audioSettings.backgroundMusic);
                     if (resolved != null) audioService.loadSound(resolved);
                 }
                 if (audioSettings.ambientSounds != null) {
                     for (String s : audioSettings.ambientSounds) {
-                        String resolved = assetService.resolvePath(s, "audio/ambience");
+                        String resolved = assetService.resolvePath(s);
                         if (resolved != null) audioService.loadSound(resolved);
                     }
                 }
                 if (audioSettings.soundscape != null) {
                     if (audioSettings.soundscape.loops != null) {
                         for (MapMetadata.AudioSettings.Soundscape.AmbientLoop loop : audioSettings.soundscape.loops) {
-                            String resolved = assetService.resolvePath(loop.path, "audio/ambience");
+                            String resolved = assetService.resolvePath(loop.path);
                             if (resolved != null) audioService.loadSound(resolved);
                         }
                     }
                     if (audioSettings.soundscape.randomEvents != null) {
                         for (MapMetadata.AudioSettings.Soundscape.RandomAmbientEvent event : audioSettings.soundscape.randomEvents) {
-                            String resolved = assetService.resolvePath(event.path, "audio/ambience");
+                            String resolved = assetService.resolvePath(event.path);
                             if (resolved != null) audioService.loadSound(resolved);
                         }
                     }
@@ -99,7 +102,7 @@ public class PreloadService {
             // its cache by the resolved path, so a different form would preload a second entry.
             MapMetadata.RenderSettings render = mapData.metadata.render;
             if (render != null && render.weather != null && render.weather.audio != null) {
-                String resolved = assetService.resolvePath(render.weather.audio.loop, "audio/ambience");
+                String resolved = assetService.resolvePath(render.weather.audio.loop);
                 if (resolved != null) audioService.loadSound(resolved);
             }
 
@@ -179,7 +182,7 @@ public class PreloadService {
 
                 if (val instanceof String strVal) {
                     strVal = strVal.trim();
-                    // Delegate to key-aware routing: resolveByConfigKey knows the category
+                    // Full paths throughout: resolvePath verifies existence and nothing more
                     enqueueByExtension(strVal, key, assetService, audioService, visitedPrefabs, prefabService);
                 } else {
                     scanAndEnqueue(val, assetService, audioService, visitedPrefabs, prefabService);
@@ -209,16 +212,15 @@ public class PreloadService {
             assetService.loadAtlas(value);
 
         } else if (value.endsWith(".png")) {
-            // Use key-driven resolver so UI assets get the correct prefix
-            String resolved = assetService.resolveByConfigKey(jsonKey, value);
+            // Full path straight from the config; resolvePath only checks that the file is there.
+            String resolved = assetService.resolvePath(value);
             if (resolved != null) {
                 assetService.loadTexture(resolved);
             }
             // If unresolvable, skip silently — file genuinely doesn't exist
 
         } else if (value.endsWith(".wav") || value.endsWith(".ogg") || value.endsWith(".mp3")) {
-            // Use key-driven resolver so audio assets get the correct prefix
-            String resolved = assetService.resolveByConfigKey(jsonKey, value);
+            String resolved = assetService.resolvePath(value);
             if (resolved != null) {
                 audioService.loadSound(resolved);
             }

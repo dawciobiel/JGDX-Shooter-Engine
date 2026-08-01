@@ -18,7 +18,7 @@
     "AmmoPickup": { "ammoId": "9mm_regular", "amount": 30 },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/pickups/health_and_ammo.atlas",
+        "atlasPath": "assets/data/textures/entities/pickups/health_and_ammo.atlas",
         "regionName": "ammo-pistol"
       }
     }

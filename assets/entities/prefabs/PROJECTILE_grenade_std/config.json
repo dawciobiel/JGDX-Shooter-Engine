@@ -38,7 +38,7 @@
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/projectiles/grenade_std/grenade_std.atlas",
+        "atlasPath": "assets/data/textures/entities/projectiles/grenade_std/grenade_std.atlas",
         "regionName": "idle",
         "primaryColor": "#2E8B57",
         "radius": 6.0,

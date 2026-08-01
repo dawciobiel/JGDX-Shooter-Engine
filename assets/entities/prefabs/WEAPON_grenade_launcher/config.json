@@ -20,13 +20,13 @@
       "reloadTime": 2.5,
       "reloadSound": "assets/audio/entities/weapons/grenade_launcher/reload.wav",
       "emptySound": "assets/audio/entities/weapons/grenade_launcher/empty.wav",
-      "iconPath": "grenade_launcher.png",
-      "crosshairPath": "crosshairs/image0001.png",
+      "iconPath": "assets/ui/icons/grenade_launcher.png",
+      "crosshairPath": "assets/ui/crosshairs/image0001.png",
       "muzzleOffset": { "x": 50.0, "y": 0.0 }
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/weapons/grenade_launcher.atlas",
+        "atlasPath": "assets/data/textures/entities/weapons/grenade_launcher.atlas",
         "regionName": "idle",
         "width": 32,
         "height": 16

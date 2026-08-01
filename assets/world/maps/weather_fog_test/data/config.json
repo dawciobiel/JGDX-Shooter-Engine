@@ -22,7 +22,7 @@
         "density": 0.55
       },
       "audio": {
-        "loop": "audio/ambience/weather/wind_loop.wav",
+        "loop": "assets/audio/ambience/weather/wind_loop.wav",
         "volume": 0.25
       }
     }

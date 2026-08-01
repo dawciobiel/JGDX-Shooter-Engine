@@ -37,7 +37,7 @@
     },
     "Renderer": {
       "properties": {
-        "atlasPath": "data/textures/entities/projectiles/landmine/landmine.atlas",
+        "atlasPath": "assets/data/textures/entities/projectiles/landmine/landmine.atlas",
         "regionName": "idle",
         "primaryColor": "#8B0000",
         "radius": 8.0,

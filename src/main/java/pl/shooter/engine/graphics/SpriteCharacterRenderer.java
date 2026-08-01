@@ -27,7 +27,7 @@ public class SpriteCharacterRenderer implements CharacterRenderer {
         this.settings = settings;
 
         // Fast-Fail check: resolve path and get region
-        String resolvedPath = assetService.resolvePath(settings.atlasPath, "sprites");
+        String resolvedPath = assetService.resolvePath(settings.atlasPath);
         if (resolvedPath == null) {
             throw new IllegalStateException("TextureAtlas file not found: " + settings.atlasPath);
         }
