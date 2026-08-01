@@ -64,8 +64,9 @@
             "showProfiler": {
               "type": "boolean"
             },
-            "showPlayerStats": {
-              "type": "boolean"
+            "logPlayerStats": {
+              "type": "boolean",
+              "description": "Writes the player's stats to the log at DEBUG on every death event involving them — their own and each of their kills. Not an on-screen overlay, unlike the show* keys beside it; renamed from showPlayerStats for exactly that reason."
             },
             "startMap": {
               "type": "string"

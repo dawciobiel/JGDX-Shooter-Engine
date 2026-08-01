@@ -35,7 +35,7 @@ class PlayerStatsSystemTest {
         eventBus = new EventBus();
         ConfigService configService = mock(ConfigService.class);
         EngineConfig engineConfig = new EngineConfig();
-        engineConfig.debug.showPlayerStats = false;
+        engineConfig.debug.logPlayerStats = false;
         gameplayConfig = new GameplayConfig();
         when(configService.getEngineConfig()).thenReturn(engineConfig);
         when(configService.getGameplayConfig()).thenReturn(gameplayConfig);

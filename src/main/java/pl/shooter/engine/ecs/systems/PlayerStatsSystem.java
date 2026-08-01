@@ -111,7 +111,7 @@ public class PlayerStatsSystem extends GameSystem {
     }
 
     private void logDebugStats(PlayerStatsComponent stats) {
-        if (configService != null && configService.getEngineConfig().debug.showPlayerStats) {
+        if (configService != null && configService.getEngineConfig().debug.logPlayerStats) {
             logger.debug("Player Stats - Kills: {}, Deaths: {}, Shots Fired: {}, Shots Hit: {}, Accuracy: {}%",
                 stats.getKills(),
                 stats.deaths,
