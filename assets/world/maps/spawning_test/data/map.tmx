@@ -106,4 +106,8 @@
    </properties>
   </object>
  </objectgroup>
+ <objectgroup id="4" name="terrain">
+  <object id="38" name="mud_puddle" type="MUD" x="352" y="992" width="160" height="96"/>
+  <object id="39" name="water_pool" type="WATER" x="576" y="992" width="160" height="96"/>
+ </objectgroup>
 </map>

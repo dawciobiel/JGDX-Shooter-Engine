@@ -34,6 +34,12 @@ zawierają wyłącznie `data/map.tmx` + `data/config.json`
 `audio/`, `backgrounds/`, `nav/`, `scripts/`, `tilesets/`
 (np. `spawning_test`).
 
+> **`assets/world/maps/template/` nie jest mapą**, tylko katalogiem-wzorcem
+> do kopiowania przy zakładaniu nowej mapy — ma `data/config.json`, ale nie ma
+> `map.tmx`. Dlatego `MapService.getAvailableMaps()` go pomija: warunkiem wejścia
+> na listę jest istnienie `data/map.tmx` albo `data/map.json`. Realnych map jest
+> piętnaście.
+
 ---
 
 ## 2. `map.tmx` — geometria i encje
@@ -50,6 +56,52 @@ Plik `.tmx` (XML z edytora Tiled) dostarcza:
   - `prefab` — ścieżka do prefabu (`entities/prefabs/.../config.json`),
   - `comp.*` — per-instancyjne override'y komponentów (patrz niżej),
   - dowolne dodatkowe właściwości (kopiowane do `EntityEntry.properties`).
+- **Warstwę obiektów o nazwie `walls`** — prostokąty blokujące ruch;
+  `TiledGameMap` mapuje je na kafle i trzyma w cache przestrzennym.
+- **Warstwę obiektów o nazwie `terrain`** (opcjonalną) — rodzaj nawierzchni,
+  patrz niżej.
+
+### Warstwa `terrain` — rodzaj nawierzchni
+
+Opcjonalna warstwa **obiektów** (nie kafelków), zbudowana tak samo jak `walls`:
+prostokąty, z których każdy nosi klasę Tiled (`type`) z nazwą typu terenu.
+Jedna kałuża to jeden prostokąt, a nie malowanie kafel po kaflu.
+
+```xml
+<objectgroup id="4" name="terrain">
+ <object id="38" name="mud_puddle" type="MUD" x="352" y="992" width="160" height="96"/>
+ <object id="39" name="water_pool" type="WATER" x="576" y="992" width="160" height="96"/>
+</objectgroup>
+```
+
+Dostępne typy i ich mnożniki prędkości pochodzą z enuma `Tile`:
+
+| Typ | Mnożnik | Uwagi |
+| :--- | ---: | :--- |
+| `GROUND` | 1.0 | domyślny grunt |
+| `WALL` | 0.0 | ściany deklaruje się w warstwie `walls`, nie tutaj |
+| `MUD` | 0.5 | |
+| `WATER` | 0.3 | |
+| `METAL` | 1.0 | brak spowolnienia, ale osobny typ dla dźwięku |
+| `FIRE` | 0.8 | obrażenia od ognia to osobny, niezrobiony temat |
+
+Zasady:
+
+- **Poza prostokątami `getTile` zwraca `null`**, nie `GROUND`. `MapSystem` czyta
+  `null` jako „brak terenu" i stosuje mnożnik 1.0. Wypełnianie siatki `GROUND`
+  powodowałoby publikowanie `TerrainChangeEvent` przy każdym przejściu krawędzi
+  kałuży w obie strony.
+- **Nieznana nazwa typu jest pomijana z ostrzeżeniem**, a nie wywala mapy —
+  literówka kosztuje jedną kałużę.
+- Mnożnik trafia do `VelocityComponent.terrainMultiplier`, a stąd do
+  `MovementSystem` i `LocalAvoidanceSystem`, więc **zwalnia realnie**. Ten sam
+  mnożnik waży krawędzie w `NavigationGraph`, więc AI zaczyna omijać błoto.
+- Wejście i wyjście publikuje `TerrainChangeEvent` (tylko dla gracza) i loguje
+  się na poziomie `DEBUG` — to jedyny sposób, by zobaczyć zmianę bez nagrań
+  ambientu, których jeszcze nie ma.
+
+Mapa bez tej warstwy działa jak dotąd — czternaście z piętnastu map jej nie ma.
+Przykład do skopiowania jest w `spawning_test`.
 
 ### Role encji
 
