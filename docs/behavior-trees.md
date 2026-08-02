@@ -101,14 +101,26 @@ multiplier.
 | `ENEMY_zombie_sniper` | `zombie_sniper.tree` | kite 600–1200, shoot, `detectRange` 1600 |
 | `ENEMY_zombie_dodger` | `zombie_dodger.tree` | strafe at 300, shoot |
 | `ENEMY_spider_robot` | `spider_robot.tree` | chase only; shooting comes from `Decision` |
+| `ENEMY_spider_robot_boss` | `spider_robot_boss.tree` | alerts at 1500, melee under 150, shoot to 1000, investigates, patrols |
 
 `detectRange` must cover the firing band, because `CanSeePlayer` gates the whole combat branch on
 it. The marksman inherited 150 from `templates/ai/passive_wander.json`, well below its own 250–550
 band, and needed an explicit override.
 
-Two trees are deliberately unreferenced and listed in `BehaviorTreeWiringTest.ACCEPTED_ORPHANS`:
-`spider_robot_boss.tree` (no boss prefab yet) and `zombie_runner.tree` (the runner runs the generic
-tree; switching it is a balance decision). See `docs/tasks.md`.
+One tree is deliberately unreferenced and listed in
+`BehaviorTreeWiringTest.ACCEPTED_ORPHANS`: `zombie_runner.tree`, because the runner runs the generic
+tree and switching it is a balance decision. See `docs/tasks.md`.
+
+`ENEMY_spider_robot_boss` is worth reading as a worked example of the two rules above. It is a copy
+of the ordinary spider — same health, score, atlas and blaster — differing only in its tree, its
+`detectRange` and its colour, and even that needed two non-obvious departures from a plain copy:
+
+- it must **not** take the `combat/melee_basic.json` template, because that template carries a
+  `Decision` with `MELEE` while the boss tree has its own `melee` node. `MeleeTrait`, which
+  `CombatSystem` needs to deal the damage, is therefore declared directly in the prefab.
+- `detectRange` had to rise to 1200. The tree shoots out to 1000, and `CanSeePlayer` gates the whole
+  combat branch, so with the 150 it inherited from `templates/ai/passive_wander.json` the boss would
+  never have opened fire.
 
 ## AI Ranges
 

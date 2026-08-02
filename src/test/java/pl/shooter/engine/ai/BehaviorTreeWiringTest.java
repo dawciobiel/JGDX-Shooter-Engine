@@ -54,10 +54,6 @@ class BehaviorTreeWiringTest {
      * the first run gets switched off, and then the next orphan goes unnoticed too.
      */
     private static final Map<String, String> ACCEPTED_ORPHANS = Map.of(
-            "spider_robot_boss.tree",
-            "boss variant designed (alertAllies range 1500, melee under 150, shoot to 1000) but no "
-            + "ENEMY_spider_robot_boss prefab exists yet — see docs/tasks.md",
-
             // Found by this very test, which is the point of it. ENEMY_zombie_runner points at the
             // generic zombie_standard.tree instead, so it does not alert allies today. Wiring it is a
             // balance change, not wiring — left as the owner's call rather than slipped in here.

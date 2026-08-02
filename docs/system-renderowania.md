@@ -112,6 +112,37 @@ zielony build.
 
 ---
 
+## 4a. `primaryColor` barwi także sprite'y
+
+Łatwo założyć — założyłem tak i się pomyliłem — że `primaryColor` dotyczy tylko
+trybu proceduralnego, a encja rysowana z atlasu ignoruje kolor. **Nie ignoruje.**
+
+`RenderSystem.getEntityTint` czyta `primaryColor` z `RendererComponent.properties`
+i podaje go jako `tint` do renderera; `SpriteCharacterRenderer` robi z niego
+`batch.setColor(tint)` przed narysowaniem klatki. Czyli kolor działa w obu
+trybach, tylko **w trybie sprite jest barwieniem, nie kolorem docelowym**.
+
+Dwie konsekwencje praktyczne:
+
+- **Barwienie jest multiplikatywne.** Na ekranie widać iloczyn piksela atlasu
+  i tintu, a nie zadeklarowany hex. Dlatego szukanie na zrzucie pikseli
+  dokładnie w zadeklarowanym kolorze nie działa — brązowawy zombie przemnożony
+  przez `#2196F3` daje przygaszony granat, nie `#2196F3`.
+- **Czysta składowa gasi pozostałe kanały.** `#FF0000` zeruje zielony
+  i niebieski, więc detal i cieniowanie atlasu przepadają i obiekt wychodzi
+  płaski. Do odróżniania wariantów lepsza jest barwa z niezerowymi pozostałymi
+  kanałami — `ENEMY_spider_robot_boss` używa `#FF5252` na tym samym atlasie co
+  zwykły pająk i czyta się jako czerwony z jednego spojrzenia, zachowując rysunek.
+
+To najtańszy sposób na wizualne rozróżnienie wariantów wroga dzielących atlas —
+i warto o nim pamiętać, zanim ktoś zacznie robić drugi atlas tylko dla koloru.
+
+Uwaga: tint z `primaryColor` przegrywa z dwiema rzeczami, które nadpisują go
+wprost — błyskiem po trafieniu (`hitFlashTimer`, przeciążona biel) oraz
+`ObjectRendererComponent.color`, sprawdzanym wcześniej.
+
+---
+
 ## 5. Obiekt testowy
 
 `assets/entities/prefabs/PROP_render_probe/` — jedyny prefab z **kompletem obu

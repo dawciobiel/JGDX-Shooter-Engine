@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "type": "ENEMY",
+  "templates": [
+    "assets/entities/templates/base/enemy_default.json",
+    "assets/entities/templates/stats/medium_health.json",
+    "assets/entities/templates/movement/standard_walker.json",
+    "assets/entities/templates/visuals/spider_robot.json",
+    "assets/entities/templates/ai/passive_wander.json",
+    "assets/entities/templates/sounds/spider_base.json"
+  ],
+  "components": {
+    "Name": { "name": "Spider Robot Boss" },
+    "Health": { "hp": 300, "maxHp": 300, "bloodColor": "#4A4A4A" },
+    "ScoreValue": { "value": 300 },
+    "BehaviorTree": {
+      "treePaths": ["assets/entities/ai/spider_robot_boss.tree"]
+    },
+    "AI": {
+      "behavior": "WANDER",
+      "detectRange": 1200
+    },
+    "MeleeTrait": {
+      "range": 50.0,
+      "cooldown": 1.0,
+      "damage": 10.0
+    },
+    "Collider": { "radius": 96 },
+    "Renderer": { "properties": { "primaryColor": "#FF5252" } },
+    "Weapon": {
+      "id": "spider_blaster_boss",
+      "name": "Integrated Blaster",
+      "attackType": "PROJECTILE",
+      "fireRate": 1.5,
+      "magazineSize": 999,
+      "magazineAmmo": 999,
+      "autoReload": false,
+      "fireModes": {
+        "primary": "assets/entities/prefabs/PROJECTILE_bullet_std/config.json"
+      }
+    }
+  }
+}
