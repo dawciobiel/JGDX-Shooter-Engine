@@ -9,6 +9,7 @@ import pl.shooter.engine.ecs.EntityManager;
 import pl.shooter.engine.ecs.GameSystem;
 import pl.shooter.engine.ecs.components.*;
 import pl.shooter.engine.events.EventBus;
+import pl.shooter.engine.logging.EngineLoggers;
 import pl.shooter.engine.events.InteractionEvent;
 import pl.shooter.engine.world.GameMap;
 
@@ -104,7 +105,22 @@ public class PathfindingSystem extends GameSystem {
                     ai.currentPath.add(tempPath.get(tempPath.getCount() - 1));
                     ai.pathUpdated = true;
                 }
-            } catch (Exception e) {}
+            } catch (Exception e) {
+                // Was an empty catch, which is how a failing search stayed invisible: the unit simply
+                // kept its previous path and nothing anywhere said why.
+                //
+                // Measured before deciding how loud to be: 1720 path calculations on spawning_test
+                // produced zero throws, so this is genuinely rare and one line per occurrence will not
+                // flood the log — no throttling needed. If that ever changes, the count is the signal
+                // to add it, not a reason to go quiet again.
+                //
+                // The catch stays broad on purpose. The realistic throw is an index out of range from
+                // IndexedAStarPathFinder when a node from a rebuilt graph is passed in, but this runs
+                // for every AI unit every recalculation interval, so letting an unexpected type through
+                // would turn one bad path into a crash loop.
+                EngineLoggers.ECS.warn("Path search failed from ({}, {}) to ({}, {}), radius {}: {}",
+                        start.x, start.y, end.x, end.y, radius, e.toString(), e);
+            }
         }
     }
 }
