@@ -1,28 +1,36 @@
-# 
-# Zombie Marksman - Trzyma dystans
-# 
+#
+# Zombie Marksman - strzela z dystansu i cofa sie, gdy gracz podejdzie
+#
+# Drzewo istnialo od dawna, ale zaden prefab go nie wskazywal, wiec marksman chodzil na starym
+# AISystem: bladzil, a po zauwazeniu gracza SZARZOWAL na niego. Dokladne przeciwienstwo strzelca.
+#
+# Poprzednia wersja tego pliku uzywala isWithinRange + chasePlayer, czyli "stoj i strzelaj, a gdy
+# gracz za daleko - podejdz". Nie cofala sie nigdy. Kite robi jedno i drugie w jednym wezle:
+# Flee gdy blizej niz minRange, Seek gdy dalej niz maxRange, plus sprawdzenie, czy nie ucieka
+# w sciane. To ten sam wezel, na ktorym stoi zombie_sniper.tree - bez nowego kodu w silniku.
+#
+# Zasiegi sa wezsze niz u snajpera (250-550 wobec 600-1200), bo marksman nosi karabin 5.56 grot,
+# nie karabin wyborowy, i ma dzialac na dystansie srednim.
+#
+# UWAGA na sufit predkosci: marksman ma baseSpeed 100, gracz 260. Nawet z speedMultiplier 1.3 to
+# 130 wobec 260, wiec przy minRange nie ucieknie - odsunie sie tylko, dopoki gracz nie dobiegnie.
+# Kite jest tu repozycjonowaniem pod ostrzalem, a nie ucieczka. Zeby marksman naprawde zwiewal,
+# musialby dostac szybszy szablon ruchu niz standard_walker.
+#
 
 import canSeePlayer:"pl.shooter.engine.ai.btree.conditions.CanSeePlayer"
-import isWithinRange:"pl.shooter.engine.ai.btree.conditions.IsWithinRange"
-import chasePlayer:"pl.shooter.engine.ai.btree.actions.ChasePlayer"
+import kite:"pl.shooter.engine.ai.btree.actions.KiteAction"
 import shoot:"pl.shooter.engine.ai.btree.actions.ShootAction"
 import wander:"pl.shooter.engine.ai.btree.actions.WanderAction"
 
 root
   selector
-    # Jeśli widzisz gracza
+    # Widzi gracza -> trzyma dystans i strzela jednoczesnie
     sequence
       canSeePlayer
-      selector
-        # Jeśli jest blisko -> Strzelaj i stój
-        sequence
-          isWithinRange min:150 max:500
-          shoot
-          
-        # Jeśli jest za daleko -> Podejdź bliżej
-        sequence
-          isWithinRange min:501 max:1000
-          chasePlayer
-          
-    # Jeśli nikogo nie ma
+      parallel
+        kite minRange:250 maxRange:550 speedMultiplier:1.3
+        shoot
+
+    # Nikogo nie widzi
     wander
