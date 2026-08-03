@@ -11,16 +11,30 @@
     "assets/entities/templates/combat/melee_basic.json"
   ],
   "components": {
-    "Name": { "name": "Zombie Runner" },
-    "Health": { "hp": 60, "maxHp": 60, "bloodColor": "#800000" },
-    "ScoreValue": { "value": 60 },
+    "Name": {
+      "name": "Zombie Runner"
+    },
+    "Health": {
+      "hp": 60,
+      "maxHp": 60,
+      "bloodColor": "#800000"
+    },
+    "ScoreValue": {
+      "value": 60
+    },
     "AI": {
       "behavior": "WANDER",
       "detectRange": 400
     },
     "BehaviorTree": {
-      "treePaths": ["assets/entities/ai/zombie_standard.tree"]
+      "treePaths": [
+        "assets/entities/ai/zombie_runner.tree"
+      ]
     },
-    "Renderer": { "properties": { "primaryColor": "#FFEB3B" } }
+    "Renderer": {
+      "properties": {
+        "primaryColor": "#FFEB3B"
+      }
+    }
   }
 }

@@ -1,27 +1,57 @@
-# 
-# Zombie Runner - Agresywny i płochliwy
-# 
+#
+# Zombie Runner - szybki zwiadowca: wola kompanow i sam przybiega na wezwanie
+#
+# Drzewo lezalo nieuzywane, bo ENEMY_zombie_runner wskazywal na generyczne zombie_standard.tree.
+# Podpiete 2026-08-03 i rozszerzone do NADZBIORU tamtego: do wlasnego alertAllies doszly
+# spottedPlayer (rozgloszenie namiaru) oraz sledzenie ostatniej znanej pozycji przez investigate,
+# ktorych wersja generyczna ma, a ta nie miala. Runner jest wiec teraz i nadawca, i odbiorca
+# alarmu - przy baseSpeed 220 (fast_runner) to on dobiega pierwszy.
+#
+# UWAGA na kolejnosc, i to jest tu najwazniejsze: spottedPlayer NIE moze byc osobna galezia
+# selektora. Zwraca SUCCEEDED, wiec taka galaz konczy caly selektor sukcesem i chasePlayer
+# z galezi ponizej nie wykonuje sie ani razu. Dokladnie na tym polegal blad zombie_standard.tree:
+# zombie zamieralo, gdy zobaczylo gracza, a ruszalo w pogon dopiero, gdy go stracilo z oczu.
+# Efekt uboczny (publikacja pozycji w GlobalBlackboard) musi siedziec WEWNATRZ sekwencji,
+# ktora konczy sie akcja ruchu.
+#
 
 import canSeePlayer:"pl.shooter.engine.ai.btree.conditions.CanSeePlayer"
-import chasePlayer:"pl.shooter.engine.ai.btree.actions.ChasePlayer"
 import isHealthLow:"pl.shooter.engine.ai.btree.conditions.IsHealthLow"
+import hasInvestigationPos:"pl.shooter.engine.ai.btree.conditions.HasInvestigationPos"
+import chasePlayer:"pl.shooter.engine.ai.btree.actions.ChasePlayer"
 import flee:"pl.shooter.engine.ai.btree.actions.FleeAction"
-import wander:"pl.shooter.engine.ai.btree.actions.WanderAction"
 import alertAllies:"pl.shooter.engine.ai.btree.actions.AlertAlliesAction"
+import spottedPlayer:"pl.shooter.engine.ai.btree.actions.SpottedPlayerAction"
+import syncGlobal:"pl.shooter.engine.ai.btree.actions.SyncGlobalBlackboardAction"
+import investigate:"pl.shooter.engine.ai.btree.actions.InvestigateAction"
+import wander:"pl.shooter.engine.ai.btree.actions.WanderAction"
 
 root
   selector
-    # 1. Jeśli mało HP -> Uciekaj jeśli widzisz gracza
+    # 1. Ranny i widzi gracza -> ucieka. Prog 15, nizszy niz 20 w wersji generycznej:
+    #    runner jest odwazniejszy, bo szybki.
     sequence
       isHealthLow threshold:15
       canSeePlayer
       flee
-    
-    # 2. Jeśli widzi gracza -> Krzycz do innych i biegnij za nim
+
+    # 2. Widzi gracza -> rozglasza namiar, wola kompanow i goni.
+    #    spottedPlayer i alertAllies sa w tej samej sekwencji co chasePlayer wlasnie dlatego,
+    #    zeby nie zakonczyly selektora przed pogonia.
     sequence
       canSeePlayer
+      spottedPlayer
       alertAllies range:400
       chasePlayer
-      
-    # 3. Nic się nie dzieje -> Błądź
+
+    # 3. Nie widzi gracza -> idzie tam, gdzie ktokolwiek widzial go ostatnio.
+    #    To odbiorcza strona alarmu, ktorej stare drzewo runnera nie mialo.
+    sequence
+      syncGlobal
+      investigate speed:220 arrivalTolerance:40
+    sequence
+      hasInvestigationPos
+      investigate speed:220 arrivalTolerance:40
+
+    # 4. Nikt nic nie wie -> bladzi
     wander

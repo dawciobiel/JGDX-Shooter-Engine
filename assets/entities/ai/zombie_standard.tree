@@ -1,3 +1,25 @@
+#
+# Zombie standardowe - goni, ucieka przy niskim HP, sprawdza zgloszenia innych
+#
+# NAPRAWA 2026-08-03: zombie zamieralo, gdy zobaczylo gracza.
+#
+# Poprzednia wersja miala "sequence { canSeePlayer, spottedPlayer }" jako PIERWSZA galaz
+# glownego selektora. spottedPlayer zwraca SUCCEEDED, wiec ta galaz konczyla caly selektor
+# sukcesem i galaz z chasePlayer nie wykonywala sie ani razu, dopoki gracz byl w zasiegu wzroku.
+# Zmierzone: gracz na 200 jednostek przy detectRange 400 dawal steering.behavior = null,
+# czyli calkowity bezruch. Pogon zaczynala sie dopiero, gdy gracz wyszedl z zasiegu, bo wtedy
+# canSeePlayer zawodzil, selektor schodzil nizej i chasePlayer dostawal glos, korzystajac
+# z zapamietanego blackboard.target. Zachowanie bylo wiec dokladnie odwrocone.
+#
+# Poprawka jest minimalna: efekt uboczny spottedPlayer (publikacja pozycji gracza
+# w GlobalBlackboard, z ktorej korzystaja shouter i telepath) przeniesiony DO WNETRZA sekwencji
+# konczacej sie chasePlayer. Nic wiecej nie zmienione - pogon za zapamietanym celem po utracie
+# kontaktu wzrokowego zostaje jako osobna galaz, bo tak dzialalo i jest przydatne.
+#
+# Uzywane przez: ENEMY_zombie_shambler, ENEMY_zombie_telepath, ENEMY_zombie_shouter.
+# ENEMY_zombie_runner ma od 2026-08-03 wlasne zombie_runner.tree, bedace nadzbiorem tego.
+#
+
 # Custom nodes imports
 import canSeePlayer:"pl.shooter.engine.ai.btree.conditions.CanSeePlayer"
 import chasePlayer:"pl.shooter.engine.ai.btree.actions.ChasePlayer"
@@ -8,22 +30,34 @@ import hasInvestigationPos:"pl.shooter.engine.ai.btree.conditions.HasInvestigati
 import investigateAction:"pl.shooter.engine.ai.btree.actions.InvestigateAction"
 import syncGlobal:"pl.shooter.engine.ai.btree.actions.SyncGlobalBlackboardAction"
 import spottedPlayer:"pl.shooter.engine.ai.btree.actions.SpottedPlayerAction"
+
 root
   selector
+    # 1. Niskie HP -> ucieka
+    sequence
+      isHealthLow threshold:20
+      flee
+
+    # 2. Widzi gracza -> rozglasza namiar i goni.
+    #    spottedPlayer musi byc TUTAJ, nie w osobnej galezi - patrz komentarz na gorze.
     sequence
       canSeePlayer
       spottedPlayer
+      chasePlayer
+
+    # 3. Stracil kontakt wzrokowy, ale pamieta cel -> nadal goni.
+    #    Tak dzialalo wczesniej i zostaje bez zmian.
+    sequence
+      chasePlayer
+
+    # 4. Nie ma celu -> sprawdza, co zglosili inni
     selector
       sequence
-        isHealthLow threshold:20
-        flee
+        syncGlobal
+        investigateAction
       sequence
-        chasePlayer
-      selector
-        sequence
-          syncGlobal
-          investigateAction
-        sequence
-          hasInvestigationPos
-          investigateAction
-      wander
+        hasInvestigationPos
+        investigateAction
+
+    # 5. Nic -> bladzi
+    wander
