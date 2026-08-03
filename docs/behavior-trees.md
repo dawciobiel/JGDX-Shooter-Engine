@@ -63,6 +63,43 @@ Carrying both components is fine, and common; only the overlap is a defect:
 
 `BehaviorTreeWiringTest.noPrefabTakesTheSameActionFromBothATreeAndADecision` guards this.
 
+## A side-effect node must not be its own branch
+
+Found the hard way in `zombie_standard.tree`, which four enemies were using.
+
+Its root selector began with `sequence { canSeePlayer, spottedPlayer }`. `SpottedPlayerAction` only
+publishes the player's position to the `GlobalBlackboard` — pure side effect — but it returns
+`SUCCEEDED`. A selector stops at its first succeeding child, so that branch **ended the whole tree**
+and the branch holding `chasePlayer` never ran while the player was in sight.
+
+Measured with the player 200 units away and `detectRange` 400: `steering.behavior` stayed `null`,
+complete stillness. Move the player out to 900 and it became `Seek`. The behaviour was exactly
+inverted — **a zombie froze when it saw you and gave chase once it lost you** — and nothing reported
+it, because standing still reads as an idle animation.
+
+The rule that follows: **put a side effect inside the sequence that ends with the action**, never
+beside it.
+
+```text
+# wrong — ends the selector before anything moves
+selector
+  sequence
+    canSeePlayer
+    spottedPlayer
+  sequence
+    chasePlayer
+
+# right — the side effect happens on the way to the action
+selector
+  sequence
+    canSeePlayer
+    spottedPlayer
+    chasePlayer
+```
+
+`ZombieBehaviorTreeTest` locks this down by stepping both zombie trees and asserting the zombie
+actually moves toward a player it can see. Reverting the tree to the shape above fails it.
+
 ## Custom Actions Reference
 
 ### `DodgeAction` (Dodger)
@@ -94,7 +131,7 @@ multiplier.
 | Prefab | Tree | Shape |
 | --- | --- | --- |
 | `ENEMY_zombie_shambler` | `zombie_standard.tree` | chase, flee under 20 HP, investigate |
-| `ENEMY_zombie_runner` | `zombie_standard.tree` | as above |
+| `ENEMY_zombie_runner` | `zombie_runner.tree` | chase, flee under 15 HP, investigate, **alerts allies at 400** |
 | `ENEMY_zombie_telepath` | `zombie_standard.tree` + `modules/alert_global.tree` | chase, alerts everyone |
 | `ENEMY_zombie_shouter` | `zombie_standard.tree` + `modules/alert_los.tree` | chase, alerts what it can see |
 | `ENEMY_zombie_marksman_std` | `zombie_marksman.tree` | kite 250–550, shoot, `detectRange` 700 |
@@ -107,9 +144,17 @@ multiplier.
 it. The marksman inherited 150 from `templates/ai/passive_wander.json`, well below its own 250–550
 band, and needed an explicit override.
 
-One tree is deliberately unreferenced and listed in
-`BehaviorTreeWiringTest.ACCEPTED_ORPHANS`: `zombie_runner.tree`, because the runner runs the generic
-tree and switching it is a balance decision. See `docs/tasks.md`.
+**Every `.tree` file in the repository is now used by a prefab** —
+`BehaviorTreeWiringTest.ACCEPTED_ORPHANS` is empty. Three files were orphaned when that check was
+written: `zombie_marksman.tree`, `spider_robot_boss.tree` and `zombie_runner.tree`. Keep the list
+empty if you can; an entry there means a file that never runs.
+
+The runner is the interesting one of the three. Its own tree was a near-copy of the generic one, so
+the obvious move was to delete it — until it turned out to be the only tree that chased correctly,
+which is how the bug above was found. It was instead extended into a strict superset of
+`zombie_standard.tree`: it keeps `alertAllies`, and gained the `spottedPlayer` broadcast and the
+`investigate` branches it lacked. So the runner both calls for help and answers it, which suits the
+fastest enemy in the game — at `baseSpeed` 220 it arrives first.
 
 `ENEMY_spider_robot_boss` is worth reading as a worked example of the two rules above. It is a copy
 of the ordinary spider — same health, score, atlas and blaster — differing only in its tree, its

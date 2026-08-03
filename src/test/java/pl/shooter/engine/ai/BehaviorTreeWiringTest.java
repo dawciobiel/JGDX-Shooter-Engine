@@ -53,14 +53,7 @@ class BehaviorTreeWiringTest {
      * {@code AssetReferenceConsistencyTest} keeps its accepted gaps: an assertion that is red from
      * the first run gets switched off, and then the next orphan goes unnoticed too.
      */
-    private static final Map<String, String> ACCEPTED_ORPHANS = Map.of(
-            // Found by this very test, which is the point of it. ENEMY_zombie_runner points at the
-            // generic zombie_standard.tree instead, so it does not alert allies today. Wiring it is a
-            // balance change, not wiring — left as the owner's call rather than slipped in here.
-            "zombie_runner.tree",
-            "ENEMY_zombie_runner runs zombie_standard.tree instead; switching it would add "
-            + "alertAllies range 400 and lower the flee threshold from 20 to 15 — a gameplay "
-            + "decision, see docs/tasks.md");
+    private static final Map<String, String> ACCEPTED_ORPHANS = Map.of();
 
     private static List<Path> treeFiles() throws IOException {
         try (Stream<Path> walk = Files.walk(AI_DIR)) {
