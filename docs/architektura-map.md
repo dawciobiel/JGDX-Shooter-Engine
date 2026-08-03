@@ -195,6 +195,44 @@ Deserializowany jest do `MapMetadata` (nieznane pola są ignorowane).
 > z metadanych 2.x do `LevelSettings`, żeby podać je spawnerowi encji. To nie jest
 > drugi format konfiguracji i nic go nie deserializuje z pliku.
 
+### `displayName` i `description` są widoczne dla gracza
+
+Te dwa pola nie są komentarzem dla twórcy mapy — pokazują się w **dwóch
+miejscach**, więc warto je pisać jak tekst do przeczytania:
+
+- **ekran wyboru mapy** (`MenuState`) — nazwa, rozmiar i opis w panelu
+  szczegółów,
+- **ekran ładowania** (`LoadingState`) — nazwa pod napisem `LOADING...`
+  i opis pod nią, zawijany.
+
+Oba czytają je przez `MapService.getMapInfo(mapId)`, które sięga do
+`data/config.json` raz i cache'uje wynik.
+
+Praktyczne konsekwencje:
+
+- **Puste `displayName` daje w interfejsie surowy identyfikator katalogu.**
+  Fallback jest w `getMapInfo`, więc mapa się wczyta — po prostu zamiast tytułu
+  zobaczysz `weather_rain_night_test`.
+- **Opis jest zawijany na sztywnej szerokości.** Najdłuższy dzisiejszy ma 193
+  znaki i mieści się w dwóch liniach; coś znacznie dłuższego zepchnie pasek
+  postępu w dół ekranu. `MapDisplayDetailsTest` pilnuje obu pól oraz górnej
+  granicy długości.
+- Pusty opis zostawia na ekranie ładowania puste miejsce (a nie
+  `"(no description)"`, jak w panelu szczegółów) — celowo, żeby nie pisać linijki
+  o niczym.
+
+### Które mapy są wczytywane widać w logu
+
+`MapService.loadMap` loguje na poziomie `DEBUG` nazwę katalogu, ścieżkę folderu
+i ścieżkę `.tmx` **przed** wczytaniem, a po wczytaniu `displayName` i liczbę
+encji. Pierwsza linia jest przed, nie po, celowo: przeżywa wyjątek z
+`TiledMapLoader` i wskazuje mapę, która go wywołała.
+
+```text
+DEBUG engine - Loading map: folder 'spawning_test', path 'assets/world/maps/spawning_test', tmx 'assets/world/maps/spawning_test/data/map.tmx'
+DEBUG engine - Loaded map 'spawning_test': displayName 'Spawning ENEMY units Test Map', 8 entities
+```
+
 ```json
 {
   "version": "2.0.0",
