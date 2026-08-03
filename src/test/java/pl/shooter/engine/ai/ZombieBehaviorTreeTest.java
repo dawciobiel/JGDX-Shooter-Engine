@@ -103,7 +103,7 @@ class ZombieBehaviorTreeTest {
         entityManager.addComponent(entity, velocity);
         entityManager.addComponent(entity, steer);
         entityManager.addComponent(entity, health);
-        entityManager.addComponent(entity, new AIComponent(AIComponent.Behavior.WANDER, DETECT_RANGE));
+        entityManager.addComponent(entity, new AIComponent(DETECT_RANGE));
         return entity;
     }
 

@@ -318,7 +318,6 @@ RenderSystem
 
 CombatSystem
 
-AISystem
 
 ```
 
@@ -404,7 +403,6 @@ Responsible for:
 
 ```
 
-AISystem
 
 BehaviorTreeSystem
 
@@ -700,7 +698,6 @@ Do not store entity state inside systems.
 Bad:
 
 ```
-AISystem
 
 Map<Entity, State>
 ```

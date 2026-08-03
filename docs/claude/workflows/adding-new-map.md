@@ -265,7 +265,6 @@ Processed by:
 
 SpawningSystem
 
-AISystem
 
 ```
 
@@ -540,7 +539,6 @@ MapSystem
 
 SpawningSystem
 
-AISystem
 
 CollisionSystem
 

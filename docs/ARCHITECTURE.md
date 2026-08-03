@@ -122,7 +122,7 @@ loader (component-class ↔ alias mapping, see below).
   the global board instantly, engine-wide); `GossipAlliesAction` /
   `AlertAlliesAction` are *line-of-sight* based (propagate only to allies that
   can see the sender). Steering, navigation and decisions are handled by
-  `AISystem`, `SteeringSystem`, `PathfindingSystem` (A* over a
+  `SteeringSystem`, `PathfindingSystem` (A* over a
   `NavigationGraph` / `EntityAwareGraph`) and `DecisionSystem`.
 
 ### Weapon System

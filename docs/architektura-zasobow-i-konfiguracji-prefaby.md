@@ -36,7 +36,7 @@ Templates are stored in `assets/entities/templates/` and grouped by their functi
 | `base/` | Foundation for entity types. | `enemy_default.json`, `pickup_base.json` |
 | `combat/` | Weapon, Attack, and Damage configuration. | `melee_fast.json`, `ranged_sniper.json` |
 | `movement/` | Velocity and Steering settings. | `fast_scout.json`, `heavy_tank.json` |
-| `ai/` | Decision making and behavior patterns. | `aggressive_chase.json`, `passive_wander.json` |
+| `ai/` | Decision making and behavior patterns. | `detection_default.json` |
 | `visuals/` | Renderer, Animation, and Texture settings. | `zombie_standard.json`, `robot_large.json` |
 | `stats/` | Health and resistance archetypes. | `glass_cannon.json`, `hardened_armor.json` |
 

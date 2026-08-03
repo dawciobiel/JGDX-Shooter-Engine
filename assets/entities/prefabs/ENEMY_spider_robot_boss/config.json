@@ -6,7 +6,7 @@
     "assets/entities/templates/stats/medium_health.json",
     "assets/entities/templates/movement/standard_walker.json",
     "assets/entities/templates/visuals/spider_robot.json",
-    "assets/entities/templates/ai/passive_wander.json",
+    "assets/entities/templates/ai/detection_default.json",
     "assets/entities/templates/sounds/spider_base.json"
   ],
   "components": {
@@ -17,7 +17,6 @@
       "treePaths": ["assets/entities/ai/spider_robot_boss.tree"]
     },
     "AI": {
-      "behavior": "WANDER",
       "detectRange": 1200
     },
     "MeleeTrait": {

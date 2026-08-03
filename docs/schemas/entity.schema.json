@@ -610,33 +610,7 @@
         "AI": {
           "type": "object",
           "properties": {
-            "behavior": {
-              "type": "string",
-              "enum": [
-                "STATIONARY",
-                "CHASE",
-                "WANDER"
-              ]
-            },
             "detectRange": {
-              "type": "number"
-            },
-            "speed": {
-              "type": "number"
-            },
-            "preferredRange": {
-              "type": "number"
-            },
-            "stopToShoot": {
-              "type": "boolean"
-            },
-            "attackRange": {
-              "type": "number"
-            },
-            "attackDamage": {
-              "type": "number"
-            },
-            "attackRate": {
               "type": "number"
             }
           },

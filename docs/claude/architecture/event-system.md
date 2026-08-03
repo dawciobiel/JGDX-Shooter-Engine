@@ -601,7 +601,6 @@ Incorrect:
 
 ```
 
-AISystem
 
 ```
 

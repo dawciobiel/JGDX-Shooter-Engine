@@ -30,19 +30,21 @@ actually existing.
 
 This is the single easiest thing to get wrong here, and it fails silently.
 
-`AISystem` skips any entity that *has* a `BehaviorTree` component and drives everything else itself.
-So an entity with no `BehaviorTree` runs the legacy `AIComponent.behavior` path — wander, and chase
-the player once inside `detectRange` — no matter what `.tree` files exist on disk with its name on
-them.
+A behaviour tree is now **the only thing that moves an enemy**. There is no fallback: an entity
+whose `BehaviorTree` is missing, misspelt or unparseable simply stands there, however many `.tree`
+files sit on disk with its name on them.
 
-`ENEMY_zombie_marksman_std` sat in exactly that state: `zombie_marksman.tree` was written, correct
-and committed, and no prefab referenced it. The marksman therefore charged the player, which is the
-opposite of what its own tree described. Nothing logged, nothing failed.
+That was not always so, and the history explains why the guard tests exist. Until the legacy
+`AIComponent.behavior` path was retired, an entity with no `BehaviorTree` was driven by a separate
+system that made it wander and chase — so a missing tree looked like *working, if odd,* AI rather
+than a broken unit. `ENEMY_zombie_marksman_std` sat in exactly that state: `zombie_marksman.tree` was
+written, correct and committed, and no prefab referenced it, so the marksman charged the player —
+the opposite of what its own tree described. Nothing logged, nothing failed.
 
-There is a second, quieter version of the same trap. If a tree fails to parse,
-`BehaviorTreeSystem` logs one error and clears `treePaths` — but the component stays, so `AISystem`
-goes on skipping the entity and it ends up **completely inert**. Watch for
-`Failed to load and compose Behavior Trees` in `logs/engine.log` after editing a `.tree`.
+There is a second, quieter version of the same trap, and it is still live. If a tree fails to parse,
+`BehaviorTreeSystem` logs one error and clears `treePaths`; the component stays, and the unit ends up
+**completely inert**. Watch for `Failed to load and compose Behavior Trees` in `logs/engine.log`
+after editing a `.tree`.
 
 Both are covered by tests: `BehaviorTreeWiringTest` fails on an unreferenced tree file, and
 `MarksmanBehaviorTreeTest` parses the real file and steps it.
@@ -145,9 +147,10 @@ selector
   chasePlayer
 ```
 
-**Why it had to be written.** Path following lived only inside the legacy `AISystem`, which skips
+**Why it had to be written.** Path following lived only inside the legacy `AISystem`, which skipped
 every entity carrying a `BehaviorTreeComponent` — and every enemy prefab carries one. So
 `PathfindingSystem` computed A* routes for all of them on a timer and **every result was discarded**.
+(`AISystem` has since been deleted; this action is the only path follower left.)
 The only unit that ever walked a computed path was the slow test target, the last prefab on the
 legacy path: a whole navigation subsystem, its graph and the terrain edge weights were kept
 nominally alive by a training dummy.
@@ -174,7 +177,7 @@ distance, and a grid route would fight that.
 | `ENEMY_test_target_slow` | `chase_only.tree` | paths to the player at `baseSpeed` 45 — a target for weapon tests |
 
 `detectRange` must cover the firing band, because `CanSeePlayer` gates the whole combat branch on
-it. The marksman inherited 150 from `templates/ai/passive_wander.json`, well below its own 250–550
+it. The marksman inherited 150 from `templates/ai/detection_default.json`, well below its own 250–550
 band, and needed an explicit override.
 
 **Every `.tree` file in the repository is now used by a prefab** —
@@ -197,7 +200,7 @@ of the ordinary spider — same health, score, atlas and blaster — differing o
   `Decision` with `MELEE` while the boss tree has its own `melee` node. `MeleeTrait`, which
   `CombatSystem` needs to deal the damage, is therefore declared directly in the prefab.
 - `detectRange` had to rise to 1200. The tree shoots out to 1000, and `CanSeePlayer` gates the whole
-  combat branch, so with the 150 it inherited from `templates/ai/passive_wander.json` the boss would
+  combat branch, so with the 150 it inherited from `templates/ai/detection_default.json` the boss would
   never have opened fire.
 
 ## AI Ranges

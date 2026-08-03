@@ -53,7 +53,7 @@ Kolejność wywołań w pętli gry (kluczowa dla spójności):
 
 1. `InputSystem`: Sterowanie graczem (ustawianie intencji).
 2. `PathfindingSystem`: Wyznaczanie ścieżek A*.
-3. `AISystem`: Decyzje botów.
+3. `BehaviorTreeSystem`: Decyzje botów (drzewa behawioralne).
 4. `SteeringSystem`: Płynny ruch AI.
 5. `CombatSystem`: Logika strzału i przeładowania (zarządzanie stanem broni).
 6. `ProjectileSystem`: Fizyka pocisków.

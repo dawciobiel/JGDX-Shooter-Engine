@@ -323,7 +323,6 @@ Examples:
 Enemy:
 
 ```
-AISystem
 
 MovementSystem
 

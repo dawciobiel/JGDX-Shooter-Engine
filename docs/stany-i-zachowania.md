@@ -19,11 +19,15 @@ Używane przez `AnimationSystem` oraz `CharacterRenderer` do określenia sposobu
 
 ## 2. Zachowania AI (AI Behaviors)
 
-Główne tryby pracy modułu `AISystem`, przypisane w `AIComponent`.
+**Usunięte 2026-08-03.** Tryby `STATIONARY`, `CHASE` i `WANDER` mieszkały w `AIComponent.behavior`
+i obsługiwał je `AISystem`. Drzewa behawioralne przejęły decyzje prefab po prefabie, aż każdy wróg
+dostał drzewo — a `AISystem` pomijał każdą encję z drzewem, więc nie została mu ani jedna encja do
+obsługi. Klasa i enum zostały wycięte razem z siedmioma innymi polami `AIComponent`, które
+duplikowały `VelocityComponent`, `MeleeTraitComponent` i `MovementTraitComponent`.
 
-* **`STATIONARY`**: Jednostka nie przemieszcza się. Reaguje tylko, gdy gracz wejdzie w jej zasięg ataku.
-* **`CHASE`**: Tryb pościgu. AI wylicza ścieżkę (A*) i próbuje dopaść gracza.
-* **`WANDER`**: Jednostka porusza się losowo (eksploracja).
+Zachowanie ruchu opisują dziś pliki `.tree` — patrz [behavior-trees.md](behavior-trees.md), gdzie
+jest też tabela „kto używa którego drzewa". W `AIComponent` został wyłącznie `detectRange` (czyta go
+`CanSeePlayer`) oraz stan ścieżki dla `PathfindingSystem` i `FollowPathAction`.
 
 ## 3. Decyzje Taktyczne (AI Actions)
 

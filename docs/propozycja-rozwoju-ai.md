@@ -1,5 +1,11 @@
 # Propozycja Rozwoju AI: Od Logiki Sztywnej do Skryptowanej
 
+> **Zrealizowane 2026-08-03.** Ten dokument proponował przeniesienie logiki z `AISystem` do drzew
+> behawioralnych. Migracja jest zakończona: każdy prefab wroga ma drzewo, `AISystem` został
+> usunięty razem z `AIComponent.behavior`, a chodzenie po ścieżce A* przeniesiono do
+> `FollowPathAction`. Aktualny stan opisuje [behavior-trees.md](behavior-trees.md); ten plik
+> zostaje jako zapis intencji i uzasadnienia.
+
 Obecnie logika AI w silniku (np. przełączanie między `WANDER` a `CHASE`) jest zakodowana
 bezpośrednio w klasie `AISystem.java`. Choć wydajne, utrudnia to tworzenie zróżnicowanych zachowań
 dla wielu typów jednostek bez nadmiernego rozbudowywania kodu źródłowego Javy.

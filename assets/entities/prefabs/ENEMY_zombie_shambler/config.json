@@ -7,7 +7,7 @@
     "assets/entities/templates/movement/standard_walker.json",
     "assets/entities/templates/visuals/zombie_base.json",
     "assets/entities/templates/sounds/zombie_base.json",
-    "assets/entities/templates/ai/passive_wander.json",
+    "assets/entities/templates/ai/detection_default.json",
     "assets/entities/templates/combat/melee_basic.json"
   ],
   "components": {
@@ -15,7 +15,6 @@
     "ScoreValue": { "value": 50 },
     "Health": { "bloodColor": "#8B4513" },
     "AI": {
-      "behavior": "WANDER",
       "detectRange": 500
     },
     "BehaviorTree": {
