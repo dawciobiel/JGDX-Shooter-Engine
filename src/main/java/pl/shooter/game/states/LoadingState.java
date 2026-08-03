@@ -40,6 +40,8 @@ public class LoadingState extends GameState {
     private final Skin skin;
     private ProgressBar progressBar;
     private Label statusLabel;
+    private Label mapNameLabel;
+    private Label mapDescriptionLabel;
     private Table errorTable;
     
     private final ConfigService configService;
@@ -139,6 +141,23 @@ public class LoadingState extends GameState {
         title.setFontScale(1.5f);
         root.add(title).padBottom(20).row();
 
+        // Which map is loading, from its config.json. Filled in startLoading() rather than here,
+        // because MapService needs services that do not exist yet in the constructor. That costs
+        // nothing visually: ShooterGame calls gsm.update() before gsm.render(), so startLoading()
+        // has already run by the time the first frame is drawn.
+        mapNameLabel = new Label("", skin);
+        mapNameLabel.setFontScale(1.4f);
+        root.add(mapNameLabel).padBottom(6).row();
+
+        mapDescriptionLabel = new Label("", skin);
+        mapDescriptionLabel.setFontScale(1.0f);
+        // Descriptions reach 193 characters (weather_rain_night_test), so wrapping is required, not
+        // decorative — without it the longest one runs off both edges of the viewport.
+        mapDescriptionLabel.setWrap(true);
+        mapDescriptionLabel.setAlignment(com.badlogic.gdx.utils.Align.center);
+        mapDescriptionLabel.setColor(0.75f, 0.75f, 0.8f, 1f);
+        root.add(mapDescriptionLabel).width(900).padBottom(24).row();
+
         progressBar = new ProgressBar(0, 1, 0.01f, false, skin);
         root.add(progressBar).width(400).height(20).padBottom(10).row();
 
@@ -165,7 +184,9 @@ public class LoadingState extends GameState {
         
         this.entityFactory = new EntityFactory(engine.getEntityManager(), configService, prefabService, assetService);
         this.mapService = new MapService(entityFactory, assetService, configService, prefabService);
-        
+
+        showMapDetails();
+
         this.mapData = mapService.loadMap(mapPath);
         
         // Eagerly preload all assets for the map and its entities
@@ -178,6 +199,39 @@ public class LoadingState extends GameState {
         }
         
         loadStarted = true;
+    }
+
+    /**
+     * Names the map being loaded, and describes it, from {@code data/config.json}.
+     * <p>
+     * Reuses {@code MapService.getMapInfo}, which the map selection screen already uses for the same
+     * two fields — rather than reading {@code config.json} a second time here. It is cheap (config
+     * plus the {@code .tmx} header, cached) and independent of the actual load, so it runs before it.
+     * <p>
+     * The two fallbacks differ on purpose. An empty name is replaced by the map id, matching
+     * {@code MenuState} and {@code getMapInfo}, because a loading screen with no title looks broken.
+     * An empty description leaves the label empty instead of {@code MenuState}'s
+     * {@code "(no description)"}: in a details panel that text tells you the field was checked, but
+     * on a loading screen it is a line of noise about nothing.
+     */
+    private void showMapDetails() {
+        try {
+            pl.shooter.engine.world.MapInfo info = mapService.getMapInfo(mapPath);
+            String name = (info.displayName != null && !info.displayName.isBlank())
+                          ? info.displayName
+                          : mapPath;
+            mapNameLabel.setText(name);
+            mapDescriptionLabel.setText(
+                    (info.description != null && !info.description.isBlank()) ? info.description : "");
+        } catch (Exception e) {
+            // A broken config.json must not stop the map from loading — the labels are decoration,
+            // and TiledMapLoader reports a genuinely unreadable map on its own. getMapInfo already
+            // swallows and logs its own failures, so reaching here means something unforeseen.
+            mapNameLabel.setText(mapPath);
+            mapDescriptionLabel.setText("");
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.warn(
+                    "Could not read the display details of map {}: {}", mapPath, e.toString(), e);
+        }
     }
 
     @Override

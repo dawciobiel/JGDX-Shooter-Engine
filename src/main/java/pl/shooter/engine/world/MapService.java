@@ -102,12 +102,33 @@ public class MapService {
         return info;
     }
 
+    /**
+     * Loads a map by its folder name under {@code assets/world/maps}.
+     * <p>
+     * Both log lines are new, and worth the noise: until they were added <b>nothing in the engine
+     * recorded which map was being loaded, or from where</b>. The only line in the log that even
+     * mentioned a map came incidentally from the lighting setup afterwards, so a map that failed to
+     * load looked as though the failure came from nowhere.
+     * <p>
+     * The first line is deliberately emitted <em>before</em> the load rather than after, so it
+     * survives a throw from {@code TiledMapLoader} and names the map that caused it.
+     */
     public MapData loadMap(String mapId) {
         String mapFolderPath = "assets/world/maps/" + mapId;
-        if (Gdx.files.internal(mapFolderPath + "/data/map.tmx").exists()) {
+        String tmxPath = mapFolderPath + "/data/map.tmx";
+        if (Gdx.files.internal(tmxPath).exists()) {
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug(
+                    "Loading map: folder '{}', path '{}', tmx '{}'", mapId, mapFolderPath, tmxPath);
+
             MapData data = v2Loader.load(mapFolderPath);
-            if (data.metadata != null) {
-            }
+
+            // Replaces an `if (data.metadata != null) {}` that sat here with an empty body. The null
+            // check it performed is the useful part, so it is kept — as a guard on what is reported.
+            pl.shooter.engine.logging.EngineLoggers.ENGINE.debug(
+                    "Loaded map '{}': displayName '{}', {} entities",
+                    mapId,
+                    data.metadata != null ? data.metadata.displayName : "<no metadata>",
+                    data.entities != null ? data.entities.size() : 0);
             return data;
         }
         throw new IllegalStateException("Map not found or not in Tiled format: " + mapId);
