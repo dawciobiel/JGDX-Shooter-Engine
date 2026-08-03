@@ -4,6 +4,7 @@
 
 import canSeePlayer:"pl.shooter.engine.ai.btree.conditions.CanSeePlayer"
 import isWithinRange:"pl.shooter.engine.ai.btree.conditions.IsWithinRange"
+import followPath:"pl.shooter.engine.ai.btree.actions.FollowPathAction"
 import chasePlayer:"pl.shooter.engine.ai.btree.actions.ChasePlayer"
 import shoot:"pl.shooter.engine.ai.btree.actions.ShootAction"
 import melee:"pl.shooter.engine.ai.btree.actions.MeleeAction"
@@ -26,7 +27,9 @@ root
         sequence
           isWithinRange min:151 max:1000
           shoot
-          chasePlayer
+          selector
+            followPath
+            chasePlayer
           
     # 2. Reagowanie na wezwania innych
     sequence

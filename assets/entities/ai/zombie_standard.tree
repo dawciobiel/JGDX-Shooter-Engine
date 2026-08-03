@@ -16,12 +16,17 @@
 # konczacej sie chasePlayer. Nic wiecej nie zmienione - pogon za zapamietanym celem po utracie
 # kontaktu wzrokowego zostaje jako osobna galaz, bo tak dzialalo i jest przydatne.
 #
+# followPath stoi nad chasePlayer w obu galeziach pogoni: jednostka idzie trasa policzona przez
+# PathfindingSystem, kiedy jest, a prosto na gracza, kiedy nie ma czym isc. Do 2026-08-03 trasy byly
+# liczone i wyrzucane, bo czytal je wylacznie stary AISystem, ktory pomija encje z drzewem.
+#
 # Uzywane przez: ENEMY_zombie_shambler, ENEMY_zombie_telepath, ENEMY_zombie_shouter.
 # ENEMY_zombie_runner ma od 2026-08-03 wlasne zombie_runner.tree, bedace nadzbiorem tego.
 #
 
 # Custom nodes imports
 import canSeePlayer:"pl.shooter.engine.ai.btree.conditions.CanSeePlayer"
+import followPath:"pl.shooter.engine.ai.btree.actions.FollowPathAction"
 import chasePlayer:"pl.shooter.engine.ai.btree.actions.ChasePlayer"
 import isHealthLow:"pl.shooter.engine.ai.btree.conditions.IsHealthLow"
 import flee:"pl.shooter.engine.ai.btree.actions.FleeAction"
@@ -43,11 +48,14 @@ root
     sequence
       canSeePlayer
       spottedPlayer
-      chasePlayer
+      selector
+        followPath
+        chasePlayer
 
     # 3. Stracil kontakt wzrokowy, ale pamieta cel -> nadal goni.
-    #    Tak dzialalo wczesniej i zostaje bez zmian.
-    sequence
+    #    Tak dzialalo wczesniej; doszlo tylko followPath, jak wyzej.
+    selector
+      followPath
       chasePlayer
 
     # 4. Nie ma celu -> sprawdza, co zglosili inni

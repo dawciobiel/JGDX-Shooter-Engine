@@ -18,6 +18,7 @@
 import canSeePlayer:"pl.shooter.engine.ai.btree.conditions.CanSeePlayer"
 import isHealthLow:"pl.shooter.engine.ai.btree.conditions.IsHealthLow"
 import hasInvestigationPos:"pl.shooter.engine.ai.btree.conditions.HasInvestigationPos"
+import followPath:"pl.shooter.engine.ai.btree.actions.FollowPathAction"
 import chasePlayer:"pl.shooter.engine.ai.btree.actions.ChasePlayer"
 import flee:"pl.shooter.engine.ai.btree.actions.FleeAction"
 import alertAllies:"pl.shooter.engine.ai.btree.actions.AlertAlliesAction"
@@ -42,7 +43,9 @@ root
       canSeePlayer
       spottedPlayer
       alertAllies range:400
-      chasePlayer
+      selector
+        followPath
+        chasePlayer
 
     # 3. Nie widzi gracza -> idzie tam, gdzie ktokolwiek widzial go ostatnio.
     #    To odbiorcza strona alarmu, ktorej stare drzewo runnera nie mialo.

@@ -5,21 +5,27 @@
     "assets/entities/templates/base/enemy_default.json",
     "assets/entities/templates/stats/medium_health.json",
     "assets/entities/templates/movement/standard_walker.json",
-    "assets/entities/templates/visuals/zombie_base.json",
-    "assets/entities/templates/ai/passive_wander.json"
+    "assets/entities/templates/visuals/zombie_base.json"
   ],
   "components": {
-    "Name": { "name": "Slow Raiden" },
-    "ScoreValue": { "value": 80 },
+    "Name": {
+      "name": "Slow Test Target"
+    },
+    "ScoreValue": {
+      "value": 80
+    },
     "Velocity": {
-      "baseSpeed": 100
+      "baseSpeed": 45
     },
     "Steering": {
-      "maxLinearSpeed": 250,
       "maxLinearAcceleration": 100
     },
+    "BehaviorTree": {
+      "treePaths": [
+        "assets/entities/ai/chase_only.tree"
+      ]
+    },
     "AI": {
-      "behavior": "CHASE",
       "detectRange": 350
     }
   }

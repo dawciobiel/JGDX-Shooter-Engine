@@ -11,13 +11,25 @@
     "assets/entities/templates/sounds/spider_base.json"
   ],
   "components": {
-    "Name": { "name": "Spider Robot" },
-    "Health": { "hp": 300, "maxHp": 300, "bloodColor": "#4A4A4A" },
-    "ScoreValue": { "value": 300 },
-    "BehaviorTree": {
-      "treePaths": ["assets/entities/ai/spider_robot.tree"]
+    "Name": {
+      "name": "Spider Robot"
     },
-    "Collider": { "radius": 96 },
+    "Health": {
+      "hp": 300,
+      "maxHp": 300,
+      "bloodColor": "#4A4A4A"
+    },
+    "ScoreValue": {
+      "value": 300
+    },
+    "BehaviorTree": {
+      "treePaths": [
+        "assets/entities/ai/chase_only.tree"
+      ]
+    },
+    "Collider": {
+      "radius": 96
+    },
     "Weapon": {
       "id": "spider_blaster",
       "name": "Integrated Blaster",

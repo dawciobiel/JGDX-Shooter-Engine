@@ -1,0 +1,26 @@
+#
+# Najprostsze mozliwe zachowanie: widzi gracza -> idzie do niego, nie widzi -> bladzi.
+#
+# Wspolne dla ENEMY_test_target_slow (manekin do testow broni) oraz dla kazdego przeciwnika,
+# ktory ma tylko gonic. Zastapilo dwa osobne pliki o identycznej tresci.
+#
+# followPath stoi NAD chasePlayer w wewnetrznym selektorze i to jest tu istotne:
+# FollowPathAction zwraca FAILED, gdy PathfindingSystem nie wyliczyl uzytecznej trasy
+# (mniej niz dwa wezly), wiec jednostka idzie wyznaczona sciezka, kiedy moze, a prosto
+# na gracza, kiedy nie ma czym isc. Bez tej kolejnosci pathfinding pozostaje policzony
+# i wyrzucony - dokladnie tak dzialalo, dopoki umial go czytac wylacznie stary AISystem.
+#
+
+import canSeePlayer:"pl.shooter.engine.ai.btree.conditions.CanSeePlayer"
+import followPath:"pl.shooter.engine.ai.btree.actions.FollowPathAction"
+import chasePlayer:"pl.shooter.engine.ai.btree.actions.ChasePlayer"
+import wander:"pl.shooter.engine.ai.btree.actions.WanderAction"
+
+root
+  selector
+    sequence
+      canSeePlayer
+      selector
+        followPath
+        chasePlayer
+    wander
