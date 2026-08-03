@@ -126,19 +126,52 @@ retreating, so a cornered unit stands and fights instead of grinding into a wall
 A unit that is genuinely meant to get away needs a faster movement template, not a bigger
 multiplier.
 
+### `FollowPathAction` (any chaser)
+
+Walks the route `PathfindingSystem` computed, instead of heading straight at the target.
+
+- `tileSize`: tile size the path nodes are expressed in (default: 32).
+- `pathOffset`: how far ahead along the path to aim (default: 25).
+- `predictionTime`: seconds of lookahead (default: 0.2).
+- `speedMultiplier`: multiplies `baseSpeed` while following (default: 1.0).
+
+**Put it in a selector above `chasePlayer`.** It returns `FAILED` when there is no usable route — a
+path of one node is the cell the unit already stands in — so the unit paths when it can and heads
+straight for the target when it cannot:
+
+```text
+selector
+  followPath
+  chasePlayer
+```
+
+**Why it had to be written.** Path following lived only inside the legacy `AISystem`, which skips
+every entity carrying a `BehaviorTreeComponent` — and every enemy prefab carries one. So
+`PathfindingSystem` computed A* routes for all of them on a timer and **every result was discarded**.
+The only unit that ever walked a computed path was the slow test target, the last prefab on the
+legacy path: a whole navigation subsystem, its graph and the terrain edge weights were kept
+nominally alive by a training dummy.
+
+`LocalAvoidanceSystem` does not make up for it. It slides an entity along an obstacle so it does not
+stick, which is not the same as routing around a wall.
+
+Chasers use it; kiters deliberately do not. `KiteAction` and `DodgeAction` are about holding a
+distance, and a grid route would fight that.
+
 ## Who uses which tree
 
 | Prefab | Tree | Shape |
 | --- | --- | --- |
-| `ENEMY_zombie_shambler` | `zombie_standard.tree` | chase, flee under 20 HP, investigate |
-| `ENEMY_zombie_runner` | `zombie_runner.tree` | chase, flee under 15 HP, investigate, **alerts allies at 400** |
+| `ENEMY_zombie_shambler` | `zombie_standard.tree` | paths to the player, flee under 20 HP, investigate |
+| `ENEMY_zombie_runner` | `zombie_runner.tree` | paths to the player, flee under 15 HP, investigate, **alerts allies at 400** |
 | `ENEMY_zombie_telepath` | `zombie_standard.tree` + `modules/alert_global.tree` | chase, alerts everyone |
 | `ENEMY_zombie_shouter` | `zombie_standard.tree` + `modules/alert_los.tree` | chase, alerts what it can see |
 | `ENEMY_zombie_marksman_std` | `zombie_marksman.tree` | kite 250–550, shoot, `detectRange` 700 |
 | `ENEMY_zombie_sniper` | `zombie_sniper.tree` | kite 600–1200, shoot, `detectRange` 1600 |
 | `ENEMY_zombie_dodger` | `zombie_dodger.tree` | strafe at 300, shoot |
-| `ENEMY_spider_robot` | `spider_robot.tree` | chase only; shooting comes from `Decision` |
-| `ENEMY_spider_robot_boss` | `spider_robot_boss.tree` | alerts at 1500, melee under 150, shoot to 1000, investigates, patrols |
+| `ENEMY_spider_robot` | `chase_only.tree` | paths to the player; shooting comes from `Decision` |
+| `ENEMY_spider_robot_boss` | `spider_robot_boss.tree` | alerts at 1500, melee under 150, shoot to 1000 while pathing, investigates |
+| `ENEMY_test_target_slow` | `chase_only.tree` | paths to the player at `baseSpeed` 45 — a target for weapon tests |
 
 `detectRange` must cover the firing band, because `CanSeePlayer` gates the whole combat branch on
 it. The marksman inherited 150 from `templates/ai/passive_wander.json`, well below its own 250–550
