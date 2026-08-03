@@ -38,7 +38,7 @@ import static org.mockito.Mockito.when;
  * straight at its target.
  * <p>
  * Written alongside the action, for a subsystem that was doing all its work for nothing. Path
- * following lived only in the legacy {@code AISystem}, which skips every entity carrying a
+ * following lived only in the legacy {@code AISystem}, since deleted, which skipped every entity carrying a
  * {@code BehaviorTreeComponent} — and nine of the ten enemy prefabs carry one. So
  * {@code PathfindingSystem} computed A* routes for all of them on a timer and <b>every result was
  * discarded</b>; the only unit that ever walked a path was the slow test target, the last prefab on
@@ -72,7 +72,7 @@ class FollowPathActionTest {
         steering = new SteeringComponent();
         steering.transform = transform;
         steering.velocity = velocity;
-        ai = new AIComponent(AIComponent.Behavior.CHASE, 350f);
+        ai = new AIComponent(350f);
 
         entityManager.addComponent(unit, transform);
         entityManager.addComponent(unit, velocity);

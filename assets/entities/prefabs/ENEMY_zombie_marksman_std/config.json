@@ -7,7 +7,7 @@
     "assets/entities/templates/movement/standard_walker.json",
     "assets/entities/templates/visuals/zombie_base.json",
     "assets/entities/templates/sounds/zombie_base.json",
-    "assets/entities/templates/ai/passive_wander.json"
+    "assets/entities/templates/ai/detection_default.json"
   ],
   "components": {
     "Name": { "name": "Zombie Marksman" },
@@ -18,7 +18,6 @@
       "treePaths": ["assets/entities/ai/zombie_marksman.tree"]
     },
     "AI": {
-      "behavior": "WANDER",
       "detectRange": 700
     },
     "Weapon": {

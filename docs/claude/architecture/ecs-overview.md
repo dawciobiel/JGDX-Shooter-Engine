@@ -325,7 +325,6 @@ Used by:
 
 ```
 
-AISystem
 
 BehaviorTreeSystem
 
@@ -469,7 +468,6 @@ Systems process entities.
 Examples:
 
 ```
-AISystem
 
 CombatSystem
 
@@ -687,7 +685,6 @@ InputSystem
 
       v
 
-AISystem
 
       |
 

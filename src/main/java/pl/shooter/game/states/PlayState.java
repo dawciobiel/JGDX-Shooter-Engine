@@ -19,7 +19,6 @@ import pl.shooter.engine.ecs.components.PlayerStatsComponent;
 import pl.shooter.engine.ecs.components.ScoreComponent;
 import pl.shooter.engine.ecs.components.TimeOfDayComponent;
 import pl.shooter.engine.ecs.components.WeatherComponent;
-import pl.shooter.engine.ecs.systems.AISystem;
 import pl.shooter.engine.ecs.systems.AmbientSoundSystem;
 import pl.shooter.engine.ecs.systems.AnimationSystem;
 import pl.shooter.engine.ecs.systems.AttachmentSystem;
@@ -145,14 +144,9 @@ public class PlayState extends GameState {
         UISystem uiSystem = new UISystem(context.entityManager, context.assetService, spriteBatch, shapeRenderer, context.renderingConfig, context.eventBus, dialogueSystem, context.narrativeService.getI18n());
         uiSystem.loadHUDLayout(mapPath);
 
-        AISystem aiSystem = new AISystem(context.entityManager, context.eventBus);
-        aiSystem.setMap(map);
-
         context.engine.addSystem(new InputSystem(context.entityManager, context.eventBus, renderSystem.getCamera(), inputMapper));
         PathfindingSystem pathfindingSystem = new PathfindingSystem(context.entityManager, map, context.eventBus);
         context.engine.addSystem(pathfindingSystem);
-        aiSystem.setGraph(pathfindingSystem.getGraph());
-        context.engine.addSystem(aiSystem);
         context.engine.addSystem(new SteeringSystem(context.entityManager)); 
         context.engine.addSystem(new CombatSystem(context.entityManager, context.eventBus, context.entityFactory, context.configService, context.prefabService, map, context.renderingConfig));
         context.engine.addSystem(new ProjectileSystem(context.entityManager));

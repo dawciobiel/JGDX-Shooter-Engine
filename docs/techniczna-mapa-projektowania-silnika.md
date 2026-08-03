@@ -57,7 +57,7 @@ Systemy komunikują się asynchronicznie za pomocą zdarzeń (np. `ShootEvent`, 
 ## 3. Systemy (Logika gry)
 
 * `InputSystem`: Przetwarza wejście gracza na zdarzenia ruchu i walki.
-* `AISystem` & `PathfindingSystem`: Zaawansowane AI oparte na grafie węzłów i algorytmie A*.
+* `BehaviorTreeSystem` & `PathfindingSystem`: Zaawansowane AI oparte na drzewach behawioralnych, grafie węzłów i algorytmie A*.
 * `CollisionSystem`: Wykrywanie i reagowanie na kolizje (fizyka kołowa).
 * `DamageSystem`: Obsługa obrażeń, punktacji, generowania przedmiotów (drop) i systemu zwłok.
 * `RenderSystem`: Wielopasmowy proces renderowania (Scene Pass -> Light Pass -> Final Mix z shaderem).

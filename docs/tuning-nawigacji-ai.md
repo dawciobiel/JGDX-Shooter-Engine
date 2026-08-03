@@ -30,13 +30,21 @@ Klasa: `pl.shooter.engine.ecs.systems.PathfindingSystem`
 * **Opis:** Maksymalny promień kolizji uwzględniany przy wyliczaniu dostępności ścieżki dla dużych jednostek.
 * **Wpływ:** Powinien być co najmniej tak duży jak największy `ColliderComponent.radius` w grze, plus niewielki zapas.
 
-## 3. Parametry Steering w AISystem.java
+## 3. Parametry Steering w FollowPathAction
 
-Klasa: `pl.shooter.engine.ecs.systems.AISystem`
+Klasa: `pl.shooter.engine.ai.btree.actions.FollowPathAction`
+
+Do 2026-08-03 te wartości były zaszyte w `AISystem`. Ta klasa została usunięta, a chodzenie po
+ścieżce przeniesione do akcji drzewa behawioralnego — więc parametry są dziś **atrybutami zadania**
+i można je ustawić per drzewo, zamiast przekompilowywać silnik:
+
+```text
+followPath pathOffset:25 predictionTime:0.2 speedMultiplier:1.0
+```
 
 ### FollowPath - pathOffset i predictionTime
 
-* **Linia:** `new FollowPath<>(steering, path, 25f, 0.2f)`
+* **Domyślne:** `pathOffset` 25, `predictionTime` 0.2 — te same, co wcześniej w `AISystem`
 * **Opis:**
   * `pathOffset` (`25f`): Jak daleko "przed siebie" na ścieżce patrzy AI. Większa wartość to płynniejsze łuki, mniejsza to sztywniejsze trzymanie się linii.
   * `predictionTime` (`0.2f`): Czas przewidywania pozycji. Pomaga w płynnym wchodzeniu w zakręty.
@@ -45,4 +53,4 @@ Klasa: `pl.shooter.engine.ecs.systems.AISystem`
 
 1. Jeśli jednostki **"haczą" o rogi**, zwiększ `margin` w `canSee`.
 2. Jeśli jednostki **nie mogą przejść przez wąskie korytarze**, zmniejsz `margin` w `update`.
-3. Jeśli ruch jest **szarpany na zakrętach**, zwiększ `pathOffset` w `AISystem`.
+3. Jeśli ruch jest **szarpany na zakrętach**, zwiększ `pathOffset` w drzewie danej jednostki.

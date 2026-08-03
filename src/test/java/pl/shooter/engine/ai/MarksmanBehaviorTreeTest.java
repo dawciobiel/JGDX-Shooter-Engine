@@ -38,7 +38,7 @@ import static org.mockito.Mockito.when;
  * {@link BehaviorTreeWiringTest} proves the tree is wired and shaped correctly, but not that it
  * behaves — and the two failure modes here are both silent. A syntax error in the {@code .tree} is
  * caught by {@code BehaviorTreeSystem}, logged once, and then {@code treePaths} is cleared; since
- * {@code AISystem} skips any entity that merely <em>has</em> a {@code BehaviorTree} component, the
+ * nothing else drives an entity that has a {@code BehaviorTree} component at all, the
  * enemy ends up completely inert, and the only trace is one line in the log. Watching the game does
  * not reliably catch it either: the marksman draws from the shared zombie atlas, so it looks
  * identical to a melee zombie standing still.
@@ -83,7 +83,7 @@ class MarksmanBehaviorTreeTest {
         entityManager.addComponent(marksman, transform);
         entityManager.addComponent(marksman, velocity);
         entityManager.addComponent(marksman, steering);
-        entityManager.addComponent(marksman, new AIComponent(AIComponent.Behavior.WANDER, DETECT_RANGE));
+        entityManager.addComponent(marksman, new AIComponent(DETECT_RANGE));
 
         player = entityManager.createEntity();
         entityManager.addComponent(player, new PlayerComponent());
@@ -168,7 +168,7 @@ class MarksmanBehaviorTreeTest {
     @Test
     void itDoesNotFireAtAPlayerItCannotSee() {
         // CanSeePlayer gates the whole branch on detectRange. This is the assertion that would have
-        // caught the old detectRange of 150 inherited from templates/ai/passive_wander.json, which
+        // caught the old detectRange of 150 inherited from templates/ai/detection_default.json, which
         // sat far below the firing band.
         stepWithPlayerAt(DETECT_RANGE + 200);
 

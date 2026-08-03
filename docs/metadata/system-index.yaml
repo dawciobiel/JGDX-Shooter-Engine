@@ -1,8 +1,6 @@
 systems:
 - name: GameSystem
   package: pl.shooter.engine.ecs
-- name: AISystem
-  package: pl.shooter.engine.ecs.systems
 - name: AmbientSoundSystem
   package: pl.shooter.engine.ecs.systems
 - name: AnimationSystem

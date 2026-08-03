@@ -274,7 +274,6 @@ MovementSystem
 
 CombatSystem
 
-AISystem
 
 RenderSystem
 
@@ -401,7 +400,6 @@ AIComponent
 
         v
 
-AISystem
 
         |
 
@@ -523,7 +521,6 @@ DecisionComponent
 Systems:
 
 ```
-AISystem
 
 BehaviorTreeSystem
 

@@ -16,7 +16,8 @@ import pl.shooter.engine.ecs.components.VelocityComponent;
 /**
  * Walks the route {@code PathfindingSystem} computed, instead of heading straight at the target.
  * <p>
- * <b>Why this exists.</b> Path following was locked inside the legacy {@code AISystem}, which skips
+ * <b>Why this exists.</b> Path following was locked inside the legacy {@code AISystem} — since
+ * deleted — which skipped
  * every entity that has a {@code BehaviorTreeComponent}. Since nine of the ten enemy prefabs run on
  * behaviour trees, and no tree action reached for a path, {@code PathfindingSystem} was computing
  * A* routes for all of them every {@code PATHFINDING_RECALC_INTERVAL} and <b>every single one was

@@ -7,7 +7,7 @@
     "assets/entities/templates/movement/fast_runner.json",
     "assets/entities/templates/visuals/zombie_base.json",
     "assets/entities/templates/sounds/zombie_base.json",
-    "assets/entities/templates/ai/passive_wander.json",
+    "assets/entities/templates/ai/detection_default.json",
     "assets/entities/templates/combat/melee_basic.json"
   ],
   "components": {
@@ -23,7 +23,6 @@
       "value": 60
     },
     "AI": {
-      "behavior": "WANDER",
       "detectRange": 400
     },
     "BehaviorTree": {

@@ -1,7 +1,6 @@
 {
   "components": {
     "AI": {
-      "behavior": "WANDER",
       "detectRange": 150
     }
   }

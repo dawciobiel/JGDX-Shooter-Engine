@@ -204,7 +204,7 @@ Te punkty **nie wchodzą** do tego zadania, ale wpływają na projekt, więc
 zostają zapisane, by nie zablokować ich później:
 
 - **Etap 4 — wpływ na rozgrywkę.** Percepcja AI to dziś jeden skalar
-  `ai.detectRange`, czytany w `AISystem`, `CanSeePlayer` i debugu
+  `ai.detectRange`, czytany w `CanSeePlayer` i debugu
   `RenderSystem`. Gdy przyjdzie kolej na „mgła skraca zasięg wykrycia":
   **nie modyfikować `ai.detectRange` w miejscu** (to wartość z prefabu —
   degraduje się nieodwracalnie przy każdej zmianie pogody), a wprowadzić

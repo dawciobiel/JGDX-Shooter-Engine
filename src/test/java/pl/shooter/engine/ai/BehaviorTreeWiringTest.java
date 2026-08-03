@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Guards the wiring between {@code .tree} files and the prefabs that are supposed to use them.
  * <p>
  * Written because of {@code zombie_marksman.tree}: a complete, sensible behaviour tree that
- * <b>no prefab referenced</b>. Nothing failed — {@code AISystem} skips only entities that
+ * <b>no prefab referenced</b>. Nothing failed — the legacy {@code AISystem}, since deleted, skipped only entities that
  * <em>have</em> a {@code BehaviorTree} component, so the marksman silently fell back to the legacy
  * path and did the opposite of what its own tree described. It wandered, then charged the player.
  * A file can be correct, committed, and completely inert; that is the bug class this test covers.

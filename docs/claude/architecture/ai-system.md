@@ -167,7 +167,6 @@ AIComponent
 
 +
 
-AISystem
 ```
 
 ---
@@ -269,22 +268,6 @@ ShootingTraitComponent
 ---
 
 # AI Systems
-
-## AISystem
-
-Responsible for:
-
-- general AI processing,
-- updating AI entities,
-- coordinating AI state.
-
-Should not contain:
-
-- rendering,
-- physics,
-- direct weapon implementation.
-
----
 
 ## BehaviorTreeSystem
 
@@ -416,7 +399,6 @@ EnemyBehaviour
 Example enemy:
 
 ```
-AISystem
 
     |
 
@@ -572,7 +554,6 @@ Workflow:
 Check existing systems.
 
 ```
-AISystem
 
 BehaviorTreeSystem
 
@@ -700,7 +681,6 @@ Event
 Avoid:
 
 ```
-AISystem
 
 handles:
 
