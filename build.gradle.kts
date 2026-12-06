@@ -1,7 +1,10 @@
+import io.github.fourlastor.construo.Target
+
 plugins {
     id("java")
     application
-    id("com.gradleup.shadow") version "9.0.0" // Najnowsza stabilna wersja dla Gradle 8+
+    id("com.gradleup.shadow") version "9.0.0"
+    id("io.github.fourlastor.construo") version "2.4.0"
 }
 
 group = "io.github.dawciobiel"
@@ -25,7 +28,7 @@ dependencies {
     // JSON
     implementation("com.fasterxml.jackson.core:jackson-databind:2.18.2")
 
-    // LibGDX (Aktualizacja do najnowszej stabilnej wersji z poprawkami pamięci)
+    // LibGDX (Updated to the latest stable version with memory fixes)
     implementation("com.badlogicgames.gdx:gdx:1.14.2")
     implementation("com.badlogicgames.gdx:gdx-ai:1.8.2")
     implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:1.14.2")
@@ -94,12 +97,6 @@ tasks.shadowJar {
 tasks.test {
     useJUnitPlatform()
 
-    // Some tests read data files instead of only exercising code: AssetReferenceConsistencyTest
-    // walks the prefabs, map configs and asset tree, and SchemaFilesParseTest reads docs/schemas.
-    // Without declaring those as inputs Gradle calls the task up-to-date after editing them, so the
-    // guards would quietly stop running locally — exactly the silent failure they exist to prevent.
-    // Only the small text files are declared; hashing the whole assets tree (tens of MB of audio and
-    // textures) on every build would not be worth it.
     inputs.files(
         fileTree("assets") {
             include("entities/**/*.json", "world/maps/*/data/*.json", "data/configs/**")
@@ -110,20 +107,126 @@ tasks.test {
         .withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
-tasks.named("run") {
-    dependsOn("cleanLogs")
+construo {
+    name.set("JGDX-Shooter-Engine")
+    humanName.set("JGDX Shooter Engine")
+
+    jlink {
+        guessModulesFromJar.set(false)
+        modules.addAll(
+            "java.base",
+            "java.desktop",
+            "java.logging",
+            "java.management",
+            "java.naming",
+            "java.sql",
+            "java.xml",
+            "jdk.unsupported"
+        )
+    }
+
+    roast {
+        vmArgs.addAll("-Xms512m", "-Xmx2G")
+    }
+
+    packageFiles.put("README.md", project.layout.projectDirectory.file("README.md"))
+    packageFiles.put("LICENSE", project.layout.projectDirectory.file("LICENSE"))
+
+    targets {
+        val adoptiumApi = listOf(
+            "https:/",
+            "api.adoptium.net",
+            "v3",
+            "binary",
+            "latest",
+            "21",
+            "ga"
+        ).joinToString("/")
+
+        val correttoBase = listOf(
+            "https:/",
+            "corretto.aws",
+            "downloads",
+            "latest"
+        ).joinToString("/")
+
+        create<Target.Linux>("linuxX64") {
+            architecture.set(Target.Architecture.X86_64)
+            jdkUrl.set("$adoptiumApi/linux/x64/jdk/hotspot/normal/eclipse")
+            packagingToolJdk.set(Target.PackagingToolJdk.TARGET_JDK)
+        }
+
+        create<Target.Windows>("winX64") {
+            architecture.set(Target.Architecture.X86_64)
+            jdkUrl.set("$correttoBase/amazon-corretto-21-x64-windows-jdk.zip")
+        }
+
+        create<Target.MacOs>("macX64") {
+            architecture.set(Target.Architecture.X86_64)
+            jdkUrl.set("$correttoBase/amazon-corretto-21-x64-macos-jdk.tar.gz")
+            identifier.set("io.github.dawciobiel.jgdxshooter")
+            roast {
+                // Required for LWJGL3/GLFW on macOS
+                vmArgs.add("-XstartOnFirstThread")
+            }
+        }
+
+        create<Target.MacOs>("macM1") {
+            architecture.set(Target.Architecture.AARCH64)
+            jdkUrl.set("$correttoBase/amazon-corretto-21-aarch64-macos-jdk.tar.gz")
+            identifier.set("io.github.dawciobiel.jgdxshooter")
+            roast {
+                // Required for LWJGL3/GLFW on macOS
+                vmArgs.add("-XstartOnFirstThread")
+            }
+        }
+
+    }
+
 }
 
-tasks.named<JavaExec>("run") {
-    // 1. Zmienne środowiskowe dla audio
-    environment("ALSOFT_DRIVERS", "pulse,alsa")
+// Automatically bundle assets/ and scripts/ directories while preserving +x permissions
+val construoTargets = setOf("packageLinuxX64", "packageWinX64", "packageMacX64", "packageMacM1")
 
-    // 2. Optymalizacja Garbage Collectora (Generational ZGC)
-    jvmArgs("-XX:+UseZGC", "-XX:+ZGenerational")
+tasks.matching { it.name in construoTargets }.configureEach {
+    doLast {
+        val targetName = name.removePrefix("package").replaceFirstChar { it.lowercase() }
+        val zipFile = layout.buildDirectory.file("construo/dist/JGDX-Shooter-Engine-$targetName.zip").get().asFile
+        if (zipFile.exists()) {
+            val tempDir = layout.buildDirectory.dir("tmp/construo-repack-$targetName").get().asFile
+            tempDir.deleteRecursively()
+            copy {
+                from(zipTree(zipFile))
+                into(tempDir)
+            }
 
-    // 3. Zarządzanie pamięcią RAM
-    jvmArgs("-Xms512m", "-Xmx2g")
+            // On macOS, application resources must be placed inside the .app/Contents/Resources bundle
+            val isMac = name.startsWith("packageMac")
+            val targetBaseDir = if (isMac) {
+                File(tempDir, "JGDX Shooter Engine.app/Contents/Resources")
+            } else {
+                tempDir
+            }
 
-    // 4. Optymalizacja JIT
-    jvmArgs("-XX:+TieredCompilation")
+            copy {
+                from("assets") { into("assets") }
+                from("scripts") { into("scripts") }
+                into(targetBaseDir)
+            }
+
+            ant.withGroovyBuilder {
+                "zip"("destfile" to zipFile) {
+                    "zipfileset"(
+                        "dir" to tempDir,
+                        "excludes" to "JGDX-Shooter-Engine,scripts/**,runtime/bin/**,**/*.app/Contents/MacOS/**,**/*.app/Contents/runtime/**/bin/**"
+                    )
+                    "zipfileset"(
+                        "dir" to tempDir,
+                        "includes" to "JGDX-Shooter-Engine,scripts/**,runtime/bin/**,**/*.app/Contents/MacOS/**,**/*.app/Contents/runtime/**/bin/**",
+                        "filemode" to "755"
+                    )
+                }
+            }
+        }
+    }
 }
